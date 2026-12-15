@@ -10,6 +10,7 @@ check:
 	$(OKF) --gate all
 	go -C tools tool markdown-language-check --repo-root ..
 	$(PYTHON) -B tools/verify.py
+	$(PYTHON) -B tools/test_verify.py
 	$(PYTHON) -B tools/check_reverification.py
 	$(PYTHON) -B tools/replay.py
 

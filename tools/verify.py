@@ -90,7 +90,24 @@ def source_files(source):
     return files, contents, trees
 
 
+def recovery_directory(target, source, archive):
+    # Resolve the parent before creating anything. A symlink into another
+    # checkout must not turn historical source-only material into local changes.
+    target = target.absolute()
+    require(not target.is_symlink() and not target.exists(), "Choose a new directory")
+    parent = target.parent.resolve(strict=True)
+    require(parent == target.parent, "Use a canonical destination without linked parents")
+    for checkout in (source, archive):
+        # Compare identities too. Two spellings can name one directory on macOS.
+        inside = any(p.samefile(checkout) for p in target.parents)
+        require(not inside, f"Choose a directory outside {checkout}")
+    return target
+
+
 def verify_source(source, restore):
+    source = Path(git(source, "rev-parse", "--show-toplevel").decode().strip()).resolve()
+    if restore is not None:
+        restore = recovery_directory(restore, source, ROOT)
     files, data, trees = source_files(source)
     imported = rows(IMPORT)
     scope = sorted(p for p in data if p.startswith((
@@ -133,6 +150,7 @@ def verify_source(source, restore):
                 stream.write(data[name])
             out.chmod(int(mode, 8) & 0o777)
             require(out.read_bytes() == data[name], out)
+            require(out.stat().st_mode & 0o777 == int(mode, 8) & 0o777, out)
         print(f"Recovered {len(files)} original files in {restore}.")
 
 

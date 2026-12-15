@@ -57,7 +57,7 @@ def main():
         shutil.copytree(ROOT / BASE, evidence)
         for name in commands:
             path = evidence / name
-            cmd = [sys.executable, "-E", "-B", str(path)]
+            cmd = [sys.executable, "-E", "-s", "-B", str(path)]
             if name == "emulator-1.5.60-20261208/verify.py":
                 cmd.extend([str(path.parent), str(here / "emulator")])
             result = subprocess.run(cmd, cwd=here, env=env, timeout=120, stdout=subprocess.PIPE)
