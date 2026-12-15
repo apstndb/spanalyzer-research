@@ -76,5 +76,6 @@ for version in (4, 5, 9):
     assert "IS_NOT_DISTINCT_FROM" in eq["seek"] and "= @s" in eq["residual"]
     check("null1", 0, "-", 2, 2)
     check("null2", 1, 1, 2, 2)
-    check("null3", 0, "-", 1, 1)
+    literal = check("null3", 0, "-", 1, 1)
+    assert "IS_NOT_DISTINCT_FROM" in literal["seek"] and not literal["residual"]
     check("filtered", 0, "-", 0, 0)

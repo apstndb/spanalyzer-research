@@ -107,7 +107,7 @@ Repeat the expanded nullable and correlated fixture on managed. Separate emitted
 
 - [Managed Spanner query limits, graph casts and array-partitioned search indexes](../research/runtime-verification/managed-revalidation-20261127.md)
 - [Spanner seek boundary controls for outer guards, expressions, nullability, and BETWEEN](../research/runtime-verification/seek-boundary-controls-20261211.md)
-- [Seek expressions](../research/runtime-verification/seek-expression-controls-20261215.md). Controlled expression, guard, inequality, `BETWEEN`, and nullable-index probes across 228 Omni `PLAN`/`PROFILE` pairs on `2026.r4-lts.3` and `2026.r5.2` matched across both images, with a next test rewriting `@x BETWEEN Lo AND Hi` on `SpanIdx` across varying `Lo` selectivity and split layouts to separate `v9` range bounds.
+- [Seek expressions](../research/runtime-verification/seek-expression-controls-20261215.md). Controlled expression, guard, inequality, `BETWEEN`, and nullable-index probes across 228 Omni `PLAN`/`PROFILE` pairs on `2026.r4-lts.3` and `2026.r5.2` matched across both images, with a next test rerunning the existing `span2` and `span3` pair at `@x=30` across independent `Lo` distributions and separate split layouts at optimizer version 9 with pinned statistics.
 - [Seek counts across nested index prefixes on managed Spanner and Omni](../research/runtime-verification/seek-count-prefix-units-20261129.md)
 - [Seek width across separated integer ranges and parameter guards](../research/runtime-verification/seek-disjoint-intervals-20261201.md)
 - [Typed functions in Seek Condition and Split Range](../research/runtime-verification/seek-type-function-atlas-20261202.md)
