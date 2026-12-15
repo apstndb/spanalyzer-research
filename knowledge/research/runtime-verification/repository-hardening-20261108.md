@@ -9,10 +9,10 @@ sources:
     resource: evidence/repo-hardening-20261108/omni-runner.json
     title: Three successful suites against the pinned Omni LTS2 image
   - id: survey
-    resource: evidence/repo-hardening-20261108/survey-full.log
+    resource: https://github.com/apstndb/spanalyzer/blob/1fa18f6a0215037e0ddf290f91a8abcf079382a2/knowledge/research/runtime-verification/evidence/repo-hardening-20261108/survey-full.log
     title: Independent survey tests including pinned Emulator reapplication
   - id: closure
-    resource: evidence/repo-hardening-20261108/standalone-builds.log
+    resource: https://github.com/apstndb/spanalyzer/blob/1fa18f6a0215037e0ddf290f91a8abcf079382a2/knowledge/research/runtime-verification/evidence/repo-hardening-20261108/standalone-builds.log
     title: All five modules build with GOWORK disabled
   - id: schema
     resource: evidence/repo-hardening-20261108/historical-schema-validation.json
