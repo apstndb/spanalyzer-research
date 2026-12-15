@@ -1,7 +1,7 @@
 ---
 type: Research Note
 title: What does a public Spanner plan leave open?
-description: Manual splits expose per-range sort work. Statistics packages change batched reads under identical plan nodes. Seventeen questions separate measured counters from implementation hypotheses.
+description: Manual splits expose per-range sort work. Batched reads varied across statistics packages under identical plan nodes. Seventeen questions separate measured counters from implementation hypotheses.
 tags: [spanner-omni, googlesql, query-plan, profile, statistics, splits]
 status: draft
 sources:
@@ -32,7 +32,7 @@ sources:
 
 For the latest questions and next tests, see [Open questions about Spanner query plans and execution](optimizer-open-questions.md). This note preserves the original experiments.
 
-Two experiments on single-server Spanner Omni separate the work reported by an operator from the information visible in a `PLAN`. Splitting the input changed how many candidates the local sort emitted. Switching the statistics package changed how much a batched join scanned. Neither required a visible change in the plan for a fixed query.
+Two experiments on single-server Spanner Omni separate the work reported by an operator from the information visible in a `PLAN`. Splitting the input changed how many candidates the local sort emitted. A batched join scanned different row counts across statistics packages. Neither required a visible change in the plan for a fixed query.
 
 We tested questions 1–7 and 17 on local GoogleSQL databases on 2026-12-15 JST. The [other questions](#other-open-questions) link to earlier investigations, including managed Spanner results. The new split and batch experiments have only run on Omni.
 
@@ -140,6 +140,8 @@ On r6.1, we built the packages with `G=MOD(Id,25)`, then set `G=Id` on all paren
 In both exact matches, no extra batch was needed. Across both builds, the doubling model predicted both quantities in **636 of 636** [non-calibration cases](evidence/optimizer-open-questions-20261215/position.csv), including 512 on r6.1. The fixed-size model fit 168. The other 468 separated the two predictions. Several packages shared the same behavior, so the case counts do not measure statistical confidence.
 
 **What remains open?** These observations constrain batch growth after the first read. They do not predict `b` from a PLAN or explain why it varies by package. Next tests should reuse the same statistics after a server restart, compare fresh sessions while varying only projected row width and the bound limit, and report the first read separately from later growth and any memory cap.
+
+A [restart follow-up](optimizer-open-questions.md#q7) found different reads with a fixed package. The original comparison alone cannot separate package identity, creation order and server state.
 
 ## 4, 5 and 17. Which observations do the counters summarize?
 

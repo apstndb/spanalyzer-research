@@ -15,7 +15,7 @@ sources:
 
 # Open questions about Spanner query plans and execution
 
-Use this page to choose the next experiment. The [original study](optimizer-open-questions-20261215.md) records the first tests, and the [follow-up observations](evidence/optimizer-counterprobes-20261215/observations.json) use the same question IDs. The follow-ups ran on single-server Spanner Omni 2026.r4-lts.3 or 2026.r6.1. [Q16](#q16) uses saved managed results. A missing counter is distinct from a reported zero.
+Use this page to choose the next experiment. The [original study](optimizer-open-questions-20261215.md) records the first tests. The [follow-up observations](evidence/optimizer-counterprobes-20261215/observations.json) summarize 42 local runs on single-server Spanner Omni 2026.r4-lts.3 or 2026.r6.1 by question ID. The offline verifier covers the original study. The follow-up probes and their local source manifest are outside the repository. [Q16](#q16) uses saved managed results. A missing counter is distinct from a reported zero.
 
 Keep question IDs and links stable. When evidence changes, link the dated run, revise the question, and replace the next test. When a question closes, keep its ID with a link to the answer. Give new questions unused IDs.
 
@@ -54,7 +54,7 @@ All 2,016 ordinary `Local Sort Limit` profiles matched the sum of `min(eligible 
 
 **What contributes one observation to a Scan histogram?**
 
-In one LTS run, a 257-row interval within one manual range gave `remote_server_calls=0/0`, two Scan executions and three `scanned_rows` samples with extra parallelism enabled. With the hint omitted, the same interval gave one execution and no histogram.
+With `USE_ADDITIONAL_PARALLELISM=TRUE` over 65,536 rows in 32 ranges, individual runs on both builds reproduced 33 Scan executions and 35 `scanned_rows` samples at `remote_server_calls=32/32`, while other r6.1 runs gave 32 executions and 33 samples. In one LTS run, 257 rows within one manual range gave `0/0`, two executions, and three samples. Omitting the hint gave one execution and no histogram for that interval.
 
 **Next test** — Reload the same keys in a different order and check whether the inferred boundary moves. Track empty ranges, samples with value zero and omitted histograms separately.
 
@@ -64,7 +64,7 @@ In one LTS run, a 257-row interval within one manual range gave `remote_server_c
 
 **Which state changes batched reads under the same public plan?**
 
-With a fixed statistics package and unchanged plan nodes, the first restart changed reads or batch counts in three of four runs. For one `LIMIT 16` query, the child scan read 13,600 rows before restart and 726 after. A new session alone had no such effect.
+The first study associated package selection with different scan totals under the same plan, without identifying internal batch sizes. Package creation order and server state could also matter. In the follow-up, reads or batch counts changed after the first restart in three of four runs with the same package pinned for each comparison. One `LIMIT 16` query read 13,600 child rows before restart and 726 after. Changing sessions alone left reads and batch counts unchanged in all 2,520 pairs.
 
 **Next test** — After separate restarts, run a narrow or a wide projection first. Then issue the same query with identical bindings and statistics to test whether the first execution influences later batches.
 
@@ -88,7 +88,7 @@ In 1,558 distinct node arrays, no child-link name had two definitions in one pla
 
 **How does `AUTO_PARAMETER=AUTO` choose which literals to replace?**
 
-Switching statistics packages preserved the recorded SQL and rows scanned in 64 comparisons. The [prefix match](seek-type-function-atlas-20261202.md) `S LIKE 'p000%'` scanned 100 rows under `AUTO` and 10,000 under `ON`.
+Switching statistics packages preserved recorded SQL and rows scanned across 64 comparisons. PLAN hashes differed in 48 pairs, with the observed changes confined to variable names and their descriptions. The [prefix match](seek-type-function-atlas-20261202.md) `S LIKE 'p000%'` scanned 100 rows under `AUTO` and 10,000 under `ON`.
 
 **Next test** — Vary prefix length and escaping one at a time, and compare recorded SQL, split bounds, and reads separately.
 
@@ -96,9 +96,9 @@ Switching statistics packages preserved the recorded SQL and rows scanned in 64 
 
 **When can Omni predict managed scan work?**
 
-Omni r6.1 matched all 60 saved [managed result digests](managed-optimizer-replay-20261213.md) and effective versions. Scan totals matched in 53 of 60 cases. The same seven cases differed after a restart and after adding splits to `BigT`.
+Single-server Omni r6.1 matched all 60 archived managed result digests and effective versions. Scan totals matched in 53 of 60 cases, down from 54 in the [original comparison](managed-optimizer-replay-20261213.md#does-the-choice-survive-another-analyze). The six earlier differences persisted, and only setting 2 (`page_literal`, v9) changed. Omni package A matched the 40 live rows scanned on managed. A fresh package built at the same point yielded 4,858 live rows scanned, as earlier packages B, C, and D had. These totals exclude deleted rows. The same seven differences persisted in both execution orders after restart and after adding splits to `BigT`.
 
-**Next test** — Compare individual scans in those seven cases with matched statistics build points and split layouts on the tables each query reads.
+**Next test** — Repeat setting 2 across independently built packages on the same Omni data. Compare the other six cases scan by scan with matched statistics build points and split layouts.
 
 ## Seek and scan boundaries
 

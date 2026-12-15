@@ -101,7 +101,8 @@
       "changed_reads_or_batch_counts": 3,
       "settings_per_run": 252,
       "changed_public_plan_nodes": 0,
-      "differing_results_across_session_pairs": 0,
+      "session_pairs": 2520,
+      "pairs_with_different_child_reads_or_batch_counts": 0,
       "example": "SouthRows, ID projection, parent 0, LIMIT 16 at v9",
       "child_rows_by_server_generation": {"replica1-lts": [13600, 726, 726], "replica1-r61": [13600, 726, 726]}
     },
@@ -143,6 +144,8 @@
     "Q12": {
       "runs": ["scope2-lts", "scope2-r61"],
       "pairs_with_a_different_plan_hash": 48,
+      "only_changed_fields": [".childLinks.variable", ".shortRepresentation.description"],
+      "variable_rename": ["v2", "v1"],
       "example": "S LIKE 'p000%'",
       "scanned_rows": {"AUTO": 100, "ON": 10000, "OFF": 100},
       "comparisons_across_two_packages": 64
@@ -171,6 +174,16 @@
     "Q16": {
       "runs": ["replay1-r61"],
       "managed_source": "../managed-optimizer-replay-20261213/comparison.csv",
+      "earlier_package_comparisons": "../managed-optimizer-replay-20261213/receipt.json",
+      "earlier_A_scan_total_matches": 54,
+      "earlier_A_scan_mismatches": [4, 8, 15, 16, 19, 21],
+      "setting_2_page_literal_v9": {
+        "columns": ["rows_scanned", "deleted_rows_scanned", "plan_hash_prefix_12_hex_digits"],
+        "stored_managed_A": [40, 9980, "2a91edb28275"],
+        "earlier_omni_A": [40, 9980, "2a91edb28275"],
+        "earlier_omni_B_C_D": [4858, 0, "0b14eab102a0"],
+        "omni_replay_at_build_point_A": [4858, 0, "0b14eab102a0"]
+      },
       "stages": ["fresh", "after restart", "after BigT cuts"],
       "orders": ["forward", "reverse"],
       "per_order_and_stage": {
@@ -192,6 +205,15 @@
     },
     "Q17": {
       "runs": ["cutspan1-lts", "cutspan1-r61", "locate1-lts", "locate1-r61", "locate2-r61"],
+      "full_65536_rows_32_ranges_extra_parallelism_true": {
+        "remote_server_calls": "32/32",
+        "columns": ["scan_executions", "scanned_rows_histogram_population", "repetitions"],
+        "cutspan1-lts": [33, 35, 6],
+        "cutspan1-r61": [33, 35, 6],
+        "locate1-lts": [33, 35, 4],
+        "locate1-r61": [32, 33, 4],
+        "locate2-r61": [32, 33, 4]
+      },
       "example_run": "locate1-lts",
       "interval": [23667, 23923],
       "manual_ranges_touched": 1,
