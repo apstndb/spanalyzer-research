@@ -30,6 +30,8 @@ sources:
 
 # What does a public Spanner plan leave open?
 
+For the latest questions and next tests, see [Open questions about Spanner query plans and execution](optimizer-open-questions.md). This note preserves the original experiments.
+
 Two experiments on single-server Spanner Omni separate the work reported by an operator from the information visible in a `PLAN`. Splitting the input changed how many candidates the local sort emitted. Switching the statistics package changed how much a batched join scanned. Neither required a visible change in the plan for a fixed query.
 
 We tested questions 1–7 and 17 on local GoogleSQL databases on 2026-12-15 JST. The [other questions](#other-open-questions) link to earlier investigations, including managed Spanner results. The new split and batch experiments have only run on Omni.

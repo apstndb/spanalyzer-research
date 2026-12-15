@@ -1,0 +1,229 @@
+{
+  "scope": "Selected controls from 42 single-server Spanner Omni runs on linux/arm64. GoogleSQL throughout, plus PostgreSQL for Q15. Q16 uses archived managed measurements. No new managed run.",
+  "first_event_utc": "2026-12-15T11:05:28.941+00:00",
+  "last_event_utc": "2026-12-15T12:19:43.178+00:00",
+  "images_by_run_suffix": {
+    "lts": {
+      "version": "2026.r4-lts.3",
+      "digest": "sha256:e1ee15b1b1f9e2f32ce9b9935998ce96f584ef60d3abe550d67dbc2a5eca521b"
+    },
+    "r61": {
+      "version": "2026.r6.1",
+      "digest": "sha256:74127626211574f815c09b5cda709ad20edbf9806925ece768e3b7148e821f2c"
+    }
+  },
+  "source_snapshot": "4203b019d2908b67d88175c74ade79133d992391",
+  "client": {
+    "google-cloud-spanner": "3.72.3",
+    "googleapis-common-protos": "1.76.0",
+    "grpcio": "1.86.0",
+    "protobuf": "7.37.0",
+    "google-api-core": "2.46.1",
+    "proto-plus": "1.29.0"
+  },
+  "local_source_manifest_sha256": "5cbbb62f28173d1df5e59361080ad61eeccb4b09b2e66838741ea840007e930f",
+  "observations": {
+    "Q1": {
+      "runs": ["edge1-lts", "edge1-r61"],
+      "key": ["A", "Pos", "Marker"],
+      "prefix": 2,
+      "positions": [20, 30, 35, 40, 50, 280, 290, 300, 310],
+      "absent": 35,
+      "width": 2,
+      "cuts_pos_with_marker_5": {"34": [9, 8], "35": [10, 8], "36": [9, 8]},
+      "columns": ["seek_count", "returned"]
+    },
+    "Q2": {
+      "runs": ["bindf2-lts", "bindf2-r61"],
+      "key": ["OwnerHash", "Owner", "Seq"],
+      "equality_counts": [1, 2, 3],
+      "versions": [5, 6, 9],
+      "controls": {
+        "scalar parameter": {"max_accepted_hint": [1, 1, 3], "unhinted_width": [0, 0, 0]},
+        "SHA256 of outer value": {"max_accepted_hint": [3, 3, 3], "unhinted_width": [1, 2, 3]},
+        "stored outer hash": {"max_accepted_hint": [3, 3, 3], "unhinted_width": [0, 0, 0]},
+        "CTE projection": {"max_accepted_hint": [3, 3, 3], "unhinted_width": [0, 0, 0]}
+      }
+    },
+    "Q3": {
+      "runs": ["edge1-lts", "edge1-r61"],
+      "prefix": 2,
+      "widths": [0, 1],
+      "intervals": [[20, 50], [280, 310]],
+      "rows_added_at_150": 200,
+      "cut_positions": [50, 100, 280],
+      "scan_totals": {"OR": [230, 8, 230], "IN UNNEST": [230, 8, 230], "IF": [230, 230, 230]},
+      "seek_count": "omitted"
+    },
+    "Q4": {
+      "runs": ["orders1-r61", "window2-lts", "window2-r61"],
+      "comparisons": 2736,
+      "example": "32 ranges of 2048 rows, ascending key and order, no residual filter, LIMIT 1 OFFSET 0",
+      "second_remote_server_calls_value": {"none": 5, "FALSE": 32, "TRUE": 32}
+    },
+    "Q5": {
+      "runs": ["dispatch1-r61", "window2-lts"],
+      "example": "ORDER BY V, Id LIMIT 10 OFFSET 5",
+      "columns": ["local_rows", "distributed_union_executions", "distributed_union_rows", "final_rows"],
+      "settings": {
+        "default": [52, 1, 15, 10],
+        "merge off": [52, 1, 52, 10],
+        "merge off with extra parallelism": [52, 12, 104, 10]
+      }
+    },
+    "Q6": {
+      "runs": ["dispatch1-r61", "window2-lts"],
+      "per_range_cap": "min(eligible rows, LIMIT + OFFSET)",
+      "by_local_operator": {
+        "Sort Limit": {
+          "profiles": 2016,
+          "fit_sum_of_per_range_caps": 2016,
+          "below_sum_of_per_range_caps": 0,
+          "different_predictions_for_single_and_per_range_caps": 1152
+        },
+        "Minor Sort Limit": {
+          "profiles": 1008,
+          "fit_sum_of_per_range_caps": 748,
+          "below_sum_of_per_range_caps": 260,
+          "different_predictions_for_single_and_per_range_caps": 864
+        }
+      },
+      "ordinary_with_constant_K_and_order_K_V_Id": 504,
+      "example": "ORDER BY K, V, Id LIMIT 10 OFFSET 5 over 11 ranges",
+      "repetitions": 72,
+      "local_row_counts": [35, 36, 37, 51, 52],
+      "adjusted_union_rows": 21,
+      "adjustment": "Use union rows for a single execution. For multiple executions subtract local rows from union rows. This is an empirical check."
+    },
+    "Q7": {
+      "runs": ["batch2-lts", "batch2-r61", "replica1-lts", "replica1-r61"],
+      "first_restarts": 4,
+      "changed_reads_or_batch_counts": 3,
+      "settings_per_run": 252,
+      "changed_public_plan_nodes": 0,
+      "differing_results_across_session_pairs": 0,
+      "example": "SouthRows, ID projection, parent 0, LIMIT 16 at v9",
+      "child_rows_by_server_generation": {"replica1-lts": [13600, 726, 726], "replica1-r61": [13600, 726, 726]}
+    },
+    "Q8": {
+      "runs": ["scope2-lts", "scope2-r61"],
+      "requested": 5,
+      "arms": "SELECT MIN(K) AS x FROM Pick",
+      "outer": "SELECT MIN(x) FROM (...)",
+      "union_all_arms": [4, 5],
+      "effective_version": {"api": [5, 4], "hint": [5, 5]}
+    },
+    "Q9": {
+      "runs": ["factor1-lts", "factor1-r61", "time1-lts", "time1-r61"],
+      "rows": 33792,
+      "manual_ranges": 8,
+      "matches": 1024,
+      "pushdown": true,
+      "scanned_rows": {"Clustered": 4224, "Striped": 33792},
+      "above_max_after_three_payload_writes": {
+        "columns": ["scanned_rows", "deleted_rows_scanned"],
+        "cuts_before_load": [12672, 0],
+        "cuts_after_load": [0, 3],
+        "after_subdividing_both_layouts_into_16_ranges": [6336, 0]
+      }
+    },
+    "Q10": {
+      "runs": ["passes1-lts", "passes1-r61"],
+      "direct_probe_equals_extra_passes_plus_one": 160,
+      "extra_passes": 2,
+      "columns": ["probe_executions", "probe_scan_executions"],
+      "ranges": {"1": [3, 3], "4": [3, 12]}
+    },
+    "Q11": {
+      "runs": "all 42 runs",
+      "distinct_node_arrays": 1558,
+      "duplicate_definitions": 0,
+      "dollar_reference_occurrences_without_an_exact_child_link": 379
+    },
+    "Q12": {
+      "runs": ["scope2-lts", "scope2-r61"],
+      "pairs_with_a_different_plan_hash": 48,
+      "example": "S LIKE 'p000%'",
+      "scanned_rows": {"AUTO": 100, "ON": 10000, "OFF": 100},
+      "comparisons_across_two_packages": 64
+    },
+    "Q13": {
+      "runs": ["advice1-r61"],
+      "example": "Update V on 12 rows using FORCE_INDEX=BigByK",
+      "columns": ["scanned_rows", "mutation_count"],
+      "before_and_after_storing_V": {"old": [24, 24], "altered": [12, 48]},
+      "mutations_for_eight_V_writes_and_one_K_write": {"old": 240, "overlap": 468, "replacement": 444, "restored": 240, "altered": 444}
+    },
+    "Q14": {
+      "runs": ["act1-r61", "act2-lts"],
+      "example": "Active a to b to a, ordinary index on Active",
+      "columns": ["single_commit", "two_commits_total"],
+      "mutations": {"api": [6, 10], "dml": [10, 10]}
+    },
+    "Q15": {
+      "runs": ["act1-r61", "act2-lts"],
+      "dialects": ["GoogleSQL", "PostgreSQL"],
+      "orders": [["fk_p", "fk_q"], ["fk_q", "fk_p"]],
+      "shared_child_index": "IDX_c_code_N_E985B7CD5F04A313",
+      "live_alias_targets": ["IDX_c_code_N_E985B7CD5F04A313"],
+      "hint_plan_requests": {"INVALID_ARGUMENT": 88, "ok": 92}
+    },
+    "Q16": {
+      "runs": ["replay1-r61"],
+      "managed_source": "../managed-optimizer-replay-20261213/comparison.csv",
+      "stages": ["fresh", "after restart", "after BigT cuts"],
+      "orders": ["forward", "reverse"],
+      "per_order_and_stage": {
+        "cases": 60,
+        "result_digest_and_effective_version_matches": 60,
+        "scan_total_matches": 53,
+        "plan_hash_prefix_matches_12_hex_digits": 50
+      },
+      "columns": ["case_id", "query", "effective_version", "stored_managed_scanned", "omni_scanned"],
+      "scan_mismatches": [
+        [2, "page_literal", 9, 40, 4858],
+        [4, "page_bound", 9, 40, 4858],
+        [8, "named_or_pk", 9, 21, 20000],
+        [15, "limit12", 7, 13, 12013],
+        [16, "limit12", 8, 13, 113],
+        [19, "update_eq", 5, 24, 12000],
+        [21, "join_cte", 7, 24010, 13010]
+      ]
+    },
+    "Q17": {
+      "runs": ["cutspan1-lts", "cutspan1-r61", "locate1-lts", "locate1-r61", "locate2-r61"],
+      "example_run": "locate1-lts",
+      "interval": [23667, 23923],
+      "manual_ranges_touched": 1,
+      "columns": [
+        "remote_server_calls_A",
+        "remote_server_calls_B",
+        "scan_executions",
+        "scanned_rows_total",
+        "scanned_rows_histogram_population"
+      ],
+      "null_means": "An omitted histogram for sample counts, or no extra boundary inferred for alignment probes.",
+      "parallelism": {"none": [0, 0, 1, 257, null], "FALSE": [0, 0, 1, 257, null], "TRUE": [0, 0, 2, 257, 3]},
+      "alignment_probes": [
+        {
+          "run": "locate1-lts",
+          "inferred_boundary": 23796,
+          "followup_matches": 495,
+          "followup_misses": 0
+        },
+        {
+          "run": "locate1-r61",
+          "inferred_boundary": null,
+          "followup_matches": 384,
+          "followup_misses": 0
+        },
+        {
+          "run": "locate2-r61",
+          "inferred_boundary": null,
+          "followup_matches": 384,
+          "followup_misses": 0
+        }
+      ]
+    }
+  }
+}

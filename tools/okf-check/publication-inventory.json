@@ -518,6 +518,12 @@
       "document_kind": "concept"
     },
     {
+      "entry_id": "research/runtime-verification/optimizer-open-questions",
+      "path": "knowledge/research/runtime-verification/optimizer-open-questions.md",
+      "parent_entry_id": "research/runtime-verification/index",
+      "document_kind": "concept"
+    },
+    {
       "entry_id": "research/runtime-verification/optimizer-version-history",
       "path": "knowledge/research/runtime-verification/optimizer-version-history.md",
       "parent_entry_id": "research/runtime-verification/index",

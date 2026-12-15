@@ -1984,6 +1984,7 @@
     "omni-statistics-lifecycle-20261212/restore.json": "412a122fe5564252f48dda2191fa8ba1feef823582946532abe500eaa35e6140",
     "omni-statistics-lifecycle-20261212/scans.csv": "efa67afefffa5b5ee6fafa6eb8f69498961a6eb70636a625089997134bd19689",
     "omni-statistics-lifecycle-20261212/startup.csv": "601c5106037aa1de487124c4eacebb6e4bac4b7e3c8112a88b354b1ffc436715",
+    "optimizer-counterprobes-20261215/observations.json": "39020eaca59f838a0a78eb5b5ae24270148462202ea2764f1d2c76184a2be228",
     "optimizer-hints-20261214/context.csv": "251cfc71fafb02d47d27c94c6087d7b628866c13d3f53d9121754eca30831863",
     "optimizer-hints-20261214/coverage.csv": "d0009d3ccba10cc789ae967cc447146d8e6ece467af12922282d0de5125429ca",
     "optimizer-hints-20261214/cross-service.txt": "5abd93da8c20d54eee683e30097f0ca439cc17ca8f79b40998613e8635674e66",

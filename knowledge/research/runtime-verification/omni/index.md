@@ -119,6 +119,8 @@ observation date. Same-day rows without exact times have no claimed order.
 | 2026-12-14 21:58–22:07 JST, r4 LTS.3 GoogleSQL | Recheck | All four phases matched earlier v9 structural hashes and scan counts. Default selection reported `analyze_*` on all five tables in a sweep that ended about 397 seconds after the DDL completed. | [Unforced access paths and ANALYZE](../managed-profile-184-20261212.md#unforced-access-paths-and-analyze) |
 | 2026-12-15 JST, r4 LTS.3, r5.2, r6 and r6.1, GoogleSQL | Recheck | All four images rejected five query shapes accepted by the generator. LTS and r6.1 matched on 291 compact seek observations per image. | [December rechecks](../reverification-20261215.md) |
 | 2026-12-15 JST, r4 LTS.3, r5.2 and r6.1 GoogleSQL | Recheck | Per-split candidate counts fit ordinary local sorts. On r6.1, switching statistics packages changed batched reads under identical plan nodes. | [Open questions and experiments](../optimizer-open-questions-20261215.md) |
+| 2026-12-15 JST, r4 LTS.3 and r6.1, GoogleSQL | Recheck | Across uneven ranges, all 2,016 ordinary local sorts matched the per-range model from the [first split tests](../optimizer-open-questions-20261215.md). | [Current question](../optimizer-open-questions.md#q6), [measurements](../evidence/optimizer-counterprobes-20261215/observations.json) |
+| 2026-12-15 JST, r4 LTS.3 and r6.1, GoogleSQL | First coverage | With statistics pinned and public plan nodes unchanged, the first restart changed reads or batch counts in three of four runs. | [Runtime state](../optimizer-open-questions.md#q7), [measurements](../evidence/optimizer-counterprobes-20261215/observations.json) |
 
 ## Publication and source context
 
