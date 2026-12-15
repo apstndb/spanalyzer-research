@@ -1,0 +1,229 @@
+{
+  "dialect": "GoogleSQL",
+  "platform": "linux/arm64",
+  "images": {
+    "2026.r4-lts.3": {
+      "image": "us-docker.pkg.dev/spanner-omni/images/spanner-omni@sha256:e1ee15b1b1f9e2f32ce9b9935998ce96f584ef60d3abe550d67dbc2a5eca521b",
+      "analyzed": {
+        "plain": "analyze_20261215_14_03_47UTC",
+        "cover": "analyze_20261215_14_06_17UTC"
+      }
+    },
+    "2026.r5.2": {
+      "image": "us-docker.pkg.dev/spanner-omni/images/spanner-omni@sha256:7b8bcc80c16693536016fb75ea5d9a344119f3709364e06161ecbdd6f255bf21",
+      "analyzed": {
+        "plain": "analyze_20261215_14_06_54UTC",
+        "cover": "analyze_20261215_14_09_28UTC"
+      }
+    }
+  },
+  "prefix": "@{OPTIMIZER_VERSION={version},AUTO_PARAMETER='OFF'} ",
+  "versions": [
+    4,
+    5,
+    9
+  ],
+  "parameter_types": {
+    "x": "INT64",
+    "s": "STRING",
+    "b": "INT64",
+    "cut": "STRING",
+    "skip": "INT64",
+    "lo": "INT64",
+    "hi": "INT64"
+  },
+  "ddl": [
+    "CREATE TABLE GroupsT (Id INT64 NOT NULL, Active INT64 NOT NULL, Name STRING(8) NOT NULL) PRIMARY KEY(Id)",
+    "CREATE TABLE Entries (G INT64 NOT NULL, K INT64 NOT NULL, N INT64 NOT NULL, V INT64) PRIMARY KEY(G,K,N)",
+    "CREATE TABLE RangesT (Id INT64 NOT NULL, Lo INT64 NOT NULL, Hi INT64 NOT NULL) PRIMARY KEY(Id)",
+    "CREATE INDEX SpanIdx ON RangesT(Lo,Hi)",
+    "CREATE TABLE Labels (K INT64 NOT NULL, TextVal STRING(8)) PRIMARY KEY(K)",
+    "CREATE INDEX ByText ON Labels(TextVal)",
+    "CREATE NULL_FILTERED INDEX ByTextNN ON Labels(TextVal)",
+    "CREATE TABLE Routes (Code STRING(4) NOT NULL, V INT64) PRIMARY KEY(Code)",
+    "CREATE TABLE Jobs (Bucket INT64 NOT NULL, N INT64 NOT NULL, Code STRING(4) NOT NULL, RankVal INT64) PRIMARY KEY(Bucket,N)",
+    "CREATE INDEX ByRoute ON Jobs(Bucket,Code)"
+  ],
+  "after_plain": "ALTER INDEX ByRoute ADD STORED COLUMN RankVal",
+  "cases": {
+    "routes0": {
+      "sql": "SELECT r.V,j.RankVal FROM Routes r JOIN@{JOIN_METHOD=APPLY_JOIN,FORCE_JOIN_ORDER=TRUE} Jobs j ON j.Code=r.Code WHERE j.Bucket=@b AND r.Code>@cut ORDER BY j.RankVal,r.Code",
+      "params": {
+        "b": 1,
+        "cut": "0000"
+      }
+    },
+    "routes48": {
+      "sql": "SELECT r.V,j.RankVal FROM Routes r JOIN@{JOIN_METHOD=APPLY_JOIN,FORCE_JOIN_ORDER=TRUE} Jobs j ON j.Code=r.Code WHERE j.Bucket=@b AND r.Code>@cut ORDER BY j.RankVal,r.Code",
+      "params": {
+        "b": 1,
+        "cut": "0048"
+      }
+    },
+    "exclude": {
+      "sql": "SELECT r.V,j.RankVal FROM Routes r JOIN@{JOIN_METHOD=APPLY_JOIN,FORCE_JOIN_ORDER=TRUE} Jobs j ON j.Code=r.Code WHERE j.Bucket=@b AND r.Code!='0000' ORDER BY j.RankVal,r.Code",
+      "params": {
+        "b": 1
+      }
+    },
+    "directTRUE": {
+      "sql": "SELECT a.V FROM GroupsT grp JOIN@{JOIN_METHOD=APPLY_JOIN,FORCE_JOIN_ORDER=TRUE,BATCH_MODE=TRUE} Entries a ON a.G=grp.Id AND a.K=grp.Active AND a.N=1",
+      "params": null
+    },
+    "directFALSE": {
+      "sql": "SELECT a.V FROM GroupsT grp JOIN@{JOIN_METHOD=APPLY_JOIN,FORCE_JOIN_ORDER=TRUE,BATCH_MODE=FALSE} Entries a ON a.G=grp.Id AND a.K=grp.Active AND a.N=1",
+      "params": null
+    },
+    "plus0TRUE": {
+      "sql": "SELECT a.V FROM GroupsT grp JOIN@{JOIN_METHOD=APPLY_JOIN,FORCE_JOIN_ORDER=TRUE,BATCH_MODE=TRUE} Entries a ON a.G=grp.Id+0 AND a.K=grp.Active AND a.N=1",
+      "params": null
+    },
+    "plus0FALSE": {
+      "sql": "SELECT a.V FROM GroupsT grp JOIN@{JOIN_METHOD=APPLY_JOIN,FORCE_JOIN_ORDER=TRUE,BATCH_MODE=FALSE} Entries a ON a.G=grp.Id+0 AND a.K=grp.Active AND a.N=1",
+      "params": null
+    },
+    "castTRUE": {
+      "sql": "SELECT a.V FROM GroupsT grp JOIN@{JOIN_METHOD=APPLY_JOIN,FORCE_JOIN_ORDER=TRUE,BATCH_MODE=TRUE} Entries a ON a.G=CAST(grp.Id AS INT64) AND a.K=grp.Active AND a.N=1",
+      "params": null
+    },
+    "castFALSE": {
+      "sql": "SELECT a.V FROM GroupsT grp JOIN@{JOIN_METHOD=APPLY_JOIN,FORCE_JOIN_ORDER=TRUE,BATCH_MODE=FALSE} Entries a ON a.G=CAST(grp.Id AS INT64) AND a.K=grp.Active AND a.N=1",
+      "params": null
+    },
+    "plus1TRUE": {
+      "sql": "SELECT a.V FROM GroupsT grp JOIN@{JOIN_METHOD=APPLY_JOIN,FORCE_JOIN_ORDER=TRUE,BATCH_MODE=TRUE} Entries a ON a.G=grp.Id+1 AND a.K=grp.Active AND a.N=1",
+      "params": null
+    },
+    "plus1FALSE": {
+      "sql": "SELECT a.V FROM GroupsT grp JOIN@{JOIN_METHOD=APPLY_JOIN,FORCE_JOIN_ORDER=TRUE,BATCH_MODE=FALSE} Entries a ON a.G=grp.Id+1 AND a.K=grp.Active AND a.N=1",
+      "params": null
+    },
+    "lengthTRUE": {
+      "sql": "SELECT a.V FROM GroupsT grp JOIN@{JOIN_METHOD=APPLY_JOIN,FORCE_JOIN_ORDER=TRUE,BATCH_MODE=TRUE} Entries a ON a.G=LENGTH(grp.Name) AND a.K=grp.Active AND a.N=1",
+      "params": null
+    },
+    "lengthFALSE": {
+      "sql": "SELECT a.V FROM GroupsT grp JOIN@{JOIN_METHOD=APPLY_JOIN,FORCE_JOIN_ORDER=TRUE,BATCH_MODE=FALSE} Entries a ON a.G=LENGTH(grp.Name) AND a.K=grp.Active AND a.N=1",
+      "params": null
+    },
+    "prefix1guards0": {
+      "sql": "SELECT grp.Id, ARRAY(SELECT a.N FROM Entries a WHERE a.G=grp.Id) FROM GroupsT grp",
+      "params": null
+    },
+    "prefix1guards1": {
+      "sql": "SELECT grp.Id, ARRAY(SELECT a.N FROM Entries a WHERE a.G=grp.Id AND grp.Active=1) FROM GroupsT grp",
+      "params": null
+    },
+    "prefix1guards2": {
+      "sql": "SELECT grp.Id, ARRAY(SELECT a.N FROM Entries a WHERE a.G=grp.Id AND grp.Active=1 AND grp.Name!='n3') FROM GroupsT grp",
+      "params": null
+    },
+    "prefix2guards0": {
+      "sql": "SELECT grp.Id, ARRAY(SELECT a.N FROM Entries a WHERE a.G=grp.Id AND a.K=0) FROM GroupsT grp",
+      "params": null
+    },
+    "prefix2guards1": {
+      "sql": "SELECT grp.Id, ARRAY(SELECT a.N FROM Entries a WHERE a.G=grp.Id AND a.K=0 AND grp.Active=1) FROM GroupsT grp",
+      "params": null
+    },
+    "prefix2guards2": {
+      "sql": "SELECT grp.Id, ARRAY(SELECT a.N FROM Entries a WHERE a.G=grp.Id AND a.K=0 AND grp.Active=1 AND grp.Name!='n3') FROM GroupsT grp",
+      "params": null
+    },
+    "prefix3guards0": {
+      "sql": "SELECT grp.Id, ARRAY(SELECT a.N FROM Entries a WHERE a.G=grp.Id AND a.K=0 AND a.N=1) FROM GroupsT grp",
+      "params": null
+    },
+    "prefix3guards1": {
+      "sql": "SELECT grp.Id, ARRAY(SELECT a.N FROM Entries a WHERE a.G=grp.Id AND a.K=0 AND a.N=1 AND grp.Active=1) FROM GroupsT grp",
+      "params": null
+    },
+    "prefix3guards2": {
+      "sql": "SELECT grp.Id, ARRAY(SELECT a.N FROM Entries a WHERE a.G=grp.Id AND a.K=0 AND a.N=1 AND grp.Active=1 AND grp.Name!='n3') FROM GroupsT grp",
+      "params": null
+    },
+    "skipnone": {
+      "sql": "SELECT a.N FROM Entries a WHERE a.G=1 AND a.K!=@skip",
+      "params": {
+        "skip": 4
+      }
+    },
+    "skiplow": {
+      "sql": "SELECT a.N FROM Entries a WHERE a.G=1 AND a.K!=@skip AND a.K>=@lo",
+      "params": {
+        "lo": 2,
+        "skip": 4
+      }
+    },
+    "skiphigh": {
+      "sql": "SELECT a.N FROM Entries a WHERE a.G=1 AND a.K!=@skip AND a.K<=@hi",
+      "params": {
+        "hi": 7,
+        "skip": 4
+      }
+    },
+    "skipboth": {
+      "sql": "SELECT a.N FROM Entries a WHERE a.G=1 AND a.K!=@skip AND a.K>=@lo AND a.K<=@hi",
+      "params": {
+        "hi": 7,
+        "lo": 2,
+        "skip": 4
+      }
+    },
+    "span0": {
+      "sql": "SELECT Id FROM RangesT@{FORCE_INDEX=SpanIdx} WHERE Lo BETWEEN @x AND Hi",
+      "params": {
+        "x": 30
+      }
+    },
+    "span1": {
+      "sql": "SELECT Id FROM RangesT@{FORCE_INDEX=SpanIdx} WHERE Lo>=@x AND Lo<=Hi",
+      "params": {
+        "x": 30
+      }
+    },
+    "span2": {
+      "sql": "SELECT Id FROM RangesT@{FORCE_INDEX=SpanIdx} WHERE @x BETWEEN Lo AND Hi",
+      "params": {
+        "x": 30
+      }
+    },
+    "span3": {
+      "sql": "SELECT Id FROM RangesT@{FORCE_INDEX=SpanIdx} WHERE Lo<=@x AND @x<=Hi",
+      "params": {
+        "x": 30
+      }
+    },
+    "null0": {
+      "sql": "SELECT K FROM Labels@{FORCE_INDEX=ByText} WHERE TextVal = @s",
+      "params": {
+        "s": null
+      }
+    },
+    "null1": {
+      "sql": "SELECT K FROM Labels@{FORCE_INDEX=ByText} WHERE TextVal IS NOT DISTINCT FROM @s",
+      "params": {
+        "s": null
+      }
+    },
+    "null2": {
+      "sql": "SELECT K FROM Labels@{FORCE_INDEX=ByText} WHERE TextVal IS NULL",
+      "params": null
+    },
+    "null3": {
+      "sql": "SELECT K FROM Labels@{FORCE_INDEX=ByText} WHERE TextVal = 's3'",
+      "params": null
+    },
+    "filtered": {
+      "sql": "SELECT K FROM Labels@{FORCE_INDEX=ByTextNN} WHERE TextVal=@s",
+      "params": {
+        "s": null
+      }
+    }
+  },
+  "repeat_after_alter": [
+    "routes0",
+    "routes48",
+    "exclude"
+  ]
+}
