@@ -1,0 +1,115 @@
+stage,case,version,target,width,seek,residual,seek_count,scan_rows,query_rows_scanned,returned
+plain,routes0,4,Jobs,0,($Bucket = @b),($Code_1 = $batched_Code'),-,4900,4949,98
+plain,routes0,5,Jobs,0,($Bucket = @b),(($Code_1 = $batched_Code') AND ($Code_1 > @cut)),-,4900,4949,98
+plain,routes0,9,Jobs,2,($Bucket = @b) AND ($batched_Code > @cut),($Code_1 = $batched_Code),49,4900,4949,98
+plain,routes48,4,Jobs,0,($Bucket = @b),($Code_1 = $batched_Code'),-,100,101,2
+plain,routes48,5,Jobs,0,($Bucket = @b),(($Code_1 = $batched_Code') AND ($Code_1 > @cut)),-,100,101,2
+plain,routes48,9,Jobs,2,($Bucket = @b) AND ($batched_Code > @cut),($Code_1 = $batched_Code),1,100,101,2
+plain,exclude,4,Jobs,0,($Bucket = @b),($Code_1 = $batched_Code'),-,4900,4949,98
+plain,exclude,5,Jobs,0,($Bucket = @b),(($Code_1 = $batched_Code') AND ($Code_1 != '0000')),-,4900,4949,98
+plain,exclude,9,Jobs,2,($Bucket = @b) AND ($batched_Code != '0000'),($Code_1 = $batched_Code),49,4900,4950,98
+plain,directTRUE,4,Entries,0,(($G = $batched_Id') AND ($K = $batched_Active') AND ($N = 1)),,-,20,40,20
+plain,directTRUE,5,Entries,0,(($G = $batched_Id') AND ($K = $batched_Active') AND ($N = 1)),,-,20,40,20
+plain,directTRUE,9,Entries,0,(($G = $batched_Id') AND ($K = $batched_Active') AND ($N = 1)),,-,20,40,20
+plain,directFALSE,4,Entries,0,(($G = $Id) AND ($K = $Active) AND ($N = 1)),,-,20,40,20
+plain,directFALSE,5,Entries,0,(($G = $Id) AND ($K = $Active) AND ($N = 1)),,-,20,40,20
+plain,directFALSE,9,Entries,0,(($G = $Id) AND ($K = $Active) AND ($N = 1)),,-,20,40,20
+plain,plus0TRUE,4,Entries,3,(($N = 1) AND ($K = $batched_Active) AND ($G = ($batched_Id + 0))),,20,20,40,20
+plain,plus0TRUE,5,Entries,3,(($N = 1) AND ($K = $batched_Active) AND ($G = ($batched_Id + 0))),,20,20,40,20
+plain,plus0TRUE,9,Entries,3,(($N = 1) AND ($K = $batched_Active) AND ($G = ($batched_Id + 0))),,20,20,40,20
+plain,plus0FALSE,4,Entries,3,(($N = 1) AND ($K = $Active) AND ($G = ($Id + 0))),,20,20,40,20
+plain,plus0FALSE,5,Entries,3,(($N = 1) AND ($K = $Active) AND ($G = ($Id + 0))),,20,20,40,20
+plain,plus0FALSE,9,Entries,3,(($N = 1) AND ($K = $Active) AND ($G = ($Id + 0))),,20,20,40,20
+plain,castTRUE,4,Entries,0,(($G = $batched_Id') AND ($K = $batched_Active') AND ($N = 1)),,-,20,40,20
+plain,castTRUE,5,Entries,0,(($G = $batched_Id') AND ($K = $batched_Active') AND ($N = 1)),,-,20,40,20
+plain,castTRUE,9,Entries,0,(($G = $batched_Id') AND ($K = $batched_Active') AND ($N = 1)),,-,20,40,20
+plain,castFALSE,4,Entries,0,(($G = $Id) AND ($K = $Active) AND ($N = 1)),,-,20,40,20
+plain,castFALSE,5,Entries,0,(($G = $Id) AND ($K = $Active) AND ($N = 1)),,-,20,40,20
+plain,castFALSE,9,Entries,0,(($G = $Id) AND ($K = $Active) AND ($N = 1)),,-,20,40,20
+plain,plus1TRUE,4,Entries,3,(($N = 1) AND ($K = $batched_Active) AND ($G = ($batched_Id + 1))),,20,19,39,19
+plain,plus1TRUE,5,Entries,3,(($N = 1) AND ($K = $batched_Active) AND ($G = ($batched_Id + 1))),,20,19,39,19
+plain,plus1TRUE,9,Entries,3,(($N = 1) AND ($K = $batched_Active) AND ($G = ($batched_Id + 1))),,20,19,39,19
+plain,plus1FALSE,4,Entries,3,(($N = 1) AND ($K = $Active) AND ($G = ($Id + 1))),,20,19,39,19
+plain,plus1FALSE,5,Entries,3,(($N = 1) AND ($K = $Active) AND ($G = ($Id + 1))),,20,19,39,19
+plain,plus1FALSE,9,Entries,3,(($N = 1) AND ($K = $Active) AND ($G = ($Id + 1))),,20,19,39,19
+plain,lengthTRUE,4,Entries,3,(($N = 1) AND ($K = $batched_Active) AND ($G = LENGTH($batched_Name))),,20,20,40,20
+plain,lengthTRUE,5,Entries,3,(($N = 1) AND ($K = $batched_Active) AND ($G = LENGTH($batched_Name))),,20,20,40,20
+plain,lengthTRUE,9,Entries,3,(($N = 1) AND ($K = $batched_Active) AND ($G = LENGTH($batched_Name))),,20,20,40,20
+plain,lengthFALSE,4,Entries,3,(($N = 1) AND ($K = $Active) AND ($G = LENGTH($Name))),,20,20,40,20
+plain,lengthFALSE,5,Entries,3,(($N = 1) AND ($K = $Active) AND ($G = LENGTH($Name))),,20,20,40,20
+plain,lengthFALSE,9,Entries,3,(($N = 1) AND ($K = $Active) AND ($G = LENGTH($Name))),,20,20,40,20
+plain,prefix1guards0,4,Entries,0,($G = $Id),,-,400,420,20
+plain,prefix1guards0,5,Entries,0,($G = $Id),,-,400,420,20
+plain,prefix1guards0,9,Entries,0,($G = $Id),,-,400,420,20
+plain,prefix1guards1,4,Entries,2,($G = $Id) AND ($Active = 1),,10,200,220,20
+plain,prefix1guards1,5,Entries,2,($G = $Id) AND ($Active = 1),,10,200,220,20
+plain,prefix1guards1,9,Entries,2,($G = $Id) AND ($Active = 1),,10,200,220,20
+plain,prefix1guards2,4,Entries,2,($G = $Id) AND (($Active = 1) AND ($Name != 'n3')),,9,180,200,20
+plain,prefix1guards2,5,Entries,2,($G = $Id) AND (($Active = 1) AND ($Name != 'n3')),,9,180,200,20
+plain,prefix1guards2,9,Entries,2,($G = $Id) AND (($Active = 1) AND ($Name != 'n3')),,9,180,200,20
+plain,prefix2guards0,4,Entries,0,(($G = $Id) AND ($K = 0)),,-,40,60,20
+plain,prefix2guards0,5,Entries,0,(($G = $Id) AND ($K = 0)),,-,40,60,20
+plain,prefix2guards0,9,Entries,0,(($G = $Id) AND ($K = 0)),,-,40,60,20
+plain,prefix2guards1,4,Entries,3,(($G = $Id) AND ($K = 0)) AND ($Active = 1),,10,20,40,20
+plain,prefix2guards1,5,Entries,3,(($G = $Id) AND ($K = 0)) AND ($Active = 1),,10,20,40,20
+plain,prefix2guards1,9,Entries,3,(($G = $Id) AND ($K = 0)) AND ($Active = 1),,10,20,40,20
+plain,prefix2guards2,4,Entries,3,(($G = $Id) AND ($K = 0)) AND (($Active = 1) AND ($Name != 'n3')),,9,18,38,20
+plain,prefix2guards2,5,Entries,3,(($G = $Id) AND ($K = 0)) AND (($Active = 1) AND ($Name != 'n3')),,9,18,38,20
+plain,prefix2guards2,9,Entries,3,(($G = $Id) AND ($K = 0)) AND (($Active = 1) AND ($Name != 'n3')),,9,18,38,20
+plain,prefix3guards0,4,Entries,0,(($G = $Id) AND ($K = 0) AND ($N = 1)),,-,20,40,20
+plain,prefix3guards0,5,Entries,0,(($G = $Id) AND ($K = 0) AND ($N = 1)),,-,20,40,20
+plain,prefix3guards0,9,Entries,0,(($G = $Id) AND ($K = 0) AND ($N = 1)),,-,20,40,20
+plain,prefix3guards1,4,Entries,3,(($G = $Id) AND ($K = 0) AND ($N = 1)) AND ($Active = 1),,-,10,30,20
+plain,prefix3guards1,5,Entries,3,(($G = $Id) AND ($K = 0) AND ($N = 1)) AND ($Active = 1),,-,10,30,20
+plain,prefix3guards1,9,Entries,3,(($G = $Id) AND ($K = 0) AND ($N = 1)) AND ($Active = 1),,-,10,30,20
+plain,prefix3guards2,4,Entries,3,(($G = $Id) AND ($K = 0) AND ($N = 1)) AND (($Active = 1) AND ($Name != 'n3')),,-,9,29,20
+plain,prefix3guards2,5,Entries,3,(($G = $Id) AND ($K = 0) AND ($N = 1)) AND (($Active = 1) AND ($Name != 'n3')),,-,9,29,20
+plain,prefix3guards2,9,Entries,3,(($G = $Id) AND ($K = 0) AND ($N = 1)) AND (($Active = 1) AND ($Name != 'n3')),,-,9,29,20
+plain,skipnone,4,Entries,2,($G = 1) AND ($K != @skip),,2,18,18,18
+plain,skipnone,5,Entries,2,($G = 1) AND ($K != @skip),,2,18,18,18
+plain,skipnone,9,Entries,0,($G = 1),($K != @skip),-,20,20,18
+plain,skiplow,4,Entries,2,($G = 1) AND (($K != @skip) AND ($K >= @lo)),,2,14,14,14
+plain,skiplow,5,Entries,2,($G = 1) AND (($K != @skip) AND ($K >= @lo)),,2,14,14,14
+plain,skiplow,9,Entries,2,($G = 1) AND (($K != @skip) AND ($K >= @lo)),,2,14,14,14
+plain,skiphigh,4,Entries,2,($G = 1) AND (($K != @skip) AND ($K <= @hi)),,2,14,14,14
+plain,skiphigh,5,Entries,2,($G = 1) AND (($K != @skip) AND ($K <= @hi)),,2,14,14,14
+plain,skiphigh,9,Entries,2,($G = 1) AND (($K != @skip) AND ($K <= @hi)),,2,14,14,14
+plain,skipboth,4,Entries,2,($G = 1) AND (($K != @skip) AND ($K >= @lo) AND ($K <= @hi)),,2,10,10,10
+plain,skipboth,5,Entries,2,($G = 1) AND (($K != @skip) AND ($K >= @lo) AND ($K <= @hi)),,2,10,10,10
+plain,skipboth,9,Entries,2,($G = 1) AND (($K != @skip) AND ($K >= @lo) AND ($K <= @hi)),,2,10,10,10
+plain,span0,4,SpanIdx,2,"BETWEEN($Lo, @x, $Hi)",,141,70,70,70
+plain,span0,5,SpanIdx,2,"BETWEEN($Lo, @x, $Hi)",,141,70,70,70
+plain,span0,9,SpanIdx,0,,"BETWEEN($Lo, @x, $Hi)",-,70,70,70
+plain,span1,4,SpanIdx,2,(($Lo >= @x) AND ($Lo <= $Hi)),,141,70,70,70
+plain,span1,5,SpanIdx,2,(($Lo >= @x) AND ($Lo <= $Hi)),,141,70,70,70
+plain,span1,9,SpanIdx,1,($Lo >= @x),($Lo <= $Hi),1,70,70,70
+plain,span2,4,SpanIdx,0,,"BETWEEN(@x, $Lo, $Hi)",-,100,100,6
+plain,span2,5,SpanIdx,0,,"BETWEEN(@x, $Lo, $Hi)",-,100,100,6
+plain,span2,9,SpanIdx,0,,"BETWEEN(@x, $Lo, $Hi)",-,100,100,6
+plain,span3,4,SpanIdx,2,(($Lo <= @x) AND ($Hi >= @x)),,63,6,6,6
+plain,span3,5,SpanIdx,2,(($Lo <= @x) AND ($Hi >= @x)),,63,6,6,6
+plain,span3,9,SpanIdx,1,($Lo <= @x),($Hi >= @x),1,31,31,6
+plain,null0,4,ByText,0,"IS_NOT_DISTINCT_FROM($TextVal, @s)",($TextVal = @s),-,2,2,0
+plain,null0,5,ByText,0,"IS_NOT_DISTINCT_FROM($TextVal, @s)",($TextVal = @s),-,2,2,0
+plain,null0,9,ByText,0,"IS_NOT_DISTINCT_FROM($TextVal, @s)",($TextVal = @s),-,2,2,0
+plain,null1,4,ByText,0,"IS_NOT_DISTINCT_FROM($TextVal, @s)",,-,2,2,2
+plain,null1,5,ByText,0,"IS_NOT_DISTINCT_FROM($TextVal, @s)",,-,2,2,2
+plain,null1,9,ByText,0,"IS_NOT_DISTINCT_FROM($TextVal, @s)",,-,2,2,2
+plain,null2,4,ByText,1,ISNULL($TextVal),,1,2,2,2
+plain,null2,5,ByText,1,ISNULL($TextVal),,1,2,2,2
+plain,null2,9,ByText,1,ISNULL($TextVal),,1,2,2,2
+plain,null3,4,ByText,0,"IS_NOT_DISTINCT_FROM($TextVal, 's3')",,-,1,1,1
+plain,null3,5,ByText,0,"IS_NOT_DISTINCT_FROM($TextVal, 's3')",,-,1,1,1
+plain,null3,9,ByText,0,"IS_NOT_DISTINCT_FROM($TextVal, 's3')",,-,1,1,1
+plain,filtered,4,ByTextNN,0,($TextVal = @s),,-,0,0,0
+plain,filtered,5,ByTextNN,0,($TextVal = @s),,-,0,0,0
+plain,filtered,9,ByTextNN,0,($TextVal = @s),,-,0,0,0
+cover,routes0,4,ByRoute,0,(($Bucket = @b) AND ($Code_1 = $batched_Code')),,-,98,147,98
+cover,routes0,5,ByRoute,3,(($Bucket = @b) AND ($Code_1 = $batched_Code)) AND ($batched_Code > @cut),,49,98,147,98
+cover,routes0,9,ByRoute,3,(($Bucket = @b) AND ($Code_1 = $batched_Code)) AND ($batched_Code > @cut),,49,98,147,98
+cover,routes48,4,ByRoute,0,(($Bucket = @b) AND ($Code_1 = $batched_Code')),,-,2,3,2
+cover,routes48,5,ByRoute,3,(($Bucket = @b) AND ($Code_1 = $batched_Code)) AND ($batched_Code > @cut),,1,2,3,2
+cover,routes48,9,ByRoute,3,(($Bucket = @b) AND ($Code_1 = $batched_Code)) AND ($batched_Code > @cut),,1,2,3,2
+cover,exclude,4,ByRoute,0,(($Bucket = @b) AND ($Code_1 = $batched_Code')),,-,98,147,98
+cover,exclude,5,ByRoute,3,(($Bucket = @b) AND ($Code_1 = $batched_Code)) AND ($batched_Code != '0000'),,49,98,147,98
+cover,exclude,9,ByRoute,3,(($Bucket = @b) AND ($Code_1 = $batched_Code)) AND ($batched_Code != '0000'),,49,98,148,98

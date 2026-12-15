@@ -109,6 +109,8 @@ For the wider rows, keeping only the new index still wrote about 6.4 times as ma
 
 Single-use commits exposed 69 of 90 tags in `SPANNER_SYS.TXN_STATS_TOP_MINUTE`, while adding one point read before each commit in the other database exposed all 90 tags across 270 commits. All 69 common byte averages matched, and missing tags give no measurement.
 
+Index counts, `AVG_BYTES`, and `mutation_count` cannot determine distributed commit participants or write latency. A new global index can touch additional splits, and `STORING` columns can increase stored bytes and write work even on an existing index. Because there is no fixed mapping between these schema counters and distributed coordination, a single-server test is insufficient to price multi-node write coordination.
+
 ## Test the whole proposal
 
 One `indexAdvice` entry for a disjunction contained two DDL statements, one per branch. On a 20,000-row table with 512 characters of padding, the v9 query `WHERE L<5 OR R<5` read 400 rows. Storing `V` in `ByL` cut that to 300. Storing it in `ByR` as well cut it to 200. All three returned the same 100 rows. Treat the estimated factor as a prediction for the complete proposal.
