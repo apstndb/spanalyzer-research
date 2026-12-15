@@ -1,0 +1,184 @@
+target	case	session	status	relative_to_expiry_ms	elapsed_ms	rows	id_or_count	old_matches	new_differs	new_token_present
+e60amd	QArray/ack-1		OK							
+e60amd	QArray/ack-2		NotFound							
+e60amd	QArray/after-expiry	C	OK	4100	2009	0				
+e60amd	QArray/initial	C	OK		2017	1	1			
+e60amd	QArray/invalid	D	OK	-10000	41	1		True	False	False
+e60amd	QArray/receive-after-ack	A	OK		1009	0				
+e60amd	QArray/renew	D	OK	-4998	41	1		True	True	True
+e60amd	QArray/row-count-after-ack-1	B	OK		37	1	0			
+e60amd	QArray/row-count-after-ack-2	B	OK		34	1	0			
+e60amd	QArray/seed									
+e60amd	QExpiry/ack-1		OK							
+e60amd	QExpiry/ack-2		NotFound							
+e60amd	QExpiry/after-expiry	B	OK	402	1016	1	1			
+e60amd	QExpiry/before-expiry	B	OK	-9030	1016	0				
+e60amd	QExpiry/expiry-plus-3s	B	OK	3100	1013	0				
+e60amd	QExpiry/first	A	OK		1014	1	1			
+e60amd	QExpiry/receive-after-ack	A	OK		1009	0				
+e60amd	QExpiry/redelivery-token									
+e60amd	QExpiry/row-count-after-ack-1	B	OK		48	1	0			
+e60amd	QExpiry/row-count-after-ack-2	B	OK		24	1	0			
+e60amd	QExpiry/seed									
+e60amd	QRace1/receive-A	A	OK		2020	1	1			
+e60amd	QRace1/receive-B	B	OK		2021	0				
+e60amd	QRace1/seed									
+e60amd	QRace2/receive-A	A	OK		2018	0				
+e60amd	QRace2/receive-B	B	OK		2017	1	1			
+e60amd	QRace2/seed									
+e60amd	QRace3/receive-A	A	OK		2016	0				
+e60amd	QRace3/receive-B	B	OK		2016	1	1			
+e60amd	QRace3/seed									
+e60amd	QRenew/after-original-expiry	D	OK	400	1010	0				
+e60amd	QRenew/after-renewed-expiry	D	OK	400	1011	1	1			
+e60amd	QRenew/first	C	OK		1010	1	1			
+e60amd	QRenew/original-expiry-plus-3s	D	OK	3102	1013	0				
+e60amd	QRenew/renewed-expiry-plus-3s	D	OK	3101	1013	0				
+e60amd	QRenew/repeat-old-token	D	OK	-4948	27	1		True	False	False
+e60amd	QRenew/seed									
+e60amd	QRenew/unknown-token	D	OK	-4920	31	1		True	False	False
+e60amd	QRenew/valid-renew	D	OK	-4999	50	1		True	True	True
+e60amd	QScalar/ack-1		OK							
+e60amd	QScalar/ack-2		NotFound							
+e60amd	QScalar/after-expiry	C	OK	4101	2018	0				
+e60amd	QScalar/initial	C	OK		2017	1	1			
+e60amd	QScalar/invalid	D	OK	-10000	27	1		True	False	False
+e60amd	QScalar/receive-after-ack	A	OK		1014	0				
+e60amd	QScalar/renew	D	OK	-4997	47	1		True	True	True
+e60amd	QScalar/row-count-after-ack-1	B	OK		23	1	0			
+e60amd	QScalar/row-count-after-ack-2	B	OK		20	1	0			
+e60amd	QScalar/seed									
+e60amd	QSeed1/receive-A	A	OK		2010	0				
+e60amd	QSeed1/receive-B	B	OK		2010	1	1			
+e60amd	QSeed1/seed									
+e60amd	QSeed2/receive-A	A	OK		2003	1	1			
+e60amd	QSeed2/receive-B	B	OK		2007	0				
+e60amd	QSeed2/seed									
+e60amd	QSeed3/receive-A	A	OK		2009	1	1			
+e60amd	QSeed3/receive-B	B	OK		2009	0				
+e60amd	QSeed3/seed									
+e60amd	QWide/receive-A	A	OK		11021	0				
+e60amd	QWide/receive-B	B	OK		11020	2	1,1			
+e60amd	QWide/seed									
+e61amd	QArray/ack-1		OK							
+e61amd	QArray/ack-2		NotFound							
+e61amd	QArray/after-expiry	C	OK	4100	2015	0				
+e61amd	QArray/initial	C	OK		2015	1	1			
+e61amd	QArray/invalid	D	OK	-10001	28	1		True	False	False
+e61amd	QArray/receive-after-ack	A	OK		1013	0				
+e61amd	QArray/renew	D	OK	-4998	37	1		True	True	True
+e61amd	QArray/row-count-after-ack-1	B	OK		28	1	0			
+e61amd	QArray/row-count-after-ack-2	B	OK		27	1	0			
+e61amd	QArray/seed									
+e61amd	QExpiry/ack-1		OK							
+e61amd	QExpiry/ack-2		NotFound							
+e61amd	QExpiry/after-expiry	B	OK	400	1021	1	1			
+e61amd	QExpiry/before-expiry	B	OK	-9019	1015	0				
+e61amd	QExpiry/expiry-plus-3s	B	OK	3100	1015	0				
+e61amd	QExpiry/first	A	OK		1009	1	1			
+e61amd	QExpiry/receive-after-ack	A	OK		1012	0				
+e61amd	QExpiry/redelivery-token									
+e61amd	QExpiry/row-count-after-ack-1	B	OK		44	1	0			
+e61amd	QExpiry/row-count-after-ack-2	B	OK		23	1	0			
+e61amd	QExpiry/seed									
+e61amd	QRace1/receive-A	A	OK		2015	0				
+e61amd	QRace1/receive-B	B	OK		2013	1	1			
+e61amd	QRace1/seed									
+e61amd	QRace2/receive-A	A	OK		2013	0				
+e61amd	QRace2/receive-B	B	OK		2012	1	1			
+e61amd	QRace2/seed									
+e61amd	QRace3/receive-A	A	OK		2007	0				
+e61amd	QRace3/receive-B	B	OK		2004	1	1			
+e61amd	QRace3/seed									
+e61amd	QRenew/after-original-expiry	D	OK	401	1020	0				
+e61amd	QRenew/after-renewed-expiry	D	OK	402	1008	1	1			
+e61amd	QRenew/first	C	OK		1013	1	1			
+e61amd	QRenew/original-expiry-plus-3s	D	OK	3102	1020	0				
+e61amd	QRenew/renewed-expiry-plus-3s	D	OK	3101	1010	0				
+e61amd	QRenew/repeat-old-token	D	OK	-4956	33	1		True	False	False
+e61amd	QRenew/seed									
+e61amd	QRenew/unknown-token	D	OK	-4923	34	1		True	False	False
+e61amd	QRenew/valid-renew	D	OK	-4997	40	1		True	True	True
+e61amd	QScalar/ack-1		OK							
+e61amd	QScalar/ack-2		NotFound							
+e61amd	QScalar/after-expiry	C	OK	4101	2023	0				
+e61amd	QScalar/initial	C	OK		2007	1	1			
+e61amd	QScalar/invalid	D	OK	-10000	22	1		True	False	False
+e61amd	QScalar/receive-after-ack	A	OK		1009	0				
+e61amd	QScalar/renew	D	OK	-4997	43	1		True	True	True
+e61amd	QScalar/row-count-after-ack-1	B	OK		25	1	0			
+e61amd	QScalar/row-count-after-ack-2	B	OK		24	1	0			
+e61amd	QScalar/seed									
+e61amd	QSeed1/receive-A	A	OK		2011	1	1			
+e61amd	QSeed1/receive-B	B	OK		2012	0				
+e61amd	QSeed1/seed									
+e61amd	QSeed2/receive-A	A	OK		2010	1	1			
+e61amd	QSeed2/receive-B	B	OK		2011	0				
+e61amd	QSeed2/seed									
+e61amd	QSeed3/receive-A	A	OK		2007	1	1			
+e61amd	QSeed3/receive-B	B	OK		2008	0				
+e61amd	QSeed3/seed									
+e61amd	QWide/receive-A	A	OK		11011	1	1			
+e61amd	QWide/receive-B	B	OK		11011	1	1			
+e61amd	QWide/seed									
+spanbolt	QArray/ack-1		OK							
+spanbolt	QArray/ack-2		NotFound							
+spanbolt	QArray/after-expiry	C	OK	4102	2007	0				
+spanbolt	QArray/initial	C	OK		2005	1	1			
+spanbolt	QArray/invalid	D	InvalidArgument	-10001	1	0				
+spanbolt	QArray/receive-after-ack	A	OK		1003	0				
+spanbolt	QArray/renew	D	OK	-4999	7	1		True	True	True
+spanbolt	QArray/row-count-after-ack-1	B	OK		2	1	0			
+spanbolt	QArray/row-count-after-ack-2	B	OK		0	1	0			
+spanbolt	QArray/seed									
+spanbolt	QExpiry/ack-1		OK							
+spanbolt	QExpiry/ack-2		NotFound							
+spanbolt	QExpiry/after-expiry	B	OK	401	1006	0				
+spanbolt	QExpiry/before-expiry	B	OK	-9000	1002	0				
+spanbolt	QExpiry/expiry-plus-3s	B	OK	3100	1004	1	1			
+spanbolt	QExpiry/first	A	OK		1005	1	1			
+spanbolt	QExpiry/receive-after-ack	A	OK		1002	0				
+spanbolt	QExpiry/redelivery-token									
+spanbolt	QExpiry/row-count-after-ack-1	B	OK		12	1	0			
+spanbolt	QExpiry/row-count-after-ack-2	B	OK		2	1	0			
+spanbolt	QExpiry/seed									
+spanbolt	QRace1/receive-A	A	OK		2029	0				
+spanbolt	QRace1/receive-B	B	OK		2029	0				
+spanbolt	QRace1/seed									
+spanbolt	QRace2/receive-A	A	OK		2012	0				
+spanbolt	QRace2/receive-B	B	OK		2012	0				
+spanbolt	QRace2/seed									
+spanbolt	QRace3/receive-A	A	OK		2005	0				
+spanbolt	QRace3/receive-B	B	OK		2005	0				
+spanbolt	QRace3/seed									
+spanbolt	QRenew/after-original-expiry	D	OK	402	1006	0				
+spanbolt	QRenew/after-renewed-expiry	D	OK	401	1002	0				
+spanbolt	QRenew/first	C	OK		1005	1	1			
+spanbolt	QRenew/original-expiry-plus-3s	D	OK	3100	1004	0				
+spanbolt	QRenew/renewed-expiry-plus-3s	D	OK	3102	1003	1	1			
+spanbolt	QRenew/repeat-old-token	D	InvalidArgument	-4986	43	0				
+spanbolt	QRenew/seed									
+spanbolt	QRenew/unknown-token	D	InvalidArgument	-4943	1	0				
+spanbolt	QRenew/valid-renew	D	OK	-4998	11	1		True	True	True
+spanbolt	QScalar/ack-1		OK							
+spanbolt	QScalar/ack-2		NotFound							
+spanbolt	QScalar/after-expiry	C	OK	4101	2007	0				
+spanbolt	QScalar/initial	C	OK		2005	1	1			
+spanbolt	QScalar/invalid	D	InvalidArgument	-10002	0	0				
+spanbolt	QScalar/receive-after-ack	A	OK		1002	0				
+spanbolt	QScalar/renew	D	OK	-4997	9	1		True	True	True
+spanbolt	QScalar/row-count-after-ack-1	B	OK		1	1	0			
+spanbolt	QScalar/row-count-after-ack-2	B	OK		0	1	0			
+spanbolt	QScalar/seed									
+spanbolt	QSeed1/receive-A	A	OK		2004	1	1			
+spanbolt	QSeed1/receive-B	B	OK		2003	0				
+spanbolt	QSeed1/seed									
+spanbolt	QSeed2/receive-A	A	OK		2005	0				
+spanbolt	QSeed2/receive-B	B	OK		2005	1	1			
+spanbolt	QSeed2/seed									
+spanbolt	QSeed3/receive-A	A	OK		2007	1	1			
+spanbolt	QSeed3/receive-B	B	OK		2007	0				
+spanbolt	QSeed3/seed									
+spanbolt	QWide/receive-A	A	OK		11006	0				
+spanbolt	QWide/receive-B	B	OK		11006	1	1			
+spanbolt	QWide/seed									

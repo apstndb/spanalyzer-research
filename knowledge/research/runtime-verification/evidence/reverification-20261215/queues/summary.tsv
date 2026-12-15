@@ -1,0 +1,10 @@
+target	queue	renewal	unknown_token	ack1	ack2	receive_after_ack	after_renewed_expiry	preseeded_by_trial	delayed_by_trial	baseline_before_plus400ms_plus3100ms	renewed_old400_old3100_new400_new3100	extension_ms	long_receive_rows	long_expiry_span_ms
+e60amd	QScalar	new token	OK, echoed input, no new token	OK	NotFound	0	0	1,1,1	1,1,1	0,1,0	0,0,1,0	5051	2	10027
+e60amd	QArray	new token	OK, echoed input, no new token	OK	NotFound	0	0	1,1,1	1,1,1	0,1,0	0,0,1,0	5051	2	10027
+e60amd	QExpiry	not tested	not tested	OK	NotFound	0		1,1,1	1,1,1	0,1,0	0,0,1,0	5051	2	10027
+e61amd	QScalar	new token	OK, echoed input, no new token	OK	NotFound	0	0	1,1,1	1,1,1	0,1,0	0,0,1,0	5043	2	10002
+e61amd	QArray	new token	OK, echoed input, no new token	OK	NotFound	0	0	1,1,1	1,1,1	0,1,0	0,0,1,0	5043	2	10002
+e61amd	QExpiry	not tested	not tested	OK	NotFound	0		1,1,1	1,1,1	0,1,0	0,0,1,0	5043	2	10002
+spanbolt	QScalar	new token	InvalidArgument	OK	NotFound	0	0	1,1,1	0,0,0	0,0,1	0,0,0,1	5014	1	
+spanbolt	QArray	new token	InvalidArgument	OK	NotFound	0	0	1,1,1	0,0,0	0,0,1	0,0,0,1	5014	1	
+spanbolt	QExpiry	not tested	not tested	OK	NotFound	0		1,1,1	0,0,0	0,0,1	0,0,0,1	5014	1	

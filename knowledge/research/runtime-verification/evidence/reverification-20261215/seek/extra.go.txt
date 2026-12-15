@@ -1,0 +1,34 @@
+func extra() []experiment {
+ var out []experiment
+ for _,m:=range []string{"TRUE","FALSE"} {
+   for _,col:=range []string{"stored","computed","cte"}{
+     src:="HashOwners"
+     expr:="o.OwnerHash"
+     pre:=""
+     if col=="computed" {expr="SHA256(o.Owner)"}
+     if col=="cte"{pre="WITH Input AS (SELECT Owner,SHA256(Owner) AS OwnerHash FROM HashOwners) ";src="Input"}
+     sql:=pre+"SELECT e.Note FROM "+src+" AS o JOIN@{JOIN_METHOD=APPLY_JOIN, FORCE_JOIN_ORDER=TRUE, BATCH_MODE="+m+"} HashEvents AS e ON e.OwnerHash = "+expr+" AND e.Owner = o.Owner AND e.Seq = 1"
+     out=append(out,exp("hash/"+m+"/"+col,sql,nil))
+     for _,g:=range []struct{s string; v any}{{"true",true},{"false",false},{"null",spanner.NullBool{}}} {
+       out=append(out,exp("gate/"+m+"/"+col+"/"+g.s,sql+" AND @gate",map[string]any{"gate":g.v}))
+     }
+   }
+ }
+ for _,t:=range []struct{name,sel,key string}{{"index","SELECT Id FROM Logs@{FORCE_INDEX=LogsByNote} WHERE ","Note"},{"pk","SELECT V FROM NullablePK WHERE ","K"}}{
+  for _,op:=range []struct{k,sql string}{{"eq"," = "},{"safe"," IS NOT DISTINCT FROM "}}{
+   for _,b:=range []struct{k string;v any}{{"match","x"},{"miss","absent"},{"null",spanner.NullString{}}}{
+      out=append(out,exp(t.name+"/"+op.k+"/"+b.k,"@{AUTO_PARAMETER='OFF'} "+t.sel+t.key+op.sql+"@k",map[string]any{"k":b.v}))
+   }
+   for _,b:=range []struct{k,s string}{{"literal","'x'"},{"literal-miss","'absent'"}}{
+      out=append(out,exp(t.name+"/"+op.k+"/"+b.k,"@{AUTO_PARAMETER='OFF'} "+t.sel+t.key+op.sql+b.s,nil))
+   }
+  }
+  out=append(out,exp(t.name+"/is-null","@{AUTO_PARAMETER='OFF'} "+t.sel+t.key+" IS NULL",nil))
+  for _,g:=range []struct{s string; v any}{{"true",true},{"false",false},{"null",spanner.NullBool{}}}{
+    for _,b:=range []struct{k string;v any}{{"match","x"},{"null",spanner.NullString{}}}{
+      out=append(out,exp(t.name+"/gate/"+g.s+"/"+b.k,"@{AUTO_PARAMETER='OFF'} "+t.sel+t.key+" = @k AND @gate",map[string]any{"k":b.v,"gate":g.v}))
+    }
+  }
+ }
+ return out
+}

@@ -1,0 +1,24 @@
+version: v1alpha
+go:
+  package: testbundle
+  out: testbundle.sql.go
+catalogs:
+- name: orders
+  kind: spanner
+  ddl: order-proto-schema.sql
+  proto_descriptors:
+  - order_descriptors.pb
+  - order_descriptors.pb
+queries:
+- name: OrderNumber
+  catalog: orders
+  kind: sql
+  sql: SELECT OrderInfo.order_number FROM Orders
+  result:
+    struct: OrderNumberRow
+- name: OrderMessage
+  catalog: orders
+  kind: sql
+  sql: SELECT OrderInfo FROM Orders
+  result:
+    struct: OrderMessageRow

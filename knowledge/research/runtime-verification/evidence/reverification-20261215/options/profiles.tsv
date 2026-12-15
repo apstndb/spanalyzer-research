@@ -1,0 +1,37 @@
+target	requested	effective	hint	rows_scanned	package	parent_scanned	scan_targets	operators
+lts	7	7	default	2	analyze_20261214_23_22_37UTC	True	$v2,FKCustomers,FKOrders	Distributed Union,Distributed Cross Apply,Create Batch,RowToDataBlock,Distributed Union,Scan,Serialize Result,Cross Apply,KeyRangeAccumulator,DataBlockToRow,Scan,Distributed Union,Filter Scan,Scan
+lts	7	7	TRUE	2	analyze_20261214_23_22_37UTC	True	$v2,FKCustomers,FKOrders	Distributed Union,Distributed Cross Apply,Create Batch,RowToDataBlock,Distributed Union,Scan,Serialize Result,Cross Apply,KeyRangeAccumulator,DataBlockToRow,Scan,Distributed Union,Filter Scan,Scan
+lts	7	7	FALSE	2	analyze_20261214_23_22_37UTC	True	$v2,FKCustomers,FKOrders	Distributed Union,Distributed Cross Apply,Create Batch,RowToDataBlock,Distributed Union,Scan,Serialize Result,Cross Apply,KeyRangeAccumulator,DataBlockToRow,Scan,Distributed Union,Filter Scan,Scan
+lts	8	8	default	1	analyze_20261214_23_22_37UTC	False	FKOrders	Distributed Union,Distributed Union,Serialize Result,Scan
+lts	8	8	TRUE	1	analyze_20261214_23_22_37UTC	False	FKOrders	Distributed Union,Distributed Union,Serialize Result,Scan
+lts	8	8	FALSE	2	analyze_20261214_23_22_37UTC	True	$v2,FKCustomers,FKOrders	Distributed Union,Distributed Cross Apply,Create Batch,RowToDataBlock,Distributed Union,Scan,Serialize Result,Cross Apply,KeyRangeAccumulator,DataBlockToRow,Scan,Distributed Union,Filter Scan,Scan
+lts	9	9	default	1	analyze_20261214_23_22_37UTC	False	FKOrders	Distributed Union,Distributed Union,Serialize Result,Scan
+lts	9	9	TRUE	1	analyze_20261214_23_22_37UTC	False	FKOrders	Distributed Union,Distributed Union,Serialize Result,Scan
+lts	9	9	FALSE	2	analyze_20261214_23_22_37UTC	True	$v2,FKCustomers,FKOrders	Distributed Union,Distributed Cross Apply,Create Batch,RowToDataBlock,Distributed Union,Scan,Serialize Result,Cross Apply,KeyRangeAccumulator,DataBlockToRow,Scan,Distributed Union,Filter Scan,Scan
+r52	7	7	default	2	analyze_20261214_23_29_20UTC	True	$v2,FKCustomers,FKOrders	Distributed Union,Distributed Cross Apply,Create Batch,RowToDataBlock,Distributed Union,Scan,Serialize Result,Cross Apply,KeyRangeAccumulator,DataBlockToRow,Scan,Distributed Union,Filter Scan,Scan
+r52	7	7	TRUE	2	analyze_20261214_23_29_20UTC	True	$v2,FKCustomers,FKOrders	Distributed Union,Distributed Cross Apply,Create Batch,RowToDataBlock,Distributed Union,Scan,Serialize Result,Cross Apply,KeyRangeAccumulator,DataBlockToRow,Scan,Distributed Union,Filter Scan,Scan
+r52	7	7	FALSE	2	analyze_20261214_23_29_20UTC	True	$v2,FKCustomers,FKOrders	Distributed Union,Distributed Cross Apply,Create Batch,RowToDataBlock,Distributed Union,Scan,Serialize Result,Cross Apply,KeyRangeAccumulator,DataBlockToRow,Scan,Distributed Union,Filter Scan,Scan
+r52	8	8	default	1	analyze_20261214_23_29_20UTC	False	FKOrders	Distributed Union,Distributed Union,Serialize Result,Scan
+r52	8	8	TRUE	1	analyze_20261214_23_29_20UTC	False	FKOrders	Distributed Union,Distributed Union,Serialize Result,Scan
+r52	8	8	FALSE	2	analyze_20261214_23_29_20UTC	True	$v2,FKCustomers,FKOrders	Distributed Union,Distributed Cross Apply,Create Batch,RowToDataBlock,Distributed Union,Scan,Serialize Result,Cross Apply,KeyRangeAccumulator,DataBlockToRow,Scan,Distributed Union,Filter Scan,Scan
+r52	9	9	default	1	analyze_20261214_23_29_20UTC	False	FKOrders	Distributed Union,Distributed Union,Serialize Result,Scan
+r52	9	9	TRUE	1	analyze_20261214_23_29_20UTC	False	FKOrders	Distributed Union,Distributed Union,Serialize Result,Scan
+r52	9	9	FALSE	2	analyze_20261214_23_29_20UTC	True	$v2,FKCustomers,FKOrders	Distributed Union,Distributed Cross Apply,Create Batch,RowToDataBlock,Distributed Union,Scan,Serialize Result,Cross Apply,KeyRangeAccumulator,DataBlockToRow,Scan,Distributed Union,Filter Scan,Scan
+r6	7	7	default	2	analyze_20261214_23_32_01UTC	True	$v2,FKCustomers,FKOrders	Distributed Union,Distributed Cross Apply,Create Batch,RowToDataBlock,Distributed Union,Scan,Serialize Result,Cross Apply,KeyRangeAccumulator,DataBlockToRow,Scan,Distributed Union,Filter Scan,Scan
+r6	7	7	TRUE	2	analyze_20261214_23_32_01UTC	True	$v2,FKCustomers,FKOrders	Distributed Union,Distributed Cross Apply,Create Batch,RowToDataBlock,Distributed Union,Scan,Serialize Result,Cross Apply,KeyRangeAccumulator,DataBlockToRow,Scan,Distributed Union,Filter Scan,Scan
+r6	7	7	FALSE	2	analyze_20261214_23_32_01UTC	True	$v2,FKCustomers,FKOrders	Distributed Union,Distributed Cross Apply,Create Batch,RowToDataBlock,Distributed Union,Scan,Serialize Result,Cross Apply,KeyRangeAccumulator,DataBlockToRow,Scan,Distributed Union,Filter Scan,Scan
+r6	8	8	default	1	analyze_20261214_23_32_01UTC	False	FKOrders	Distributed Union,Distributed Union,Serialize Result,Scan
+r6	8	8	TRUE	1	analyze_20261214_23_32_01UTC	False	FKOrders	Distributed Union,Distributed Union,Serialize Result,Scan
+r6	8	8	FALSE	2	analyze_20261214_23_32_01UTC	True	$v2,FKCustomers,FKOrders	Distributed Union,Distributed Cross Apply,Create Batch,RowToDataBlock,Distributed Union,Scan,Serialize Result,Cross Apply,KeyRangeAccumulator,DataBlockToRow,Scan,Distributed Union,Filter Scan,Scan
+r6	9	9	default	1	analyze_20261214_23_32_01UTC	False	FKOrders	Distributed Union,Distributed Union,Serialize Result,Scan
+r6	9	9	TRUE	1	analyze_20261214_23_32_01UTC	False	FKOrders	Distributed Union,Distributed Union,Serialize Result,Scan
+r6	9	9	FALSE	2	analyze_20261214_23_32_01UTC	True	$v2,FKCustomers,FKOrders	Distributed Union,Distributed Cross Apply,Create Batch,RowToDataBlock,Distributed Union,Scan,Serialize Result,Cross Apply,KeyRangeAccumulator,DataBlockToRow,Scan,Distributed Union,Filter Scan,Scan
+r61	7	7	default	2	analyze_20261214_23_26_04UTC	True	$v2,FKCustomers,FKOrders	Distributed Union,Distributed Cross Apply,Create Batch,RowToDataBlock,Distributed Union,Scan,Serialize Result,Cross Apply,KeyRangeAccumulator,DataBlockToRow,Scan,Distributed Union,Filter Scan,Scan
+r61	7	7	TRUE	2	analyze_20261214_23_26_04UTC	True	$v2,FKCustomers,FKOrders	Distributed Union,Distributed Cross Apply,Create Batch,RowToDataBlock,Distributed Union,Scan,Serialize Result,Cross Apply,KeyRangeAccumulator,DataBlockToRow,Scan,Distributed Union,Filter Scan,Scan
+r61	7	7	FALSE	2	analyze_20261214_23_26_04UTC	True	$v2,FKCustomers,FKOrders	Distributed Union,Distributed Cross Apply,Create Batch,RowToDataBlock,Distributed Union,Scan,Serialize Result,Cross Apply,KeyRangeAccumulator,DataBlockToRow,Scan,Distributed Union,Filter Scan,Scan
+r61	8	8	default	1	analyze_20261214_23_26_04UTC	False	FKOrders	Distributed Union,Distributed Union,Serialize Result,Scan
+r61	8	8	TRUE	1	analyze_20261214_23_26_04UTC	False	FKOrders	Distributed Union,Distributed Union,Serialize Result,Scan
+r61	8	8	FALSE	2	analyze_20261214_23_26_04UTC	True	$v2,FKCustomers,FKOrders	Distributed Union,Distributed Cross Apply,Create Batch,RowToDataBlock,Distributed Union,Scan,Serialize Result,Cross Apply,KeyRangeAccumulator,DataBlockToRow,Scan,Distributed Union,Filter Scan,Scan
+r61	9	9	default	1	analyze_20261214_23_26_04UTC	False	FKOrders	Distributed Union,Distributed Union,Serialize Result,Scan
+r61	9	9	TRUE	1	analyze_20261214_23_26_04UTC	False	FKOrders	Distributed Union,Distributed Union,Serialize Result,Scan
+r61	9	9	FALSE	2	analyze_20261214_23_26_04UTC	True	$v2,FKCustomers,FKOrders	Distributed Union,Distributed Cross Apply,Create Batch,RowToDataBlock,Distributed Union,Scan,Serialize Result,Cross Apply,KeyRangeAccumulator,DataBlockToRow,Scan,Distributed Union,Filter Scan,Scan

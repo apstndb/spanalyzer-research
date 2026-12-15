@@ -1,0 +1,216 @@
+package main
+
+import (
+	"cloud.google.com/go/spanner"
+	"cloud.google.com/go/spanner/admin/database/apiv1/databasepb"
+	"cloud.google.com/go/spanner/apiv1/spannerpb"
+	"context"
+	"encoding/json"
+	b "github.com/apstndb/spanemuboost"
+	"os"
+	"regexp"
+	"sort"
+	"strings"
+	"time"
+)
+
+const omni = "us-docker.pkg.dev/spanner-omni/images/spanner-omni@sha256:"
+const emu = "gcr.io/cloud-spanner-emulator/emulator@sha256:"
+
+var images = map[string]string{
+	"lts":    omni + "e1ee15b1b1f9e2f32ce9b9935998ce96f584ef60d3abe550d67dbc2a5eca521b",
+	"r52":    omni + "7b8bcc80c16693536016fb75ea5d9a344119f3709364e06161ecbdd6f255bf21",
+	"r6":     omni + "cf741e2924ce078e58843b0f605fe18cb19d3038170e9736d124c9f7f0c4e18c",
+	"r61":    omni + "74127626211574f815c09b5cda709ad20edbf9806925ece768e3b7148e821f2c",
+	"e59":    emu + "969af6a9349948fbfb4a826c18e160e258a4005f7c759f8e7f2dcec369cccba8",
+	"e59amd": emu + "f9212d99a52ee9bf39b6e4b397eab09b90d87327dca7a985110801456b40dc9d",
+	"e61amd": emu + "70ec012f4c286ba2e7d5f38b81d1e2ddc6aef215553cbbad9239c194068a1b55",
+}
+var encoder = json.NewEncoder(os.Stdout)
+
+func must(e error) {
+	if e != nil {
+		panic(e)
+	}
+}
+
+type fields = map[string]any
+
+func emit(x fields) { must(encoder.Encode(x)) }
+func main() {
+	name := os.Args[1]
+	img := images[name]
+	if img == "" {
+		panic("unknown image")
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Minute)
+	defer cancel()
+	rt, e := b.Run(ctx, b.BackendOmni, b.WithContainerImage(img))
+	must(e)
+	defer func() { must(rt.Close()) }()
+	p, e := b.RuntimeImageProvenance(ctx, rt)
+	must(e)
+	if !p.ObservedByThisProcess {
+		panic("inspection missing")
+	}
+	emit(fields{"target": name, "identity": p})
+	c, e := b.OpenClients(ctx, rt, b.WithRandomDatabaseID(), b.WithSetupDDLs([]string{
+		"CREATE TABLE FKCustomers (CustomerId INT64 NOT NULL) PRIMARY KEY (CustomerId)",
+		"CREATE TABLE FKOrders (OrderId INT64 NOT NULL, CustomerId INT64 NOT NULL, CONSTRAINT FKOrderCustomer FOREIGN KEY(CustomerId) REFERENCES FKCustomers(CustomerId) NOT ENFORCED) PRIMARY KEY(OrderId)",
+	}))
+	must(e)
+	defer func() { must(c.Close()) }()
+	_, e = c.Client.Apply(ctx, []*spanner.Mutation{spanner.Insert("FKCustomers", []string{"CustomerId"}, []any{int64(7)}), spanner.Insert("FKOrders", []string{"OrderId", "CustomerId"}, []any{int64(2), int64(7)})})
+	must(e)
+	clean := func(in string) string { return strings.ReplaceAll(in, c.DatabaseID, "DB") }
+	admin := func() []string {
+		r, err := c.DatabaseClient.GetDatabaseDdl(ctx, &databasepb.GetDatabaseDdlRequest{Database: c.DatabasePath()})
+		must(err)
+		var got = []string{}
+		for _, v := range r.GetStatements() {
+			if strings.HasPrefix(strings.ToUpper(v), "ALTER") {
+				got = append(got, clean(v))
+			}
+		}
+		return got
+	}
+	errcode := func(x fields, err error) {
+		x["code"] = spanner.ErrCode(err).String()
+		if err != nil {
+			x["reason"] = clean(spanner.ErrDesc(err))
+		}
+	}
+	ddl := func(sql string) error {
+		op, err := c.DatabaseClient.UpdateDatabaseDdl(ctx, &databasepb.UpdateDatabaseDdlRequest{Database: c.DatabasePath(), Statements: []string{sql}})
+		if err == nil {
+			err = op.Wait(ctx)
+		}
+		x := fields{"ddl": clean(sql)}
+		errcode(x, err)
+		emit(x)
+		return err
+	}
+	read := func(sql string, cb func(*spanner.Row) error) error {
+		tx := c.Client.Single()
+		defer tx.Close()
+		return tx.Query(ctx, spanner.NewStatement(sql)).Do(cb)
+	}
+	stats := func() map[string]bool {
+		m := map[string]bool{}
+		must(read("SELECT PACKAGE_NAME,ALLOW_GC FROM INFORMATION_SCHEMA.SPANNER_STATISTICS", func(row *spanner.Row) error {
+			var k string
+			var v bool
+			if err := row.Columns(&k, &v); err != nil {
+				return err
+			}
+			m[k] = v
+			return nil
+		}))
+		return m
+	}
+	inspect := func(stage string) {
+		opt := map[string]string{}
+		err := read("SELECT OPTION_NAME,OPTION_VALUE FROM INFORMATION_SCHEMA.DATABASE_OPTIONS WHERE OPTION_NAME IN ('use_unenforced_foreign_key_for_query_optimization','version_retention_period')", func(row *spanner.Row) error {
+			var a string
+			var v spanner.NullString
+			if e := row.Columns(&a, &v); e != nil {
+				return e
+			}
+			opt[a] = v.StringVal
+			return nil
+		})
+		x := fields{"stage": stage, "options": opt, "get_ddl": admin()}
+		errcode(x, err)
+		emit(x)
+	}
+	inspect("initial")
+	must(ddl("ALTER DATABASE " + string(rune(96)) + c.DatabaseID + string(rune(96)) + " SET OPTIONS (version_retention_period='2d')"))
+	inspect("retention")
+	before := stats()
+	must(ddl("ANALYZE"))
+	deadline := time.Now().Add(90 * time.Second)
+	pkg := ""
+	for time.Now().Before(deadline) {
+		s := stats()
+		for k := range s {
+			if _, ok := before[k]; !ok && strings.HasPrefix(k, "analyze_") {
+				if pkg != "" {
+					panic("two new packages")
+				}
+				pkg = k
+			}
+		}
+		if pkg != "" {
+			break
+		}
+		time.Sleep(1 * time.Second)
+	}
+	if !regexp.MustCompile("^analyze_[0-9A-Za-z_]+$").MatchString(pkg) {
+		panic("no new analyze package")
+	}
+	for _, v := range []string{"false", "true", "false"} {
+		must(ddl("ALTER STATISTICS " + pkg + " SET OPTIONS (allow_gc=" + v + ")"))
+		gc, ok := stats()[pkg]
+		emit(fields{"alter_allow_gc": v, "package": pkg, "present": ok, "observed_allow_gc": gc, "get_ddl": admin()})
+		if !ok || gc != (v == "true") {
+			panic("package readback failed")
+		}
+	}
+	profile := func(stage string) {
+		for _, version := range []string{"7", "8", "9"} {
+			for _, hint := range []string{"", "TRUE", "FALSE"} {
+				sql := "SELECT o.CustomerId FROM FKOrders AS o JOIN FKCustomers AS c ON c.CustomerId = o.CustomerId"
+				if hint != "" {
+					sql = "@{USE_UNENFORCED_FOREIGN_KEY=" + hint + "} " + sql
+				}
+				x := fields{"stage": stage, "version": version, "package": pkg, "hint": hint}
+				func() {
+					tx := c.Client.Single()
+					defer tx.Close()
+					mode := spannerpb.ExecuteSqlRequest_PROFILE
+					it := tx.QueryWithOptions(ctx, spanner.NewStatement(sql), spanner.QueryOptions{Mode: &mode, Options: &spannerpb.ExecuteSqlRequest_QueryOptions{OptimizerVersion: version, OptimizerStatisticsPackage: pkg}})
+					vals := []int64{}
+					err := it.Do(func(row *spanner.Row) error {
+						var v int64
+						if er := row.Columns(&v); er != nil {
+							return er
+						}
+						vals = append(vals, v)
+						return nil
+					})
+					errcode(x, err)
+					if err != nil {
+						return
+					}
+					x["results"] = vals
+					x["effective_version"] = it.QueryStats["optimizer_version"]
+					x["effective_package"] = it.QueryStats["optimizer_statistics_package"]
+					x["scanned"] = it.QueryStats["rows_scanned"]
+					scans := []string{}
+					ops := []string{}
+					for _, n := range it.QueryPlan.GetPlanNodes() {
+						if n.GetKind() != spannerpb.PlanNode_RELATIONAL {
+							continue
+						}
+						ops = append(ops, n.DisplayName)
+						if n.DisplayName == "Scan" {
+							scans = append(scans, n.GetMetadata().GetFields()["scan_target"].GetStringValue())
+						}
+					}
+					sort.Strings(scans)
+					x["scans"] = scans
+					x["operators"] = ops
+				}()
+				emit(x)
+			}
+		}
+	}
+	profile("default")
+	for _, value := range []string{"false", "true", "false"} {
+		e := ddl("ALTER DATABASE " + string(rune(96)) + c.DatabaseID + string(rune(96)) + " SET OPTIONS (use_unenforced_foreign_key_for_query_optimization=" + value + ")")
+		inspect(value)
+		if e == nil {
+			profile(value)
+		}
+	}
+}

@@ -1,0 +1,148 @@
+target	reader	input	status	rows	checked_array
+lts	Baseline	empty	OK	0	
+lts	WindowExpr	empty	Unimplemented		
+lts	DirectAgg	empty	Unimplemented		
+lts	GuardAgg	empty	OK	1	empty array
+lts	GuardUnnamed	empty	OK	1	empty array
+lts	ArraySub	empty	OK	1	empty array
+lts	SearchScore	empty	InvalidArgument		
+lts	Baseline	seeded	OK	2	
+lts	WindowExpr	seeded	Unimplemented		
+lts	DirectAgg	seeded	Unimplemented		
+lts	GuardAgg	seeded	OK	1	two typed elements
+lts	GuardUnnamed	seeded	OK	1	two typed elements
+lts	ArraySub	seeded	OK	1	two typed elements
+lts	SearchScore	seeded	InvalidArgument		
+lts	PendingTs	constant	InvalidArgument		
+lts	ApproxVec	empty	InvalidArgument		
+lts	SearchWhere	empty	OK	0	
+lts	ApproxVec	seeded	InvalidArgument		
+lts	SearchWhere	seeded	OK	1	
+lts	VectorOrder	empty	OK	0	
+lts	VectorOrder	seeded	OK	1	
+r52	Baseline	empty	OK	0	
+r52	WindowExpr	empty	Unimplemented		
+r52	DirectAgg	empty	Unimplemented		
+r52	GuardAgg	empty	OK	1	empty array
+r52	GuardUnnamed	empty	OK	1	empty array
+r52	ArraySub	empty	OK	1	empty array
+r52	SearchScore	empty	InvalidArgument		
+r52	Baseline	seeded	OK	2	
+r52	WindowExpr	seeded	Unimplemented		
+r52	DirectAgg	seeded	Unimplemented		
+r52	GuardAgg	seeded	OK	1	two typed elements
+r52	GuardUnnamed	seeded	OK	1	two typed elements
+r52	ArraySub	seeded	OK	1	two typed elements
+r52	SearchScore	seeded	InvalidArgument		
+r52	PendingTs	constant	InvalidArgument		
+r52	ApproxVec	empty	InvalidArgument		
+r52	SearchWhere	empty	OK	0	
+r52	ApproxVec	seeded	InvalidArgument		
+r52	SearchWhere	seeded	OK	1	
+r52	VectorOrder	empty	OK	0	
+r52	VectorOrder	seeded	OK	1	
+r6	Baseline	empty	OK	0	
+r6	WindowExpr	empty	Unimplemented		
+r6	DirectAgg	empty	Unimplemented		
+r6	GuardAgg	empty	OK	1	empty array
+r6	GuardUnnamed	empty	OK	1	empty array
+r6	ArraySub	empty	OK	1	empty array
+r6	SearchScore	empty	InvalidArgument		
+r6	Baseline	seeded	OK	2	
+r6	WindowExpr	seeded	Unimplemented		
+r6	DirectAgg	seeded	Unimplemented		
+r6	GuardAgg	seeded	OK	1	two typed elements
+r6	GuardUnnamed	seeded	OK	1	two typed elements
+r6	ArraySub	seeded	OK	1	two typed elements
+r6	SearchScore	seeded	InvalidArgument		
+r6	PendingTs	constant	InvalidArgument		
+r6	ApproxVec	empty	InvalidArgument		
+r6	SearchWhere	empty	OK	0	
+r6	ApproxVec	seeded	InvalidArgument		
+r6	SearchWhere	seeded	OK	1	
+r6	VectorOrder	empty	OK	0	
+r6	VectorOrder	seeded	OK	1	
+r61	Baseline	empty	OK	0	
+r61	WindowExpr	empty	Unimplemented		
+r61	DirectAgg	empty	Unimplemented		
+r61	GuardAgg	empty	OK	1	empty array
+r61	GuardUnnamed	empty	OK	1	empty array
+r61	ArraySub	empty	OK	1	empty array
+r61	SearchScore	empty	InvalidArgument		
+r61	Baseline	seeded	OK	2	
+r61	WindowExpr	seeded	Unimplemented		
+r61	DirectAgg	seeded	Unimplemented		
+r61	GuardAgg	seeded	OK	1	two typed elements
+r61	GuardUnnamed	seeded	OK	1	two typed elements
+r61	ArraySub	seeded	OK	1	two typed elements
+r61	SearchScore	seeded	InvalidArgument		
+r61	PendingTs	constant	InvalidArgument		
+r61	ApproxVec	empty	InvalidArgument		
+r61	SearchWhere	empty	OK	0	
+r61	ApproxVec	seeded	InvalidArgument		
+r61	SearchWhere	seeded	OK	1	
+r61	VectorOrder	empty	OK	0	
+r61	VectorOrder	seeded	OK	1	
+e59	Baseline	empty	OK	0	
+e59	WindowExpr	empty	InvalidArgument		
+e59	DirectAgg	empty	OK	1	NULL
+e59	GuardAgg	empty	OK	1	empty array
+e59	GuardUnnamed	empty	OK	1	empty array
+e59	ArraySub	empty	OK	1	empty array
+e59	SearchScore	empty	OK	0	
+e59	Baseline	seeded	OK	2	
+e59	WindowExpr	seeded	InvalidArgument		
+e59	DirectAgg	seeded	OK	1	two typed elements
+e59	GuardAgg	seeded	OK	1	two typed elements
+e59	GuardUnnamed	seeded	OK	1	two typed elements
+e59	ArraySub	seeded	OK	1	two typed elements
+e59	SearchScore	seeded	OK	2	
+e59	PendingTs	constant	InvalidArgument		
+e59	ApproxVec	empty	InvalidArgument		
+e59	SearchWhere	empty	OK	0	
+e59	ApproxVec	seeded	InvalidArgument		
+e59	SearchWhere	seeded	OK	1	
+e59	VectorOrder	empty	OK	0	
+e59	VectorOrder	seeded	OK	1	
+e59amd	Baseline	empty	OK	0	
+e59amd	WindowExpr	empty	InvalidArgument		
+e59amd	DirectAgg	empty	OK	1	NULL
+e59amd	GuardAgg	empty	OK	1	empty array
+e59amd	GuardUnnamed	empty	OK	1	empty array
+e59amd	ArraySub	empty	OK	1	empty array
+e59amd	SearchScore	empty	OK	0	
+e59amd	Baseline	seeded	OK	2	
+e59amd	WindowExpr	seeded	InvalidArgument		
+e59amd	DirectAgg	seeded	OK	1	two typed elements
+e59amd	GuardAgg	seeded	OK	1	two typed elements
+e59amd	GuardUnnamed	seeded	OK	1	two typed elements
+e59amd	ArraySub	seeded	OK	1	two typed elements
+e59amd	SearchScore	seeded	OK	2	
+e59amd	PendingTs	constant	InvalidArgument		
+e59amd	ApproxVec	empty	InvalidArgument		
+e59amd	SearchWhere	empty	OK	0	
+e59amd	ApproxVec	seeded	InvalidArgument		
+e59amd	SearchWhere	seeded	OK	1	
+e59amd	VectorOrder	empty	OK	0	
+e59amd	VectorOrder	seeded	OK	1	
+e61amd	Baseline	empty	OK	0	
+e61amd	WindowExpr	empty	InvalidArgument		
+e61amd	DirectAgg	empty	OK	1	NULL
+e61amd	GuardAgg	empty	OK	1	empty array
+e61amd	GuardUnnamed	empty	OK	1	empty array
+e61amd	ArraySub	empty	OK	1	empty array
+e61amd	SearchScore	empty	OK	0	
+e61amd	Baseline	seeded	OK	2	
+e61amd	WindowExpr	seeded	InvalidArgument		
+e61amd	DirectAgg	seeded	OK	1	two typed elements
+e61amd	GuardAgg	seeded	OK	1	two typed elements
+e61amd	GuardUnnamed	seeded	OK	1	two typed elements
+e61amd	ArraySub	seeded	OK	1	two typed elements
+e61amd	SearchScore	seeded	OK	2	
+e61amd	PendingTs	constant	InvalidArgument		
+e61amd	ApproxVec	empty	InvalidArgument		
+e61amd	SearchWhere	empty	OK	0	
+e61amd	ApproxVec	seeded	InvalidArgument		
+e61amd	SearchWhere	seeded	OK	1	
+e61amd	VectorOrder	empty	OK	0	
+e61amd	VectorOrder	seeded	OK	1	

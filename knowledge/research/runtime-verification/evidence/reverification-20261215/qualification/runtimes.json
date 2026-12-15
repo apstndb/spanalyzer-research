@@ -1,0 +1,27 @@
+{
+  "managed": {
+    "first_utc": "2026-12-14T23:43:13+00:00",
+    "last_utc": "2026-12-14T23:45:12+00:00",
+    "mode": "NORMAL"
+  },
+  "lts": {
+    "RequestedImage": "us-docker.pkg.dev/spanner-omni/images/spanner-omni@sha256:e1ee15b1b1f9e2f32ce9b9935998ce96f584ef60d3abe550d67dbc2a5eca521b",
+    "ImageID": "sha256:e1ee15b1b1f9e2f32ce9b9935998ce96f584ef60d3abe550d67dbc2a5eca521b",
+    "IndexDigest": "",
+    "ManifestDigest": "sha256:e1ee15b1b1f9e2f32ce9b9935998ce96f584ef60d3abe550d67dbc2a5eca521b",
+    "Platform": "linux/arm64",
+    "ObservedAt": "2026-12-14T23:43:42.331567Z",
+    "Source": "container_inspect",
+    "ObservedByThisProcess": true
+  },
+  "r61": {
+    "RequestedImage": "us-docker.pkg.dev/spanner-omni/images/spanner-omni@sha256:74127626211574f815c09b5cda709ad20edbf9806925ece768e3b7148e821f2c",
+    "ImageID": "sha256:74127626211574f815c09b5cda709ad20edbf9806925ece768e3b7148e821f2c",
+    "IndexDigest": "",
+    "ManifestDigest": "sha256:74127626211574f815c09b5cda709ad20edbf9806925ece768e3b7148e821f2c",
+    "Platform": "linux/arm64",
+    "ObservedAt": "2026-12-14T23:44:06.183998Z",
+    "Source": "container_inspect",
+    "ObservedByThisProcess": true
+  }
+}

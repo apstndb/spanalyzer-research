@@ -1,0 +1,147 @@
+{
+  "generated_sha256": "b763cc1d94552c3a1609dbc497cf2d4aac3f62ebae20e40262fd7b02d01fda76",
+  "config_sha256": "8e9a0d889e6fd68a4ab00fb61b2b08302b672660d2653fd6294326499fb5459e",
+  "status": {
+    "lts": {
+      "OK": 12,
+      "Unimplemented": 4,
+      "InvalidArgument": 5
+    },
+    "r52": {
+      "OK": 12,
+      "Unimplemented": 4,
+      "InvalidArgument": 5
+    },
+    "r6": {
+      "OK": 12,
+      "Unimplemented": 4,
+      "InvalidArgument": 5
+    },
+    "r61": {
+      "OK": 12,
+      "Unimplemented": 4,
+      "InvalidArgument": 5
+    },
+    "e59": {
+      "OK": 16,
+      "InvalidArgument": 5
+    },
+    "e59amd": {
+      "OK": 16,
+      "InvalidArgument": 5
+    },
+    "e61amd": {
+      "OK": 16,
+      "InvalidArgument": 5
+    }
+  },
+  "images": {
+    "lts": {
+      "RequestedImage": "us-docker.pkg.dev/spanner-omni/images/spanner-omni@sha256:e1ee15b1b1f9e2f32ce9b9935998ce96f584ef60d3abe550d67dbc2a5eca521b",
+      "ImageID": "sha256:e1ee15b1b1f9e2f32ce9b9935998ce96f584ef60d3abe550d67dbc2a5eca521b",
+      "IndexDigest": "",
+      "ManifestDigest": "sha256:e1ee15b1b1f9e2f32ce9b9935998ce96f584ef60d3abe550d67dbc2a5eca521b",
+      "Platform": "linux/arm64",
+      "ObservedAt": "2026-12-14T23:56:28.375284Z",
+      "Source": "container_inspect",
+      "ObservedByThisProcess": true
+    },
+    "r52": {
+      "RequestedImage": "us-docker.pkg.dev/spanner-omni/images/spanner-omni@sha256:7b8bcc80c16693536016fb75ea5d9a344119f3709364e06161ecbdd6f255bf21",
+      "ImageID": "sha256:7b8bcc80c16693536016fb75ea5d9a344119f3709364e06161ecbdd6f255bf21",
+      "IndexDigest": "",
+      "ManifestDigest": "sha256:7b8bcc80c16693536016fb75ea5d9a344119f3709364e06161ecbdd6f255bf21",
+      "Platform": "linux/arm64",
+      "ObservedAt": "2026-12-14T23:57:21.155881Z",
+      "Source": "container_inspect",
+      "ObservedByThisProcess": true
+    },
+    "r6": {
+      "RequestedImage": "us-docker.pkg.dev/spanner-omni/images/spanner-omni@sha256:cf741e2924ce078e58843b0f605fe18cb19d3038170e9736d124c9f7f0c4e18c",
+      "ImageID": "sha256:cf741e2924ce078e58843b0f605fe18cb19d3038170e9736d124c9f7f0c4e18c",
+      "IndexDigest": "",
+      "ManifestDigest": "sha256:cf741e2924ce078e58843b0f605fe18cb19d3038170e9736d124c9f7f0c4e18c",
+      "Platform": "linux/arm64",
+      "ObservedAt": "2026-12-14T23:57:39.363861Z",
+      "Source": "container_inspect",
+      "ObservedByThisProcess": true
+    },
+    "r61": {
+      "RequestedImage": "us-docker.pkg.dev/spanner-omni/images/spanner-omni@sha256:74127626211574f815c09b5cda709ad20edbf9806925ece768e3b7148e821f2c",
+      "ImageID": "sha256:74127626211574f815c09b5cda709ad20edbf9806925ece768e3b7148e821f2c",
+      "IndexDigest": "",
+      "ManifestDigest": "sha256:74127626211574f815c09b5cda709ad20edbf9806925ece768e3b7148e821f2c",
+      "Platform": "linux/arm64",
+      "ObservedAt": "2026-12-14T23:56:54.922496Z",
+      "Source": "container_inspect",
+      "ObservedByThisProcess": true
+    },
+    "e59": {
+      "RequestedImage": "gcr.io/cloud-spanner-emulator/emulator@sha256:969af6a9349948fbfb4a826c18e160e258a4005f7c759f8e7f2dcec369cccba8",
+      "ImageID": "sha256:969af6a9349948fbfb4a826c18e160e258a4005f7c759f8e7f2dcec369cccba8",
+      "IndexDigest": "",
+      "ManifestDigest": "sha256:969af6a9349948fbfb4a826c18e160e258a4005f7c759f8e7f2dcec369cccba8",
+      "Platform": "linux/arm64",
+      "ObservedAt": "2026-12-14T23:57:14.317063Z",
+      "Source": "container_inspect",
+      "ObservedByThisProcess": true
+    },
+    "e59amd": {
+      "RequestedImage": "gcr.io/cloud-spanner-emulator/emulator@sha256:f9212d99a52ee9bf39b6e4b397eab09b90d87327dca7a985110801456b40dc9d",
+      "ImageID": "sha256:f9212d99a52ee9bf39b6e4b397eab09b90d87327dca7a985110801456b40dc9d",
+      "IndexDigest": "",
+      "ManifestDigest": "sha256:f9212d99a52ee9bf39b6e4b397eab09b90d87327dca7a985110801456b40dc9d",
+      "Platform": "linux/amd64",
+      "ObservedAt": "2026-12-14T23:57:58.24909Z",
+      "Source": "container_inspect",
+      "ObservedByThisProcess": true
+    },
+    "e61amd": {
+      "RequestedImage": "gcr.io/cloud-spanner-emulator/emulator@sha256:70ec012f4c286ba2e7d5f38b81d1e2ddc6aef215553cbbad9239c194068a1b55",
+      "ImageID": "sha256:70ec012f4c286ba2e7d5f38b81d1e2ddc6aef215553cbbad9239c194068a1b55",
+      "IndexDigest": "",
+      "ManifestDigest": "sha256:70ec012f4c286ba2e7d5f38b81d1e2ddc6aef215553cbbad9239c194068a1b55",
+      "Platform": "linux/amd64",
+      "ObservedAt": "2026-12-14T23:56:46.718319Z",
+      "Source": "container_inspect",
+      "ObservedByThisProcess": true
+    }
+  },
+  "examples": [
+    {
+      "target": "lts",
+      "reader": "WindowExpr",
+      "diagnostic": "Unsupported analytic scan: multiple analytic functions aren't supported"
+    },
+    {
+      "target": "lts",
+      "reader": "DirectAgg",
+      "diagnostic": "Unsupported query shape: This query can return a null-valued array of struct, which is not supported by Spanner. ARRAY<STRUCT<Id INT64, S STRING>> is the type that might contain null values. Use IFNULL/COALESCE to convert potentially null values to non-null values."
+    },
+    {
+      "target": "lts",
+      "reader": "SearchScore",
+      "diagnostic": "The function SEARCH can only be used in a WHERE clause."
+    },
+    {
+      "target": "lts",
+      "reader": "PendingTs",
+      "diagnostic": "The PENDING_COMMIT_TIMESTAMP() function may only be used as a value for INSERT or UPDATE of an appropriately typed column. It cannot be used in SELECT, or as the input to any other scalar expression."
+    },
+    {
+      "target": "lts",
+      "reader": "ApproxVec",
+      "diagnostic": "The use of function APPROX_COSINE_DISTANCE is not supported in this query. This function can only be used to sort vectors in a table based solely on their approximate distances to another vector with an ORDER BY clause. The ORDER BY must be followed by a mandatory LIMIT clause. Please use COSINE_DISTANCE in all other cases."
+    },
+    {
+      "target": "e59",
+      "reader": "WindowExpr",
+      "diagnostic": "Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER () AS tot FROM T            ^"
+    },
+    {
+      "target": "e59",
+      "reader": "ApproxVec",
+      "diagnostic": "The use of function APPROX_COSINE_DISTANCE is not supported in this query. This function can only be used to sort vectors in a table based solely on their approximate distances to another constant vector with an ORDER BY clause. The ORDER BY must be followed by a mandatory LIMIT clause. Please use COSINE_DISTANCE in all other cases."
+    }
+  ]
+}

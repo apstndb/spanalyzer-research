@@ -1,0 +1,219 @@
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"os"
+	"slices"
+	"strings"
+	"time"
+
+	"cloud.google.com/go/spanner"
+	"cloud.google.com/go/spanner/apiv1/spannerpb"
+	"github.com/apstndb/spanalyzer"
+	b "github.com/apstndb/spanemuboost"
+	"google.golang.org/protobuf/encoding/protojson"
+	"google.golang.org/protobuf/proto"
+)
+
+const omni = "us-docker.pkg.dev/spanner-omni/images/spanner-omni@sha256:"
+const emu = "gcr.io/cloud-spanner-emulator/emulator@sha256:"
+
+var images = map[string]string{
+	"lts":    omni + "e1ee15b1b1f9e2f32ce9b9935998ce96f584ef60d3abe550d67dbc2a5eca521b",
+	"r52":    omni + "7b8bcc80c16693536016fb75ea5d9a344119f3709364e06161ecbdd6f255bf21",
+	"r6":     omni + "cf741e2924ce078e58843b0f605fe18cb19d3038170e9736d124c9f7f0c4e18c",
+	"r61":    omni + "74127626211574f815c09b5cda709ad20edbf9806925ece768e3b7148e821f2c",
+	"e59":    emu + "969af6a9349948fbfb4a826c18e160e258a4005f7c759f8e7f2dcec369cccba8",
+	"e59amd": emu + "f9212d99a52ee9bf39b6e4b397eab09b90d87327dca7a985110801456b40dc9d",
+	"e61amd": emu + "70ec012f4c286ba2e7d5f38b81d1e2ddc6aef215553cbbad9239c194068a1b55",
+}
+var encoder = json.NewEncoder(os.Stdout)
+var marshal = protojson.MarshalOptions{UseProtoNames: true}
+
+func must(err error) {
+	if err != nil {
+		panic(err)
+	}
+}
+func file(name string) string             { v, e := os.ReadFile(name); must(e); return string(v) }
+func emit(v any)                          { must(encoder.Encode(v)) }
+func val(v proto.Message) json.RawMessage { z, e := marshal.Marshal(v); must(e); return z }
+func run(ctx context.Context, clients *b.Clients, a *spanalyzer.Analyzer, set, phase, label, sql string, mode spannerpb.ExecuteSqlRequest_QueryMode) {
+	rec := map[string]any{"set": set, "phase": phase, "case": label, "sql": sql, "mode": mode.String()}
+	local, err := a.RowTypeForStatement(sql)
+	if err != nil {
+		rec["analyzer_error"] = err.Error()
+	} else {
+		rec["analyzer"] = val(local)
+	}
+	tx := clients.Client.Single()
+	defer tx.Close()
+	it := tx.QueryWithOptions(ctx, spanner.NewStatement(sql), spanner.QueryOptions{Mode: &mode})
+	values := [][]json.RawMessage{}
+	err = it.Do(func(row *spanner.Row) error {
+		v := make([]json.RawMessage, row.Size())
+		for i := range v {
+			var x spanner.GenericColumnValue
+			if e := row.Column(i, &x); e != nil {
+				return e
+			}
+			v[i] = val(x.Value)
+		}
+		values = append(values, v)
+		return nil
+	})
+	if err != nil {
+		rec["code"] = spanner.ErrCode(err).String()
+		rec["runtime_error"] = spanner.ErrDesc(err)
+	} else {
+		rec["code"] = "OK"
+		rt := it.Metadata.GetRowType()
+		if rt != nil {
+			rec["runtime"] = val(rt)
+			if local != nil {
+				rec["equal"] = proto.Equal(rt, local)
+			}
+		} else {
+			rec["missing_metadata"] = true
+		}
+		if mode == spannerpb.ExecuteSqlRequest_NORMAL {
+			rec["values"] = values
+		}
+		if mode == spannerpb.ExecuteSqlRequest_PLAN {
+			rec["plan_nodes"] = len(it.QueryPlan.GetPlanNodes())
+		}
+	}
+	emit(rec)
+}
+func withDB(ctx context.Context, rt b.Runtime, name, ddl string, cb func(*b.Clients, *spanalyzer.Analyzer)) {
+	a, e := spanalyzer.NewAnalyzerFromDDL("fixture.sql", ddl)
+	if e != nil {
+		emit(map[string]any{"schema": name, "local_error": e.Error()})
+		return
+	}
+	var ds []string
+	for _, d := range strings.Split(ddl, ";") {
+		if s := strings.TrimSpace(d); s != "" {
+			ds = append(ds, s)
+		}
+	}
+	c, e := b.OpenClients(ctx, rt, b.WithRandomDatabaseID(), b.WithSetupDDLs(ds))
+	if e != nil {
+		emit(map[string]any{"schema": name, "code": spanner.ErrCode(e).String(), "error": strings.ReplaceAll(spanner.ErrDesc(e), "\n", " ")})
+		return
+	}
+	defer func() { must(c.Close()) }()
+	cb(c, a)
+}
+func main() {
+	img := images[os.Args[1]]
+	if img == "" {
+		panic("unknown image")
+	}
+	backend := b.BackendOmni
+	if strings.HasPrefix(img, emu) {
+		backend = b.BackendEmulator
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
+	defer cancel()
+	rt, e := b.Run(ctx, backend, b.WithContainerImage(img))
+	must(e)
+	defer func() { must(rt.Close()) }()
+	p, e := b.RuntimeImageProvenance(ctx, rt)
+	must(e)
+	if !p.ObservedByThisProcess || p.Source != "container_inspect" {
+		panic("missing inspection")
+	}
+	emit(map[string]any{"target": os.Args[1], "provenance": p})
+	const plan = spannerpb.ExecuteSqlRequest_PLAN
+	const normal = spannerpb.ExecuteSqlRequest_NORMAL
+	for _, set := range []string{"rowtype", "funcs"} {
+		withDB(ctx, rt, set, file(set+".sql"), func(c *b.Clients, a *spanalyzer.Analyzer) {
+			for _, line := range strings.Split(strings.TrimSpace(file(set+".tsv")), "\n") {
+				k, q, ok := strings.Cut(line, "\t")
+				if !ok {
+					panic("bad TSV")
+				}
+				run(ctx, c, a, set, "original", k, q, plan)
+			}
+			if set == "rowtype" {
+				var m map[string]string
+				must(json.Unmarshal([]byte(file("shapes.json")), &m))
+				keys := []string{}
+				for k := range m {
+					keys = append(keys, k)
+				}
+				slices.Sort(keys)
+				for _, k := range keys {
+					run(ctx, c, a, "shape", "empty", k, m[k], normal)
+				}
+				for _, phase := range []string{"empty", "populated"} {
+					if phase == "populated" {
+						_, err := c.Client.Apply(ctx, []*spanner.Mutation{spanner.Insert("T", []string{"Id", "S", "F64"}, []any{int64(1), "alpha", 1.0}), spanner.Insert("T", []string{"Id", "S", "F64"}, []any{int64(2), "beta", 2.0})})
+						must(err)
+					}
+					for _, z := range [][2]string{
+						{"agg", "SELECT ARRAY_AGG(STRUCT(Id, S)) AS a FROM T"},
+						{"agg_n", "SELECT ARRAY_AGG(STRUCT(Id AS Id, S AS S)) AS a FROM T"},
+						{"agg_guard", "SELECT COALESCE(ARRAY_AGG(STRUCT(Id, S)), ARRAY<STRUCT<Id INT64, S STRING>>[]) AS a FROM T"},
+						{"agg_guard_n", "SELECT COALESCE(ARRAY_AGG(STRUCT(Id AS Id, S AS S) ORDER BY Id), ARRAY<STRUCT<Id INT64, S STRING>>[]) AS a FROM T"},
+						{"agg_subquery", "SELECT ARRAY(SELECT AS STRUCT Id, S FROM T ORDER BY Id) AS a"},
+						{"row", "SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn FROM T ORDER BY Id"},
+						{"sum", "SELECT Id, SUM(F64) OVER () AS tot FROM T ORDER BY Id"},
+						{"combined_same", "SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER (ORDER BY Id) AS tot FROM T ORDER BY Id"},
+						{"combined_diff", "SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER () AS tot FROM T ORDER BY Id"},
+						{"combined_two_sums", "SELECT Id, SUM(F64) OVER () AS tot, SUM(Id) OVER () AS ids FROM T ORDER BY Id"},
+						{"combined_cross", "SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, tot FROM T CROSS JOIN (SELECT SUM(F64) AS tot FROM T) ORDER BY Id"},
+						{"combined_cte", "WITH W AS (SELECT Id, F64, ROW_NUMBER() OVER (ORDER BY Id) AS rn FROM T) SELECT Id, rn, SUM(F64) OVER () AS tot FROM W ORDER BY Id"},
+					} {
+						for _, mode := range []spannerpb.ExecuteSqlRequest_QueryMode{plan, normal} {
+							run(ctx, c, a, "controls", phase, z[0], z[1], mode)
+						}
+					}
+				}
+				commit, err := c.Client.ReadWriteTransaction(ctx, func(ctx context.Context, tx *spanner.ReadWriteTransaction) error {
+					n, err := tx.Update(ctx, spanner.NewStatement("UPDATE T SET Ts=PENDING_COMMIT_TIMESTAMP() WHERE Id=1"))
+					if err != nil {
+						return err
+					}
+					if n != 1 {
+						return fmt.Errorf("rows %d", n)
+					}
+					return nil
+				})
+				if err != nil {
+					emit(map[string]any{"write": "pending", "error": spanner.ErrDesc(err)})
+				} else {
+					t := c.Client.Single()
+					defer t.Close()
+					row, e := t.ReadRow(ctx, "T", spanner.Key{int64(1)}, []string{"Ts"})
+					must(e)
+					var ts time.Time
+					must(row.Columns(&ts))
+					emit(map[string]any{"write": "pending", "read_matches_commit": ts.Equal(commit)})
+				}
+			} else {
+				_, e := c.Client.Apply(ctx, []*spanner.Mutation{spanner.Insert("D", []string{"Id", "S"}, []any{int64(1), "alpha beta"})})
+				must(e)
+				for _, z := range [][2]string{{"search_select", "SELECT SEARCH(Tok, 'alpha') AS hit FROM D"}, {"search_where", "SELECT Id FROM D WHERE SEARCH(Tok, 'alpha')"}, {"pending_select", "SELECT PENDING_COMMIT_TIMESTAMP() AS p"}} {
+					for _, mode := range []spannerpb.ExecuteSqlRequest_QueryMode{plan, normal} {
+						run(ctx, c, a, "contexts", "populated", z[0], z[1], mode)
+					}
+				}
+			}
+		})
+	}
+	const vd = "CREATE TABLE Vectors (Id INT64 NOT NULL, Vec ARRAY<FLOAT32>(vector_length=>3) NOT NULL) PRIMARY KEY(Id);CREATE VECTOR INDEX VecIndex ON Vectors(Vec) OPTIONS (distance_type='COSINE');"
+	withDB(ctx, rt, "vector", vd, func(c *b.Clients, a *spanalyzer.Analyzer) {
+		_, e := c.Client.Apply(ctx, []*spanner.Mutation{spanner.Insert("Vectors", []string{"Id", "Vec"}, []any{int64(1), []float32{1, 0, 0}})})
+		must(e)
+		const q = "SELECT Id, APPROX_COSINE_DISTANCE(ARRAY<FLOAT32>[1.0,0.0,0.0], Vec, options => JSON '{\"num_leaves_to_search\":1}') AS distance FROM Vectors"
+		for _, z := range [][2]string{{"no_order", q}, {"order", q + " ORDER BY distance LIMIT 1"}, {"forced", q + "@{FORCE_INDEX=VecIndex} ORDER BY distance LIMIT 1"}} {
+			for _, mode := range []spannerpb.ExecuteSqlRequest_QueryMode{plan, normal} {
+				run(ctx, c, a, "contexts", "populated", z[0], z[1], mode)
+			}
+		}
+	})
+}

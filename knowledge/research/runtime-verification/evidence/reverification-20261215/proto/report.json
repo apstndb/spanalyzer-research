@@ -1,0 +1,47 @@
+{
+  "status": "ok",
+  "backend_identity": {
+    "kind": "omni",
+    "version": "2026.r4-lts.3",
+    "image_digest": "sha256:e1ee15b1b1f9e2f32ce9b9935998ce96f584ef60d3abe550d67dbc2a5eca521b",
+    "source": "runtime_targets"
+  },
+  "optimizer": {
+    "requested": {
+      "version": "9",
+      "statistics_package": "not_pinned"
+    },
+    "effective": {
+      "version": "not_recorded",
+      "statistics_package": "not_recorded"
+    }
+  },
+  "target_summary": {
+    "included_count": 2,
+    "planned": 2,
+    "errors": 0,
+    "skipped": 0,
+    "excluded": []
+  },
+  "plan_source": {
+    "backend": "omni",
+    "api": "analyze_query",
+    "render_tool": "spannerplan"
+  },
+  "queries": [
+    {
+      "sql": "SELECT OrderInfo.order_number FROM Orders",
+      "status": "ok",
+      "ddl_sha256": "b005ee0a89d63e98ad3feeb6fee5588f111e8b6479621c16e8149f8e1036d72f",
+      "proto_descriptor_sha256": "54f19a45a01ee03a99845ef4662deb46f80571b5cdbab069bd063040e617fa37",
+      "normalized_operators": 8
+    },
+    {
+      "sql": "SELECT OrderInfo FROM Orders",
+      "status": "ok",
+      "ddl_sha256": "b005ee0a89d63e98ad3feeb6fee5588f111e8b6479621c16e8149f8e1036d72f",
+      "proto_descriptor_sha256": "54f19a45a01ee03a99845ef4662deb46f80571b5cdbab069bd063040e617fa37",
+      "normalized_operators": 7
+    }
+  ]
+}

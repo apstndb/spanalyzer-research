@@ -1,0 +1,30 @@
+case	managed_code	managed_rows	lts_code	lts_rows	r52_code	r52_rows	r6_code	r6_rows	r61_code	r61_rows	e61amd_code	e61amd_rows	managed_diagnostic
+agg/default/delimiter-order	OK	1	Internal		Internal		Internal		Internal		Internal		
+agg/default/other-constant	OK	1	OK	1	OK	1	OK	1	OK	1	OK	1	
+agg/default/x-only	OK	1	OK	1	OK	1	OK	1	OK	1	OK	1	
+agg/default/distinct-order	OK	1	OK	1	OK	1	OK	1	OK	1	OK	1	
+agg/OFF/delimiter-order	OK	1	Internal		Internal		Internal		Internal		InvalidArgument		
+agg/OFF/other-constant	OK	1	OK	1	OK	1	OK	1	OK	1	InvalidArgument		
+agg/OFF/x-only	OK	1	OK	1	OK	1	OK	1	OK	1	InvalidArgument		
+agg/OFF/distinct-order	OK	1	OK	1	OK	1	OK	1	OK	1	InvalidArgument		
+agg/ON/delimiter-order	OK	1	Internal		Internal		Internal		Internal		InvalidArgument		
+agg/ON/other-constant	OK	1	OK	1	OK	1	OK	1	OK	1	InvalidArgument		
+agg/ON/x-only	OK	1	OK	1	OK	1	OK	1	OK	1	InvalidArgument		
+agg/ON/distinct-order	OK	1	OK	1	OK	1	OK	1	OK	1	InvalidArgument		
+agg/AUTO/delimiter-order	OK	1	Internal		Internal		Internal		Internal		InvalidArgument		
+agg/AUTO/other-constant	OK	1	OK	1	OK	1	OK	1	OK	1	InvalidArgument		
+agg/AUTO/x-only	OK	1	OK	1	OK	1	OK	1	OK	1	InvalidArgument		
+agg/AUTO/distinct-order	OK	1	OK	1	OK	1	OK	1	OK	1	InvalidArgument		
+schema/BATCH_OPERATIONS	OK	0	InvalidArgument		InvalidArgument		OK	0	OK	0	InvalidArgument		
+schema/LOCK_STATS_TOP_10MINUTE	Unimplemented		InvalidArgument		InvalidArgument		Unimplemented		Unimplemented		InvalidArgument		
+schema/LOCK_STATS_TOP_HOUR	Unimplemented		InvalidArgument		InvalidArgument		Unimplemented		Unimplemented		InvalidArgument		
+schema/LOCK_STATS_TOP_MINUTE	Unimplemented		InvalidArgument		InvalidArgument		Unimplemented		Unimplemented		InvalidArgument		
+schema/LOCK_STATS_TOTAL_10MINUTE	Unimplemented		InvalidArgument		InvalidArgument		Unimplemented		Unimplemented		InvalidArgument		
+schema/LOCK_STATS_TOTAL_HOUR	Unimplemented		InvalidArgument		InvalidArgument		Unimplemented		Unimplemented		InvalidArgument		
+schema/LOCK_STATS_TOTAL_MINUTE	Unimplemented		InvalidArgument		InvalidArgument		Unimplemented		Unimplemented		InvalidArgument		
+schema/SPLIT_STATS_TOP_10MINUTE	OK	0	InvalidArgument		InvalidArgument		OK	0	OK	0	InvalidArgument		
+schema/SPLIT_STATS_TOP_HOUR	OK	0	InvalidArgument		InvalidArgument		OK	0	OK	0	InvalidArgument		
+schema/SPLIT_STATS_TOP_MINUTE	OK	0	InvalidArgument		InvalidArgument		OK	0	OK	0	InvalidArgument		
+schema/TXN_STATS_TOP_10MINUTE	Unimplemented		InvalidArgument		InvalidArgument		InvalidArgument		InvalidArgument		InvalidArgument		
+schema/TXN_STATS_TOP_HOUR	Unimplemented		InvalidArgument		InvalidArgument		InvalidArgument		InvalidArgument		InvalidArgument		
+schema/TXN_STATS_TOP_MINUTE	Unimplemented		InvalidArgument		InvalidArgument		InvalidArgument		InvalidArgument		InvalidArgument		

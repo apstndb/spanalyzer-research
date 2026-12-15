@@ -1,0 +1,53 @@
+{
+  "checks": 378,
+  "successful": 340,
+  "history_ids_present": 15,
+  "tagged_cases": 210,
+  "matches": {
+    "plan": 279,
+    "tree": 301,
+    "read": 319
+  },
+  "read_mismatches_with_labels": [
+    {
+      "case": "v5-s1-4-base",
+      "entry": "5.1",
+      "effective": "4",
+      "package": "s1",
+      "omni": "50010",
+      "managed": "110"
+    },
+    {
+      "case": "v6-s2-5-base",
+      "entry": "6.3",
+      "effective": "5",
+      "package": "s2",
+      "omni": "12000",
+      "managed": "24"
+    },
+    {
+      "case": "v6-outer-shift-filter-6-base",
+      "entry": "6.1",
+      "effective": "6",
+      "package": "s2",
+      "omni": "1444",
+      "managed": "724"
+    },
+    {
+      "case": "v7-outer-shift-filter-6-base",
+      "entry": "7.3",
+      "effective": "6",
+      "package": "s2",
+      "omni": "1444",
+      "managed": "724"
+    },
+    {
+      "case": "v9-s2-9-base",
+      "entry": "9.6",
+      "effective": "9",
+      "package": "s2",
+      "omni": "4858",
+      "managed": "40"
+    }
+  ]
+}

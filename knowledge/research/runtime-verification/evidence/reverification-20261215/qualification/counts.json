@@ -1,0 +1,66 @@
+{
+  "managed": {
+    "Unimplemented": 62,
+    "OK": 170,
+    "old_48_by_condition": {
+      "array-qualified-0-Unimplemented": 24,
+      "array-qualified-1-OK": 24,
+      "array-bare-0-Unimplemented": 24,
+      "array-bare-1-OK": 24,
+      "json-qualified-0-OK": 24,
+      "json-qualified-1-OK": 24,
+      "json-bare-0-OK": 24,
+      "json-bare-1-OK": 24
+    },
+    "qualified/1 observed row counts": {
+      "1": 32,
+      "0": 16
+    },
+    "bare/1 observed row counts": {
+      "1": 32,
+      "0": 16
+    }
+  },
+  "lts": {
+    "InvalidArgument": 16,
+    "Unimplemented": 58,
+    "OK": 158,
+    "old_48_by_condition": {
+      "array-bare-0-Unimplemented": 24,
+      "array-bare-1-OK": 24,
+      "array-qualified-0-Unimplemented": 24,
+      "array-qualified-1-OK": 24,
+      "json-bare-0-OK": 24,
+      "json-bare-1-OK": 24,
+      "json-qualified-0-OK": 24,
+      "json-qualified-1-OK": 24
+    },
+    "qualified/1 observed row counts": {
+      "0": 48
+    },
+    "bare/1 observed row counts": {
+      "0": 48
+    }
+  },
+  "r61": {
+    "Unimplemented": 60,
+    "OK": 164,
+    "InvalidArgument": 8,
+    "old_48_by_condition": {
+      "array-bare-0-Unimplemented": 24,
+      "array-bare-1-OK": 24,
+      "array-qualified-0-Unimplemented": 24,
+      "array-qualified-1-OK": 24,
+      "json-bare-0-OK": 24,
+      "json-bare-1-OK": 24,
+      "json-qualified-0-OK": 24,
+      "json-qualified-1-OK": 24
+    },
+    "qualified/1 observed row counts": {
+      "0": 48
+    },
+    "bare/1 observed row counts": {
+      "0": 48
+    }
+  }
+}

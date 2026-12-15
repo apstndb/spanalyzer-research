@@ -1,0 +1,154 @@
+set	phase	case	mode	sql
+rowtype	original	star	PLAN	SELECT * FROM T
+rowtype	original	star_except	PLAN	SELECT * EXCEPT (B, J) FROM T
+rowtype	original	star_replace	PLAN	SELECT * REPLACE (S || 'x' AS S) FROM T
+rowtype	original	qualified_star	PLAN	SELECT c.*, t.Id FROM C AS c JOIN T AS t ON c.Id = t.Id
+rowtype	original	hidden_explicit	PLAN	SELECT Hid, Gen FROM T
+rowtype	original	anon_expr	PLAN	SELECT Id + 1, S FROM T
+rowtype	original	anon_literal	PLAN	SELECT 1, 'a', NULL
+rowtype	original	dup_names	PLAN	SELECT Id, Id FROM T
+rowtype	original	struct_named	PLAN	SELECT STRUCT(1 AS x, 'a' AS y) AS s
+rowtype	original	struct_anon	PLAN	SELECT STRUCT(1, 'a') AS s
+rowtype	original	struct_mixed	PLAN	SELECT (1, 'a') AS s
+rowtype	original	array_struct	PLAN	SELECT ARRAY(SELECT AS STRUCT Id, S FROM T) AS a
+rowtype	original	array_struct_anon	PLAN	SELECT ARRAY(SELECT AS STRUCT Id + 1, S FROM T) AS a
+rowtype	original	select_as_value	PLAN	SELECT AS VALUE STRUCT(Id AS k, S AS v) FROM T
+rowtype	original	setop_names	PLAN	SELECT Id AS a FROM T UNION ALL SELECT CId AS b FROM C
+rowtype	original	setop_coerce	PLAN	SELECT 1 AS x UNION ALL SELECT 2.5 AS x
+rowtype	original	setop_float32	PLAN	SELECT F32 AS x FROM T UNION ALL SELECT F64 FROM T
+rowtype	original	agg_types	PLAN	SELECT COUNT(*) AS c, SUM(Id) AS s, AVG(Id) AS a, SUM(N) AS sn, AVG(N) AS an, MAX(F32) AS mf FROM T
+rowtype	original	int_div	PLAN	SELECT Id / 2 AS q, DIV(Id, 2) AS d, SAFE_DIVIDE(Id, 0) AS sd FROM T
+rowtype	original	f32_arith	PLAN	SELECT F32 + F32 AS a, F32 * 2 AS b, F32 + F64 AS c FROM T
+rowtype	original	numeric_arith	PLAN	SELECT N + 1 AS a, N * 1.5 AS b FROM T
+rowtype	original	json_ops	PLAN	SELECT J.a AS ja, JSON_VALUE(J, '$.a') AS jv, TO_JSON(S) AS tj FROM T
+rowtype	original	interval	PLAN	SELECT INTERVAL 1 DAY AS i, Ts - Ts AS diff FROM T
+rowtype	original	date_ts	PLAN	SELECT DATE_ADD(D, INTERVAL 1 DAY) AS d2, TIMESTAMP_TRUNC(Ts, DAY) AS t2, EXTRACT(YEAR FROM D) AS y FROM T
+rowtype	original	uuid	PLAN	SELECT GENERATE_UUID() AS g, NEW_UUID() AS u
+rowtype	original	window	PLAN	SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER () AS tot FROM T
+rowtype	original	array_funcs	PLAN	SELECT ARRAY_LENGTH(Arr) AS l, ARRAY_TO_STRING(SArr, ',') AS s, ARRAY_REVERSE(Arr) AS r, Arr[SAFE_OFFSET(0)] AS e FROM T
+rowtype	original	array_agg_struct	PLAN	SELECT ARRAY_AGG(STRUCT(Id, S)) AS a FROM T
+rowtype	original	unnest	PLAN	SELECT x, o FROM T, UNNEST(Arr) AS x WITH OFFSET AS o
+rowtype	original	view_star	PLAN	SELECT * FROM V1
+rowtype	original	subquery_scalar	PLAN	SELECT (SELECT MAX(Id) FROM C) AS m
+rowtype	original	exists_in	PLAN	SELECT EXISTS(SELECT 1 FROM C) AS e, Id IN (SELECT CId FROM C) AS i FROM T
+rowtype	original	case_coerce	PLAN	SELECT CASE WHEN Id > 0 THEN 1 ELSE 2.5 END AS c, IF(Id > 0, F32, 1) AS f FROM T
+rowtype	original	coalesce	PLAN	SELECT COALESCE(S, 'x') AS c, IFNULL(F32, 0) AS f, NULLIF(Id, 0) AS n FROM T
+rowtype	original	cast_variants	PLAN	SELECT CAST(Id AS STRING) AS a, CAST(S AS BYTES) AS b, SAFE_CAST(S AS NUMERIC) AS c, CAST(F64 AS FLOAT32) AS d FROM T
+rowtype	original	search_score	PLAN	SELECT SEARCH(Tok, 'a') AS hit, SCORE(Tok, 'a') AS sc FROM T
+rowtype	original	string_funcs	PLAN	SELECT FORMAT('%d', Id) AS f, REGEXP_EXTRACT_ALL(S, 'a') AS r, SPLIT(S, ',') AS sp, TO_CODE_POINTS(S) AS cp FROM T
+rowtype	original	bit_hash	PLAN	SELECT FARM_FINGERPRINT(S) AS fp, SHA256(S) AS h, BIT_COUNT(Id) AS bc FROM T
+rowtype	original	cte	PLAN	WITH x AS (SELECT Id, S FROM T) SELECT * FROM x
+rowtype	original	group_by_struct	PLAN	SELECT ANY_VALUE(STRUCT(Id AS k)) AS v, COUNT(DISTINCT S) AS cd FROM T
+rowtype	original	limit_param	PLAN	SELECT Id FROM T LIMIT 1
+rowtype	original	orderby_alias	PLAN	SELECT Id AS k FROM T ORDER BY k
+shape	empty	aggregate_struct	NORMAL	SELECT ANY_VALUE(STRUCT(x AS k)) AS v, COUNT(DISTINCT x) AS c FROM UNNEST([1, 2]) x
+shape	empty	array_struct	NORMAL	SELECT ARRAY(SELECT AS STRUCT 1 AS x) AS kids
+shape	empty	array_struct_nested	NORMAL	SELECT ARRAY(SELECT AS STRUCT STRUCT(1 AS n) AS inner_row) AS xs
+shape	empty	as_struct	NORMAL	SELECT AS STRUCT 1 AS x
+shape	empty	as_value_pipe	NORMAL	SELECT AS VALUE 1 |> SELECT 2 AS n
+shape	empty	as_value_scalar	NORMAL	SELECT AS VALUE 1
+shape	empty	as_value_struct	NORMAL	SELECT AS VALUE STRUCT(1 AS k, 'v' AS v)
+shape	empty	direct_struct_second	NORMAL	SELECT 1 AS a, STRUCT(2 AS x) AS s
+shape	empty	flatten	NORMAL	SELECT s.x AS x FROM (SELECT STRUCT(1 AS x) AS s)
+shape	empty	named_scalar	NORMAL	SELECT 1 AS v
+shape	empty	nested_union_value	NORMAL	SELECT x AS n FROM (SELECT AS VALUE 1 UNION ALL SELECT 2) x
+shape	empty	pipe_after_value	NORMAL	FROM (SELECT AS VALUE 1) AS v |> SELECT v AS n
+shape	empty	pipe_value_last	NORMAL	SELECT 1 AS n |> SELECT AS VALUE n
+shape	empty	scalar_dollar_value	NORMAL	SELECT 1 AS `$value_column`
+shape	empty	set_first_value	NORMAL	SELECT AS VALUE 1 UNION ALL SELECT 2 AS v
+shape	empty	set_second_value	NORMAL	SELECT 1 AS v UNION ALL SELECT AS VALUE 2
+shape	empty	struct_anon	NORMAL	SELECT STRUCT(1, 'a') AS s
+shape	empty	struct_named	NORMAL	SELECT STRUCT(1 AS x, 'a' AS y) AS s
+shape	empty	struct_tuple	NORMAL	SELECT (1, 'a') AS s
+shape	empty	subquery_value	NORMAL	SELECT x AS n FROM (SELECT AS VALUE 1) x
+shape	empty	unnamed_scalar	NORMAL	SELECT 1+2
+shape	empty	with_value	NORMAL	WITH t AS (SELECT 1 AS x) SELECT AS VALUE x FROM t
+shape	empty	wrapped_value	NORMAL	(SELECT AS VALUE 1) ORDER BY 1
+controls	empty	agg	PLAN	SELECT ARRAY_AGG(STRUCT(Id, S)) AS a FROM T
+controls	empty	agg	NORMAL	SELECT ARRAY_AGG(STRUCT(Id, S)) AS a FROM T
+controls	empty	agg_n	PLAN	SELECT ARRAY_AGG(STRUCT(Id AS Id, S AS S)) AS a FROM T
+controls	empty	agg_n	NORMAL	SELECT ARRAY_AGG(STRUCT(Id AS Id, S AS S)) AS a FROM T
+controls	empty	agg_guard	PLAN	SELECT COALESCE(ARRAY_AGG(STRUCT(Id, S)), ARRAY<STRUCT<Id INT64, S STRING>>[]) AS a FROM T
+controls	empty	agg_guard	NORMAL	SELECT COALESCE(ARRAY_AGG(STRUCT(Id, S)), ARRAY<STRUCT<Id INT64, S STRING>>[]) AS a FROM T
+controls	empty	agg_guard_n	PLAN	SELECT COALESCE(ARRAY_AGG(STRUCT(Id AS Id, S AS S) ORDER BY Id), ARRAY<STRUCT<Id INT64, S STRING>>[]) AS a FROM T
+controls	empty	agg_guard_n	NORMAL	SELECT COALESCE(ARRAY_AGG(STRUCT(Id AS Id, S AS S) ORDER BY Id), ARRAY<STRUCT<Id INT64, S STRING>>[]) AS a FROM T
+controls	empty	agg_subquery	PLAN	SELECT ARRAY(SELECT AS STRUCT Id, S FROM T ORDER BY Id) AS a
+controls	empty	agg_subquery	NORMAL	SELECT ARRAY(SELECT AS STRUCT Id, S FROM T ORDER BY Id) AS a
+controls	empty	row	PLAN	SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn FROM T ORDER BY Id
+controls	empty	row	NORMAL	SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn FROM T ORDER BY Id
+controls	empty	sum	PLAN	SELECT Id, SUM(F64) OVER () AS tot FROM T ORDER BY Id
+controls	empty	sum	NORMAL	SELECT Id, SUM(F64) OVER () AS tot FROM T ORDER BY Id
+controls	empty	combined_same	PLAN	SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER (ORDER BY Id) AS tot FROM T ORDER BY Id
+controls	empty	combined_same	NORMAL	SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER (ORDER BY Id) AS tot FROM T ORDER BY Id
+controls	empty	combined_diff	PLAN	SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER () AS tot FROM T ORDER BY Id
+controls	empty	combined_diff	NORMAL	SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER () AS tot FROM T ORDER BY Id
+controls	empty	combined_two_sums	PLAN	SELECT Id, SUM(F64) OVER () AS tot, SUM(Id) OVER () AS ids FROM T ORDER BY Id
+controls	empty	combined_two_sums	NORMAL	SELECT Id, SUM(F64) OVER () AS tot, SUM(Id) OVER () AS ids FROM T ORDER BY Id
+controls	empty	combined_cross	PLAN	SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, tot FROM T CROSS JOIN (SELECT SUM(F64) AS tot FROM T) ORDER BY Id
+controls	empty	combined_cross	NORMAL	SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, tot FROM T CROSS JOIN (SELECT SUM(F64) AS tot FROM T) ORDER BY Id
+controls	empty	combined_cte	PLAN	WITH W AS (SELECT Id, F64, ROW_NUMBER() OVER (ORDER BY Id) AS rn FROM T) SELECT Id, rn, SUM(F64) OVER () AS tot FROM W ORDER BY Id
+controls	empty	combined_cte	NORMAL	WITH W AS (SELECT Id, F64, ROW_NUMBER() OVER (ORDER BY Id) AS rn FROM T) SELECT Id, rn, SUM(F64) OVER () AS tot FROM W ORDER BY Id
+controls	populated	agg	PLAN	SELECT ARRAY_AGG(STRUCT(Id, S)) AS a FROM T
+controls	populated	agg	NORMAL	SELECT ARRAY_AGG(STRUCT(Id, S)) AS a FROM T
+controls	populated	agg_n	PLAN	SELECT ARRAY_AGG(STRUCT(Id AS Id, S AS S)) AS a FROM T
+controls	populated	agg_n	NORMAL	SELECT ARRAY_AGG(STRUCT(Id AS Id, S AS S)) AS a FROM T
+controls	populated	agg_guard	PLAN	SELECT COALESCE(ARRAY_AGG(STRUCT(Id, S)), ARRAY<STRUCT<Id INT64, S STRING>>[]) AS a FROM T
+controls	populated	agg_guard	NORMAL	SELECT COALESCE(ARRAY_AGG(STRUCT(Id, S)), ARRAY<STRUCT<Id INT64, S STRING>>[]) AS a FROM T
+controls	populated	agg_guard_n	PLAN	SELECT COALESCE(ARRAY_AGG(STRUCT(Id AS Id, S AS S) ORDER BY Id), ARRAY<STRUCT<Id INT64, S STRING>>[]) AS a FROM T
+controls	populated	agg_guard_n	NORMAL	SELECT COALESCE(ARRAY_AGG(STRUCT(Id AS Id, S AS S) ORDER BY Id), ARRAY<STRUCT<Id INT64, S STRING>>[]) AS a FROM T
+controls	populated	agg_subquery	PLAN	SELECT ARRAY(SELECT AS STRUCT Id, S FROM T ORDER BY Id) AS a
+controls	populated	agg_subquery	NORMAL	SELECT ARRAY(SELECT AS STRUCT Id, S FROM T ORDER BY Id) AS a
+controls	populated	row	PLAN	SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn FROM T ORDER BY Id
+controls	populated	row	NORMAL	SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn FROM T ORDER BY Id
+controls	populated	sum	PLAN	SELECT Id, SUM(F64) OVER () AS tot FROM T ORDER BY Id
+controls	populated	sum	NORMAL	SELECT Id, SUM(F64) OVER () AS tot FROM T ORDER BY Id
+controls	populated	combined_same	PLAN	SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER (ORDER BY Id) AS tot FROM T ORDER BY Id
+controls	populated	combined_same	NORMAL	SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER (ORDER BY Id) AS tot FROM T ORDER BY Id
+controls	populated	combined_diff	PLAN	SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER () AS tot FROM T ORDER BY Id
+controls	populated	combined_diff	NORMAL	SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER () AS tot FROM T ORDER BY Id
+controls	populated	combined_two_sums	PLAN	SELECT Id, SUM(F64) OVER () AS tot, SUM(Id) OVER () AS ids FROM T ORDER BY Id
+controls	populated	combined_two_sums	NORMAL	SELECT Id, SUM(F64) OVER () AS tot, SUM(Id) OVER () AS ids FROM T ORDER BY Id
+controls	populated	combined_cross	PLAN	SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, tot FROM T CROSS JOIN (SELECT SUM(F64) AS tot FROM T) ORDER BY Id
+controls	populated	combined_cross	NORMAL	SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, tot FROM T CROSS JOIN (SELECT SUM(F64) AS tot FROM T) ORDER BY Id
+controls	populated	combined_cte	PLAN	WITH W AS (SELECT Id, F64, ROW_NUMBER() OVER (ORDER BY Id) AS rn FROM T) SELECT Id, rn, SUM(F64) OVER () AS tot FROM W ORDER BY Id
+controls	populated	combined_cte	NORMAL	WITH W AS (SELECT Id, F64, ROW_NUMBER() OVER (ORDER BY Id) AS rn FROM T) SELECT Id, rn, SUM(F64) OVER () AS tot FROM W ORDER BY Id
+funcs	original	score	PLAN	SELECT SCORE(Tok, 'a') AS sc FROM D WHERE SEARCH(Tok, 'a')
+funcs	original	score_ngrams	PLAN	SELECT SCORE_NGRAMS(NTok, 'abc') AS sc FROM D WHERE SEARCH_NGRAMS(NTok, 'abc')
+funcs	original	snippet	PLAN	SELECT SNIPPET(S, 'a') AS sn FROM D WHERE SEARCH(Tok, 'a')
+funcs	original	search_substring	PLAN	SELECT Id FROM D WHERE SEARCH_SUBSTRING(STok, 'ab')
+funcs	original	debug_tokenlist	PLAN	SELECT DEBUG_TOKENLIST(Tok) AS d FROM D
+funcs	original	bit_reverse	PLAN	SELECT BIT_REVERSE(Id, true) AS b FROM D
+funcs	original	next_seq	PLAN	SELECT GET_NEXT_SEQUENCE_VALUE(SEQUENCE Seq) AS n
+funcs	original	seq_state	PLAN	SELECT GET_INTERNAL_SEQUENCE_STATE(SEQUENCE Seq) AS s
+funcs	original	pending_ts	PLAN	SELECT PENDING_COMMIT_TIMESTAMP() AS p
+funcs	original	tokenize_select	PLAN	SELECT TOKENIZE_FULLTEXT(S) AS t FROM D
+funcs	original	array_first	PLAN	SELECT ARRAY_FIRST(Arr) AS f, ARRAY_LAST(Arr) AS l, ARRAY_SLICE(Arr, 0, 1) AS sl, ARRAY_MIN(Arr) AS mn, ARRAY_MAX(Arr) AS mx FROM D
+funcs	original	array_includes	PLAN	SELECT ARRAY_INCLUDES(Arr, 1) AS i, ARRAY_INCLUDES_ANY(Arr, [1, 2]) AS a, ARRAY_INCLUDES_ALL(Arr, [1]) AS al FROM D
+funcs	original	array_filter	PLAN	SELECT ARRAY_FILTER(Arr, e -> e > 1) AS f, ARRAY_TRANSFORM(Arr, e -> e * 2) AS t FROM D
+funcs	original	vector	PLAN	SELECT COSINE_DISTANCE(Vec, [1.0, 2.0]) AS c, EUCLIDEAN_DISTANCE(Vec, [1.0, 2.0]) AS e, DOT_PRODUCT(Vec, [1.0, 2.0]) AS d FROM D
+funcs	original	approx_vector	PLAN	"SELECT APPROX_COSINE_DISTANCE(Vec, [1.0, 2.0], options => JSON '{""num_leaves_to_search"": 1}') AS a FROM D"
+funcs	original	json_funcs	PLAN	SELECT JSON_QUERY_ARRAY(J, '$.a') AS qa, JSON_VALUE_ARRAY(J, '$.a') AS va, JSON_KEYS(J) AS k, JSON_CONTAINS(J, JSON '1') AS c FROM D
+funcs	original	json_mutators	PLAN	SELECT JSON_SET(J, '$.a', 1) AS s, JSON_REMOVE(J, '$.a') AS r, JSON_STRIP_NULLS(J) AS n, JSON_ARRAY(1, 'a') AS arr, JSON_OBJECT('a', 1) AS obj FROM D
+funcs	original	json_converters	PLAN	SELECT INT64(J) AS i, FLOAT64(J) AS f, BOOL(J) AS b, STRING(J) AS s, LAX_INT64(J) AS li, LAX_STRING(J) AS ls, JSON_TYPE(J) AS t FROM D
+funcs	original	parse_json	PLAN	"SELECT PARSE_JSON('{""a"":1}') AS p, SAFE.PARSE_JSON('x') AS sp"
+funcs	original	float32_funcs	PLAN	SELECT IEEE_DIVIDE(F32, F32) AS d, IS_NAN(F32) AS n, SQRT(F32) AS s, ABS(F32) AS a, ROUND(F32) AS r FROM D
+funcs	original	net_funcs	PLAN	SELECT NET.HOST('http://a.b/c') AS h, NET.IP_FROM_STRING('1.2.3.4') AS ip, NET.IPV4_TO_INT64(b'\x01\x02\x03\x04') AS n
+funcs	original	string_misc	PLAN	SELECT ENDS_WITH(S, 'a') AS e, SOUNDEX(S) AS so, LPAD(S, 3) AS l, NORMALIZE(S) AS n, SAFE_CONVERT_BYTES_TO_STRING(b'a') AS c FROM D
+funcs	original	hll	PLAN	SELECT HLL_COUNT.EXTRACT(HLL_COUNT.INIT(Id)) AS h FROM D
+funcs	original	logical_agg	PLAN	SELECT LOGICAL_AND(Id > 0) AS la, BIT_XOR(Id) AS bx, STRING_AGG(S, ',') AS sa, ARRAY_CONCAT_AGG(Arr) AS aca FROM D
+funcs	original	stats_agg	PLAN	SELECT STDDEV(Id) AS sd, VARIANCE(F32) AS v, APPROX_COUNT_DISTINCT(Id) AS acd FROM D
+funcs	original	timestamp_misc	PLAN	SELECT CURRENT_TIMESTAMP() AS ts, UNIX_MICROS(CURRENT_TIMESTAMP()) AS um, TIMESTAMP_SECONDS(1) AS t, FORMAT_TIMESTAMP('%Y', CURRENT_TIMESTAMP()) AS f
+funcs	original	interval_funcs	PLAN	SELECT MAKE_INTERVAL(1) AS mi, JUSTIFY_DAYS(INTERVAL 40 DAY) AS jd, EXTRACT(DAY FROM INTERVAL 1 DAY) AS e
+funcs	original	uuid_funcs	PLAN	SELECT CAST(NEW_UUID() AS STRING) AS s, GENERATE_UUID() AS g
+contexts	populated	search_select	PLAN	SELECT SEARCH(Tok, 'alpha') AS hit FROM D
+contexts	populated	search_select	NORMAL	SELECT SEARCH(Tok, 'alpha') AS hit FROM D
+contexts	populated	search_where	PLAN	SELECT Id FROM D WHERE SEARCH(Tok, 'alpha')
+contexts	populated	search_where	NORMAL	SELECT Id FROM D WHERE SEARCH(Tok, 'alpha')
+contexts	populated	pending_select	PLAN	SELECT PENDING_COMMIT_TIMESTAMP() AS p
+contexts	populated	pending_select	NORMAL	SELECT PENDING_COMMIT_TIMESTAMP() AS p
+contexts	populated	no_order	PLAN	"SELECT Id, APPROX_COSINE_DISTANCE(ARRAY<FLOAT32>[1.0,0.0,0.0], Vec, options => JSON '{""num_leaves_to_search"":1}') AS distance FROM Vectors"
+contexts	populated	no_order	NORMAL	"SELECT Id, APPROX_COSINE_DISTANCE(ARRAY<FLOAT32>[1.0,0.0,0.0], Vec, options => JSON '{""num_leaves_to_search"":1}') AS distance FROM Vectors"
+contexts	populated	order	PLAN	"SELECT Id, APPROX_COSINE_DISTANCE(ARRAY<FLOAT32>[1.0,0.0,0.0], Vec, options => JSON '{""num_leaves_to_search"":1}') AS distance FROM Vectors ORDER BY distance LIMIT 1"
+contexts	populated	order	NORMAL	"SELECT Id, APPROX_COSINE_DISTANCE(ARRAY<FLOAT32>[1.0,0.0,0.0], Vec, options => JSON '{""num_leaves_to_search"":1}') AS distance FROM Vectors ORDER BY distance LIMIT 1"
+contexts	populated	forced	PLAN	"SELECT Id, APPROX_COSINE_DISTANCE(ARRAY<FLOAT32>[1.0,0.0,0.0], Vec, options => JSON '{""num_leaves_to_search"":1}') AS distance FROM Vectors@{FORCE_INDEX=VecIndex} ORDER BY distance LIMIT 1"
+contexts	populated	forced	NORMAL	"SELECT Id, APPROX_COSINE_DISTANCE(ARRAY<FLOAT32>[1.0,0.0,0.0], Vec, options => JSON '{""num_leaves_to_search"":1}') AS distance FROM Vectors@{FORCE_INDEX=VecIndex} ORDER BY distance LIMIT 1"

@@ -1,0 +1,12 @@
+[
+  {
+    "image": "us-docker.pkg.dev/spanner-omni/images/spanner-omni@sha256:d0baf97395c1b159c40de6c235c4ddbc3c24ceed249c4e067dc9545cdf4ccfa3",
+    "layers": 9,
+    "rootfs_hash": "c5764ebb72afa99c575aa996353d1691116e86bea7091e383e2a4396cd0caf2a"
+  },
+  {
+    "image": "us-docker.pkg.dev/spanner-omni/images/spanner-omni@sha256:74127626211574f815c09b5cda709ad20edbf9806925ece768e3b7148e821f2c",
+    "layers": 9,
+    "rootfs_hash": "c5764ebb72afa99c575aa996353d1691116e86bea7091e383e2a4396cd0caf2a"
+  }
+]

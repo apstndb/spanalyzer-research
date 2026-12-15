@@ -1,0 +1,47 @@
+issue	step	v160_code	v161_code	v160_data	v161_data	comparison
+419	table-option	OK	OK			same
+419	table-option-catalog	InvalidArgument	InvalidArgument	[]	[]	same
+419	export	OK	OK	"[""CREATE TABLE GapOption (\n  Id INT64 NOT NULL,\n) PRIMARY KEY(Id)""]"	"[""CREATE TABLE GapOption (\n  Id INT64 NOT NULL,\n) PRIMARY KEY(Id)""]"	same
+420	index-options	InvalidArgument	InvalidArgument	[]	[]	same
+421	column-is-inherited	InvalidArgument	InvalidArgument	[]	[]	same
+422	base-table	OK	OK			same
+422	property-only	InvalidArgument	InvalidArgument			same
+423	base-table	OK	OK			same
+423	label-only	InvalidArgument	InvalidArgument			same
+424	score-option	OK	OK			same
+424	score-catalog	OK	OK	[]	"[{""OPTION_NAME"":""score_version"",""OPTION_VALUE"":""1""}]"	different
+424	export	OK	OK	"[""ALTER DATABASE <db> SET OPTIONS (score_version = '')""]"	"[""ALTER DATABASE <db> SET OPTIONS (score_version = 1)""]"	different
+425	change-stream-privileges	InvalidArgument	InvalidArgument	[]	[]	same
+425	model-privileges	InvalidArgument	InvalidArgument	[]	[]	same
+425	role-change-stream-grants	InvalidArgument	InvalidArgument	[]	[]	same
+425	role-column-grants	InvalidArgument	InvalidArgument	[]	[]	same
+425	role-grantees	InvalidArgument	InvalidArgument	[]	[]	same
+425	role-model-grants	InvalidArgument	InvalidArgument	[]	[]	same
+425	role-routine-grants	InvalidArgument	InvalidArgument	[]	[]	same
+425	role-table-grants	InvalidArgument	InvalidArgument	[]	[]	same
+425	routine-privileges	InvalidArgument	InvalidArgument	[]	[]	same
+425	table-privileges	InvalidArgument	InvalidArgument	[]	[]	same
+426	parent	OK	OK			same
+426	seed	OK	OK	1	1	same
+426	inverse	OK	OK			same
+426	covered	OK	OK			same
+426	inverse-2-3-1	FailedPrecondition	FailedPrecondition			same
+426	inverse-3-1-2	OK	OK	1	1	same
+426	covered-valid	OK	OK	1	1	same
+426	covered-invalid	FailedPrecondition	FailedPrecondition			same
+426	inverse-rows	OK	OK	"[{""CA"":""3"",""CB"":""1"",""CC"":""2""}]"	"[{""CA"":""3"",""CB"":""1"",""CC"":""2""}]"	same
+426	inverse-orphans	OK	OK	"[{""CA"":""3"",""CB"":""1"",""CC"":""2""}]"	"[{""CA"":""3"",""CB"":""1"",""CC"":""2""}]"	same
+427	parent	OK	OK			same
+427	first	OK	OK			same
+427	second	OK	OK			same
+427	first-invalid	FailedPrecondition	FailedPrecondition			same
+427	second-invalid	OK	OK	1	1	same
+427	orphans	OK	OK	"[{""order_id"":""100"",""shipping_address_id"":""999""}]"	"[{""order_id"":""100"",""shipping_address_id"":""999""}]"	same
+427	noncolliding	OK	OK			same
+427	control-invalid	FailedPrecondition	FailedPrecondition			same
+427	index-owner	OK	OK	"[{""INDEX_NAME"":""IDX_sales_order_control_shipping_address_id_36D365449B6D2A52"",""TABLE_NAME"":""sales_order_control""},{""INDEX_NAME"":""IDX_sales_order_shipping_address_id_BF3CF24FB4130FD9"",""TABLE_NAME"":""sales_order_shipping""}]"	"[{""INDEX_NAME"":""IDX_sales_order_control_shipping_address_id_36D365449B6D2A52"",""TABLE_NAME"":""sales_order_control""},{""INDEX_NAME"":""IDX_sales_order_shipping_address_id_BF3CF24FB4130FD9"",""TABLE_NAME"":""sales_order_shipping""}]"	same
+428	base	OK	OK			same
+428	seed	OK	OK	2	2	same
+428	graph-unique	OK	OK			same
+428	graph-catalog	OK	OK	"[{""PROPERTY_GRAPH_METADATA_JSON"":""{\""catalog\"":\""\"",\""labels\"":[{\""name\"":\""GapT\"",\""propertyDeclarationNames\"":[\""Id\""]}],\""name\"":\""GapGraphKeyTrue\"",\""nodeTables\"":[{\""baseCatalogName\"":\""\"",\""baseSchemaName\"":\""\"",\""baseTableName\"":\""GapT\"",\""keyColumns\"":[\""Name\""],\""kind\"":\""NODE\"",\""labelNames\"":[\""GapT\""],\""name\"":\""GapT\"",\""propertyDefinitions\"":[{\""propertyDeclarationName\"":\""Id\"",\""valueExpressionSql\"":\""Id\""}]}],\""propertyDeclarations\"":[{\""name\"":\""Id\"",\""type\"":\""INT64\""}],\""schema\"":\""\""}"",""PROPERTY_GRAPH_NAME"":""GapGraphKeyTrue""}]"	"[{""PROPERTY_GRAPH_METADATA_JSON"":""{\""catalog\"":\""\"",\""labels\"":[{\""name\"":\""GapT\"",\""propertyDeclarationNames\"":[\""Id\""]}],\""name\"":\""GapGraphKeyTrue\"",\""nodeTables\"":[{\""baseCatalogName\"":\""\"",\""baseSchemaName\"":\""\"",\""baseTableName\"":\""GapT\"",\""keyColumns\"":[\""Name\""],\""kind\"":\""NODE\"",\""labelNames\"":[\""GapT\""],\""name\"":\""GapT\"",\""propertyDefinitions\"":[{\""propertyDeclarationName\"":\""Id\"",\""valueExpressionSql\"":\""Id\""}]}],\""propertyDeclarations\"":[{\""name\"":\""Id\"",\""type\"":\""INT64\""}],\""schema\"":\""\""}"",""PROPERTY_GRAPH_NAME"":""GapGraphKeyTrue""}]"	same
+428	export	OK	OK	"[""CREATE TABLE GapT (\n  Id INT64 NOT NULL,\n  Name STRING(MAX),\n  J JSON,\n) PRIMARY KEY(Id)"",""CREATE PROPERTY GRAPH GapGraphKeyTrue\nNODE TABLES(\n  GapT KEY(Name) LABEL GapT PROPERTIES(\nId)\n)""]"	"[""CREATE TABLE GapT (\n  Id INT64 NOT NULL,\n  Name STRING(MAX),\n  J JSON,\n) PRIMARY KEY(Id)"",""CREATE PROPERTY GRAPH GapGraphKeyTrue\nNODE TABLES(\n  GapT KEY(Name) LABEL GapT PROPERTIES(\nId)\n)""]"	same

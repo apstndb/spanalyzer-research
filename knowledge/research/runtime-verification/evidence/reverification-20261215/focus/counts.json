@@ -1,0 +1,33 @@
+{
+  "managed": {
+    "OK": 20,
+    "Unimplemented": 9
+  },
+  "lts": {
+    "Internal": 4,
+    "OK": 12,
+    "InvalidArgument": 13
+  },
+  "r52": {
+    "Internal": 4,
+    "OK": 12,
+    "InvalidArgument": 13
+  },
+  "r6": {
+    "Internal": 4,
+    "OK": 16,
+    "Unimplemented": 6,
+    "InvalidArgument": 3
+  },
+  "r61": {
+    "Internal": 4,
+    "OK": 16,
+    "Unimplemented": 6,
+    "InvalidArgument": 3
+  },
+  "e61amd": {
+    "InvalidArgument": 25,
+    "Internal": 1,
+    "OK": 3
+  }
+}

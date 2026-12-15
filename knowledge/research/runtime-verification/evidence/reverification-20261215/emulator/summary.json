@@ -1,0 +1,36 @@
+{
+  "source": "knowledge/research/runtime-verification/evidence/emulator-1.5.60-20261208/upstream-issue-observations.json",
+  "source_sha256": "255075917c7d45db98d2b9d412a0ebeb152300daf24b7bc20c83609856fcda78",
+  "v1.5.60": {
+    "RequestedImage": "gcr.io/cloud-spanner-emulator/emulator@sha256:2d74efc8c481ea7d8144aca5e3bbd3f6651b82036c2a52e181da9acca9c5d275",
+    "ImageID": "sha256:2d74efc8c481ea7d8144aca5e3bbd3f6651b82036c2a52e181da9acca9c5d275",
+    "IndexDigest": "",
+    "ManifestDigest": "sha256:2d74efc8c481ea7d8144aca5e3bbd3f6651b82036c2a52e181da9acca9c5d275",
+    "Platform": "linux/amd64",
+    "ObservedAt": "2026-12-14T23:25:40.851057Z",
+    "Source": "container_inspect",
+    "ObservedByThisProcess": true
+  },
+  "v1.5.61": {
+    "RequestedImage": "gcr.io/cloud-spanner-emulator/emulator@sha256:70ec012f4c286ba2e7d5f38b81d1e2ddc6aef215553cbbad9239c194068a1b55",
+    "ImageID": "sha256:70ec012f4c286ba2e7d5f38b81d1e2ddc6aef215553cbbad9239c194068a1b55",
+    "IndexDigest": "",
+    "ManifestDigest": "sha256:70ec012f4c286ba2e7d5f38b81d1e2ddc6aef215553cbbad9239c194068a1b55",
+    "Platform": "linux/amd64",
+    "ObservedAt": "2026-12-14T23:25:45.451005Z",
+    "Source": "container_inspect",
+    "ObservedByThisProcess": true
+  },
+  "steps_per_image": 46,
+  "v160_receipt": "all status codes, recorded rows and DDL excerpts matched",
+  "changed_steps": [
+    [
+      "424",
+      "score-catalog"
+    ],
+    [
+      "424",
+      "export"
+    ]
+  ]
+}

@@ -1,0 +1,2 @@
+# Historical results and patches must retain their exact bytes.
+knowledge/research/runtime-verification/evidence/** -text -whitespace

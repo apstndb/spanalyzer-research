@@ -1,0 +1,12 @@
+{
+  "retained_117_lts_reproduced": true,
+  "capture_count_per_engine": 291,
+  "case_count_per_engine": 97,
+  "added_cases": 58,
+  "images": {
+    "lts": "us-docker.pkg.dev/spanner-omni/images/spanner-omni@sha256:e1ee15b1b1f9e2f32ce9b9935998ce96f584ef60d3abe550d67dbc2a5eca521b",
+    "r61": "us-docker.pkg.dev/spanner-omni/images/spanner-omni@sha256:d0baf97395c1b159c40de6c235c4ddbc3c24ceed249c4e067dc9545cdf4ccfa3"
+  },
+  "same_compact_measurements": 291,
+  "different_keys": []
+}

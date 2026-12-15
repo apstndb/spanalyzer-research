@@ -1,0 +1,71 @@
+set	case	vet	generate
+rowtype	star	OK	OK
+rowtype	star_except	OK	OK
+rowtype	star_replace	OK	OK
+rowtype	qualified_star	"error: query Inspect: planning-error: query Inspect: duplicate query result field ""Id"" at path ""Id""; conflicts case-insensitively with ""Id"" at the same nesting level"	"error: query Inspect: duplicate query result field ""Id"" at path ""Id""; conflicts case-insensitively with ""Id"" at the same nesting level"
+rowtype	hidden_explicit	OK	OK
+rowtype	anon_expr	error: query Inspect: unnamed-spanner-result-field: Spanner result field #1 has no decodable name; add an AS alias that does not start with $	error: query Inspect: Spanner result field #1 has no decodable name; add an AS alias that does not start with $
+rowtype	anon_literal	error: query Inspect: unnamed-spanner-result-field: Spanner result field #1 has no decodable name; add an AS alias that does not start with $	error: query Inspect: Spanner result field #1 has no decodable name; add an AS alias that does not start with $
+rowtype	dup_names	"error: query Inspect: planning-error: query Inspect: duplicate query result field ""Id"" at path ""Id""; conflicts case-insensitively with ""Id"" at the same nesting level"	"error: query Inspect: duplicate query result field ""Id"" at path ""Id""; conflicts case-insensitively with ""Id"" at the same nesting level"
+rowtype	struct_named	error: query Inspect: unsupported-spanner-result-shape: Spanner cannot return STRUCT result column s; select its fields as separate named columns, or return ARRAY(SELECT AS STRUCT ...)	error: query Inspect: Spanner cannot return STRUCT result column s; select its fields as separate named columns, or return ARRAY(SELECT AS STRUCT ...)
+rowtype	struct_anon	error: query Inspect: unsupported-spanner-result-shape: Spanner cannot return STRUCT result column s; select its fields as separate named columns, or return ARRAY(SELECT AS STRUCT ...)	error: query Inspect: Spanner cannot return STRUCT result column s; select its fields as separate named columns, or return ARRAY(SELECT AS STRUCT ...)
+rowtype	struct_mixed	error: query Inspect: unsupported-spanner-result-shape: Spanner cannot return STRUCT result column s; select its fields as separate named columns, or return ARRAY(SELECT AS STRUCT ...)	error: query Inspect: Spanner cannot return STRUCT result column s; select its fields as separate named columns, or return ARRAY(SELECT AS STRUCT ...)
+rowtype	array_struct	OK	OK
+rowtype	array_struct_anon	error: query Inspect: unnamed-spanner-result-field: Spanner result field a[].#1 has no decodable name; add an AS alias that does not start with $	error: query Inspect: Spanner result field a[].#1 has no decodable name; add an AS alias that does not start with $
+rowtype	select_as_value	error: query Inspect: unsupported-spanner-result-shape: Spanner does not return a top-level value table (SELECT AS VALUE or SELECT AS STRUCT); flatten the STRUCT fields into named columns, for example SELECT v.a AS a, v.b AS b FROM (SELECT AS STRUCT ...) AS v	error: query Inspect: Spanner does not return a top-level value table (SELECT AS VALUE or SELECT AS STRUCT); flatten the STRUCT fields into named columns, for example SELECT v.a AS a, v.b AS b FROM (SELECT AS STRUCT ...) AS v
+rowtype	setop_names	OK	OK
+rowtype	setop_coerce	OK	OK
+rowtype	setop_float32	OK	OK
+rowtype	agg_types	OK	OK
+rowtype	int_div	OK	OK
+rowtype	f32_arith	OK	OK
+rowtype	numeric_arith	OK	OK
+rowtype	json_ops	OK	OK
+rowtype	interval	OK	OK
+rowtype	date_ts	OK	OK
+rowtype	uuid	OK	OK
+rowtype	window	OK	OK
+rowtype	array_funcs	OK	OK
+rowtype	array_agg_struct	OK	OK
+rowtype	unnest	OK	OK
+rowtype	view_star	OK	OK
+rowtype	subquery_scalar	OK	OK
+rowtype	exists_in	OK	OK
+rowtype	case_coerce	OK	OK
+rowtype	coalesce	OK	OK
+rowtype	cast_variants	OK	OK
+rowtype	search_score	OK	OK
+rowtype	string_funcs	OK	OK
+rowtype	bit_hash	OK	OK
+rowtype	cte	OK	OK
+rowtype	group_by_struct	error: query Inspect: unsupported-spanner-result-shape: Spanner cannot return STRUCT result column v; select its fields as separate named columns, or return ARRAY(SELECT AS STRUCT ...)	error: query Inspect: Spanner cannot return STRUCT result column v; select its fields as separate named columns, or return ARRAY(SELECT AS STRUCT ...)
+rowtype	limit_param	OK	OK
+rowtype	orderby_alias	OK	OK
+funcs	score	OK	OK
+funcs	score_ngrams	OK	OK
+funcs	snippet	OK	OK
+funcs	search_substring	OK	OK
+funcs	debug_tokenlist	OK	OK
+funcs	bit_reverse	OK	OK
+funcs	next_seq	OK	OK
+funcs	seq_state	OK	OK
+funcs	pending_ts	OK	OK
+funcs	tokenize_select	error: query Inspect: planning-error: query Inspect: TOKENLIST cannot be represented as a Spanner protobuf row type	error: query Inspect: TOKENLIST cannot be represented as a Spanner protobuf row type
+funcs	array_first	OK	OK
+funcs	array_includes	OK	OK
+funcs	array_filter	OK	OK
+funcs	vector	OK	OK
+funcs	approx_vector	OK	OK
+funcs	json_funcs	OK	OK
+funcs	json_mutators	OK	OK
+funcs	json_converters	OK	OK
+funcs	parse_json	OK	OK
+funcs	float32_funcs	OK	OK
+funcs	net_funcs	OK	OK
+funcs	string_misc	OK	OK
+funcs	hll	OK	OK
+funcs	logical_agg	OK	OK
+funcs	stats_agg	OK	OK
+funcs	timestamp_misc	OK	OK
+funcs	interval_funcs	OK	OK
+funcs	uuid_funcs	OK	OK

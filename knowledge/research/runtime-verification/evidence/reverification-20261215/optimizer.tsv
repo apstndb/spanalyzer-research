@@ -1,0 +1,44 @@
+entry	subject	source_line	tagged_rows	successful_rows	read_deltas	next_decision
+9.1	Distributed Apply and “required columns”	140	0	0	0	Require direct transport, ordering or storage evidence before inferring internals.
+9.2	Matching expressions to indexed columns	141	0	0	0	Read the dated evidence first. Add a case only if a discriminating hint or new control exists.
+9.3	Batching and sorting interleaved lookups	142	0	0	0	Require direct transport, ordering or storage evidence before inferring internals.
+9.4	More accurate “cardinality estimation”	143	0	0	0	Wait for row estimates or a cost observable. Scan counts alone cannot resolve this.
+9.5	Apply choice without `LIMIT`	144	0	0	0	Isolate the competing explanation in the source before repeating.
+9.6	Index unions “more aggressively”	145	12	12	1	Compare literal and bound zero, union and base, under v8 and v9. Record deleted rows separately.
+9.7	Function bounds in grouped scans	146	8	8	0	Keep the paired case as a regression control when the workload or engine changes.
+9.8	Costing in named schemas	147	0	0	0	Read the dated evidence first. Add a case only if a discriminating hint or new control exists.
+8.1	“WITH” and plan cost	153	0	0	0	Read the dated evidence first. Add a case only if a discriminating hint or new control exists.
+8.2	Distributed Apply and index lookups	154	0	0	0	Read the dated evidence first. Add a case only if a discriminating hint or new control exists.
+8.3	Join “reordering”	155	51	51	0	Keep the paired case as a regression control when the workload or engine changes.
+8.4	Faster large `IN` lists	156	0	0	0	Separate cold planning and steady latency with repeated interleaved controls.
+8.5	`GROUP BY` performance	157	0	0	0	Read the dated evidence first. Add a case only if a discriminating hint or new control exists.
+8.6	`LIMIT`, foreign keys and index choice	158	0	0	0	Isolate the competing explanation in the source before repeating.
+7.1	Costing index unions	164	0	0	0	Isolate the competing explanation in the source before repeating.
+7.2	“seek versus scan” with missing key predicates	165	20	16	0	Keep the paired case as a regression control when the workload or engine changes.
+7.3	Hash join costing	166	6	6	1	Reuse 6.1, a single shared request. Hold the filter fixed and force Hash.
+6.1	Full outer joins, filters and “limit pushing”	172	6	6	1	Reuse the shared v6 outer-join control for 7.3. Check branch and total reads.
+6.2	Estimates and costs	173	0	0	0	Wait for row estimates or a cost observable. Scan counts alone cannot resolve this.
+6.3	Cost-based DML plans	174	7	7	1	Check effective v5 before comparing the rolled-back update with forced index and base paths.
+5.1	Indexes, distribution, sorting and grouping	180	8	8	1	Alternate S1 builds and force the driving alias separately.
+5.2	Choosing a join algorithm	181	8	8	0	Keep the paired case as a regression control when the workload or engine changes.
+5.3	Join “commutativity”	182	0	0	0	Read the dated evidence first. Add a case only if a discriminating hint or new control exists.
+4.1	Secondary access paths	188	6	6	0	Keep the paired case as a regression control when the workload or engine changes.
+4.1a	Interleaved joins	189	0	0	0	Read the dated evidence first. Add a case only if a discriminating hint or new control exists.
+4.1b	Covering lookups	190	0	0	0	Isolate the competing explanation in the source before repeating.
+4.1c	“outdated” statistics	191	0	0	0	Isolate the competing explanation in the source before repeating.
+4.1d	Leading keys with missing or small-table statistics	192	0	0	0	Isolate the competing explanation in the source before repeating.
+4.2	“single pass” hash join	193	0	0	0	Read the dated evidence first. Add a case only if a discriminating hint or new control exists.
+4.2a	Right child execution count	194	0	0	0	Read the dated evidence first. Add a case only if a discriminating hint or new control exists.
+4.2b	Right child latency	195	0	0	0	Separate cold planning and steady latency with repeated interleaved controls.
+4.3	Seek key count	196	0	0	0	Read the dated evidence first. Add a case only if a discriminating hint or new control exists.
+3.1	Merge join hint	204	4	4	0	Keep the paired case as a regression control when the workload or engine changes.
+3.2	Push broadcast hash hint	205	4	3	0	Keep the paired case as a regression control when the workload or engine changes.
+3.3	“distributed merge union”	206	6	6	0	Require direct transport, ordering or storage evidence before inferring internals.
+3.4	Grouping without extrema	207	10	10	0	Require direct transport, ordering or storage evidence before inferring internals.
+3.5	Ordered limit before Apply	208	0	0	0	Read the dated evidence first. Add a case only if a discriminating hint or new control exists.
+3.6	Moving work across joins	209	0	0	0	Isolate the competing explanation in the source before repeating.
+2.1	Index choice	215	0	0	0	Read the dated evidence first. Add a case only if a discriminating hint or new control exists.
+2.2	“REGEXP_CONTAINS” and “LIKE”	216	56	55	0	Keep the paired case as a regression control when the workload or engine changes.
+2.3	Grouped scan performance	217	0	0	0	Read the dated evidence first. Add a case only if a discriminating hint or new control exists.
+1.1	Pushdown and “redundant join” removal	223	0	0	0	Read the dated evidence first. Add a case only if a discriminating hint or new control exists.
+1.2	Statistics and index choice	224	0	0	0	Read the dated evidence first. Add a case only if a discriminating hint or new control exists.

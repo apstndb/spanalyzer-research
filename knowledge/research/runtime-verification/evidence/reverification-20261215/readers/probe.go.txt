@@ -1,0 +1,108 @@
+package main
+
+import (
+	"cloud.google.com/go/spanner"
+	"context"
+	"encoding/json"
+	b "github.com/apstndb/spanemuboost"
+	"os"
+	"strings"
+	"time"
+)
+
+var out = json.NewEncoder(os.Stdout)
+
+func mustRun(e error) {
+	if e != nil {
+		panic(e)
+	}
+}
+func put(x any) { mustRun(out.Encode(x)) }
+func measure[T any](ctx context.Context, c *b.Clients, name string, phase string, run func(context.Context, SpannerQueryTransaction) ([]*T, error)) {
+	tx := c.Client.Single()
+	defer tx.Close()
+	rows, e := run(ctx, tx)
+	r := map[string]any{"reader": name, "phase": phase, "status": "OK"}
+	if e != nil {
+		r["status"] = spanner.ErrCode(e).String()
+		r["cause"] = strings.ReplaceAll(spanner.ErrDesc(e), "\n", " ")
+	} else {
+		r["n"] = len(rows)
+		r["values"] = rows
+	}
+	put(r)
+}
+func db(ctx context.Context, rt b.Runtime, group string) {
+	sql, e := os.ReadFile(group + ".sql")
+	mustRun(e)
+	var ds []string
+	for _, s := range strings.Split(string(sql), ";") {
+		if d := strings.TrimSpace(s); d != "" {
+			ds = append(ds, d)
+		}
+	}
+	c, e := b.OpenClients(ctx, rt, b.WithRandomDatabaseID(), b.WithSetupDDLs(ds))
+	mustRun(e)
+	defer func() { mustRun(c.Close()) }()
+	for _, phase := range []string{"empty", "seeded"} {
+		if phase == "seeded" {
+			var m []*spanner.Mutation
+			switch group {
+			case "rowtype":
+				m = []*spanner.Mutation{spanner.Insert("T", []string{"Id", "S", "F64"}, []any{int64(1), "alpha", 1.0}), spanner.Insert("T", []string{"Id", "S", "F64"}, []any{int64(2), "beta", 2.0})}
+			case "funcs":
+				m = []*spanner.Mutation{spanner.Insert("D", []string{"Id", "S", "Vec"}, []any{int64(1), "alpha beta", []float64{1, 2}})}
+			case "vector":
+				m = []*spanner.Mutation{spanner.Insert("Vectors", []string{"Id", "Vec"}, []any{int64(1), []float32{1, 0, 0}})}
+			}
+			_, e := c.Client.Apply(ctx, m)
+			mustRun(e)
+		}
+		switch group {
+		case "rowtype":
+			measure(ctx, c, "Baseline", phase, BaselineAll)
+			measure(ctx, c, "WindowExpr", phase, WindowExprAll)
+			measure(ctx, c, "DirectAgg", phase, DirectAggAll)
+			measure(ctx, c, "GuardAgg", phase, GuardAggAll)
+			measure(ctx, c, "GuardUnnamed", phase, GuardUnnamedAll)
+			measure(ctx, c, "ArraySub", phase, ArraySubAll)
+			measure(ctx, c, "SearchScore", phase, SearchScoreAll)
+		case "funcs":
+			if phase == "empty" {
+				measure(ctx, c, "PendingTs", "constant", PendingTsAll)
+			}
+			measure(ctx, c, "ApproxVec", phase, ApproxVecAll)
+			measure(ctx, c, "SearchWhere", phase, SearchWhereAll)
+		case "vector":
+			measure(ctx, c, "VectorOrder", phase, VectorOrderAll)
+		}
+	}
+}
+func main() {
+	type pin struct{ RequestedImage string }
+	var m map[string]pin
+	bts, e := os.ReadFile("runtimes.json")
+	mustRun(e)
+	mustRun(json.Unmarshal(bts, &m))
+	img := m[os.Args[1]].RequestedImage
+	backend := b.BackendOmni
+	if strings.HasPrefix(img, "gcr.io/cloud-spanner-emulator/emulator@sha256:") {
+		backend = b.BackendEmulator
+	} else if !strings.HasPrefix(img, "us-docker.pkg.dev/spanner-omni/images/spanner-omni@sha256:") {
+		panic("unexpected input")
+	}
+	ctx, stop := context.WithTimeout(context.Background(), 5*time.Minute)
+	defer stop()
+	rt, e := b.Run(ctx, backend, b.WithContainerImage(img))
+	mustRun(e)
+	defer func() { mustRun(rt.Close()) }()
+	p, e := b.RuntimeImageProvenance(ctx, rt)
+	mustRun(e)
+	if !p.ObservedByThisProcess || p.Source != "container_inspect" {
+		panic("no pin")
+	}
+	put(map[string]any{"identity": p})
+	for _, s := range []string{"rowtype", "funcs", "vector"} {
+		db(ctx, rt, s)
+	}
+}

@@ -1,0 +1,227 @@
+{
+  "lts": {
+    "original": {
+      "equal": 57,
+      "metadata_delta": 2,
+      "runtime_reject": 10,
+      "both_reject": 1
+    },
+    "successful_plan_nodes": {
+      "reported": 59
+    },
+    "generated_despite_rejection": [
+      "window",
+      "array_agg_struct",
+      "search_score",
+      "pending_ts",
+      "approx_vector"
+    ],
+    "vet_ok_despite_rejection": [
+      "window",
+      "array_agg_struct",
+      "search_score",
+      "pending_ts",
+      "approx_vector"
+    ],
+    "pending_commit_read_back": true,
+    "shape_codes": {
+      "Unimplemented": 13,
+      "OK": 10
+    }
+  },
+  "r52": {
+    "original": {
+      "equal": 57,
+      "metadata_delta": 2,
+      "runtime_reject": 10,
+      "both_reject": 1
+    },
+    "successful_plan_nodes": {
+      "reported": 59
+    },
+    "generated_despite_rejection": [
+      "window",
+      "array_agg_struct",
+      "search_score",
+      "pending_ts",
+      "approx_vector"
+    ],
+    "vet_ok_despite_rejection": [
+      "window",
+      "array_agg_struct",
+      "search_score",
+      "pending_ts",
+      "approx_vector"
+    ],
+    "pending_commit_read_back": true,
+    "shape_codes": {
+      "Unimplemented": 13,
+      "OK": 10
+    }
+  },
+  "r6": {
+    "original": {
+      "equal": 57,
+      "metadata_delta": 2,
+      "runtime_reject": 10,
+      "both_reject": 1
+    },
+    "successful_plan_nodes": {
+      "reported": 59
+    },
+    "generated_despite_rejection": [
+      "window",
+      "array_agg_struct",
+      "search_score",
+      "pending_ts",
+      "approx_vector"
+    ],
+    "vet_ok_despite_rejection": [
+      "window",
+      "array_agg_struct",
+      "search_score",
+      "pending_ts",
+      "approx_vector"
+    ],
+    "pending_commit_read_back": true,
+    "shape_codes": {
+      "Unimplemented": 13,
+      "OK": 10
+    }
+  },
+  "r61": {
+    "original": {
+      "equal": 57,
+      "metadata_delta": 2,
+      "runtime_reject": 10,
+      "both_reject": 1
+    },
+    "successful_plan_nodes": {
+      "reported": 59
+    },
+    "generated_despite_rejection": [
+      "window",
+      "array_agg_struct",
+      "search_score",
+      "pending_ts",
+      "approx_vector"
+    ],
+    "vet_ok_despite_rejection": [
+      "window",
+      "array_agg_struct",
+      "search_score",
+      "pending_ts",
+      "approx_vector"
+    ],
+    "pending_commit_read_back": true,
+    "shape_codes": {
+      "Unimplemented": 13,
+      "OK": 10
+    }
+  },
+  "e59": {
+    "original": {
+      "equal": 55,
+      "metadata_delta": 2,
+      "runtime_reject": 12,
+      "both_reject": 1
+    },
+    "successful_plan_nodes": {
+      "absent_or_empty": 57
+    },
+    "generated_despite_rejection": [
+      "window",
+      "debug_tokenlist",
+      "next_seq",
+      "pending_ts",
+      "approx_vector",
+      "hll",
+      "stats_agg"
+    ],
+    "vet_ok_despite_rejection": [
+      "window",
+      "debug_tokenlist",
+      "next_seq",
+      "pending_ts",
+      "approx_vector",
+      "hll",
+      "stats_agg"
+    ],
+    "pending_commit_read_back": true,
+    "shape_codes": {
+      "Unimplemented": 7,
+      "OK": 13,
+      "InvalidArgument": 3
+    }
+  },
+  "e59amd": {
+    "original": {
+      "equal": 55,
+      "metadata_delta": 2,
+      "runtime_reject": 12,
+      "both_reject": 1
+    },
+    "successful_plan_nodes": {
+      "absent_or_empty": 57
+    },
+    "generated_despite_rejection": [
+      "window",
+      "debug_tokenlist",
+      "next_seq",
+      "pending_ts",
+      "approx_vector",
+      "hll",
+      "stats_agg"
+    ],
+    "vet_ok_despite_rejection": [
+      "window",
+      "debug_tokenlist",
+      "next_seq",
+      "pending_ts",
+      "approx_vector",
+      "hll",
+      "stats_agg"
+    ],
+    "pending_commit_read_back": true,
+    "shape_codes": {
+      "Unimplemented": 7,
+      "OK": 13,
+      "InvalidArgument": 3
+    }
+  },
+  "e61amd": {
+    "original": {
+      "equal": 55,
+      "metadata_delta": 2,
+      "runtime_reject": 12,
+      "both_reject": 1
+    },
+    "successful_plan_nodes": {
+      "absent_or_empty": 57
+    },
+    "generated_despite_rejection": [
+      "window",
+      "debug_tokenlist",
+      "next_seq",
+      "pending_ts",
+      "approx_vector",
+      "hll",
+      "stats_agg"
+    ],
+    "vet_ok_despite_rejection": [
+      "window",
+      "debug_tokenlist",
+      "next_seq",
+      "pending_ts",
+      "approx_vector",
+      "hll",
+      "stats_agg"
+    ],
+    "pending_commit_read_back": true,
+    "shape_codes": {
+      "Unimplemented": 7,
+      "OK": 13,
+      "InvalidArgument": 3
+    }
+  }
+}

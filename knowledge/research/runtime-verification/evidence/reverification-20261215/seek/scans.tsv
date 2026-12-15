@@ -1,0 +1,961 @@
+image	case	version	mode	result_rows	query_scanned	target	keys	scan_rows	seeks	execution_stats	seek	residual
+lts	between/column-endpoint	5	PLAN	-	-	IntervalsBySpan	2	-	-	0	BETWEEN($Low, @low, $High)	
+lts	between/column-endpoint	9	PLAN	-	-	IntervalsBySpan	0	-	-	0		BETWEEN($Low, @low, $High)
+lts	between/column-endpoint	9	PROFILE	4	4	IntervalsBySpan	0	4	-	1		BETWEEN($Low, @low, $High)
+lts	between/cross-column	5	PLAN	-	-	IntervalsBySpan	0	-	-	0		BETWEEN(@x, $Low, $High)
+lts	between/cross-column	9	PLAN	-	-	IntervalsBySpan	0	-	-	0		BETWEEN(@x, $Low, $High)
+lts	between/cross-column	9	PROFILE	3	4	IntervalsBySpan	0	4	-	1		BETWEEN(@x, $Low, $High)
+lts	between/expanded	5	PLAN	-	-	IntervalsBySpan	2	-	-	0	(($Low <= @x) AND ($High >= @x))	
+lts	between/expanded	9	PLAN	-	-	IntervalsBySpan	1	-	-	0	($Low <= @x)	($High >= @x)
+lts	between/expanded	9	PROFILE	3	3	IntervalsBySpan	1	3	1	1	($Low <= @x)	($High >= @x)
+lts	control/covering	5	PLAN	-	-	HistBySeq	1	-	-	0	($SeqId > @bound)	
+lts	control/covering	9	PLAN	-	-	HistBySeq	1	-	-	0	($SeqId > @bound)	
+lts	control/covering	9	PROFILE	10	10	HistBySeq	1	10	1	1	($SeqId > @bound)	
+lts	control/lookup	5	PLAN	-	-	HistTbl	0	-	-	0		($SeqId > @bound)
+lts	control/lookup	9	PLAN	-	-	HistTbl	0	-	-	0		($SeqId > @bound)
+lts	control/lookup	9	PROFILE	10	1000	HistTbl	0	1000	-	1		($SeqId > @bound)
+lts	control/max	5	PLAN	-	-	IntervalsBySpan		-	-	0		
+lts	control/max	9	PLAN	-	-	IntervalsBySpan		-	-	0		
+lts	control/max	9	PROFILE	1	4	IntervalsBySpan		4	-	1		
+lts	control/nonunique	5	PLAN	-	-	NonUniqueOwners	0	-	-	0		($Flag = @flag)
+lts	control/nonunique	5	PLAN	-	-	$v2		-	-	0		
+lts	control/nonunique	5	PLAN	-	-	Events	0	-	-	0	($Owner_1 = $batched_Owner)	
+lts	control/nonunique	9	PLAN	-	-	NonUniqueOwners	0	-	-	0		($Flag = @flag)
+lts	control/nonunique	9	PLAN	-	-	$v2		-	-	0		
+lts	control/nonunique	9	PLAN	-	-	Events	0	-	-	0	($Owner_1 = $batched_Owner)	
+lts	control/nonunique	9	PROFILE	3	5	NonUniqueOwners	0	2	-	1		($Flag = @flag)
+lts	control/nonunique	9	PROFILE	3	5	$v2		-	-	0		
+lts	control/nonunique	9	PROFILE	3	5	Events	0	3	-	1	($Owner_1 = $batched_Owner)	
+lts	control/or	5	PLAN	-	-	IntervalsBySpan	2	-	-	0	(($Low = @low) OR ($High = @high))	
+lts	control/or	9	PLAN	-	-	IntervalsBySpan	0	-	-	0		(($Low = @low) OR ($High = @high))
+lts	control/or	9	PROFILE	3	4	IntervalsBySpan	0	4	-	1		(($Low = @low) OR ($High = @high))
+lts	control/union	5	PLAN	-	-	IntervalsBySpan	0	-	-	0	($Low = @low)	
+lts	control/union	5	PLAN	-	-	Intervals	0	-	-	0		($High = @high)
+lts	control/union	9	PLAN	-	-	IntervalsBySpan	0	-	-	0	($Low = @low)	
+lts	control/union	9	PLAN	-	-	Intervals	0	-	-	0		($High = @high)
+lts	control/union	9	PROFILE	3	6	IntervalsBySpan	0	2	-	1	($Low = @low)	
+lts	control/union	9	PROFILE	3	6	Intervals	0	4	-	1		($High = @high)
+lts	control/unique	5	PLAN	-	-	Owners	0	-	-	0		($Code = @code)
+lts	control/unique	5	PLAN	-	-	Events	0	-	-	0	($Owner_1 = $Owner)	
+lts	control/unique	9	PLAN	-	-	Owners	0	-	-	0		($Code = @code)
+lts	control/unique	9	PLAN	-	-	Events	0	-	-	0	($Owner_1 = $Owner)	
+lts	control/unique	9	PROFILE	2	4	Owners	0	2	-	1		($Code = @code)
+lts	control/unique	9	PROFILE	2	4	Events	0	2	-	1	($Owner_1 = $Owner)	
+lts	exclusion/bounded	5	PLAN	-	-	Logs	2	-	-	0	($Shard = @shard) AND (($Id <= @maxid) AND ($Id != @skipid))	
+lts	exclusion/bounded	9	PLAN	-	-	Logs	2	-	-	0	($Shard = @shard) AND (($Id <= @maxid) AND ($Id != @skipid))	
+lts	exclusion/bounded	9	PROFILE	3	3	Logs	2	3	2	1	($Shard = @shard) AND (($Id <= @maxid) AND ($Id != @skipid))	
+lts	exclusion/unbounded	5	PLAN	-	-	Logs	2	-	-	0	($Shard = @shard) AND ($Id != @skipid)	
+lts	exclusion/unbounded	9	PLAN	-	-	Logs	0	-	-	0	($Shard = @shard)	($Id != @skipid)
+lts	exclusion/unbounded	9	PROFILE	3	4	Logs	0	4	-	1	($Shard = @shard)	($Id != @skipid)
+lts	expression/computed-full	5	PLAN	-	-	HashOwners		-	-	0		
+lts	expression/computed-full	5	PLAN	-	-	$v2		-	-	0		
+lts	expression/computed-full	5	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $batched_Owner) AND ($OwnerHash = SHA256($Owner_1)))	
+lts	expression/computed-full	9	PLAN	-	-	HashOwners		-	-	0		
+lts	expression/computed-full	9	PLAN	-	-	$v2		-	-	0		
+lts	expression/computed-full	9	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $batched_Owner) AND ($OwnerHash = SHA256($batched_Owner)))	
+lts	expression/computed-full	9	PROFILE	20	40	HashOwners		20	-	1		
+lts	expression/computed-full	9	PROFILE	20	40	$v2		-	-	1		
+lts	expression/computed-full	9	PROFILE	20	40	HashEvents	3	20	20	1	(($Seq = 1) AND ($Owner_1 = $batched_Owner) AND ($OwnerHash = SHA256($batched_Owner)))	
+lts	expression/computed-prefix	5	PLAN	-	-	HashOwners		-	-	0		
+lts	expression/computed-prefix	5	PLAN	-	-	$v2		-	-	0		
+lts	expression/computed-prefix	5	PLAN	-	-	HashEvents	2	-	-	0	(($Owner_1 = $batched_Owner) AND ($OwnerHash = SHA256($Owner_1)))	
+lts	expression/computed-prefix	9	PLAN	-	-	HashOwners		-	-	0		
+lts	expression/computed-prefix	9	PLAN	-	-	$v2		-	-	0		
+lts	expression/computed-prefix	9	PLAN	-	-	HashEvents	2	-	-	0	(($Owner_1 = $batched_Owner) AND ($OwnerHash = SHA256($batched_Owner)))	
+lts	expression/computed-prefix	9	PROFILE	20	40	HashOwners		20	-	1		
+lts	expression/computed-prefix	9	PROFILE	20	40	$v2		-	-	1		
+lts	expression/computed-prefix	9	PROFILE	20	40	HashEvents	2	20	20	1	(($Owner_1 = $batched_Owner) AND ($OwnerHash = SHA256($batched_Owner)))	
+lts	expression/computed-unbatched	5	PLAN	-	-	HashOwners		-	-	0		
+lts	expression/computed-unbatched	5	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $Owner) AND ($OwnerHash = SHA256($Owner_1)))	
+lts	expression/computed-unbatched	9	PLAN	-	-	HashOwners		-	-	0		
+lts	expression/computed-unbatched	9	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $Owner) AND ($OwnerHash = SHA256($Owner)))	
+lts	expression/computed-unbatched	9	PROFILE	20	40	HashOwners		20	-	1		
+lts	expression/computed-unbatched	9	PROFILE	20	40	HashEvents	3	20	20	1	(($Seq = 1) AND ($Owner_1 = $Owner) AND ($OwnerHash = SHA256($Owner)))	
+lts	expression/cte	5	PLAN	-	-	HashOwners		-	-	0		
+lts	expression/cte	5	PLAN	-	-	$v2		-	-	0		
+lts	expression/cte	5	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_2 = $batched_Owner) AND ($OwnerHash_2 = SHA256($batched_Owner)))	
+lts	expression/cte	9	PLAN	-	-	HashOwners		-	-	0		
+lts	expression/cte	9	PLAN	-	-	$v2		-	-	0		
+lts	expression/cte	9	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_2 = $batched_OwnerHash_1') AND ($Owner_2 = $batched_Owner_1') AND ($Seq = 1))	
+lts	expression/cte	9	PROFILE	20	40	HashOwners		20	-	1		
+lts	expression/cte	9	PROFILE	20	40	$v2		-	-	1		
+lts	expression/cte	9	PROFILE	20	40	HashEvents	0	20	-	1	(($OwnerHash_2 = $batched_OwnerHash_1') AND ($Owner_2 = $batched_Owner_1') AND ($Seq = 1))	
+lts	expression/lower	5	PLAN	-	-	OwnersByCode		-	-	0		
+lts	expression/lower	5	PLAN	-	-	$v2		-	-	0		
+lts	expression/lower	5	PLAN	-	-	LowerEvents	2	-	-	0	(($Owner_1 = $batched_Owner) AND ($OwnerLower = LOWER($Owner_1)))	
+lts	expression/lower	9	PLAN	-	-	OwnersByCode		-	-	0		
+lts	expression/lower	9	PLAN	-	-	$v2		-	-	0		
+lts	expression/lower	9	PLAN	-	-	LowerEvents	2	-	-	0	(($Owner_1 = $batched_Owner) AND ($OwnerLower = LOWER($batched_Owner)))	
+lts	expression/lower	9	PROFILE	2	4	OwnersByCode		2	-	1		
+lts	expression/lower	9	PROFILE	2	4	$v2		-	-	1		
+lts	expression/lower	9	PROFILE	2	4	LowerEvents	2	2	2	1	(($Owner_1 = $batched_Owner) AND ($OwnerLower = LOWER($batched_Owner)))	
+lts	expression/scalar	5	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash = SHA256(@owner)) AND ($Owner = @owner) AND ($Seq = 1))	
+lts	expression/scalar	9	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash = SHA256(@owner)) AND ($Owner = @owner) AND ($Seq = 1))	
+lts	expression/scalar	9	PROFILE	1	1	HashEvents	0	1	-	1	(($OwnerHash = SHA256(@owner)) AND ($Owner = @owner) AND ($Seq = 1))	
+lts	expression/stored	5	PLAN	-	-	HashOwners		-	-	0		
+lts	expression/stored	5	PLAN	-	-	$v2		-	-	0		
+lts	expression/stored	5	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_1 = $batched_OwnerHash') AND ($Owner_1 = $batched_Owner') AND ($Seq = 1))	
+lts	expression/stored	9	PLAN	-	-	HashOwners		-	-	0		
+lts	expression/stored	9	PLAN	-	-	$v2		-	-	0		
+lts	expression/stored	9	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_1 = $batched_OwnerHash') AND ($Owner_1 = $batched_Owner') AND ($Seq = 1))	
+lts	expression/stored	9	PROFILE	20	40	HashOwners		20	-	1		
+lts	expression/stored	9	PROFILE	20	40	$v2		-	-	1		
+lts	expression/stored	9	PROFILE	20	40	HashEvents	0	20	-	1	(($OwnerHash_1 = $batched_OwnerHash') AND ($Owner_1 = $batched_Owner') AND ($Seq = 1))	
+lts	gate/FALSE/computed/false	5	PLAN	-	-	HashOwners	0	-	-	0		@gate
+lts	gate/FALSE/computed/false	5	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $Owner) AND ($OwnerHash = SHA256($Owner_1)))	@gate
+lts	gate/FALSE/computed/false	9	PLAN	-	-	HashOwners	0	-	-	0		@gate
+lts	gate/FALSE/computed/false	9	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $Owner) AND ($OwnerHash = SHA256($Owner)))	@gate
+lts	gate/FALSE/computed/false	9	PROFILE	0	0	HashOwners	0	-	-	0		@gate
+lts	gate/FALSE/computed/false	9	PROFILE	0	0	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $Owner) AND ($OwnerHash = SHA256($Owner)))	@gate
+lts	gate/FALSE/computed/null	5	PLAN	-	-	HashOwners	0	-	-	0		@gate
+lts	gate/FALSE/computed/null	5	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $Owner) AND ($OwnerHash = SHA256($Owner_1)))	@gate
+lts	gate/FALSE/computed/null	9	PLAN	-	-	HashOwners	0	-	-	0		@gate
+lts	gate/FALSE/computed/null	9	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $Owner) AND ($OwnerHash = SHA256($Owner)))	@gate
+lts	gate/FALSE/computed/null	9	PROFILE	0	0	HashOwners	0	-	-	0		@gate
+lts	gate/FALSE/computed/null	9	PROFILE	0	0	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $Owner) AND ($OwnerHash = SHA256($Owner)))	@gate
+lts	gate/FALSE/computed/true	5	PLAN	-	-	HashOwners	0	-	-	0		@gate
+lts	gate/FALSE/computed/true	5	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $Owner) AND ($OwnerHash = SHA256($Owner_1)))	@gate
+lts	gate/FALSE/computed/true	9	PLAN	-	-	HashOwners	0	-	-	0		@gate
+lts	gate/FALSE/computed/true	9	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $Owner) AND ($OwnerHash = SHA256($Owner)))	@gate
+lts	gate/FALSE/computed/true	9	PROFILE	20	40	HashOwners	0	20	-	1		@gate
+lts	gate/FALSE/computed/true	9	PROFILE	20	40	HashEvents	3	20	20	1	(($Seq = 1) AND ($Owner_1 = $Owner) AND ($OwnerHash = SHA256($Owner)))	@gate
+lts	gate/FALSE/cte/false	5	PLAN	-	-	HashOwners	0	-	-	0		@gate
+lts	gate/FALSE/cte/false	5	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_2 = $Owner) AND ($OwnerHash_2 = SHA256($Owner)))	
+lts	gate/FALSE/cte/false	9	PLAN	-	-	HashOwners	0	-	-	0		@gate
+lts	gate/FALSE/cte/false	9	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_2 = $OwnerHash_1) AND ($Owner_2 = $Owner_1) AND ($Seq = 1))	@gate
+lts	gate/FALSE/cte/false	9	PROFILE	0	0	HashOwners	0	-	-	0		@gate
+lts	gate/FALSE/cte/false	9	PROFILE	0	0	HashEvents	0	-	-	0	(($OwnerHash_2 = $OwnerHash_1) AND ($Owner_2 = $Owner_1) AND ($Seq = 1))	@gate
+lts	gate/FALSE/cte/null	5	PLAN	-	-	HashOwners	0	-	-	0		@gate
+lts	gate/FALSE/cte/null	5	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_2 = $Owner) AND ($OwnerHash_2 = SHA256($Owner)))	
+lts	gate/FALSE/cte/null	9	PLAN	-	-	HashOwners	0	-	-	0		@gate
+lts	gate/FALSE/cte/null	9	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_2 = $OwnerHash_1) AND ($Owner_2 = $Owner_1) AND ($Seq = 1))	@gate
+lts	gate/FALSE/cte/null	9	PROFILE	0	0	HashOwners	0	-	-	0		@gate
+lts	gate/FALSE/cte/null	9	PROFILE	0	0	HashEvents	0	-	-	0	(($OwnerHash_2 = $OwnerHash_1) AND ($Owner_2 = $Owner_1) AND ($Seq = 1))	@gate
+lts	gate/FALSE/cte/true	5	PLAN	-	-	HashOwners	0	-	-	0		@gate
+lts	gate/FALSE/cte/true	5	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_2 = $Owner) AND ($OwnerHash_2 = SHA256($Owner)))	
+lts	gate/FALSE/cte/true	9	PLAN	-	-	HashOwners	0	-	-	0		@gate
+lts	gate/FALSE/cte/true	9	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_2 = $OwnerHash_1) AND ($Owner_2 = $Owner_1) AND ($Seq = 1))	@gate
+lts	gate/FALSE/cte/true	9	PROFILE	20	40	HashOwners	0	20	-	1		@gate
+lts	gate/FALSE/cte/true	9	PROFILE	20	40	HashEvents	0	20	-	1	(($OwnerHash_2 = $OwnerHash_1) AND ($Owner_2 = $Owner_1) AND ($Seq = 1))	@gate
+lts	gate/FALSE/stored/false	5	PLAN	-	-	HashOwners	0	-	-	0		@gate
+lts	gate/FALSE/stored/false	5	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_1 = $OwnerHash) AND ($Owner_1 = $Owner) AND ($Seq = 1))	@gate
+lts	gate/FALSE/stored/false	9	PLAN	-	-	HashOwners	0	-	-	0		@gate
+lts	gate/FALSE/stored/false	9	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_1 = $OwnerHash) AND ($Owner_1 = $Owner) AND ($Seq = 1))	@gate
+lts	gate/FALSE/stored/false	9	PROFILE	0	0	HashOwners	0	-	-	0		@gate
+lts	gate/FALSE/stored/false	9	PROFILE	0	0	HashEvents	0	-	-	0	(($OwnerHash_1 = $OwnerHash) AND ($Owner_1 = $Owner) AND ($Seq = 1))	@gate
+lts	gate/FALSE/stored/null	5	PLAN	-	-	HashOwners	0	-	-	0		@gate
+lts	gate/FALSE/stored/null	5	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_1 = $OwnerHash) AND ($Owner_1 = $Owner) AND ($Seq = 1))	@gate
+lts	gate/FALSE/stored/null	9	PLAN	-	-	HashOwners	0	-	-	0		@gate
+lts	gate/FALSE/stored/null	9	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_1 = $OwnerHash) AND ($Owner_1 = $Owner) AND ($Seq = 1))	@gate
+lts	gate/FALSE/stored/null	9	PROFILE	0	0	HashOwners	0	-	-	0		@gate
+lts	gate/FALSE/stored/null	9	PROFILE	0	0	HashEvents	0	-	-	0	(($OwnerHash_1 = $OwnerHash) AND ($Owner_1 = $Owner) AND ($Seq = 1))	@gate
+lts	gate/FALSE/stored/true	5	PLAN	-	-	HashOwners	0	-	-	0		@gate
+lts	gate/FALSE/stored/true	5	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_1 = $OwnerHash) AND ($Owner_1 = $Owner) AND ($Seq = 1))	@gate
+lts	gate/FALSE/stored/true	9	PLAN	-	-	HashOwners	0	-	-	0		@gate
+lts	gate/FALSE/stored/true	9	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_1 = $OwnerHash) AND ($Owner_1 = $Owner) AND ($Seq = 1))	@gate
+lts	gate/FALSE/stored/true	9	PROFILE	20	40	HashOwners	0	20	-	1		@gate
+lts	gate/FALSE/stored/true	9	PROFILE	20	40	HashEvents	0	20	-	1	(($OwnerHash_1 = $OwnerHash) AND ($Owner_1 = $Owner) AND ($Seq = 1))	@gate
+lts	gate/TRUE/computed/false	5	PLAN	-	-	HashOwners	0	-	-	0		@gate
+lts	gate/TRUE/computed/false	5	PLAN	-	-	$v2		-	-	0		
+lts	gate/TRUE/computed/false	5	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $batched_Owner) AND ($OwnerHash = SHA256($Owner_1)))	@gate
+lts	gate/TRUE/computed/false	9	PLAN	-	-	HashOwners	0	-	-	0		@gate
+lts	gate/TRUE/computed/false	9	PLAN	-	-	$v2		-	-	0		
+lts	gate/TRUE/computed/false	9	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $batched_Owner) AND ($OwnerHash = SHA256($batched_Owner)))	@gate
+lts	gate/TRUE/computed/false	9	PROFILE	0	0	HashOwners	0	-	-	0		@gate
+lts	gate/TRUE/computed/false	9	PROFILE	0	0	$v2		-	-	0		
+lts	gate/TRUE/computed/false	9	PROFILE	0	0	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $batched_Owner) AND ($OwnerHash = SHA256($batched_Owner)))	@gate
+lts	gate/TRUE/computed/null	5	PLAN	-	-	HashOwners	0	-	-	0		@gate
+lts	gate/TRUE/computed/null	5	PLAN	-	-	$v2		-	-	0		
+lts	gate/TRUE/computed/null	5	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $batched_Owner) AND ($OwnerHash = SHA256($Owner_1)))	@gate
+lts	gate/TRUE/computed/null	9	PLAN	-	-	HashOwners	0	-	-	0		@gate
+lts	gate/TRUE/computed/null	9	PLAN	-	-	$v2		-	-	0		
+lts	gate/TRUE/computed/null	9	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $batched_Owner) AND ($OwnerHash = SHA256($batched_Owner)))	@gate
+lts	gate/TRUE/computed/null	9	PROFILE	0	0	HashOwners	0	-	-	0		@gate
+lts	gate/TRUE/computed/null	9	PROFILE	0	0	$v2		-	-	0		
+lts	gate/TRUE/computed/null	9	PROFILE	0	0	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $batched_Owner) AND ($OwnerHash = SHA256($batched_Owner)))	@gate
+lts	gate/TRUE/computed/true	5	PLAN	-	-	HashOwners	0	-	-	0		@gate
+lts	gate/TRUE/computed/true	5	PLAN	-	-	$v2		-	-	0		
+lts	gate/TRUE/computed/true	5	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $batched_Owner) AND ($OwnerHash = SHA256($Owner_1)))	@gate
+lts	gate/TRUE/computed/true	9	PLAN	-	-	HashOwners	0	-	-	0		@gate
+lts	gate/TRUE/computed/true	9	PLAN	-	-	$v2		-	-	0		
+lts	gate/TRUE/computed/true	9	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $batched_Owner) AND ($OwnerHash = SHA256($batched_Owner)))	@gate
+lts	gate/TRUE/computed/true	9	PROFILE	20	40	HashOwners	0	20	-	1		@gate
+lts	gate/TRUE/computed/true	9	PROFILE	20	40	$v2		-	-	1		
+lts	gate/TRUE/computed/true	9	PROFILE	20	40	HashEvents	3	20	20	1	(($Seq = 1) AND ($Owner_1 = $batched_Owner) AND ($OwnerHash = SHA256($batched_Owner)))	@gate
+lts	gate/TRUE/cte/false	5	PLAN	-	-	HashOwners	0	-	-	0		@gate
+lts	gate/TRUE/cte/false	5	PLAN	-	-	$v2		-	-	0		
+lts	gate/TRUE/cte/false	5	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_2 = $batched_Owner) AND ($OwnerHash_2 = SHA256($batched_Owner)))	
+lts	gate/TRUE/cte/false	9	PLAN	-	-	HashOwners	0	-	-	0		@gate
+lts	gate/TRUE/cte/false	9	PLAN	-	-	$v2		-	-	0		
+lts	gate/TRUE/cte/false	9	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_2 = $batched_OwnerHash_1) AND ($Owner_2 = $batched_Owner_1) AND ($Seq = 1))	@gate
+lts	gate/TRUE/cte/false	9	PROFILE	0	0	HashOwners	0	-	-	0		@gate
+lts	gate/TRUE/cte/false	9	PROFILE	0	0	$v2		-	-	0		
+lts	gate/TRUE/cte/false	9	PROFILE	0	0	HashEvents	0	-	-	0	(($OwnerHash_2 = $batched_OwnerHash_1) AND ($Owner_2 = $batched_Owner_1) AND ($Seq = 1))	@gate
+lts	gate/TRUE/cte/null	5	PLAN	-	-	HashOwners	0	-	-	0		@gate
+lts	gate/TRUE/cte/null	5	PLAN	-	-	$v2		-	-	0		
+lts	gate/TRUE/cte/null	5	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_2 = $batched_Owner) AND ($OwnerHash_2 = SHA256($batched_Owner)))	
+lts	gate/TRUE/cte/null	9	PLAN	-	-	HashOwners	0	-	-	0		@gate
+lts	gate/TRUE/cte/null	9	PLAN	-	-	$v2		-	-	0		
+lts	gate/TRUE/cte/null	9	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_2 = $batched_OwnerHash_1) AND ($Owner_2 = $batched_Owner_1) AND ($Seq = 1))	@gate
+lts	gate/TRUE/cte/null	9	PROFILE	0	0	HashOwners	0	-	-	0		@gate
+lts	gate/TRUE/cte/null	9	PROFILE	0	0	$v2		-	-	0		
+lts	gate/TRUE/cte/null	9	PROFILE	0	0	HashEvents	0	-	-	0	(($OwnerHash_2 = $batched_OwnerHash_1) AND ($Owner_2 = $batched_Owner_1) AND ($Seq = 1))	@gate
+lts	gate/TRUE/cte/true	5	PLAN	-	-	HashOwners	0	-	-	0		@gate
+lts	gate/TRUE/cte/true	5	PLAN	-	-	$v2		-	-	0		
+lts	gate/TRUE/cte/true	5	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_2 = $batched_Owner) AND ($OwnerHash_2 = SHA256($batched_Owner)))	
+lts	gate/TRUE/cte/true	9	PLAN	-	-	HashOwners	0	-	-	0		@gate
+lts	gate/TRUE/cte/true	9	PLAN	-	-	$v2		-	-	0		
+lts	gate/TRUE/cte/true	9	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_2 = $batched_OwnerHash_1) AND ($Owner_2 = $batched_Owner_1) AND ($Seq = 1))	@gate
+lts	gate/TRUE/cte/true	9	PROFILE	20	40	HashOwners	0	20	-	1		@gate
+lts	gate/TRUE/cte/true	9	PROFILE	20	40	$v2		-	-	0		
+lts	gate/TRUE/cte/true	9	PROFILE	20	40	HashEvents	0	20	-	1	(($OwnerHash_2 = $batched_OwnerHash_1) AND ($Owner_2 = $batched_Owner_1) AND ($Seq = 1))	@gate
+lts	gate/TRUE/stored/false	5	PLAN	-	-	HashOwners	0	-	-	0		@gate
+lts	gate/TRUE/stored/false	5	PLAN	-	-	$v2		-	-	0		
+lts	gate/TRUE/stored/false	5	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_1 = $batched_OwnerHash) AND ($Owner_1 = $batched_Owner) AND ($Seq = 1))	@gate
+lts	gate/TRUE/stored/false	9	PLAN	-	-	HashOwners	0	-	-	0		@gate
+lts	gate/TRUE/stored/false	9	PLAN	-	-	$v2		-	-	0		
+lts	gate/TRUE/stored/false	9	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_1 = $batched_OwnerHash) AND ($Owner_1 = $batched_Owner) AND ($Seq = 1))	@gate
+lts	gate/TRUE/stored/false	9	PROFILE	0	0	HashOwners	0	-	-	0		@gate
+lts	gate/TRUE/stored/false	9	PROFILE	0	0	$v2		-	-	0		
+lts	gate/TRUE/stored/false	9	PROFILE	0	0	HashEvents	0	-	-	0	(($OwnerHash_1 = $batched_OwnerHash) AND ($Owner_1 = $batched_Owner) AND ($Seq = 1))	@gate
+lts	gate/TRUE/stored/null	5	PLAN	-	-	HashOwners	0	-	-	0		@gate
+lts	gate/TRUE/stored/null	5	PLAN	-	-	$v2		-	-	0		
+lts	gate/TRUE/stored/null	5	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_1 = $batched_OwnerHash) AND ($Owner_1 = $batched_Owner) AND ($Seq = 1))	@gate
+lts	gate/TRUE/stored/null	9	PLAN	-	-	HashOwners	0	-	-	0		@gate
+lts	gate/TRUE/stored/null	9	PLAN	-	-	$v2		-	-	0		
+lts	gate/TRUE/stored/null	9	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_1 = $batched_OwnerHash) AND ($Owner_1 = $batched_Owner) AND ($Seq = 1))	@gate
+lts	gate/TRUE/stored/null	9	PROFILE	0	0	HashOwners	0	-	-	0		@gate
+lts	gate/TRUE/stored/null	9	PROFILE	0	0	$v2		-	-	0		
+lts	gate/TRUE/stored/null	9	PROFILE	0	0	HashEvents	0	-	-	0	(($OwnerHash_1 = $batched_OwnerHash) AND ($Owner_1 = $batched_Owner) AND ($Seq = 1))	@gate
+lts	gate/TRUE/stored/true	5	PLAN	-	-	HashOwners	0	-	-	0		@gate
+lts	gate/TRUE/stored/true	5	PLAN	-	-	$v2		-	-	0		
+lts	gate/TRUE/stored/true	5	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_1 = $batched_OwnerHash) AND ($Owner_1 = $batched_Owner) AND ($Seq = 1))	@gate
+lts	gate/TRUE/stored/true	9	PLAN	-	-	HashOwners	0	-	-	0		@gate
+lts	gate/TRUE/stored/true	9	PLAN	-	-	$v2		-	-	0		
+lts	gate/TRUE/stored/true	9	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_1 = $batched_OwnerHash) AND ($Owner_1 = $batched_Owner) AND ($Seq = 1))	@gate
+lts	gate/TRUE/stored/true	9	PROFILE	20	40	HashOwners	0	20	-	1		@gate
+lts	gate/TRUE/stored/true	9	PROFILE	20	40	$v2		-	-	0		
+lts	gate/TRUE/stored/true	9	PROFILE	20	40	HashEvents	0	20	-	1	(($OwnerHash_1 = $batched_OwnerHash) AND ($Owner_1 = $batched_Owner) AND ($Seq = 1))	@gate
+lts	guard/apply-code	5	PLAN	-	-	Codes	1	-	-	0	($Code != '0000')	
+lts	guard/apply-code	5	PLAN	-	-	$v2		-	-	0		
+lts	guard/apply-code	5	PLAN	-	-	Items	0	-	-	0	($Shard = @shard)	(($Code_1 = $batched_Code') AND ($Code_1 != '0000'))
+lts	guard/apply-code	9	PLAN	-	-	Codes	0	-	-	0		($Code != '0000')
+lts	guard/apply-code	9	PLAN	-	-	$v2		-	-	0		
+lts	guard/apply-code	9	PLAN	-	-	Items	2	-	-	0	($Shard = @shard) AND ($batched_Code != '0000')	($Code_1 = $batched_Code)
+lts	guard/apply-code	9	PROFILE	1	4	Codes	0	2	-	1		($Code != '0000')
+lts	guard/apply-code	9	PROFILE	1	4	$v2		-	-	1		
+lts	guard/apply-code	9	PROFILE	1	4	Items	2	2	1	1	($Shard = @shard) AND ($batched_Code != '0000')	($Code_1 = $batched_Code)
+lts	guard/array-bare	5	PLAN	-	-	Owners	0	-	-	0	($Owner = @owner)	
+lts	guard/array-bare	5	PLAN	-	-	Events	0	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag))	
+lts	guard/array-bare	9	PLAN	-	-	Owners	0	-	-	0	($Owner = @owner)	
+lts	guard/array-bare	9	PLAN	-	-	Events	0	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag))	
+lts	guard/array-bare	9	PROFILE	1	3	Owners	0	1	-	1	($Owner = @owner)	
+lts	guard/array-bare	9	PROFILE	1	3	Events	0	2	-	1	(($Owner_1 = @owner) AND ($Kind = $Tag))	
+lts	guard/array-full-key	5	PLAN	-	-	Owners	0	-	-	0	($Owner = @owner)	
+lts	guard/array-full-key	5	PLAN	-	-	Events	4	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag) AND ($Item = $Code) AND ($Seq = 1)) AND ($Flag = 'b')	
+lts	guard/array-full-key	9	PLAN	-	-	Owners	0	-	-	0	($Owner = @owner)	
+lts	guard/array-full-key	9	PLAN	-	-	Events	4	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag) AND ($Item = $Code) AND ($Seq = 1)) AND ($Flag = 'b')	
+lts	guard/array-full-key	9	PROFILE	1	2	Owners	0	1	-	1	($Owner = @owner)	
+lts	guard/array-full-key	9	PROFILE	1	2	Events	4	1	-	1	(($Owner_1 = @owner) AND ($Kind = $Tag) AND ($Item = $Code) AND ($Seq = 1)) AND ($Flag = 'b')	
+lts	guard/array-full-key-bare	5	PLAN	-	-	Owners	0	-	-	0	($Owner = @owner)	
+lts	guard/array-full-key-bare	5	PLAN	-	-	Events	0	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag) AND ($Item = $Code) AND ($Seq = 1))	
+lts	guard/array-full-key-bare	9	PLAN	-	-	Owners	0	-	-	0	($Owner = @owner)	
+lts	guard/array-full-key-bare	9	PLAN	-	-	Events	0	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag) AND ($Item = $Code) AND ($Seq = 1))	
+lts	guard/array-full-key-bare	9	PROFILE	1	2	Owners	0	1	-	1	($Owner = @owner)	
+lts	guard/array-full-key-bare	9	PROFILE	1	2	Events	0	1	-	1	(($Owner_1 = @owner) AND ($Kind = $Tag) AND ($Item = $Code) AND ($Seq = 1))	
+lts	guard/array-mismatch	5	PLAN	-	-	Owners	0	-	-	0	($Owner = @owner)	
+lts	guard/array-mismatch	5	PLAN	-	-	Events	3	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag)) AND (($Code = 'a') AND ($Flag = 'b'))	
+lts	guard/array-mismatch	9	PLAN	-	-	Owners	0	-	-	0	($Owner = @owner)	
+lts	guard/array-mismatch	9	PLAN	-	-	Events	3	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag)) AND (($Code = 'a') AND ($Flag = 'b'))	
+lts	guard/array-mismatch	9	PROFILE	1	1	Owners	0	1	-	1	($Owner = @owner)	
+lts	guard/array-mismatch	9	PROFILE	1	1	Events	3	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag)) AND (($Code = 'a') AND ($Flag = 'b'))	
+lts	guard/array-next-range	5	PLAN	-	-	Owners	0	-	-	0	($Owner = @owner)	
+lts	guard/array-next-range	5	PLAN	-	-	Events	3	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag)) AND (($Code = 'a') AND ($Flag = 'b') AND ($Item > $Code))	
+lts	guard/array-next-range	9	PLAN	-	-	Owners	0	-	-	0	($Owner = @owner)	
+lts	guard/array-next-range	9	PLAN	-	-	Events	3	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag)) AND (($Code = 'a') AND ($Flag = 'b') AND ($Item > $Code))	
+lts	guard/array-next-range	9	PROFILE	1	2	Owners	0	1	-	1	($Owner = @owner)	
+lts	guard/array-next-range	9	PROFILE	1	2	Events	3	1	1	1	(($Owner_1 = @owner) AND ($Kind = $Tag)) AND (($Code = 'a') AND ($Flag = 'b') AND ($Item > $Code))	
+lts	guard/array-next-range-bare	5	PLAN	-	-	Owners	0	-	-	0	($Owner = @owner)	
+lts	guard/array-next-range-bare	5	PLAN	-	-	Events	3	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag)) AND ($Item > $Code)	
+lts	guard/array-next-range-bare	9	PLAN	-	-	Owners	0	-	-	0	($Owner = @owner)	
+lts	guard/array-next-range-bare	9	PLAN	-	-	Events	3	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag)) AND ($Item > $Code)	
+lts	guard/array-next-range-bare	9	PROFILE	1	2	Owners	0	1	-	1	($Owner = @owner)	
+lts	guard/array-next-range-bare	9	PROFILE	1	2	Events	3	1	1	1	(($Owner_1 = @owner) AND ($Kind = $Tag)) AND ($Item > $Code)	
+lts	guard/array-one	5	PLAN	-	-	Owners	0	-	-	0	($Owner = @owner)	
+lts	guard/array-one	5	PLAN	-	-	Events	3	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag)) AND ($Code = 'a')	
+lts	guard/array-one	9	PLAN	-	-	Owners	0	-	-	0	($Owner = @owner)	
+lts	guard/array-one	9	PLAN	-	-	Events	3	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag)) AND ($Code = 'a')	
+lts	guard/array-one	9	PROFILE	1	3	Owners	0	1	-	1	($Owner = @owner)	
+lts	guard/array-one	9	PROFILE	1	3	Events	3	2	1	1	(($Owner_1 = @owner) AND ($Kind = $Tag)) AND ($Code = 'a')	
+lts	guard/array-prefix-three-bare	5	PLAN	-	-	Owners	0	-	-	0	($Owner = @owner)	
+lts	guard/array-prefix-three-bare	5	PLAN	-	-	Events	0	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag) AND ($Item = $Code))	
+lts	guard/array-prefix-three-bare	9	PLAN	-	-	Owners	0	-	-	0	($Owner = @owner)	
+lts	guard/array-prefix-three-bare	9	PLAN	-	-	Events	0	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag) AND ($Item = $Code))	
+lts	guard/array-prefix-three-bare	9	PROFILE	1	2	Owners	0	1	-	1	($Owner = @owner)	
+lts	guard/array-prefix-three-bare	9	PROFILE	1	2	Events	0	1	-	1	(($Owner_1 = @owner) AND ($Kind = $Tag) AND ($Item = $Code))	
+lts	guard/array-prefix-three-guard	5	PLAN	-	-	Owners	0	-	-	0	($Owner = @owner)	
+lts	guard/array-prefix-three-guard	5	PLAN	-	-	Events	4	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag) AND ($Item = $Code)) AND ($Flag = 'b')	
+lts	guard/array-prefix-three-guard	9	PLAN	-	-	Owners	0	-	-	0	($Owner = @owner)	
+lts	guard/array-prefix-three-guard	9	PLAN	-	-	Events	4	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag) AND ($Item = $Code)) AND ($Flag = 'b')	
+lts	guard/array-prefix-three-guard	9	PROFILE	1	2	Owners	0	1	-	1	($Owner = @owner)	
+lts	guard/array-prefix-three-guard	9	PROFILE	1	2	Events	4	1	1	1	(($Owner_1 = @owner) AND ($Kind = $Tag) AND ($Item = $Code)) AND ($Flag = 'b')	
+lts	guard/array-two	5	PLAN	-	-	Owners	0	-	-	0	($Owner = @owner)	
+lts	guard/array-two	5	PLAN	-	-	Events	3	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag)) AND (($Code = 'a') AND ($Flag = 'b'))	
+lts	guard/array-two	9	PLAN	-	-	Owners	0	-	-	0	($Owner = @owner)	
+lts	guard/array-two	9	PLAN	-	-	Events	3	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag)) AND (($Code = 'a') AND ($Flag = 'b'))	
+lts	guard/array-two	9	PROFILE	1	3	Owners	0	1	-	1	($Owner = @owner)	
+lts	guard/array-two	9	PROFILE	1	3	Events	3	2	1	1	(($Owner_1 = @owner) AND ($Kind = $Tag)) AND (($Code = 'a') AND ($Flag = 'b'))	
+lts	hash/FALSE/computed	5	PLAN	-	-	HashOwners		-	-	0		
+lts	hash/FALSE/computed	5	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $Owner) AND ($OwnerHash = SHA256($Owner_1)))	
+lts	hash/FALSE/computed	9	PLAN	-	-	HashOwners		-	-	0		
+lts	hash/FALSE/computed	9	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $Owner) AND ($OwnerHash = SHA256($Owner)))	
+lts	hash/FALSE/computed	9	PROFILE	20	40	HashOwners		20	-	1		
+lts	hash/FALSE/computed	9	PROFILE	20	40	HashEvents	3	20	20	1	(($Seq = 1) AND ($Owner_1 = $Owner) AND ($OwnerHash = SHA256($Owner)))	
+lts	hash/FALSE/cte	5	PLAN	-	-	HashOwners		-	-	0		
+lts	hash/FALSE/cte	5	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_2 = $Owner) AND ($OwnerHash_2 = SHA256($Owner)))	
+lts	hash/FALSE/cte	9	PLAN	-	-	HashOwners		-	-	0		
+lts	hash/FALSE/cte	9	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_2 = $OwnerHash_1) AND ($Owner_2 = $Owner_1) AND ($Seq = 1))	
+lts	hash/FALSE/cte	9	PROFILE	20	40	HashOwners		20	-	1		
+lts	hash/FALSE/cte	9	PROFILE	20	40	HashEvents	0	20	-	1	(($OwnerHash_2 = $OwnerHash_1) AND ($Owner_2 = $Owner_1) AND ($Seq = 1))	
+lts	hash/FALSE/stored	5	PLAN	-	-	HashOwners		-	-	0		
+lts	hash/FALSE/stored	5	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_1 = $OwnerHash) AND ($Owner_1 = $Owner) AND ($Seq = 1))	
+lts	hash/FALSE/stored	9	PLAN	-	-	HashOwners		-	-	0		
+lts	hash/FALSE/stored	9	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_1 = $OwnerHash) AND ($Owner_1 = $Owner) AND ($Seq = 1))	
+lts	hash/FALSE/stored	9	PROFILE	20	40	HashOwners		20	-	1		
+lts	hash/FALSE/stored	9	PROFILE	20	40	HashEvents	0	20	-	1	(($OwnerHash_1 = $OwnerHash) AND ($Owner_1 = $Owner) AND ($Seq = 1))	
+lts	hash/TRUE/computed	5	PLAN	-	-	HashOwners		-	-	0		
+lts	hash/TRUE/computed	5	PLAN	-	-	$v2		-	-	0		
+lts	hash/TRUE/computed	5	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $batched_Owner) AND ($OwnerHash = SHA256($Owner_1)))	
+lts	hash/TRUE/computed	9	PLAN	-	-	HashOwners		-	-	0		
+lts	hash/TRUE/computed	9	PLAN	-	-	$v2		-	-	0		
+lts	hash/TRUE/computed	9	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $batched_Owner) AND ($OwnerHash = SHA256($batched_Owner)))	
+lts	hash/TRUE/computed	9	PROFILE	20	40	HashOwners		20	-	1		
+lts	hash/TRUE/computed	9	PROFILE	20	40	$v2		-	-	1		
+lts	hash/TRUE/computed	9	PROFILE	20	40	HashEvents	3	20	20	1	(($Seq = 1) AND ($Owner_1 = $batched_Owner) AND ($OwnerHash = SHA256($batched_Owner)))	
+lts	hash/TRUE/cte	5	PLAN	-	-	HashOwners		-	-	0		
+lts	hash/TRUE/cte	5	PLAN	-	-	$v2		-	-	0		
+lts	hash/TRUE/cte	5	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_2 = $batched_Owner) AND ($OwnerHash_2 = SHA256($batched_Owner)))	
+lts	hash/TRUE/cte	9	PLAN	-	-	HashOwners		-	-	0		
+lts	hash/TRUE/cte	9	PLAN	-	-	$v2		-	-	0		
+lts	hash/TRUE/cte	9	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_2 = $batched_OwnerHash_1') AND ($Owner_2 = $batched_Owner_1') AND ($Seq = 1))	
+lts	hash/TRUE/cte	9	PROFILE	20	40	HashOwners		20	-	1		
+lts	hash/TRUE/cte	9	PROFILE	20	40	$v2		-	-	1		
+lts	hash/TRUE/cte	9	PROFILE	20	40	HashEvents	0	20	-	1	(($OwnerHash_2 = $batched_OwnerHash_1') AND ($Owner_2 = $batched_Owner_1') AND ($Seq = 1))	
+lts	hash/TRUE/stored	5	PLAN	-	-	HashOwners		-	-	0		
+lts	hash/TRUE/stored	5	PLAN	-	-	$v2		-	-	0		
+lts	hash/TRUE/stored	5	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_1 = $batched_OwnerHash') AND ($Owner_1 = $batched_Owner') AND ($Seq = 1))	
+lts	hash/TRUE/stored	9	PLAN	-	-	HashOwners		-	-	0		
+lts	hash/TRUE/stored	9	PLAN	-	-	$v2		-	-	0		
+lts	hash/TRUE/stored	9	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_1 = $batched_OwnerHash') AND ($Owner_1 = $batched_Owner') AND ($Seq = 1))	
+lts	hash/TRUE/stored	9	PROFILE	20	40	HashOwners		20	-	1		
+lts	hash/TRUE/stored	9	PROFILE	20	40	$v2		-	-	1		
+lts	hash/TRUE/stored	9	PROFILE	20	40	HashEvents	0	20	-	1	(($OwnerHash_1 = $batched_OwnerHash') AND ($Owner_1 = $batched_Owner') AND ($Seq = 1))	
+lts	index/eq/literal	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, 'x')	
+lts	index/eq/literal	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, 'x')	
+lts	index/eq/literal	9	PROFILE	2	2	LogsByNote	0	2	-	1	IS_NOT_DISTINCT_FROM($Note, 'x')	
+lts	index/eq/literal-miss	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, 'absent')	
+lts	index/eq/literal-miss	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, 'absent')	
+lts	index/eq/literal-miss	9	PROFILE	0	0	LogsByNote	0	0	-	1	IS_NOT_DISTINCT_FROM($Note, 'absent')	
+lts	index/eq/match	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	($Note = @k)
+lts	index/eq/match	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	($Note = @k)
+lts	index/eq/match	9	PROFILE	2	2	LogsByNote	0	2	-	1	IS_NOT_DISTINCT_FROM($Note, @k)	($Note = @k)
+lts	index/eq/miss	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	($Note = @k)
+lts	index/eq/miss	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	($Note = @k)
+lts	index/eq/miss	9	PROFILE	0	0	LogsByNote	0	0	-	1	IS_NOT_DISTINCT_FROM($Note, @k)	($Note = @k)
+lts	index/eq/null	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	($Note = @k)
+lts	index/eq/null	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	($Note = @k)
+lts	index/eq/null	9	PROFILE	0	2	LogsByNote	0	2	-	1	IS_NOT_DISTINCT_FROM($Note, @k)	($Note = @k)
+lts	index/gate/false/match	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	(($Note = @k) AND @gate)
+lts	index/gate/false/match	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	(($Note = @k) AND @gate)
+lts	index/gate/false/match	9	PROFILE	0	0	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	(($Note = @k) AND @gate)
+lts	index/gate/false/null	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	(($Note = @k) AND @gate)
+lts	index/gate/false/null	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	(($Note = @k) AND @gate)
+lts	index/gate/false/null	9	PROFILE	0	0	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	(($Note = @k) AND @gate)
+lts	index/gate/null/match	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	(($Note = @k) AND @gate)
+lts	index/gate/null/match	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	(($Note = @k) AND @gate)
+lts	index/gate/null/match	9	PROFILE	0	0	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	(($Note = @k) AND @gate)
+lts	index/gate/null/null	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	(($Note = @k) AND @gate)
+lts	index/gate/null/null	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	(($Note = @k) AND @gate)
+lts	index/gate/null/null	9	PROFILE	0	0	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	(($Note = @k) AND @gate)
+lts	index/gate/true/match	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	(($Note = @k) AND @gate)
+lts	index/gate/true/match	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	(($Note = @k) AND @gate)
+lts	index/gate/true/match	9	PROFILE	2	2	LogsByNote	0	2	-	1	IS_NOT_DISTINCT_FROM($Note, @k)	(($Note = @k) AND @gate)
+lts	index/gate/true/null	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	(($Note = @k) AND @gate)
+lts	index/gate/true/null	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	(($Note = @k) AND @gate)
+lts	index/gate/true/null	9	PROFILE	0	0	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	(($Note = @k) AND @gate)
+lts	index/is-null	5	PLAN	-	-	LogsByNote	1	-	-	0	ISNULL($Note)	
+lts	index/is-null	9	PLAN	-	-	LogsByNote	1	-	-	0	ISNULL($Note)	
+lts	index/is-null	9	PROFILE	2	2	LogsByNote	1	2	1	1	ISNULL($Note)	
+lts	index/safe/literal	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, 'x')	
+lts	index/safe/literal	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, 'x')	
+lts	index/safe/literal	9	PROFILE	2	2	LogsByNote	0	2	-	1	IS_NOT_DISTINCT_FROM($Note, 'x')	
+lts	index/safe/literal-miss	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, 'absent')	
+lts	index/safe/literal-miss	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, 'absent')	
+lts	index/safe/literal-miss	9	PROFILE	0	0	LogsByNote	0	0	-	1	IS_NOT_DISTINCT_FROM($Note, 'absent')	
+lts	index/safe/match	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	
+lts	index/safe/match	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	
+lts	index/safe/match	9	PROFILE	2	2	LogsByNote	0	2	-	1	IS_NOT_DISTINCT_FROM($Note, @k)	
+lts	index/safe/miss	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	
+lts	index/safe/miss	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	
+lts	index/safe/miss	9	PROFILE	0	0	LogsByNote	0	0	-	1	IS_NOT_DISTINCT_FROM($Note, @k)	
+lts	index/safe/null	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	
+lts	index/safe/null	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	
+lts	index/safe/null	9	PROFILE	2	2	LogsByNote	0	2	-	1	IS_NOT_DISTINCT_FROM($Note, @k)	
+lts	nullable/equal	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @note)	($Note = @note)
+lts	nullable/equal	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @note)	($Note = @note)
+lts	nullable/equal	9	PROFILE	2	2	LogsByNote	0	2	-	1	IS_NOT_DISTINCT_FROM($Note, @note)	($Note = @note)
+lts	nullable/equal-null-bind	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @note)	($Note = @note)
+lts	nullable/equal-null-bind	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @note)	($Note = @note)
+lts	nullable/equal-null-bind	9	PROFILE	0	2	LogsByNote	0	2	-	1	IS_NOT_DISTINCT_FROM($Note, @note)	($Note = @note)
+lts	nullable/is-null	5	PLAN	-	-	LogsByNote	1	-	-	0	ISNULL($Note)	
+lts	nullable/is-null	9	PLAN	-	-	LogsByNote	1	-	-	0	ISNULL($Note)	
+lts	nullable/is-null	9	PROFILE	2	2	LogsByNote	1	2	1	1	ISNULL($Note)	
+lts	nullable/literal	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, 'x')	
+lts	nullable/literal	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, 'x')	
+lts	nullable/literal	9	PROFILE	2	2	LogsByNote	0	2	-	1	IS_NOT_DISTINCT_FROM($Note, 'x')	
+lts	nullable/not-null	5	PLAN	-	-	LogsByOwner	0	-	-	0	($Owner = @owner)	
+lts	nullable/not-null	9	PLAN	-	-	LogsByOwner	0	-	-	0	($Owner = @owner)	
+lts	nullable/not-null	9	PROFILE	3	3	LogsByOwner	0	3	-	1	($Owner = @owner)	
+lts	nullable/null-filtered	5	PLAN	-	-	LogsByNonNullNote	0	-	-	0	($Note = @note)	
+lts	nullable/null-filtered	9	PLAN	-	-	LogsByNonNullNote	0	-	-	0	($Note = @note)	
+lts	nullable/null-filtered	9	PROFILE	2	2	LogsByNonNullNote	0	2	-	1	($Note = @note)	
+lts	nullable/null-safe	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @note)	
+lts	nullable/null-safe	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @note)	
+lts	nullable/null-safe	9	PROFILE	2	2	LogsByNote	0	2	-	1	IS_NOT_DISTINCT_FROM($Note, @note)	
+lts	nullable/null-safe-null-bind	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @note)	
+lts	nullable/null-safe-null-bind	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @note)	
+lts	nullable/null-safe-null-bind	9	PROFILE	2	2	LogsByNote	0	2	-	1	IS_NOT_DISTINCT_FROM($Note, @note)	
+lts	nullable/primary-key	5	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	($K = @k)
+lts	nullable/primary-key	9	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	($K = @k)
+lts	nullable/primary-key	9	PROFILE	1	1	NullablePK	0	1	-	1	IS_NOT_DISTINCT_FROM($K, @k)	($K = @k)
+lts	pk/eq/literal	5	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, 'x')	
+lts	pk/eq/literal	9	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, 'x')	
+lts	pk/eq/literal	9	PROFILE	1	1	NullablePK	0	1	-	1	IS_NOT_DISTINCT_FROM($K, 'x')	
+lts	pk/eq/literal-miss	5	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, 'absent')	
+lts	pk/eq/literal-miss	9	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, 'absent')	
+lts	pk/eq/literal-miss	9	PROFILE	0	0	NullablePK	0	0	-	1	IS_NOT_DISTINCT_FROM($K, 'absent')	
+lts	pk/eq/match	5	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	($K = @k)
+lts	pk/eq/match	9	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	($K = @k)
+lts	pk/eq/match	9	PROFILE	1	1	NullablePK	0	1	-	1	IS_NOT_DISTINCT_FROM($K, @k)	($K = @k)
+lts	pk/eq/miss	5	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	($K = @k)
+lts	pk/eq/miss	9	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	($K = @k)
+lts	pk/eq/miss	9	PROFILE	0	0	NullablePK	0	0	-	1	IS_NOT_DISTINCT_FROM($K, @k)	($K = @k)
+lts	pk/eq/null	5	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	($K = @k)
+lts	pk/eq/null	9	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	($K = @k)
+lts	pk/eq/null	9	PROFILE	0	1	NullablePK	0	1	-	1	IS_NOT_DISTINCT_FROM($K, @k)	($K = @k)
+lts	pk/gate/false/match	5	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	(($K = @k) AND @gate)
+lts	pk/gate/false/match	9	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	(($K = @k) AND @gate)
+lts	pk/gate/false/match	9	PROFILE	0	0	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	(($K = @k) AND @gate)
+lts	pk/gate/false/null	5	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	(($K = @k) AND @gate)
+lts	pk/gate/false/null	9	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	(($K = @k) AND @gate)
+lts	pk/gate/false/null	9	PROFILE	0	0	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	(($K = @k) AND @gate)
+lts	pk/gate/null/match	5	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	(($K = @k) AND @gate)
+lts	pk/gate/null/match	9	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	(($K = @k) AND @gate)
+lts	pk/gate/null/match	9	PROFILE	0	0	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	(($K = @k) AND @gate)
+lts	pk/gate/null/null	5	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	(($K = @k) AND @gate)
+lts	pk/gate/null/null	9	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	(($K = @k) AND @gate)
+lts	pk/gate/null/null	9	PROFILE	0	0	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	(($K = @k) AND @gate)
+lts	pk/gate/true/match	5	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	(($K = @k) AND @gate)
+lts	pk/gate/true/match	9	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	(($K = @k) AND @gate)
+lts	pk/gate/true/match	9	PROFILE	1	1	NullablePK	0	1	-	1	IS_NOT_DISTINCT_FROM($K, @k)	(($K = @k) AND @gate)
+lts	pk/gate/true/null	5	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	(($K = @k) AND @gate)
+lts	pk/gate/true/null	9	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	(($K = @k) AND @gate)
+lts	pk/gate/true/null	9	PROFILE	0	0	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	(($K = @k) AND @gate)
+lts	pk/is-null	5	PLAN	-	-	NullablePK	1	-	-	0	ISNULL($K)	
+lts	pk/is-null	9	PLAN	-	-	NullablePK	1	-	-	0	ISNULL($K)	
+lts	pk/is-null	9	PROFILE	1	1	NullablePK	1	1	1	1	ISNULL($K)	
+lts	pk/safe/literal	5	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, 'x')	
+lts	pk/safe/literal	9	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, 'x')	
+lts	pk/safe/literal	9	PROFILE	1	1	NullablePK	0	1	-	1	IS_NOT_DISTINCT_FROM($K, 'x')	
+lts	pk/safe/literal-miss	5	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, 'absent')	
+lts	pk/safe/literal-miss	9	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, 'absent')	
+lts	pk/safe/literal-miss	9	PROFILE	0	0	NullablePK	0	0	-	1	IS_NOT_DISTINCT_FROM($K, 'absent')	
+lts	pk/safe/match	5	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	
+lts	pk/safe/match	9	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	
+lts	pk/safe/match	9	PROFILE	1	1	NullablePK	0	1	-	1	IS_NOT_DISTINCT_FROM($K, @k)	
+lts	pk/safe/miss	5	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	
+lts	pk/safe/miss	9	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	
+lts	pk/safe/miss	9	PROFILE	0	0	NullablePK	0	0	-	1	IS_NOT_DISTINCT_FROM($K, @k)	
+lts	pk/safe/null	5	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	
+lts	pk/safe/null	9	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	
+lts	pk/safe/null	9	PROFILE	1	1	NullablePK	0	1	-	1	IS_NOT_DISTINCT_FROM($K, @k)	
+r61	between/column-endpoint	5	PLAN	-	-	IntervalsBySpan	2	-	-	0	BETWEEN($Low, @low, $High)	
+r61	between/column-endpoint	9	PLAN	-	-	IntervalsBySpan	0	-	-	0		BETWEEN($Low, @low, $High)
+r61	between/column-endpoint	9	PROFILE	4	4	IntervalsBySpan	0	4	-	1		BETWEEN($Low, @low, $High)
+r61	between/cross-column	5	PLAN	-	-	IntervalsBySpan	0	-	-	0		BETWEEN(@x, $Low, $High)
+r61	between/cross-column	9	PLAN	-	-	IntervalsBySpan	0	-	-	0		BETWEEN(@x, $Low, $High)
+r61	between/cross-column	9	PROFILE	3	4	IntervalsBySpan	0	4	-	1		BETWEEN(@x, $Low, $High)
+r61	between/expanded	5	PLAN	-	-	IntervalsBySpan	2	-	-	0	(($Low <= @x) AND ($High >= @x))	
+r61	between/expanded	9	PLAN	-	-	IntervalsBySpan	1	-	-	0	($Low <= @x)	($High >= @x)
+r61	between/expanded	9	PROFILE	3	3	IntervalsBySpan	1	3	1	1	($Low <= @x)	($High >= @x)
+r61	control/covering	5	PLAN	-	-	HistBySeq	1	-	-	0	($SeqId > @bound)	
+r61	control/covering	9	PLAN	-	-	HistBySeq	1	-	-	0	($SeqId > @bound)	
+r61	control/covering	9	PROFILE	10	10	HistBySeq	1	10	1	1	($SeqId > @bound)	
+r61	control/lookup	5	PLAN	-	-	HistTbl	0	-	-	0		($SeqId > @bound)
+r61	control/lookup	9	PLAN	-	-	HistTbl	0	-	-	0		($SeqId > @bound)
+r61	control/lookup	9	PROFILE	10	1000	HistTbl	0	1000	-	1		($SeqId > @bound)
+r61	control/max	5	PLAN	-	-	IntervalsBySpan		-	-	0		
+r61	control/max	9	PLAN	-	-	IntervalsBySpan		-	-	0		
+r61	control/max	9	PROFILE	1	4	IntervalsBySpan		4	-	1		
+r61	control/nonunique	5	PLAN	-	-	NonUniqueOwners	0	-	-	0		($Flag = @flag)
+r61	control/nonunique	5	PLAN	-	-	$v2		-	-	0		
+r61	control/nonunique	5	PLAN	-	-	Events	0	-	-	0	($Owner_1 = $batched_Owner)	
+r61	control/nonunique	9	PLAN	-	-	NonUniqueOwners	0	-	-	0		($Flag = @flag)
+r61	control/nonunique	9	PLAN	-	-	$v2		-	-	0		
+r61	control/nonunique	9	PLAN	-	-	Events	0	-	-	0	($Owner_1 = $batched_Owner)	
+r61	control/nonunique	9	PROFILE	3	5	NonUniqueOwners	0	2	-	1		($Flag = @flag)
+r61	control/nonunique	9	PROFILE	3	5	$v2		-	-	0		
+r61	control/nonunique	9	PROFILE	3	5	Events	0	3	-	1	($Owner_1 = $batched_Owner)	
+r61	control/or	5	PLAN	-	-	IntervalsBySpan	2	-	-	0	(($Low = @low) OR ($High = @high))	
+r61	control/or	9	PLAN	-	-	IntervalsBySpan	0	-	-	0		(($Low = @low) OR ($High = @high))
+r61	control/or	9	PROFILE	3	4	IntervalsBySpan	0	4	-	1		(($Low = @low) OR ($High = @high))
+r61	control/union	5	PLAN	-	-	IntervalsBySpan	0	-	-	0	($Low = @low)	
+r61	control/union	5	PLAN	-	-	Intervals	0	-	-	0		($High = @high)
+r61	control/union	9	PLAN	-	-	IntervalsBySpan	0	-	-	0	($Low = @low)	
+r61	control/union	9	PLAN	-	-	Intervals	0	-	-	0		($High = @high)
+r61	control/union	9	PROFILE	3	6	IntervalsBySpan	0	2	-	1	($Low = @low)	
+r61	control/union	9	PROFILE	3	6	Intervals	0	4	-	1		($High = @high)
+r61	control/unique	5	PLAN	-	-	Owners	0	-	-	0		($Code = @code)
+r61	control/unique	5	PLAN	-	-	Events	0	-	-	0	($Owner_1 = $Owner)	
+r61	control/unique	9	PLAN	-	-	Owners	0	-	-	0		($Code = @code)
+r61	control/unique	9	PLAN	-	-	Events	0	-	-	0	($Owner_1 = $Owner)	
+r61	control/unique	9	PROFILE	2	4	Owners	0	2	-	1		($Code = @code)
+r61	control/unique	9	PROFILE	2	4	Events	0	2	-	1	($Owner_1 = $Owner)	
+r61	exclusion/bounded	5	PLAN	-	-	Logs	2	-	-	0	($Shard = @shard) AND (($Id <= @maxid) AND ($Id != @skipid))	
+r61	exclusion/bounded	9	PLAN	-	-	Logs	2	-	-	0	($Shard = @shard) AND (($Id <= @maxid) AND ($Id != @skipid))	
+r61	exclusion/bounded	9	PROFILE	3	3	Logs	2	3	2	1	($Shard = @shard) AND (($Id <= @maxid) AND ($Id != @skipid))	
+r61	exclusion/unbounded	5	PLAN	-	-	Logs	2	-	-	0	($Shard = @shard) AND ($Id != @skipid)	
+r61	exclusion/unbounded	9	PLAN	-	-	Logs	0	-	-	0	($Shard = @shard)	($Id != @skipid)
+r61	exclusion/unbounded	9	PROFILE	3	4	Logs	0	4	-	1	($Shard = @shard)	($Id != @skipid)
+r61	expression/computed-full	5	PLAN	-	-	HashOwners		-	-	0		
+r61	expression/computed-full	5	PLAN	-	-	$v2		-	-	0		
+r61	expression/computed-full	5	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $batched_Owner) AND ($OwnerHash = SHA256($Owner_1)))	
+r61	expression/computed-full	9	PLAN	-	-	HashOwners		-	-	0		
+r61	expression/computed-full	9	PLAN	-	-	$v2		-	-	0		
+r61	expression/computed-full	9	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $batched_Owner) AND ($OwnerHash = SHA256($batched_Owner)))	
+r61	expression/computed-full	9	PROFILE	20	40	HashOwners		20	-	1		
+r61	expression/computed-full	9	PROFILE	20	40	$v2		-	-	1		
+r61	expression/computed-full	9	PROFILE	20	40	HashEvents	3	20	20	1	(($Seq = 1) AND ($Owner_1 = $batched_Owner) AND ($OwnerHash = SHA256($batched_Owner)))	
+r61	expression/computed-prefix	5	PLAN	-	-	HashOwners		-	-	0		
+r61	expression/computed-prefix	5	PLAN	-	-	$v2		-	-	0		
+r61	expression/computed-prefix	5	PLAN	-	-	HashEvents	2	-	-	0	(($Owner_1 = $batched_Owner) AND ($OwnerHash = SHA256($Owner_1)))	
+r61	expression/computed-prefix	9	PLAN	-	-	HashOwners		-	-	0		
+r61	expression/computed-prefix	9	PLAN	-	-	$v2		-	-	0		
+r61	expression/computed-prefix	9	PLAN	-	-	HashEvents	2	-	-	0	(($Owner_1 = $batched_Owner) AND ($OwnerHash = SHA256($batched_Owner)))	
+r61	expression/computed-prefix	9	PROFILE	20	40	HashOwners		20	-	1		
+r61	expression/computed-prefix	9	PROFILE	20	40	$v2		-	-	1		
+r61	expression/computed-prefix	9	PROFILE	20	40	HashEvents	2	20	20	1	(($Owner_1 = $batched_Owner) AND ($OwnerHash = SHA256($batched_Owner)))	
+r61	expression/computed-unbatched	5	PLAN	-	-	HashOwners		-	-	0		
+r61	expression/computed-unbatched	5	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $Owner) AND ($OwnerHash = SHA256($Owner_1)))	
+r61	expression/computed-unbatched	9	PLAN	-	-	HashOwners		-	-	0		
+r61	expression/computed-unbatched	9	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $Owner) AND ($OwnerHash = SHA256($Owner)))	
+r61	expression/computed-unbatched	9	PROFILE	20	40	HashOwners		20	-	1		
+r61	expression/computed-unbatched	9	PROFILE	20	40	HashEvents	3	20	20	1	(($Seq = 1) AND ($Owner_1 = $Owner) AND ($OwnerHash = SHA256($Owner)))	
+r61	expression/cte	5	PLAN	-	-	HashOwners		-	-	0		
+r61	expression/cte	5	PLAN	-	-	$v2		-	-	0		
+r61	expression/cte	5	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_2 = $batched_Owner) AND ($OwnerHash_2 = SHA256($batched_Owner)))	
+r61	expression/cte	9	PLAN	-	-	HashOwners		-	-	0		
+r61	expression/cte	9	PLAN	-	-	$v2		-	-	0		
+r61	expression/cte	9	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_2 = $batched_OwnerHash_1') AND ($Owner_2 = $batched_Owner_1') AND ($Seq = 1))	
+r61	expression/cte	9	PROFILE	20	40	HashOwners		20	-	1		
+r61	expression/cte	9	PROFILE	20	40	$v2		-	-	1		
+r61	expression/cte	9	PROFILE	20	40	HashEvents	0	20	-	1	(($OwnerHash_2 = $batched_OwnerHash_1') AND ($Owner_2 = $batched_Owner_1') AND ($Seq = 1))	
+r61	expression/lower	5	PLAN	-	-	OwnersByCode		-	-	0		
+r61	expression/lower	5	PLAN	-	-	$v2		-	-	0		
+r61	expression/lower	5	PLAN	-	-	LowerEvents	2	-	-	0	(($Owner_1 = $batched_Owner) AND ($OwnerLower = LOWER($Owner_1)))	
+r61	expression/lower	9	PLAN	-	-	OwnersByCode		-	-	0		
+r61	expression/lower	9	PLAN	-	-	$v2		-	-	0		
+r61	expression/lower	9	PLAN	-	-	LowerEvents	2	-	-	0	(($Owner_1 = $batched_Owner) AND ($OwnerLower = LOWER($batched_Owner)))	
+r61	expression/lower	9	PROFILE	2	4	OwnersByCode		2	-	1		
+r61	expression/lower	9	PROFILE	2	4	$v2		-	-	1		
+r61	expression/lower	9	PROFILE	2	4	LowerEvents	2	2	2	1	(($Owner_1 = $batched_Owner) AND ($OwnerLower = LOWER($batched_Owner)))	
+r61	expression/scalar	5	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash = SHA256(@owner)) AND ($Owner = @owner) AND ($Seq = 1))	
+r61	expression/scalar	9	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash = SHA256(@owner)) AND ($Owner = @owner) AND ($Seq = 1))	
+r61	expression/scalar	9	PROFILE	1	1	HashEvents	0	1	-	1	(($OwnerHash = SHA256(@owner)) AND ($Owner = @owner) AND ($Seq = 1))	
+r61	expression/stored	5	PLAN	-	-	HashOwners		-	-	0		
+r61	expression/stored	5	PLAN	-	-	$v2		-	-	0		
+r61	expression/stored	5	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_1 = $batched_OwnerHash') AND ($Owner_1 = $batched_Owner') AND ($Seq = 1))	
+r61	expression/stored	9	PLAN	-	-	HashOwners		-	-	0		
+r61	expression/stored	9	PLAN	-	-	$v2		-	-	0		
+r61	expression/stored	9	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_1 = $batched_OwnerHash') AND ($Owner_1 = $batched_Owner') AND ($Seq = 1))	
+r61	expression/stored	9	PROFILE	20	40	HashOwners		20	-	1		
+r61	expression/stored	9	PROFILE	20	40	$v2		-	-	1		
+r61	expression/stored	9	PROFILE	20	40	HashEvents	0	20	-	1	(($OwnerHash_1 = $batched_OwnerHash') AND ($Owner_1 = $batched_Owner') AND ($Seq = 1))	
+r61	gate/FALSE/computed/false	5	PLAN	-	-	HashOwners	0	-	-	0		@gate
+r61	gate/FALSE/computed/false	5	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $Owner) AND ($OwnerHash = SHA256($Owner_1)))	@gate
+r61	gate/FALSE/computed/false	9	PLAN	-	-	HashOwners	0	-	-	0		@gate
+r61	gate/FALSE/computed/false	9	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $Owner) AND ($OwnerHash = SHA256($Owner)))	@gate
+r61	gate/FALSE/computed/false	9	PROFILE	0	0	HashOwners	0	-	-	0		@gate
+r61	gate/FALSE/computed/false	9	PROFILE	0	0	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $Owner) AND ($OwnerHash = SHA256($Owner)))	@gate
+r61	gate/FALSE/computed/null	5	PLAN	-	-	HashOwners	0	-	-	0		@gate
+r61	gate/FALSE/computed/null	5	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $Owner) AND ($OwnerHash = SHA256($Owner_1)))	@gate
+r61	gate/FALSE/computed/null	9	PLAN	-	-	HashOwners	0	-	-	0		@gate
+r61	gate/FALSE/computed/null	9	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $Owner) AND ($OwnerHash = SHA256($Owner)))	@gate
+r61	gate/FALSE/computed/null	9	PROFILE	0	0	HashOwners	0	-	-	0		@gate
+r61	gate/FALSE/computed/null	9	PROFILE	0	0	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $Owner) AND ($OwnerHash = SHA256($Owner)))	@gate
+r61	gate/FALSE/computed/true	5	PLAN	-	-	HashOwners	0	-	-	0		@gate
+r61	gate/FALSE/computed/true	5	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $Owner) AND ($OwnerHash = SHA256($Owner_1)))	@gate
+r61	gate/FALSE/computed/true	9	PLAN	-	-	HashOwners	0	-	-	0		@gate
+r61	gate/FALSE/computed/true	9	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $Owner) AND ($OwnerHash = SHA256($Owner)))	@gate
+r61	gate/FALSE/computed/true	9	PROFILE	20	40	HashOwners	0	20	-	1		@gate
+r61	gate/FALSE/computed/true	9	PROFILE	20	40	HashEvents	3	20	20	1	(($Seq = 1) AND ($Owner_1 = $Owner) AND ($OwnerHash = SHA256($Owner)))	@gate
+r61	gate/FALSE/cte/false	5	PLAN	-	-	HashOwners	0	-	-	0		@gate
+r61	gate/FALSE/cte/false	5	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_2 = $Owner) AND ($OwnerHash_2 = SHA256($Owner)))	
+r61	gate/FALSE/cte/false	9	PLAN	-	-	HashOwners	0	-	-	0		@gate
+r61	gate/FALSE/cte/false	9	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_2 = $OwnerHash_1) AND ($Owner_2 = $Owner_1) AND ($Seq = 1))	@gate
+r61	gate/FALSE/cte/false	9	PROFILE	0	0	HashOwners	0	-	-	0		@gate
+r61	gate/FALSE/cte/false	9	PROFILE	0	0	HashEvents	0	-	-	0	(($OwnerHash_2 = $OwnerHash_1) AND ($Owner_2 = $Owner_1) AND ($Seq = 1))	@gate
+r61	gate/FALSE/cte/null	5	PLAN	-	-	HashOwners	0	-	-	0		@gate
+r61	gate/FALSE/cte/null	5	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_2 = $Owner) AND ($OwnerHash_2 = SHA256($Owner)))	
+r61	gate/FALSE/cte/null	9	PLAN	-	-	HashOwners	0	-	-	0		@gate
+r61	gate/FALSE/cte/null	9	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_2 = $OwnerHash_1) AND ($Owner_2 = $Owner_1) AND ($Seq = 1))	@gate
+r61	gate/FALSE/cte/null	9	PROFILE	0	0	HashOwners	0	-	-	0		@gate
+r61	gate/FALSE/cte/null	9	PROFILE	0	0	HashEvents	0	-	-	0	(($OwnerHash_2 = $OwnerHash_1) AND ($Owner_2 = $Owner_1) AND ($Seq = 1))	@gate
+r61	gate/FALSE/cte/true	5	PLAN	-	-	HashOwners	0	-	-	0		@gate
+r61	gate/FALSE/cte/true	5	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_2 = $Owner) AND ($OwnerHash_2 = SHA256($Owner)))	
+r61	gate/FALSE/cte/true	9	PLAN	-	-	HashOwners	0	-	-	0		@gate
+r61	gate/FALSE/cte/true	9	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_2 = $OwnerHash_1) AND ($Owner_2 = $Owner_1) AND ($Seq = 1))	@gate
+r61	gate/FALSE/cte/true	9	PROFILE	20	40	HashOwners	0	20	-	1		@gate
+r61	gate/FALSE/cte/true	9	PROFILE	20	40	HashEvents	0	20	-	1	(($OwnerHash_2 = $OwnerHash_1) AND ($Owner_2 = $Owner_1) AND ($Seq = 1))	@gate
+r61	gate/FALSE/stored/false	5	PLAN	-	-	HashOwners	0	-	-	0		@gate
+r61	gate/FALSE/stored/false	5	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_1 = $OwnerHash) AND ($Owner_1 = $Owner) AND ($Seq = 1))	@gate
+r61	gate/FALSE/stored/false	9	PLAN	-	-	HashOwners	0	-	-	0		@gate
+r61	gate/FALSE/stored/false	9	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_1 = $OwnerHash) AND ($Owner_1 = $Owner) AND ($Seq = 1))	@gate
+r61	gate/FALSE/stored/false	9	PROFILE	0	0	HashOwners	0	-	-	0		@gate
+r61	gate/FALSE/stored/false	9	PROFILE	0	0	HashEvents	0	-	-	0	(($OwnerHash_1 = $OwnerHash) AND ($Owner_1 = $Owner) AND ($Seq = 1))	@gate
+r61	gate/FALSE/stored/null	5	PLAN	-	-	HashOwners	0	-	-	0		@gate
+r61	gate/FALSE/stored/null	5	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_1 = $OwnerHash) AND ($Owner_1 = $Owner) AND ($Seq = 1))	@gate
+r61	gate/FALSE/stored/null	9	PLAN	-	-	HashOwners	0	-	-	0		@gate
+r61	gate/FALSE/stored/null	9	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_1 = $OwnerHash) AND ($Owner_1 = $Owner) AND ($Seq = 1))	@gate
+r61	gate/FALSE/stored/null	9	PROFILE	0	0	HashOwners	0	-	-	0		@gate
+r61	gate/FALSE/stored/null	9	PROFILE	0	0	HashEvents	0	-	-	0	(($OwnerHash_1 = $OwnerHash) AND ($Owner_1 = $Owner) AND ($Seq = 1))	@gate
+r61	gate/FALSE/stored/true	5	PLAN	-	-	HashOwners	0	-	-	0		@gate
+r61	gate/FALSE/stored/true	5	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_1 = $OwnerHash) AND ($Owner_1 = $Owner) AND ($Seq = 1))	@gate
+r61	gate/FALSE/stored/true	9	PLAN	-	-	HashOwners	0	-	-	0		@gate
+r61	gate/FALSE/stored/true	9	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_1 = $OwnerHash) AND ($Owner_1 = $Owner) AND ($Seq = 1))	@gate
+r61	gate/FALSE/stored/true	9	PROFILE	20	40	HashOwners	0	20	-	1		@gate
+r61	gate/FALSE/stored/true	9	PROFILE	20	40	HashEvents	0	20	-	1	(($OwnerHash_1 = $OwnerHash) AND ($Owner_1 = $Owner) AND ($Seq = 1))	@gate
+r61	gate/TRUE/computed/false	5	PLAN	-	-	HashOwners	0	-	-	0		@gate
+r61	gate/TRUE/computed/false	5	PLAN	-	-	$v2		-	-	0		
+r61	gate/TRUE/computed/false	5	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $batched_Owner) AND ($OwnerHash = SHA256($Owner_1)))	@gate
+r61	gate/TRUE/computed/false	9	PLAN	-	-	HashOwners	0	-	-	0		@gate
+r61	gate/TRUE/computed/false	9	PLAN	-	-	$v2		-	-	0		
+r61	gate/TRUE/computed/false	9	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $batched_Owner) AND ($OwnerHash = SHA256($batched_Owner)))	@gate
+r61	gate/TRUE/computed/false	9	PROFILE	0	0	HashOwners	0	-	-	0		@gate
+r61	gate/TRUE/computed/false	9	PROFILE	0	0	$v2		-	-	0		
+r61	gate/TRUE/computed/false	9	PROFILE	0	0	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $batched_Owner) AND ($OwnerHash = SHA256($batched_Owner)))	@gate
+r61	gate/TRUE/computed/null	5	PLAN	-	-	HashOwners	0	-	-	0		@gate
+r61	gate/TRUE/computed/null	5	PLAN	-	-	$v2		-	-	0		
+r61	gate/TRUE/computed/null	5	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $batched_Owner) AND ($OwnerHash = SHA256($Owner_1)))	@gate
+r61	gate/TRUE/computed/null	9	PLAN	-	-	HashOwners	0	-	-	0		@gate
+r61	gate/TRUE/computed/null	9	PLAN	-	-	$v2		-	-	0		
+r61	gate/TRUE/computed/null	9	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $batched_Owner) AND ($OwnerHash = SHA256($batched_Owner)))	@gate
+r61	gate/TRUE/computed/null	9	PROFILE	0	0	HashOwners	0	-	-	0		@gate
+r61	gate/TRUE/computed/null	9	PROFILE	0	0	$v2		-	-	0		
+r61	gate/TRUE/computed/null	9	PROFILE	0	0	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $batched_Owner) AND ($OwnerHash = SHA256($batched_Owner)))	@gate
+r61	gate/TRUE/computed/true	5	PLAN	-	-	HashOwners	0	-	-	0		@gate
+r61	gate/TRUE/computed/true	5	PLAN	-	-	$v2		-	-	0		
+r61	gate/TRUE/computed/true	5	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $batched_Owner) AND ($OwnerHash = SHA256($Owner_1)))	@gate
+r61	gate/TRUE/computed/true	9	PLAN	-	-	HashOwners	0	-	-	0		@gate
+r61	gate/TRUE/computed/true	9	PLAN	-	-	$v2		-	-	0		
+r61	gate/TRUE/computed/true	9	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $batched_Owner) AND ($OwnerHash = SHA256($batched_Owner)))	@gate
+r61	gate/TRUE/computed/true	9	PROFILE	20	40	HashOwners	0	20	-	1		@gate
+r61	gate/TRUE/computed/true	9	PROFILE	20	40	$v2		-	-	1		
+r61	gate/TRUE/computed/true	9	PROFILE	20	40	HashEvents	3	20	20	1	(($Seq = 1) AND ($Owner_1 = $batched_Owner) AND ($OwnerHash = SHA256($batched_Owner)))	@gate
+r61	gate/TRUE/cte/false	5	PLAN	-	-	HashOwners	0	-	-	0		@gate
+r61	gate/TRUE/cte/false	5	PLAN	-	-	$v2		-	-	0		
+r61	gate/TRUE/cte/false	5	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_2 = $batched_Owner) AND ($OwnerHash_2 = SHA256($batched_Owner)))	
+r61	gate/TRUE/cte/false	9	PLAN	-	-	HashOwners	0	-	-	0		@gate
+r61	gate/TRUE/cte/false	9	PLAN	-	-	$v2		-	-	0		
+r61	gate/TRUE/cte/false	9	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_2 = $batched_OwnerHash_1) AND ($Owner_2 = $batched_Owner_1) AND ($Seq = 1))	@gate
+r61	gate/TRUE/cte/false	9	PROFILE	0	0	HashOwners	0	-	-	0		@gate
+r61	gate/TRUE/cte/false	9	PROFILE	0	0	$v2		-	-	0		
+r61	gate/TRUE/cte/false	9	PROFILE	0	0	HashEvents	0	-	-	0	(($OwnerHash_2 = $batched_OwnerHash_1) AND ($Owner_2 = $batched_Owner_1) AND ($Seq = 1))	@gate
+r61	gate/TRUE/cte/null	5	PLAN	-	-	HashOwners	0	-	-	0		@gate
+r61	gate/TRUE/cte/null	5	PLAN	-	-	$v2		-	-	0		
+r61	gate/TRUE/cte/null	5	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_2 = $batched_Owner) AND ($OwnerHash_2 = SHA256($batched_Owner)))	
+r61	gate/TRUE/cte/null	9	PLAN	-	-	HashOwners	0	-	-	0		@gate
+r61	gate/TRUE/cte/null	9	PLAN	-	-	$v2		-	-	0		
+r61	gate/TRUE/cte/null	9	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_2 = $batched_OwnerHash_1) AND ($Owner_2 = $batched_Owner_1) AND ($Seq = 1))	@gate
+r61	gate/TRUE/cte/null	9	PROFILE	0	0	HashOwners	0	-	-	0		@gate
+r61	gate/TRUE/cte/null	9	PROFILE	0	0	$v2		-	-	0		
+r61	gate/TRUE/cte/null	9	PROFILE	0	0	HashEvents	0	-	-	0	(($OwnerHash_2 = $batched_OwnerHash_1) AND ($Owner_2 = $batched_Owner_1) AND ($Seq = 1))	@gate
+r61	gate/TRUE/cte/true	5	PLAN	-	-	HashOwners	0	-	-	0		@gate
+r61	gate/TRUE/cte/true	5	PLAN	-	-	$v2		-	-	0		
+r61	gate/TRUE/cte/true	5	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_2 = $batched_Owner) AND ($OwnerHash_2 = SHA256($batched_Owner)))	
+r61	gate/TRUE/cte/true	9	PLAN	-	-	HashOwners	0	-	-	0		@gate
+r61	gate/TRUE/cte/true	9	PLAN	-	-	$v2		-	-	0		
+r61	gate/TRUE/cte/true	9	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_2 = $batched_OwnerHash_1) AND ($Owner_2 = $batched_Owner_1) AND ($Seq = 1))	@gate
+r61	gate/TRUE/cte/true	9	PROFILE	20	40	HashOwners	0	20	-	1		@gate
+r61	gate/TRUE/cte/true	9	PROFILE	20	40	$v2		-	-	0		
+r61	gate/TRUE/cte/true	9	PROFILE	20	40	HashEvents	0	20	-	1	(($OwnerHash_2 = $batched_OwnerHash_1) AND ($Owner_2 = $batched_Owner_1) AND ($Seq = 1))	@gate
+r61	gate/TRUE/stored/false	5	PLAN	-	-	HashOwners	0	-	-	0		@gate
+r61	gate/TRUE/stored/false	5	PLAN	-	-	$v2		-	-	0		
+r61	gate/TRUE/stored/false	5	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_1 = $batched_OwnerHash) AND ($Owner_1 = $batched_Owner) AND ($Seq = 1))	@gate
+r61	gate/TRUE/stored/false	9	PLAN	-	-	HashOwners	0	-	-	0		@gate
+r61	gate/TRUE/stored/false	9	PLAN	-	-	$v2		-	-	0		
+r61	gate/TRUE/stored/false	9	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_1 = $batched_OwnerHash) AND ($Owner_1 = $batched_Owner) AND ($Seq = 1))	@gate
+r61	gate/TRUE/stored/false	9	PROFILE	0	0	HashOwners	0	-	-	0		@gate
+r61	gate/TRUE/stored/false	9	PROFILE	0	0	$v2		-	-	0		
+r61	gate/TRUE/stored/false	9	PROFILE	0	0	HashEvents	0	-	-	0	(($OwnerHash_1 = $batched_OwnerHash) AND ($Owner_1 = $batched_Owner) AND ($Seq = 1))	@gate
+r61	gate/TRUE/stored/null	5	PLAN	-	-	HashOwners	0	-	-	0		@gate
+r61	gate/TRUE/stored/null	5	PLAN	-	-	$v2		-	-	0		
+r61	gate/TRUE/stored/null	5	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_1 = $batched_OwnerHash) AND ($Owner_1 = $batched_Owner) AND ($Seq = 1))	@gate
+r61	gate/TRUE/stored/null	9	PLAN	-	-	HashOwners	0	-	-	0		@gate
+r61	gate/TRUE/stored/null	9	PLAN	-	-	$v2		-	-	0		
+r61	gate/TRUE/stored/null	9	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_1 = $batched_OwnerHash) AND ($Owner_1 = $batched_Owner) AND ($Seq = 1))	@gate
+r61	gate/TRUE/stored/null	9	PROFILE	0	0	HashOwners	0	-	-	0		@gate
+r61	gate/TRUE/stored/null	9	PROFILE	0	0	$v2		-	-	0		
+r61	gate/TRUE/stored/null	9	PROFILE	0	0	HashEvents	0	-	-	0	(($OwnerHash_1 = $batched_OwnerHash) AND ($Owner_1 = $batched_Owner) AND ($Seq = 1))	@gate
+r61	gate/TRUE/stored/true	5	PLAN	-	-	HashOwners	0	-	-	0		@gate
+r61	gate/TRUE/stored/true	5	PLAN	-	-	$v2		-	-	0		
+r61	gate/TRUE/stored/true	5	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_1 = $batched_OwnerHash) AND ($Owner_1 = $batched_Owner) AND ($Seq = 1))	@gate
+r61	gate/TRUE/stored/true	9	PLAN	-	-	HashOwners	0	-	-	0		@gate
+r61	gate/TRUE/stored/true	9	PLAN	-	-	$v2		-	-	0		
+r61	gate/TRUE/stored/true	9	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_1 = $batched_OwnerHash) AND ($Owner_1 = $batched_Owner) AND ($Seq = 1))	@gate
+r61	gate/TRUE/stored/true	9	PROFILE	20	40	HashOwners	0	20	-	1		@gate
+r61	gate/TRUE/stored/true	9	PROFILE	20	40	$v2		-	-	0		
+r61	gate/TRUE/stored/true	9	PROFILE	20	40	HashEvents	0	20	-	1	(($OwnerHash_1 = $batched_OwnerHash) AND ($Owner_1 = $batched_Owner) AND ($Seq = 1))	@gate
+r61	guard/apply-code	5	PLAN	-	-	Codes	1	-	-	0	($Code != '0000')	
+r61	guard/apply-code	5	PLAN	-	-	$v2		-	-	0		
+r61	guard/apply-code	5	PLAN	-	-	Items	0	-	-	0	($Shard = @shard)	(($Code_1 = $batched_Code') AND ($Code_1 != '0000'))
+r61	guard/apply-code	9	PLAN	-	-	Codes	0	-	-	0		($Code != '0000')
+r61	guard/apply-code	9	PLAN	-	-	$v2		-	-	0		
+r61	guard/apply-code	9	PLAN	-	-	Items	2	-	-	0	($Shard = @shard) AND ($batched_Code != '0000')	($Code_1 = $batched_Code)
+r61	guard/apply-code	9	PROFILE	1	4	Codes	0	2	-	1		($Code != '0000')
+r61	guard/apply-code	9	PROFILE	1	4	$v2		-	-	1		
+r61	guard/apply-code	9	PROFILE	1	4	Items	2	2	1	1	($Shard = @shard) AND ($batched_Code != '0000')	($Code_1 = $batched_Code)
+r61	guard/array-bare	5	PLAN	-	-	Owners	0	-	-	0	($Owner = @owner)	
+r61	guard/array-bare	5	PLAN	-	-	Events	0	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag))	
+r61	guard/array-bare	9	PLAN	-	-	Owners	0	-	-	0	($Owner = @owner)	
+r61	guard/array-bare	9	PLAN	-	-	Events	0	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag))	
+r61	guard/array-bare	9	PROFILE	1	3	Owners	0	1	-	1	($Owner = @owner)	
+r61	guard/array-bare	9	PROFILE	1	3	Events	0	2	-	1	(($Owner_1 = @owner) AND ($Kind = $Tag))	
+r61	guard/array-full-key	5	PLAN	-	-	Owners	0	-	-	0	($Owner = @owner)	
+r61	guard/array-full-key	5	PLAN	-	-	Events	4	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag) AND ($Item = $Code) AND ($Seq = 1)) AND ($Flag = 'b')	
+r61	guard/array-full-key	9	PLAN	-	-	Owners	0	-	-	0	($Owner = @owner)	
+r61	guard/array-full-key	9	PLAN	-	-	Events	4	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag) AND ($Item = $Code) AND ($Seq = 1)) AND ($Flag = 'b')	
+r61	guard/array-full-key	9	PROFILE	1	2	Owners	0	1	-	1	($Owner = @owner)	
+r61	guard/array-full-key	9	PROFILE	1	2	Events	4	1	-	1	(($Owner_1 = @owner) AND ($Kind = $Tag) AND ($Item = $Code) AND ($Seq = 1)) AND ($Flag = 'b')	
+r61	guard/array-full-key-bare	5	PLAN	-	-	Owners	0	-	-	0	($Owner = @owner)	
+r61	guard/array-full-key-bare	5	PLAN	-	-	Events	0	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag) AND ($Item = $Code) AND ($Seq = 1))	
+r61	guard/array-full-key-bare	9	PLAN	-	-	Owners	0	-	-	0	($Owner = @owner)	
+r61	guard/array-full-key-bare	9	PLAN	-	-	Events	0	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag) AND ($Item = $Code) AND ($Seq = 1))	
+r61	guard/array-full-key-bare	9	PROFILE	1	2	Owners	0	1	-	1	($Owner = @owner)	
+r61	guard/array-full-key-bare	9	PROFILE	1	2	Events	0	1	-	1	(($Owner_1 = @owner) AND ($Kind = $Tag) AND ($Item = $Code) AND ($Seq = 1))	
+r61	guard/array-mismatch	5	PLAN	-	-	Owners	0	-	-	0	($Owner = @owner)	
+r61	guard/array-mismatch	5	PLAN	-	-	Events	3	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag)) AND (($Code = 'a') AND ($Flag = 'b'))	
+r61	guard/array-mismatch	9	PLAN	-	-	Owners	0	-	-	0	($Owner = @owner)	
+r61	guard/array-mismatch	9	PLAN	-	-	Events	3	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag)) AND (($Code = 'a') AND ($Flag = 'b'))	
+r61	guard/array-mismatch	9	PROFILE	1	1	Owners	0	1	-	1	($Owner = @owner)	
+r61	guard/array-mismatch	9	PROFILE	1	1	Events	3	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag)) AND (($Code = 'a') AND ($Flag = 'b'))	
+r61	guard/array-next-range	5	PLAN	-	-	Owners	0	-	-	0	($Owner = @owner)	
+r61	guard/array-next-range	5	PLAN	-	-	Events	3	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag)) AND (($Code = 'a') AND ($Flag = 'b') AND ($Item > $Code))	
+r61	guard/array-next-range	9	PLAN	-	-	Owners	0	-	-	0	($Owner = @owner)	
+r61	guard/array-next-range	9	PLAN	-	-	Events	3	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag)) AND (($Code = 'a') AND ($Flag = 'b') AND ($Item > $Code))	
+r61	guard/array-next-range	9	PROFILE	1	2	Owners	0	1	-	1	($Owner = @owner)	
+r61	guard/array-next-range	9	PROFILE	1	2	Events	3	1	1	1	(($Owner_1 = @owner) AND ($Kind = $Tag)) AND (($Code = 'a') AND ($Flag = 'b') AND ($Item > $Code))	
+r61	guard/array-next-range-bare	5	PLAN	-	-	Owners	0	-	-	0	($Owner = @owner)	
+r61	guard/array-next-range-bare	5	PLAN	-	-	Events	3	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag)) AND ($Item > $Code)	
+r61	guard/array-next-range-bare	9	PLAN	-	-	Owners	0	-	-	0	($Owner = @owner)	
+r61	guard/array-next-range-bare	9	PLAN	-	-	Events	3	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag)) AND ($Item > $Code)	
+r61	guard/array-next-range-bare	9	PROFILE	1	2	Owners	0	1	-	1	($Owner = @owner)	
+r61	guard/array-next-range-bare	9	PROFILE	1	2	Events	3	1	1	1	(($Owner_1 = @owner) AND ($Kind = $Tag)) AND ($Item > $Code)	
+r61	guard/array-one	5	PLAN	-	-	Owners	0	-	-	0	($Owner = @owner)	
+r61	guard/array-one	5	PLAN	-	-	Events	3	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag)) AND ($Code = 'a')	
+r61	guard/array-one	9	PLAN	-	-	Owners	0	-	-	0	($Owner = @owner)	
+r61	guard/array-one	9	PLAN	-	-	Events	3	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag)) AND ($Code = 'a')	
+r61	guard/array-one	9	PROFILE	1	3	Owners	0	1	-	1	($Owner = @owner)	
+r61	guard/array-one	9	PROFILE	1	3	Events	3	2	1	1	(($Owner_1 = @owner) AND ($Kind = $Tag)) AND ($Code = 'a')	
+r61	guard/array-prefix-three-bare	5	PLAN	-	-	Owners	0	-	-	0	($Owner = @owner)	
+r61	guard/array-prefix-three-bare	5	PLAN	-	-	Events	0	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag) AND ($Item = $Code))	
+r61	guard/array-prefix-three-bare	9	PLAN	-	-	Owners	0	-	-	0	($Owner = @owner)	
+r61	guard/array-prefix-three-bare	9	PLAN	-	-	Events	0	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag) AND ($Item = $Code))	
+r61	guard/array-prefix-three-bare	9	PROFILE	1	2	Owners	0	1	-	1	($Owner = @owner)	
+r61	guard/array-prefix-three-bare	9	PROFILE	1	2	Events	0	1	-	1	(($Owner_1 = @owner) AND ($Kind = $Tag) AND ($Item = $Code))	
+r61	guard/array-prefix-three-guard	5	PLAN	-	-	Owners	0	-	-	0	($Owner = @owner)	
+r61	guard/array-prefix-three-guard	5	PLAN	-	-	Events	4	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag) AND ($Item = $Code)) AND ($Flag = 'b')	
+r61	guard/array-prefix-three-guard	9	PLAN	-	-	Owners	0	-	-	0	($Owner = @owner)	
+r61	guard/array-prefix-three-guard	9	PLAN	-	-	Events	4	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag) AND ($Item = $Code)) AND ($Flag = 'b')	
+r61	guard/array-prefix-three-guard	9	PROFILE	1	2	Owners	0	1	-	1	($Owner = @owner)	
+r61	guard/array-prefix-three-guard	9	PROFILE	1	2	Events	4	1	1	1	(($Owner_1 = @owner) AND ($Kind = $Tag) AND ($Item = $Code)) AND ($Flag = 'b')	
+r61	guard/array-two	5	PLAN	-	-	Owners	0	-	-	0	($Owner = @owner)	
+r61	guard/array-two	5	PLAN	-	-	Events	3	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag)) AND (($Code = 'a') AND ($Flag = 'b'))	
+r61	guard/array-two	9	PLAN	-	-	Owners	0	-	-	0	($Owner = @owner)	
+r61	guard/array-two	9	PLAN	-	-	Events	3	-	-	0	(($Owner_1 = @owner) AND ($Kind = $Tag)) AND (($Code = 'a') AND ($Flag = 'b'))	
+r61	guard/array-two	9	PROFILE	1	3	Owners	0	1	-	1	($Owner = @owner)	
+r61	guard/array-two	9	PROFILE	1	3	Events	3	2	1	1	(($Owner_1 = @owner) AND ($Kind = $Tag)) AND (($Code = 'a') AND ($Flag = 'b'))	
+r61	hash/FALSE/computed	5	PLAN	-	-	HashOwners		-	-	0		
+r61	hash/FALSE/computed	5	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $Owner) AND ($OwnerHash = SHA256($Owner_1)))	
+r61	hash/FALSE/computed	9	PLAN	-	-	HashOwners		-	-	0		
+r61	hash/FALSE/computed	9	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $Owner) AND ($OwnerHash = SHA256($Owner)))	
+r61	hash/FALSE/computed	9	PROFILE	20	40	HashOwners		20	-	1		
+r61	hash/FALSE/computed	9	PROFILE	20	40	HashEvents	3	20	20	1	(($Seq = 1) AND ($Owner_1 = $Owner) AND ($OwnerHash = SHA256($Owner)))	
+r61	hash/FALSE/cte	5	PLAN	-	-	HashOwners		-	-	0		
+r61	hash/FALSE/cte	5	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_2 = $Owner) AND ($OwnerHash_2 = SHA256($Owner)))	
+r61	hash/FALSE/cte	9	PLAN	-	-	HashOwners		-	-	0		
+r61	hash/FALSE/cte	9	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_2 = $OwnerHash_1) AND ($Owner_2 = $Owner_1) AND ($Seq = 1))	
+r61	hash/FALSE/cte	9	PROFILE	20	40	HashOwners		20	-	1		
+r61	hash/FALSE/cte	9	PROFILE	20	40	HashEvents	0	20	-	1	(($OwnerHash_2 = $OwnerHash_1) AND ($Owner_2 = $Owner_1) AND ($Seq = 1))	
+r61	hash/FALSE/stored	5	PLAN	-	-	HashOwners		-	-	0		
+r61	hash/FALSE/stored	5	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_1 = $OwnerHash) AND ($Owner_1 = $Owner) AND ($Seq = 1))	
+r61	hash/FALSE/stored	9	PLAN	-	-	HashOwners		-	-	0		
+r61	hash/FALSE/stored	9	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_1 = $OwnerHash) AND ($Owner_1 = $Owner) AND ($Seq = 1))	
+r61	hash/FALSE/stored	9	PROFILE	20	40	HashOwners		20	-	1		
+r61	hash/FALSE/stored	9	PROFILE	20	40	HashEvents	0	20	-	1	(($OwnerHash_1 = $OwnerHash) AND ($Owner_1 = $Owner) AND ($Seq = 1))	
+r61	hash/TRUE/computed	5	PLAN	-	-	HashOwners		-	-	0		
+r61	hash/TRUE/computed	5	PLAN	-	-	$v2		-	-	0		
+r61	hash/TRUE/computed	5	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $batched_Owner) AND ($OwnerHash = SHA256($Owner_1)))	
+r61	hash/TRUE/computed	9	PLAN	-	-	HashOwners		-	-	0		
+r61	hash/TRUE/computed	9	PLAN	-	-	$v2		-	-	0		
+r61	hash/TRUE/computed	9	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_1 = $batched_Owner) AND ($OwnerHash = SHA256($batched_Owner)))	
+r61	hash/TRUE/computed	9	PROFILE	20	40	HashOwners		20	-	1		
+r61	hash/TRUE/computed	9	PROFILE	20	40	$v2		-	-	1		
+r61	hash/TRUE/computed	9	PROFILE	20	40	HashEvents	3	20	20	1	(($Seq = 1) AND ($Owner_1 = $batched_Owner) AND ($OwnerHash = SHA256($batched_Owner)))	
+r61	hash/TRUE/cte	5	PLAN	-	-	HashOwners		-	-	0		
+r61	hash/TRUE/cte	5	PLAN	-	-	$v2		-	-	0		
+r61	hash/TRUE/cte	5	PLAN	-	-	HashEvents	3	-	-	0	(($Seq = 1) AND ($Owner_2 = $batched_Owner) AND ($OwnerHash_2 = SHA256($batched_Owner)))	
+r61	hash/TRUE/cte	9	PLAN	-	-	HashOwners		-	-	0		
+r61	hash/TRUE/cte	9	PLAN	-	-	$v2		-	-	0		
+r61	hash/TRUE/cte	9	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_2 = $batched_OwnerHash_1') AND ($Owner_2 = $batched_Owner_1') AND ($Seq = 1))	
+r61	hash/TRUE/cte	9	PROFILE	20	40	HashOwners		20	-	1		
+r61	hash/TRUE/cte	9	PROFILE	20	40	$v2		-	-	1		
+r61	hash/TRUE/cte	9	PROFILE	20	40	HashEvents	0	20	-	1	(($OwnerHash_2 = $batched_OwnerHash_1') AND ($Owner_2 = $batched_Owner_1') AND ($Seq = 1))	
+r61	hash/TRUE/stored	5	PLAN	-	-	HashOwners		-	-	0		
+r61	hash/TRUE/stored	5	PLAN	-	-	$v2		-	-	0		
+r61	hash/TRUE/stored	5	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_1 = $batched_OwnerHash') AND ($Owner_1 = $batched_Owner') AND ($Seq = 1))	
+r61	hash/TRUE/stored	9	PLAN	-	-	HashOwners		-	-	0		
+r61	hash/TRUE/stored	9	PLAN	-	-	$v2		-	-	0		
+r61	hash/TRUE/stored	9	PLAN	-	-	HashEvents	0	-	-	0	(($OwnerHash_1 = $batched_OwnerHash') AND ($Owner_1 = $batched_Owner') AND ($Seq = 1))	
+r61	hash/TRUE/stored	9	PROFILE	20	40	HashOwners		20	-	1		
+r61	hash/TRUE/stored	9	PROFILE	20	40	$v2		-	-	1		
+r61	hash/TRUE/stored	9	PROFILE	20	40	HashEvents	0	20	-	1	(($OwnerHash_1 = $batched_OwnerHash') AND ($Owner_1 = $batched_Owner') AND ($Seq = 1))	
+r61	index/eq/literal	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, 'x')	
+r61	index/eq/literal	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, 'x')	
+r61	index/eq/literal	9	PROFILE	2	2	LogsByNote	0	2	-	1	IS_NOT_DISTINCT_FROM($Note, 'x')	
+r61	index/eq/literal-miss	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, 'absent')	
+r61	index/eq/literal-miss	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, 'absent')	
+r61	index/eq/literal-miss	9	PROFILE	0	0	LogsByNote	0	0	-	1	IS_NOT_DISTINCT_FROM($Note, 'absent')	
+r61	index/eq/match	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	($Note = @k)
+r61	index/eq/match	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	($Note = @k)
+r61	index/eq/match	9	PROFILE	2	2	LogsByNote	0	2	-	1	IS_NOT_DISTINCT_FROM($Note, @k)	($Note = @k)
+r61	index/eq/miss	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	($Note = @k)
+r61	index/eq/miss	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	($Note = @k)
+r61	index/eq/miss	9	PROFILE	0	0	LogsByNote	0	0	-	1	IS_NOT_DISTINCT_FROM($Note, @k)	($Note = @k)
+r61	index/eq/null	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	($Note = @k)
+r61	index/eq/null	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	($Note = @k)
+r61	index/eq/null	9	PROFILE	0	2	LogsByNote	0	2	-	1	IS_NOT_DISTINCT_FROM($Note, @k)	($Note = @k)
+r61	index/gate/false/match	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	(($Note = @k) AND @gate)
+r61	index/gate/false/match	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	(($Note = @k) AND @gate)
+r61	index/gate/false/match	9	PROFILE	0	0	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	(($Note = @k) AND @gate)
+r61	index/gate/false/null	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	(($Note = @k) AND @gate)
+r61	index/gate/false/null	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	(($Note = @k) AND @gate)
+r61	index/gate/false/null	9	PROFILE	0	0	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	(($Note = @k) AND @gate)
+r61	index/gate/null/match	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	(($Note = @k) AND @gate)
+r61	index/gate/null/match	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	(($Note = @k) AND @gate)
+r61	index/gate/null/match	9	PROFILE	0	0	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	(($Note = @k) AND @gate)
+r61	index/gate/null/null	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	(($Note = @k) AND @gate)
+r61	index/gate/null/null	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	(($Note = @k) AND @gate)
+r61	index/gate/null/null	9	PROFILE	0	0	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	(($Note = @k) AND @gate)
+r61	index/gate/true/match	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	(($Note = @k) AND @gate)
+r61	index/gate/true/match	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	(($Note = @k) AND @gate)
+r61	index/gate/true/match	9	PROFILE	2	2	LogsByNote	0	2	-	1	IS_NOT_DISTINCT_FROM($Note, @k)	(($Note = @k) AND @gate)
+r61	index/gate/true/null	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	(($Note = @k) AND @gate)
+r61	index/gate/true/null	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	(($Note = @k) AND @gate)
+r61	index/gate/true/null	9	PROFILE	0	0	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	(($Note = @k) AND @gate)
+r61	index/is-null	5	PLAN	-	-	LogsByNote	1	-	-	0	ISNULL($Note)	
+r61	index/is-null	9	PLAN	-	-	LogsByNote	1	-	-	0	ISNULL($Note)	
+r61	index/is-null	9	PROFILE	2	2	LogsByNote	1	2	1	1	ISNULL($Note)	
+r61	index/safe/literal	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, 'x')	
+r61	index/safe/literal	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, 'x')	
+r61	index/safe/literal	9	PROFILE	2	2	LogsByNote	0	2	-	1	IS_NOT_DISTINCT_FROM($Note, 'x')	
+r61	index/safe/literal-miss	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, 'absent')	
+r61	index/safe/literal-miss	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, 'absent')	
+r61	index/safe/literal-miss	9	PROFILE	0	0	LogsByNote	0	0	-	1	IS_NOT_DISTINCT_FROM($Note, 'absent')	
+r61	index/safe/match	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	
+r61	index/safe/match	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	
+r61	index/safe/match	9	PROFILE	2	2	LogsByNote	0	2	-	1	IS_NOT_DISTINCT_FROM($Note, @k)	
+r61	index/safe/miss	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	
+r61	index/safe/miss	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	
+r61	index/safe/miss	9	PROFILE	0	0	LogsByNote	0	0	-	1	IS_NOT_DISTINCT_FROM($Note, @k)	
+r61	index/safe/null	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	
+r61	index/safe/null	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @k)	
+r61	index/safe/null	9	PROFILE	2	2	LogsByNote	0	2	-	1	IS_NOT_DISTINCT_FROM($Note, @k)	
+r61	nullable/equal	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @note)	($Note = @note)
+r61	nullable/equal	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @note)	($Note = @note)
+r61	nullable/equal	9	PROFILE	2	2	LogsByNote	0	2	-	1	IS_NOT_DISTINCT_FROM($Note, @note)	($Note = @note)
+r61	nullable/equal-null-bind	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @note)	($Note = @note)
+r61	nullable/equal-null-bind	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @note)	($Note = @note)
+r61	nullable/equal-null-bind	9	PROFILE	0	2	LogsByNote	0	2	-	1	IS_NOT_DISTINCT_FROM($Note, @note)	($Note = @note)
+r61	nullable/is-null	5	PLAN	-	-	LogsByNote	1	-	-	0	ISNULL($Note)	
+r61	nullable/is-null	9	PLAN	-	-	LogsByNote	1	-	-	0	ISNULL($Note)	
+r61	nullable/is-null	9	PROFILE	2	2	LogsByNote	1	2	1	1	ISNULL($Note)	
+r61	nullable/literal	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, 'x')	
+r61	nullable/literal	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, 'x')	
+r61	nullable/literal	9	PROFILE	2	2	LogsByNote	0	2	-	1	IS_NOT_DISTINCT_FROM($Note, 'x')	
+r61	nullable/not-null	5	PLAN	-	-	LogsByOwner	0	-	-	0	($Owner = @owner)	
+r61	nullable/not-null	9	PLAN	-	-	LogsByOwner	0	-	-	0	($Owner = @owner)	
+r61	nullable/not-null	9	PROFILE	3	3	LogsByOwner	0	3	-	1	($Owner = @owner)	
+r61	nullable/null-filtered	5	PLAN	-	-	LogsByNonNullNote	0	-	-	0	($Note = @note)	
+r61	nullable/null-filtered	9	PLAN	-	-	LogsByNonNullNote	0	-	-	0	($Note = @note)	
+r61	nullable/null-filtered	9	PROFILE	2	2	LogsByNonNullNote	0	2	-	1	($Note = @note)	
+r61	nullable/null-safe	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @note)	
+r61	nullable/null-safe	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @note)	
+r61	nullable/null-safe	9	PROFILE	2	2	LogsByNote	0	2	-	1	IS_NOT_DISTINCT_FROM($Note, @note)	
+r61	nullable/null-safe-null-bind	5	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @note)	
+r61	nullable/null-safe-null-bind	9	PLAN	-	-	LogsByNote	0	-	-	0	IS_NOT_DISTINCT_FROM($Note, @note)	
+r61	nullable/null-safe-null-bind	9	PROFILE	2	2	LogsByNote	0	2	-	1	IS_NOT_DISTINCT_FROM($Note, @note)	
+r61	nullable/primary-key	5	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	($K = @k)
+r61	nullable/primary-key	9	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	($K = @k)
+r61	nullable/primary-key	9	PROFILE	1	1	NullablePK	0	1	-	1	IS_NOT_DISTINCT_FROM($K, @k)	($K = @k)
+r61	pk/eq/literal	5	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, 'x')	
+r61	pk/eq/literal	9	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, 'x')	
+r61	pk/eq/literal	9	PROFILE	1	1	NullablePK	0	1	-	1	IS_NOT_DISTINCT_FROM($K, 'x')	
+r61	pk/eq/literal-miss	5	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, 'absent')	
+r61	pk/eq/literal-miss	9	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, 'absent')	
+r61	pk/eq/literal-miss	9	PROFILE	0	0	NullablePK	0	0	-	1	IS_NOT_DISTINCT_FROM($K, 'absent')	
+r61	pk/eq/match	5	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	($K = @k)
+r61	pk/eq/match	9	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	($K = @k)
+r61	pk/eq/match	9	PROFILE	1	1	NullablePK	0	1	-	1	IS_NOT_DISTINCT_FROM($K, @k)	($K = @k)
+r61	pk/eq/miss	5	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	($K = @k)
+r61	pk/eq/miss	9	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	($K = @k)
+r61	pk/eq/miss	9	PROFILE	0	0	NullablePK	0	0	-	1	IS_NOT_DISTINCT_FROM($K, @k)	($K = @k)
+r61	pk/eq/null	5	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	($K = @k)
+r61	pk/eq/null	9	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	($K = @k)
+r61	pk/eq/null	9	PROFILE	0	1	NullablePK	0	1	-	1	IS_NOT_DISTINCT_FROM($K, @k)	($K = @k)
+r61	pk/gate/false/match	5	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	(($K = @k) AND @gate)
+r61	pk/gate/false/match	9	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	(($K = @k) AND @gate)
+r61	pk/gate/false/match	9	PROFILE	0	0	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	(($K = @k) AND @gate)
+r61	pk/gate/false/null	5	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	(($K = @k) AND @gate)
+r61	pk/gate/false/null	9	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	(($K = @k) AND @gate)
+r61	pk/gate/false/null	9	PROFILE	0	0	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	(($K = @k) AND @gate)
+r61	pk/gate/null/match	5	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	(($K = @k) AND @gate)
+r61	pk/gate/null/match	9	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	(($K = @k) AND @gate)
+r61	pk/gate/null/match	9	PROFILE	0	0	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	(($K = @k) AND @gate)
+r61	pk/gate/null/null	5	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	(($K = @k) AND @gate)
+r61	pk/gate/null/null	9	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	(($K = @k) AND @gate)
+r61	pk/gate/null/null	9	PROFILE	0	0	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	(($K = @k) AND @gate)
+r61	pk/gate/true/match	5	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	(($K = @k) AND @gate)
+r61	pk/gate/true/match	9	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	(($K = @k) AND @gate)
+r61	pk/gate/true/match	9	PROFILE	1	1	NullablePK	0	1	-	1	IS_NOT_DISTINCT_FROM($K, @k)	(($K = @k) AND @gate)
+r61	pk/gate/true/null	5	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	(($K = @k) AND @gate)
+r61	pk/gate/true/null	9	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	(($K = @k) AND @gate)
+r61	pk/gate/true/null	9	PROFILE	0	0	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	(($K = @k) AND @gate)
+r61	pk/is-null	5	PLAN	-	-	NullablePK	1	-	-	0	ISNULL($K)	
+r61	pk/is-null	9	PLAN	-	-	NullablePK	1	-	-	0	ISNULL($K)	
+r61	pk/is-null	9	PROFILE	1	1	NullablePK	1	1	1	1	ISNULL($K)	
+r61	pk/safe/literal	5	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, 'x')	
+r61	pk/safe/literal	9	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, 'x')	
+r61	pk/safe/literal	9	PROFILE	1	1	NullablePK	0	1	-	1	IS_NOT_DISTINCT_FROM($K, 'x')	
+r61	pk/safe/literal-miss	5	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, 'absent')	
+r61	pk/safe/literal-miss	9	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, 'absent')	
+r61	pk/safe/literal-miss	9	PROFILE	0	0	NullablePK	0	0	-	1	IS_NOT_DISTINCT_FROM($K, 'absent')	
+r61	pk/safe/match	5	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	
+r61	pk/safe/match	9	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	
+r61	pk/safe/match	9	PROFILE	1	1	NullablePK	0	1	-	1	IS_NOT_DISTINCT_FROM($K, @k)	
+r61	pk/safe/miss	5	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	
+r61	pk/safe/miss	9	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	
+r61	pk/safe/miss	9	PROFILE	0	0	NullablePK	0	0	-	1	IS_NOT_DISTINCT_FROM($K, @k)	
+r61	pk/safe/null	5	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	
+r61	pk/safe/null	9	PLAN	-	-	NullablePK	0	-	-	0	IS_NOT_DISTINCT_FROM($K, @k)	
+r61	pk/safe/null	9	PROFILE	1	1	NullablePK	0	1	-	1	IS_NOT_DISTINCT_FROM($K, @k)	

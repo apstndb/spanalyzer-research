@@ -1,0 +1,125 @@
+{
+  "version": "v1alpha",
+  "go": {
+    "package": "main",
+    "out": "readers.go"
+  },
+  "catalogs": [
+    {
+      "name": "rowtype",
+      "kind": "spanner",
+      "ddl": "rowtype.sql"
+    },
+    {
+      "name": "funcs",
+      "kind": "spanner",
+      "ddl": "funcs.sql"
+    },
+    {
+      "name": "vector",
+      "kind": "spanner",
+      "ddl": "vector.sql"
+    }
+  ],
+  "queries": [
+    {
+      "name": "WindowExpr",
+      "catalog": "rowtype",
+      "kind": "sql",
+      "sql": "SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER () AS tot FROM T",
+      "result": {
+        "struct": "WindowExprRow"
+      }
+    },
+    {
+      "name": "DirectAgg",
+      "catalog": "rowtype",
+      "kind": "sql",
+      "sql": "SELECT ARRAY_AGG(STRUCT(Id, S)) AS a FROM T",
+      "result": {
+        "struct": "DirectAggRow"
+      }
+    },
+    {
+      "name": "SearchScore",
+      "catalog": "rowtype",
+      "kind": "sql",
+      "sql": "SELECT SEARCH(Tok, 'a') AS hit, SCORE(Tok, 'a') AS sc FROM T",
+      "result": {
+        "struct": "SearchScoreRow"
+      }
+    },
+    {
+      "name": "PendingTs",
+      "catalog": "funcs",
+      "kind": "sql",
+      "sql": "SELECT PENDING_COMMIT_TIMESTAMP() AS p",
+      "result": {
+        "struct": "PendingTsRow"
+      }
+    },
+    {
+      "name": "ApproxVec",
+      "catalog": "funcs",
+      "kind": "sql",
+      "sql": "SELECT APPROX_COSINE_DISTANCE(Vec, [1.0, 2.0], options => JSON '{\"num_leaves_to_search\": 1}') AS a FROM D",
+      "result": {
+        "struct": "ApproxVecRow"
+      }
+    },
+    {
+      "name": "GuardAgg",
+      "catalog": "rowtype",
+      "kind": "sql",
+      "sql": "SELECT COALESCE(ARRAY_AGG(STRUCT(Id AS Id, S AS S) ORDER BY Id), ARRAY<STRUCT<Id INT64, S STRING>>[]) AS a FROM T",
+      "result": {
+        "struct": "GuardAggRow"
+      }
+    },
+    {
+      "name": "ArraySub",
+      "catalog": "rowtype",
+      "kind": "sql",
+      "sql": "SELECT ARRAY(SELECT AS STRUCT Id, S FROM T ORDER BY Id) AS a",
+      "result": {
+        "struct": "ArraySubRow"
+      }
+    },
+    {
+      "name": "SearchWhere",
+      "catalog": "funcs",
+      "kind": "sql",
+      "sql": "SELECT Id FROM D WHERE SEARCH(Tok, 'alpha')",
+      "result": {
+        "struct": "SearchWhereRow"
+      }
+    },
+    {
+      "name": "VectorOrder",
+      "catalog": "vector",
+      "kind": "sql",
+      "sql": "SELECT Id, APPROX_COSINE_DISTANCE(ARRAY<FLOAT32>[1.0,0.0,0.0], Vec, options => JSON '{\"num_leaves_to_search\":1}') AS distance FROM Vectors ORDER BY distance LIMIT 1",
+      "result": {
+        "struct": "VectorOrderRow"
+      }
+    },
+    {
+      "name": "Baseline",
+      "catalog": "rowtype",
+      "kind": "sql",
+      "sql": "SELECT Id, S FROM T ORDER BY Id",
+      "result": {
+        "struct": "BaselineRow"
+      }
+    },
+    {
+      "name": "GuardUnnamed",
+      "catalog": "rowtype",
+      "kind": "sql",
+      "sql": "SELECT COALESCE(ARRAY_AGG(STRUCT(Id, S)), ARRAY<STRUCT<Id INT64, S STRING>>[]) AS a FROM T",
+      "result": {
+        "struct": "GuardUnnamedRow"
+      }
+    }
+  ]
+}

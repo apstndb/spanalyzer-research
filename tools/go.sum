@@ -1,0 +1,4 @@
+github.com/apstndb/spanalyzer/tools v0.0.0-20261215005712-21563d8d0086 h1:Cu3Yfqcrgp0nCIckJ04G9y/OcA2/mYwXHv9hUzzvew0=
+github.com/apstndb/spanalyzer/tools v0.0.0-20261215005712-21563d8d0086/go.mod h1:22AEVtWip0ooxAbXkHMIXcJLDF9su+lmzNGyMCXj/uA=
+github.com/goccy/go-yaml v1.19.2 h1:PmFC1S6h8ljIz6gMRBopkjP1TVT7xuwrButHID66PoM=
+github.com/goccy/go-yaml v1.19.2/go.mod h1:XBurs7gK8ATbW4ZPGKgcbrY1Br56PdM69F7LkFRi1kA=

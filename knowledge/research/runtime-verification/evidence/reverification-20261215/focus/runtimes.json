@@ -1,0 +1,57 @@
+{
+  "managed": {
+    "first_utc": "2026-12-14T23:38:49+00:00",
+    "last_utc": "2026-12-14T23:39:03+00:00",
+    "mode": "NORMAL"
+  },
+  "lts": {
+    "RequestedImage": "us-docker.pkg.dev/spanner-omni/images/spanner-omni@sha256:e1ee15b1b1f9e2f32ce9b9935998ce96f584ef60d3abe550d67dbc2a5eca521b",
+    "ImageID": "sha256:e1ee15b1b1f9e2f32ce9b9935998ce96f584ef60d3abe550d67dbc2a5eca521b",
+    "IndexDigest": "",
+    "ManifestDigest": "sha256:e1ee15b1b1f9e2f32ce9b9935998ce96f584ef60d3abe550d67dbc2a5eca521b",
+    "Platform": "linux/arm64",
+    "ObservedAt": "2026-12-14T23:39:11.025443Z",
+    "Source": "container_inspect",
+    "ObservedByThisProcess": true
+  },
+  "r52": {
+    "RequestedImage": "us-docker.pkg.dev/spanner-omni/images/spanner-omni@sha256:7b8bcc80c16693536016fb75ea5d9a344119f3709364e06161ecbdd6f255bf21",
+    "ImageID": "sha256:7b8bcc80c16693536016fb75ea5d9a344119f3709364e06161ecbdd6f255bf21",
+    "IndexDigest": "",
+    "ManifestDigest": "sha256:7b8bcc80c16693536016fb75ea5d9a344119f3709364e06161ecbdd6f255bf21",
+    "Platform": "linux/arm64",
+    "ObservedAt": "2026-12-14T23:39:58.738958Z",
+    "Source": "container_inspect",
+    "ObservedByThisProcess": true
+  },
+  "r6": {
+    "RequestedImage": "us-docker.pkg.dev/spanner-omni/images/spanner-omni@sha256:cf741e2924ce078e58843b0f605fe18cb19d3038170e9736d124c9f7f0c4e18c",
+    "ImageID": "sha256:cf741e2924ce078e58843b0f605fe18cb19d3038170e9736d124c9f7f0c4e18c",
+    "IndexDigest": "",
+    "ManifestDigest": "sha256:cf741e2924ce078e58843b0f605fe18cb19d3038170e9736d124c9f7f0c4e18c",
+    "Platform": "linux/arm64",
+    "ObservedAt": "2026-12-14T23:40:19.819941Z",
+    "Source": "container_inspect",
+    "ObservedByThisProcess": true
+  },
+  "r61": {
+    "RequestedImage": "us-docker.pkg.dev/spanner-omni/images/spanner-omni@sha256:74127626211574f815c09b5cda709ad20edbf9806925ece768e3b7148e821f2c",
+    "ImageID": "sha256:74127626211574f815c09b5cda709ad20edbf9806925ece768e3b7148e821f2c",
+    "IndexDigest": "",
+    "ManifestDigest": "sha256:74127626211574f815c09b5cda709ad20edbf9806925ece768e3b7148e821f2c",
+    "Platform": "linux/arm64",
+    "ObservedAt": "2026-12-14T23:39:30.085169Z",
+    "Source": "container_inspect",
+    "ObservedByThisProcess": true
+  },
+  "e61amd": {
+    "RequestedImage": "gcr.io/cloud-spanner-emulator/emulator@sha256:70ec012f4c286ba2e7d5f38b81d1e2ddc6aef215553cbbad9239c194068a1b55",
+    "ImageID": "sha256:70ec012f4c286ba2e7d5f38b81d1e2ddc6aef215553cbbad9239c194068a1b55",
+    "IndexDigest": "",
+    "ManifestDigest": "sha256:70ec012f4c286ba2e7d5f38b81d1e2ddc6aef215553cbbad9239c194068a1b55",
+    "Platform": "linux/amd64",
+    "ObservedAt": "2026-12-14T23:39:02.587931Z",
+    "Source": "container_inspect",
+    "ObservedByThisProcess": true
+  }
+}

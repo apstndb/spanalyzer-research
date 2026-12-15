@@ -1,0 +1,1526 @@
+{
+  "lts": [
+    {
+      "identity": {
+        "RequestedImage": "us-docker.pkg.dev/spanner-omni/images/spanner-omni@sha256:e1ee15b1b1f9e2f32ce9b9935998ce96f584ef60d3abe550d67dbc2a5eca521b",
+        "ImageID": "sha256:e1ee15b1b1f9e2f32ce9b9935998ce96f584ef60d3abe550d67dbc2a5eca521b",
+        "IndexDigest": "",
+        "ManifestDigest": "sha256:e1ee15b1b1f9e2f32ce9b9935998ce96f584ef60d3abe550d67dbc2a5eca521b",
+        "Platform": "linux/arm64",
+        "ObservedAt": "2026-12-14T23:21:56.294601Z",
+        "Source": "container_inspect",
+        "ObservedByThisProcess": true
+      },
+      "target": "lts"
+    },
+    {
+      "code": "OK",
+      "get_ddl": [],
+      "options": {},
+      "stage": "initial"
+    },
+    {
+      "code": "OK",
+      "ddl": "ALTER DATABASE `DB` SET OPTIONS (version_retention_period='2d')"
+    },
+    {
+      "code": "OK",
+      "get_ddl": [
+        "ALTER DATABASE DB SET OPTIONS (\n  version_retention_period = '2d'\n)"
+      ],
+      "options": {
+        "version_retention_period": "2d"
+      },
+      "stage": "retention"
+    },
+    {
+      "code": "OK",
+      "ddl": "ANALYZE"
+    },
+    {
+      "code": "OK",
+      "ddl": "ALTER STATISTICS analyze_20261214_23_22_37UTC SET OPTIONS (allow_gc=false)"
+    },
+    {
+      "alter_allow_gc": "false",
+      "get_ddl": [
+        "ALTER DATABASE DB SET OPTIONS (\n  version_retention_period = '2d'\n)"
+      ],
+      "observed_allow_gc": false,
+      "package": "analyze_20261214_23_22_37UTC",
+      "present": true
+    },
+    {
+      "code": "OK",
+      "ddl": "ALTER STATISTICS analyze_20261214_23_22_37UTC SET OPTIONS (allow_gc=true)"
+    },
+    {
+      "alter_allow_gc": "true",
+      "get_ddl": [
+        "ALTER DATABASE DB SET OPTIONS (\n  version_retention_period = '2d'\n)"
+      ],
+      "observed_allow_gc": true,
+      "package": "analyze_20261214_23_22_37UTC",
+      "present": true
+    },
+    {
+      "code": "OK",
+      "ddl": "ALTER STATISTICS analyze_20261214_23_22_37UTC SET OPTIONS (allow_gc=false)"
+    },
+    {
+      "alter_allow_gc": "false",
+      "get_ddl": [
+        "ALTER DATABASE DB SET OPTIONS (\n  version_retention_period = '2d'\n)"
+      ],
+      "observed_allow_gc": false,
+      "package": "analyze_20261214_23_22_37UTC",
+      "present": true
+    },
+    {
+      "code": "OK",
+      "effective_package": "analyze_20261214_23_22_37UTC",
+      "effective_version": "7",
+      "hint": "",
+      "operators": [
+        "Distributed Union",
+        "Distributed Cross Apply",
+        "Create Batch",
+        "RowToDataBlock",
+        "Distributed Union",
+        "Scan",
+        "Serialize Result",
+        "Cross Apply",
+        "KeyRangeAccumulator",
+        "DataBlockToRow",
+        "Scan",
+        "Distributed Union",
+        "Filter Scan",
+        "Scan"
+      ],
+      "package": "analyze_20261214_23_22_37UTC",
+      "results": [
+        7
+      ],
+      "scanned": "2",
+      "scans": [
+        "$v2",
+        "FKCustomers",
+        "FKOrders"
+      ],
+      "stage": "default",
+      "version": "7"
+    },
+    {
+      "code": "OK",
+      "effective_package": "analyze_20261214_23_22_37UTC",
+      "effective_version": "7",
+      "hint": "TRUE",
+      "operators": [
+        "Distributed Union",
+        "Distributed Cross Apply",
+        "Create Batch",
+        "RowToDataBlock",
+        "Distributed Union",
+        "Scan",
+        "Serialize Result",
+        "Cross Apply",
+        "KeyRangeAccumulator",
+        "DataBlockToRow",
+        "Scan",
+        "Distributed Union",
+        "Filter Scan",
+        "Scan"
+      ],
+      "package": "analyze_20261214_23_22_37UTC",
+      "results": [
+        7
+      ],
+      "scanned": "2",
+      "scans": [
+        "$v2",
+        "FKCustomers",
+        "FKOrders"
+      ],
+      "stage": "default",
+      "version": "7"
+    },
+    {
+      "code": "OK",
+      "effective_package": "analyze_20261214_23_22_37UTC",
+      "effective_version": "7",
+      "hint": "FALSE",
+      "operators": [
+        "Distributed Union",
+        "Distributed Cross Apply",
+        "Create Batch",
+        "RowToDataBlock",
+        "Distributed Union",
+        "Scan",
+        "Serialize Result",
+        "Cross Apply",
+        "KeyRangeAccumulator",
+        "DataBlockToRow",
+        "Scan",
+        "Distributed Union",
+        "Filter Scan",
+        "Scan"
+      ],
+      "package": "analyze_20261214_23_22_37UTC",
+      "results": [
+        7
+      ],
+      "scanned": "2",
+      "scans": [
+        "$v2",
+        "FKCustomers",
+        "FKOrders"
+      ],
+      "stage": "default",
+      "version": "7"
+    },
+    {
+      "code": "OK",
+      "effective_package": "analyze_20261214_23_22_37UTC",
+      "effective_version": "8",
+      "hint": "",
+      "operators": [
+        "Distributed Union",
+        "Distributed Union",
+        "Serialize Result",
+        "Scan"
+      ],
+      "package": "analyze_20261214_23_22_37UTC",
+      "results": [
+        7
+      ],
+      "scanned": "1",
+      "scans": [
+        "FKOrders"
+      ],
+      "stage": "default",
+      "version": "8"
+    },
+    {
+      "code": "OK",
+      "effective_package": "analyze_20261214_23_22_37UTC",
+      "effective_version": "8",
+      "hint": "TRUE",
+      "operators": [
+        "Distributed Union",
+        "Distributed Union",
+        "Serialize Result",
+        "Scan"
+      ],
+      "package": "analyze_20261214_23_22_37UTC",
+      "results": [
+        7
+      ],
+      "scanned": "1",
+      "scans": [
+        "FKOrders"
+      ],
+      "stage": "default",
+      "version": "8"
+    },
+    {
+      "code": "OK",
+      "effective_package": "analyze_20261214_23_22_37UTC",
+      "effective_version": "8",
+      "hint": "FALSE",
+      "operators": [
+        "Distributed Union",
+        "Distributed Cross Apply",
+        "Create Batch",
+        "RowToDataBlock",
+        "Distributed Union",
+        "Scan",
+        "Serialize Result",
+        "Cross Apply",
+        "KeyRangeAccumulator",
+        "DataBlockToRow",
+        "Scan",
+        "Distributed Union",
+        "Filter Scan",
+        "Scan"
+      ],
+      "package": "analyze_20261214_23_22_37UTC",
+      "results": [
+        7
+      ],
+      "scanned": "2",
+      "scans": [
+        "$v2",
+        "FKCustomers",
+        "FKOrders"
+      ],
+      "stage": "default",
+      "version": "8"
+    },
+    {
+      "code": "OK",
+      "effective_package": "analyze_20261214_23_22_37UTC",
+      "effective_version": "9",
+      "hint": "",
+      "operators": [
+        "Distributed Union",
+        "Distributed Union",
+        "Serialize Result",
+        "Scan"
+      ],
+      "package": "analyze_20261214_23_22_37UTC",
+      "results": [
+        7
+      ],
+      "scanned": "1",
+      "scans": [
+        "FKOrders"
+      ],
+      "stage": "default",
+      "version": "9"
+    },
+    {
+      "code": "OK",
+      "effective_package": "analyze_20261214_23_22_37UTC",
+      "effective_version": "9",
+      "hint": "TRUE",
+      "operators": [
+        "Distributed Union",
+        "Distributed Union",
+        "Serialize Result",
+        "Scan"
+      ],
+      "package": "analyze_20261214_23_22_37UTC",
+      "results": [
+        7
+      ],
+      "scanned": "1",
+      "scans": [
+        "FKOrders"
+      ],
+      "stage": "default",
+      "version": "9"
+    },
+    {
+      "code": "OK",
+      "effective_package": "analyze_20261214_23_22_37UTC",
+      "effective_version": "9",
+      "hint": "FALSE",
+      "operators": [
+        "Distributed Union",
+        "Distributed Cross Apply",
+        "Create Batch",
+        "RowToDataBlock",
+        "Distributed Union",
+        "Scan",
+        "Serialize Result",
+        "Cross Apply",
+        "KeyRangeAccumulator",
+        "DataBlockToRow",
+        "Scan",
+        "Distributed Union",
+        "Filter Scan",
+        "Scan"
+      ],
+      "package": "analyze_20261214_23_22_37UTC",
+      "results": [
+        7
+      ],
+      "scanned": "2",
+      "scans": [
+        "$v2",
+        "FKCustomers",
+        "FKOrders"
+      ],
+      "stage": "default",
+      "version": "9"
+    },
+    {
+      "code": "InvalidArgument",
+      "ddl": "ALTER DATABASE `DB` SET OPTIONS (use_unenforced_foreign_key_for_query_optimization=false)",
+      "reason": "rpc error: code = InvalidArgument desc ="
+    },
+    {
+      "code": "OK",
+      "get_ddl": [
+        "ALTER DATABASE DB SET OPTIONS (\n  version_retention_period = '2d'\n)"
+      ],
+      "options": {
+        "version_retention_period": "2d"
+      },
+      "stage": "false"
+    },
+    {
+      "code": "InvalidArgument",
+      "ddl": "ALTER DATABASE `DB` SET OPTIONS (use_unenforced_foreign_key_for_query_optimization=true)",
+      "reason": "rpc error: code = InvalidArgument desc ="
+    },
+    {
+      "code": "OK",
+      "get_ddl": [
+        "ALTER DATABASE DB SET OPTIONS (\n  version_retention_period = '2d'\n)"
+      ],
+      "options": {
+        "version_retention_period": "2d"
+      },
+      "stage": "true"
+    },
+    {
+      "code": "InvalidArgument",
+      "ddl": "ALTER DATABASE `DB` SET OPTIONS (use_unenforced_foreign_key_for_query_optimization=false)",
+      "reason": "rpc error: code = InvalidArgument desc ="
+    },
+    {
+      "code": "OK",
+      "get_ddl": [
+        "ALTER DATABASE DB SET OPTIONS (\n  version_retention_period = '2d'\n)"
+      ],
+      "options": {
+        "version_retention_period": "2d"
+      },
+      "stage": "false"
+    }
+  ],
+  "r52": [
+    {
+      "identity": {
+        "RequestedImage": "us-docker.pkg.dev/spanner-omni/images/spanner-omni@sha256:7b8bcc80c16693536016fb75ea5d9a344119f3709364e06161ecbdd6f255bf21",
+        "ImageID": "sha256:7b8bcc80c16693536016fb75ea5d9a344119f3709364e06161ecbdd6f255bf21",
+        "IndexDigest": "",
+        "ManifestDigest": "sha256:7b8bcc80c16693536016fb75ea5d9a344119f3709364e06161ecbdd6f255bf21",
+        "Platform": "linux/arm64",
+        "ObservedAt": "2026-12-14T23:28:21.105949Z",
+        "Source": "container_inspect",
+        "ObservedByThisProcess": true
+      },
+      "target": "r52"
+    },
+    {
+      "code": "OK",
+      "get_ddl": [],
+      "options": {},
+      "stage": "initial"
+    },
+    {
+      "code": "OK",
+      "ddl": "ALTER DATABASE `DB` SET OPTIONS (version_retention_period='2d')"
+    },
+    {
+      "code": "OK",
+      "get_ddl": [
+        "ALTER DATABASE DB SET OPTIONS (\n  version_retention_period = '2d'\n)"
+      ],
+      "options": {
+        "version_retention_period": "2d"
+      },
+      "stage": "retention"
+    },
+    {
+      "code": "OK",
+      "ddl": "ANALYZE"
+    },
+    {
+      "code": "OK",
+      "ddl": "ALTER STATISTICS analyze_20261214_23_29_20UTC SET OPTIONS (allow_gc=false)"
+    },
+    {
+      "alter_allow_gc": "false",
+      "get_ddl": [
+        "ALTER DATABASE DB SET OPTIONS (\n  version_retention_period = '2d'\n)"
+      ],
+      "observed_allow_gc": false,
+      "package": "analyze_20261214_23_29_20UTC",
+      "present": true
+    },
+    {
+      "code": "OK",
+      "ddl": "ALTER STATISTICS analyze_20261214_23_29_20UTC SET OPTIONS (allow_gc=true)"
+    },
+    {
+      "alter_allow_gc": "true",
+      "get_ddl": [
+        "ALTER DATABASE DB SET OPTIONS (\n  version_retention_period = '2d'\n)"
+      ],
+      "observed_allow_gc": true,
+      "package": "analyze_20261214_23_29_20UTC",
+      "present": true
+    },
+    {
+      "code": "OK",
+      "ddl": "ALTER STATISTICS analyze_20261214_23_29_20UTC SET OPTIONS (allow_gc=false)"
+    },
+    {
+      "alter_allow_gc": "false",
+      "get_ddl": [
+        "ALTER DATABASE DB SET OPTIONS (\n  version_retention_period = '2d'\n)"
+      ],
+      "observed_allow_gc": false,
+      "package": "analyze_20261214_23_29_20UTC",
+      "present": true
+    },
+    {
+      "code": "OK",
+      "effective_package": "analyze_20261214_23_29_20UTC",
+      "effective_version": "7",
+      "hint": "",
+      "operators": [
+        "Distributed Union",
+        "Distributed Cross Apply",
+        "Create Batch",
+        "RowToDataBlock",
+        "Distributed Union",
+        "Scan",
+        "Serialize Result",
+        "Cross Apply",
+        "KeyRangeAccumulator",
+        "DataBlockToRow",
+        "Scan",
+        "Distributed Union",
+        "Filter Scan",
+        "Scan"
+      ],
+      "package": "analyze_20261214_23_29_20UTC",
+      "results": [
+        7
+      ],
+      "scanned": "2",
+      "scans": [
+        "$v2",
+        "FKCustomers",
+        "FKOrders"
+      ],
+      "stage": "default",
+      "version": "7"
+    },
+    {
+      "code": "OK",
+      "effective_package": "analyze_20261214_23_29_20UTC",
+      "effective_version": "7",
+      "hint": "TRUE",
+      "operators": [
+        "Distributed Union",
+        "Distributed Cross Apply",
+        "Create Batch",
+        "RowToDataBlock",
+        "Distributed Union",
+        "Scan",
+        "Serialize Result",
+        "Cross Apply",
+        "KeyRangeAccumulator",
+        "DataBlockToRow",
+        "Scan",
+        "Distributed Union",
+        "Filter Scan",
+        "Scan"
+      ],
+      "package": "analyze_20261214_23_29_20UTC",
+      "results": [
+        7
+      ],
+      "scanned": "2",
+      "scans": [
+        "$v2",
+        "FKCustomers",
+        "FKOrders"
+      ],
+      "stage": "default",
+      "version": "7"
+    },
+    {
+      "code": "OK",
+      "effective_package": "analyze_20261214_23_29_20UTC",
+      "effective_version": "7",
+      "hint": "FALSE",
+      "operators": [
+        "Distributed Union",
+        "Distributed Cross Apply",
+        "Create Batch",
+        "RowToDataBlock",
+        "Distributed Union",
+        "Scan",
+        "Serialize Result",
+        "Cross Apply",
+        "KeyRangeAccumulator",
+        "DataBlockToRow",
+        "Scan",
+        "Distributed Union",
+        "Filter Scan",
+        "Scan"
+      ],
+      "package": "analyze_20261214_23_29_20UTC",
+      "results": [
+        7
+      ],
+      "scanned": "2",
+      "scans": [
+        "$v2",
+        "FKCustomers",
+        "FKOrders"
+      ],
+      "stage": "default",
+      "version": "7"
+    },
+    {
+      "code": "OK",
+      "effective_package": "analyze_20261214_23_29_20UTC",
+      "effective_version": "8",
+      "hint": "",
+      "operators": [
+        "Distributed Union",
+        "Distributed Union",
+        "Serialize Result",
+        "Scan"
+      ],
+      "package": "analyze_20261214_23_29_20UTC",
+      "results": [
+        7
+      ],
+      "scanned": "1",
+      "scans": [
+        "FKOrders"
+      ],
+      "stage": "default",
+      "version": "8"
+    },
+    {
+      "code": "OK",
+      "effective_package": "analyze_20261214_23_29_20UTC",
+      "effective_version": "8",
+      "hint": "TRUE",
+      "operators": [
+        "Distributed Union",
+        "Distributed Union",
+        "Serialize Result",
+        "Scan"
+      ],
+      "package": "analyze_20261214_23_29_20UTC",
+      "results": [
+        7
+      ],
+      "scanned": "1",
+      "scans": [
+        "FKOrders"
+      ],
+      "stage": "default",
+      "version": "8"
+    },
+    {
+      "code": "OK",
+      "effective_package": "analyze_20261214_23_29_20UTC",
+      "effective_version": "8",
+      "hint": "FALSE",
+      "operators": [
+        "Distributed Union",
+        "Distributed Cross Apply",
+        "Create Batch",
+        "RowToDataBlock",
+        "Distributed Union",
+        "Scan",
+        "Serialize Result",
+        "Cross Apply",
+        "KeyRangeAccumulator",
+        "DataBlockToRow",
+        "Scan",
+        "Distributed Union",
+        "Filter Scan",
+        "Scan"
+      ],
+      "package": "analyze_20261214_23_29_20UTC",
+      "results": [
+        7
+      ],
+      "scanned": "2",
+      "scans": [
+        "$v2",
+        "FKCustomers",
+        "FKOrders"
+      ],
+      "stage": "default",
+      "version": "8"
+    },
+    {
+      "code": "OK",
+      "effective_package": "analyze_20261214_23_29_20UTC",
+      "effective_version": "9",
+      "hint": "",
+      "operators": [
+        "Distributed Union",
+        "Distributed Union",
+        "Serialize Result",
+        "Scan"
+      ],
+      "package": "analyze_20261214_23_29_20UTC",
+      "results": [
+        7
+      ],
+      "scanned": "1",
+      "scans": [
+        "FKOrders"
+      ],
+      "stage": "default",
+      "version": "9"
+    },
+    {
+      "code": "OK",
+      "effective_package": "analyze_20261214_23_29_20UTC",
+      "effective_version": "9",
+      "hint": "TRUE",
+      "operators": [
+        "Distributed Union",
+        "Distributed Union",
+        "Serialize Result",
+        "Scan"
+      ],
+      "package": "analyze_20261214_23_29_20UTC",
+      "results": [
+        7
+      ],
+      "scanned": "1",
+      "scans": [
+        "FKOrders"
+      ],
+      "stage": "default",
+      "version": "9"
+    },
+    {
+      "code": "OK",
+      "effective_package": "analyze_20261214_23_29_20UTC",
+      "effective_version": "9",
+      "hint": "FALSE",
+      "operators": [
+        "Distributed Union",
+        "Distributed Cross Apply",
+        "Create Batch",
+        "RowToDataBlock",
+        "Distributed Union",
+        "Scan",
+        "Serialize Result",
+        "Cross Apply",
+        "KeyRangeAccumulator",
+        "DataBlockToRow",
+        "Scan",
+        "Distributed Union",
+        "Filter Scan",
+        "Scan"
+      ],
+      "package": "analyze_20261214_23_29_20UTC",
+      "results": [
+        7
+      ],
+      "scanned": "2",
+      "scans": [
+        "$v2",
+        "FKCustomers",
+        "FKOrders"
+      ],
+      "stage": "default",
+      "version": "9"
+    },
+    {
+      "code": "InvalidArgument",
+      "ddl": "ALTER DATABASE `DB` SET OPTIONS (use_unenforced_foreign_key_for_query_optimization=false)",
+      "reason": "rpc error: code = InvalidArgument desc ="
+    },
+    {
+      "code": "OK",
+      "get_ddl": [
+        "ALTER DATABASE DB SET OPTIONS (\n  version_retention_period = '2d'\n)"
+      ],
+      "options": {
+        "version_retention_period": "2d"
+      },
+      "stage": "false"
+    },
+    {
+      "code": "InvalidArgument",
+      "ddl": "ALTER DATABASE `DB` SET OPTIONS (use_unenforced_foreign_key_for_query_optimization=true)",
+      "reason": "rpc error: code = InvalidArgument desc ="
+    },
+    {
+      "code": "OK",
+      "get_ddl": [
+        "ALTER DATABASE DB SET OPTIONS (\n  version_retention_period = '2d'\n)"
+      ],
+      "options": {
+        "version_retention_period": "2d"
+      },
+      "stage": "true"
+    },
+    {
+      "code": "InvalidArgument",
+      "ddl": "ALTER DATABASE `DB` SET OPTIONS (use_unenforced_foreign_key_for_query_optimization=false)",
+      "reason": "rpc error: code = InvalidArgument desc ="
+    },
+    {
+      "code": "OK",
+      "get_ddl": [
+        "ALTER DATABASE DB SET OPTIONS (\n  version_retention_period = '2d'\n)"
+      ],
+      "options": {
+        "version_retention_period": "2d"
+      },
+      "stage": "false"
+    }
+  ],
+  "r6": [
+    {
+      "identity": {
+        "RequestedImage": "us-docker.pkg.dev/spanner-omni/images/spanner-omni@sha256:cf741e2924ce078e58843b0f605fe18cb19d3038170e9736d124c9f7f0c4e18c",
+        "ImageID": "sha256:cf741e2924ce078e58843b0f605fe18cb19d3038170e9736d124c9f7f0c4e18c",
+        "IndexDigest": "",
+        "ManifestDigest": "sha256:cf741e2924ce078e58843b0f605fe18cb19d3038170e9736d124c9f7f0c4e18c",
+        "Platform": "linux/arm64",
+        "ObservedAt": "2026-12-14T23:31:25.851084Z",
+        "Source": "container_inspect",
+        "ObservedByThisProcess": true
+      },
+      "target": "r6"
+    },
+    {
+      "code": "OK",
+      "get_ddl": [],
+      "options": {},
+      "stage": "initial"
+    },
+    {
+      "code": "OK",
+      "ddl": "ALTER DATABASE `DB` SET OPTIONS (version_retention_period='2d')"
+    },
+    {
+      "code": "OK",
+      "get_ddl": [
+        "ALTER DATABASE DB SET OPTIONS (\n  version_retention_period = '2d'\n)"
+      ],
+      "options": {
+        "version_retention_period": "2d"
+      },
+      "stage": "retention"
+    },
+    {
+      "code": "OK",
+      "ddl": "ANALYZE"
+    },
+    {
+      "code": "OK",
+      "ddl": "ALTER STATISTICS analyze_20261214_23_32_01UTC SET OPTIONS (allow_gc=false)"
+    },
+    {
+      "alter_allow_gc": "false",
+      "get_ddl": [
+        "ALTER DATABASE DB SET OPTIONS (\n  version_retention_period = '2d'\n)"
+      ],
+      "observed_allow_gc": false,
+      "package": "analyze_20261214_23_32_01UTC",
+      "present": true
+    },
+    {
+      "code": "OK",
+      "ddl": "ALTER STATISTICS analyze_20261214_23_32_01UTC SET OPTIONS (allow_gc=true)"
+    },
+    {
+      "alter_allow_gc": "true",
+      "get_ddl": [
+        "ALTER DATABASE DB SET OPTIONS (\n  version_retention_period = '2d'\n)"
+      ],
+      "observed_allow_gc": true,
+      "package": "analyze_20261214_23_32_01UTC",
+      "present": true
+    },
+    {
+      "code": "OK",
+      "ddl": "ALTER STATISTICS analyze_20261214_23_32_01UTC SET OPTIONS (allow_gc=false)"
+    },
+    {
+      "alter_allow_gc": "false",
+      "get_ddl": [
+        "ALTER DATABASE DB SET OPTIONS (\n  version_retention_period = '2d'\n)"
+      ],
+      "observed_allow_gc": false,
+      "package": "analyze_20261214_23_32_01UTC",
+      "present": true
+    },
+    {
+      "code": "OK",
+      "effective_package": "analyze_20261214_23_32_01UTC",
+      "effective_version": "7",
+      "hint": "",
+      "operators": [
+        "Distributed Union",
+        "Distributed Cross Apply",
+        "Create Batch",
+        "RowToDataBlock",
+        "Distributed Union",
+        "Scan",
+        "Serialize Result",
+        "Cross Apply",
+        "KeyRangeAccumulator",
+        "DataBlockToRow",
+        "Scan",
+        "Distributed Union",
+        "Filter Scan",
+        "Scan"
+      ],
+      "package": "analyze_20261214_23_32_01UTC",
+      "results": [
+        7
+      ],
+      "scanned": "2",
+      "scans": [
+        "$v2",
+        "FKCustomers",
+        "FKOrders"
+      ],
+      "stage": "default",
+      "version": "7"
+    },
+    {
+      "code": "OK",
+      "effective_package": "analyze_20261214_23_32_01UTC",
+      "effective_version": "7",
+      "hint": "TRUE",
+      "operators": [
+        "Distributed Union",
+        "Distributed Cross Apply",
+        "Create Batch",
+        "RowToDataBlock",
+        "Distributed Union",
+        "Scan",
+        "Serialize Result",
+        "Cross Apply",
+        "KeyRangeAccumulator",
+        "DataBlockToRow",
+        "Scan",
+        "Distributed Union",
+        "Filter Scan",
+        "Scan"
+      ],
+      "package": "analyze_20261214_23_32_01UTC",
+      "results": [
+        7
+      ],
+      "scanned": "2",
+      "scans": [
+        "$v2",
+        "FKCustomers",
+        "FKOrders"
+      ],
+      "stage": "default",
+      "version": "7"
+    },
+    {
+      "code": "OK",
+      "effective_package": "analyze_20261214_23_32_01UTC",
+      "effective_version": "7",
+      "hint": "FALSE",
+      "operators": [
+        "Distributed Union",
+        "Distributed Cross Apply",
+        "Create Batch",
+        "RowToDataBlock",
+        "Distributed Union",
+        "Scan",
+        "Serialize Result",
+        "Cross Apply",
+        "KeyRangeAccumulator",
+        "DataBlockToRow",
+        "Scan",
+        "Distributed Union",
+        "Filter Scan",
+        "Scan"
+      ],
+      "package": "analyze_20261214_23_32_01UTC",
+      "results": [
+        7
+      ],
+      "scanned": "2",
+      "scans": [
+        "$v2",
+        "FKCustomers",
+        "FKOrders"
+      ],
+      "stage": "default",
+      "version": "7"
+    },
+    {
+      "code": "OK",
+      "effective_package": "analyze_20261214_23_32_01UTC",
+      "effective_version": "8",
+      "hint": "",
+      "operators": [
+        "Distributed Union",
+        "Distributed Union",
+        "Serialize Result",
+        "Scan"
+      ],
+      "package": "analyze_20261214_23_32_01UTC",
+      "results": [
+        7
+      ],
+      "scanned": "1",
+      "scans": [
+        "FKOrders"
+      ],
+      "stage": "default",
+      "version": "8"
+    },
+    {
+      "code": "OK",
+      "effective_package": "analyze_20261214_23_32_01UTC",
+      "effective_version": "8",
+      "hint": "TRUE",
+      "operators": [
+        "Distributed Union",
+        "Distributed Union",
+        "Serialize Result",
+        "Scan"
+      ],
+      "package": "analyze_20261214_23_32_01UTC",
+      "results": [
+        7
+      ],
+      "scanned": "1",
+      "scans": [
+        "FKOrders"
+      ],
+      "stage": "default",
+      "version": "8"
+    },
+    {
+      "code": "OK",
+      "effective_package": "analyze_20261214_23_32_01UTC",
+      "effective_version": "8",
+      "hint": "FALSE",
+      "operators": [
+        "Distributed Union",
+        "Distributed Cross Apply",
+        "Create Batch",
+        "RowToDataBlock",
+        "Distributed Union",
+        "Scan",
+        "Serialize Result",
+        "Cross Apply",
+        "KeyRangeAccumulator",
+        "DataBlockToRow",
+        "Scan",
+        "Distributed Union",
+        "Filter Scan",
+        "Scan"
+      ],
+      "package": "analyze_20261214_23_32_01UTC",
+      "results": [
+        7
+      ],
+      "scanned": "2",
+      "scans": [
+        "$v2",
+        "FKCustomers",
+        "FKOrders"
+      ],
+      "stage": "default",
+      "version": "8"
+    },
+    {
+      "code": "OK",
+      "effective_package": "analyze_20261214_23_32_01UTC",
+      "effective_version": "9",
+      "hint": "",
+      "operators": [
+        "Distributed Union",
+        "Distributed Union",
+        "Serialize Result",
+        "Scan"
+      ],
+      "package": "analyze_20261214_23_32_01UTC",
+      "results": [
+        7
+      ],
+      "scanned": "1",
+      "scans": [
+        "FKOrders"
+      ],
+      "stage": "default",
+      "version": "9"
+    },
+    {
+      "code": "OK",
+      "effective_package": "analyze_20261214_23_32_01UTC",
+      "effective_version": "9",
+      "hint": "TRUE",
+      "operators": [
+        "Distributed Union",
+        "Distributed Union",
+        "Serialize Result",
+        "Scan"
+      ],
+      "package": "analyze_20261214_23_32_01UTC",
+      "results": [
+        7
+      ],
+      "scanned": "1",
+      "scans": [
+        "FKOrders"
+      ],
+      "stage": "default",
+      "version": "9"
+    },
+    {
+      "code": "OK",
+      "effective_package": "analyze_20261214_23_32_01UTC",
+      "effective_version": "9",
+      "hint": "FALSE",
+      "operators": [
+        "Distributed Union",
+        "Distributed Cross Apply",
+        "Create Batch",
+        "RowToDataBlock",
+        "Distributed Union",
+        "Scan",
+        "Serialize Result",
+        "Cross Apply",
+        "KeyRangeAccumulator",
+        "DataBlockToRow",
+        "Scan",
+        "Distributed Union",
+        "Filter Scan",
+        "Scan"
+      ],
+      "package": "analyze_20261214_23_32_01UTC",
+      "results": [
+        7
+      ],
+      "scanned": "2",
+      "scans": [
+        "$v2",
+        "FKCustomers",
+        "FKOrders"
+      ],
+      "stage": "default",
+      "version": "9"
+    },
+    {
+      "code": "InvalidArgument",
+      "ddl": "ALTER DATABASE `DB` SET OPTIONS (use_unenforced_foreign_key_for_query_optimization=false)",
+      "reason": "rpc error: code = InvalidArgument desc ="
+    },
+    {
+      "code": "OK",
+      "get_ddl": [
+        "ALTER DATABASE DB SET OPTIONS (\n  version_retention_period = '2d'\n)"
+      ],
+      "options": {
+        "version_retention_period": "2d"
+      },
+      "stage": "false"
+    },
+    {
+      "code": "InvalidArgument",
+      "ddl": "ALTER DATABASE `DB` SET OPTIONS (use_unenforced_foreign_key_for_query_optimization=true)",
+      "reason": "rpc error: code = InvalidArgument desc ="
+    },
+    {
+      "code": "OK",
+      "get_ddl": [
+        "ALTER DATABASE DB SET OPTIONS (\n  version_retention_period = '2d'\n)"
+      ],
+      "options": {
+        "version_retention_period": "2d"
+      },
+      "stage": "true"
+    },
+    {
+      "code": "InvalidArgument",
+      "ddl": "ALTER DATABASE `DB` SET OPTIONS (use_unenforced_foreign_key_for_query_optimization=false)",
+      "reason": "rpc error: code = InvalidArgument desc ="
+    },
+    {
+      "code": "OK",
+      "get_ddl": [
+        "ALTER DATABASE DB SET OPTIONS (\n  version_retention_period = '2d'\n)"
+      ],
+      "options": {
+        "version_retention_period": "2d"
+      },
+      "stage": "false"
+    }
+  ],
+  "r61": [
+    {
+      "identity": {
+        "RequestedImage": "us-docker.pkg.dev/spanner-omni/images/spanner-omni@sha256:74127626211574f815c09b5cda709ad20edbf9806925ece768e3b7148e821f2c",
+        "ImageID": "sha256:74127626211574f815c09b5cda709ad20edbf9806925ece768e3b7148e821f2c",
+        "IndexDigest": "",
+        "ManifestDigest": "sha256:74127626211574f815c09b5cda709ad20edbf9806925ece768e3b7148e821f2c",
+        "Platform": "linux/arm64",
+        "ObservedAt": "2026-12-14T23:25:19.357182Z",
+        "Source": "container_inspect",
+        "ObservedByThisProcess": true
+      },
+      "target": "r61"
+    },
+    {
+      "code": "OK",
+      "get_ddl": [],
+      "options": {},
+      "stage": "initial"
+    },
+    {
+      "code": "OK",
+      "ddl": "ALTER DATABASE `DB` SET OPTIONS (version_retention_period='2d')"
+    },
+    {
+      "code": "OK",
+      "get_ddl": [
+        "ALTER DATABASE DB SET OPTIONS (\n  version_retention_period = '2d'\n)"
+      ],
+      "options": {
+        "version_retention_period": "2d"
+      },
+      "stage": "retention"
+    },
+    {
+      "code": "OK",
+      "ddl": "ANALYZE"
+    },
+    {
+      "code": "OK",
+      "ddl": "ALTER STATISTICS analyze_20261214_23_26_04UTC SET OPTIONS (allow_gc=false)"
+    },
+    {
+      "alter_allow_gc": "false",
+      "get_ddl": [
+        "ALTER DATABASE DB SET OPTIONS (\n  version_retention_period = '2d'\n)"
+      ],
+      "observed_allow_gc": false,
+      "package": "analyze_20261214_23_26_04UTC",
+      "present": true
+    },
+    {
+      "code": "OK",
+      "ddl": "ALTER STATISTICS analyze_20261214_23_26_04UTC SET OPTIONS (allow_gc=true)"
+    },
+    {
+      "alter_allow_gc": "true",
+      "get_ddl": [
+        "ALTER DATABASE DB SET OPTIONS (\n  version_retention_period = '2d'\n)"
+      ],
+      "observed_allow_gc": true,
+      "package": "analyze_20261214_23_26_04UTC",
+      "present": true
+    },
+    {
+      "code": "OK",
+      "ddl": "ALTER STATISTICS analyze_20261214_23_26_04UTC SET OPTIONS (allow_gc=false)"
+    },
+    {
+      "alter_allow_gc": "false",
+      "get_ddl": [
+        "ALTER DATABASE DB SET OPTIONS (\n  version_retention_period = '2d'\n)"
+      ],
+      "observed_allow_gc": false,
+      "package": "analyze_20261214_23_26_04UTC",
+      "present": true
+    },
+    {
+      "code": "OK",
+      "effective_package": "analyze_20261214_23_26_04UTC",
+      "effective_version": "7",
+      "hint": "",
+      "operators": [
+        "Distributed Union",
+        "Distributed Cross Apply",
+        "Create Batch",
+        "RowToDataBlock",
+        "Distributed Union",
+        "Scan",
+        "Serialize Result",
+        "Cross Apply",
+        "KeyRangeAccumulator",
+        "DataBlockToRow",
+        "Scan",
+        "Distributed Union",
+        "Filter Scan",
+        "Scan"
+      ],
+      "package": "analyze_20261214_23_26_04UTC",
+      "results": [
+        7
+      ],
+      "scanned": "2",
+      "scans": [
+        "$v2",
+        "FKCustomers",
+        "FKOrders"
+      ],
+      "stage": "default",
+      "version": "7"
+    },
+    {
+      "code": "OK",
+      "effective_package": "analyze_20261214_23_26_04UTC",
+      "effective_version": "7",
+      "hint": "TRUE",
+      "operators": [
+        "Distributed Union",
+        "Distributed Cross Apply",
+        "Create Batch",
+        "RowToDataBlock",
+        "Distributed Union",
+        "Scan",
+        "Serialize Result",
+        "Cross Apply",
+        "KeyRangeAccumulator",
+        "DataBlockToRow",
+        "Scan",
+        "Distributed Union",
+        "Filter Scan",
+        "Scan"
+      ],
+      "package": "analyze_20261214_23_26_04UTC",
+      "results": [
+        7
+      ],
+      "scanned": "2",
+      "scans": [
+        "$v2",
+        "FKCustomers",
+        "FKOrders"
+      ],
+      "stage": "default",
+      "version": "7"
+    },
+    {
+      "code": "OK",
+      "effective_package": "analyze_20261214_23_26_04UTC",
+      "effective_version": "7",
+      "hint": "FALSE",
+      "operators": [
+        "Distributed Union",
+        "Distributed Cross Apply",
+        "Create Batch",
+        "RowToDataBlock",
+        "Distributed Union",
+        "Scan",
+        "Serialize Result",
+        "Cross Apply",
+        "KeyRangeAccumulator",
+        "DataBlockToRow",
+        "Scan",
+        "Distributed Union",
+        "Filter Scan",
+        "Scan"
+      ],
+      "package": "analyze_20261214_23_26_04UTC",
+      "results": [
+        7
+      ],
+      "scanned": "2",
+      "scans": [
+        "$v2",
+        "FKCustomers",
+        "FKOrders"
+      ],
+      "stage": "default",
+      "version": "7"
+    },
+    {
+      "code": "OK",
+      "effective_package": "analyze_20261214_23_26_04UTC",
+      "effective_version": "8",
+      "hint": "",
+      "operators": [
+        "Distributed Union",
+        "Distributed Union",
+        "Serialize Result",
+        "Scan"
+      ],
+      "package": "analyze_20261214_23_26_04UTC",
+      "results": [
+        7
+      ],
+      "scanned": "1",
+      "scans": [
+        "FKOrders"
+      ],
+      "stage": "default",
+      "version": "8"
+    },
+    {
+      "code": "OK",
+      "effective_package": "analyze_20261214_23_26_04UTC",
+      "effective_version": "8",
+      "hint": "TRUE",
+      "operators": [
+        "Distributed Union",
+        "Distributed Union",
+        "Serialize Result",
+        "Scan"
+      ],
+      "package": "analyze_20261214_23_26_04UTC",
+      "results": [
+        7
+      ],
+      "scanned": "1",
+      "scans": [
+        "FKOrders"
+      ],
+      "stage": "default",
+      "version": "8"
+    },
+    {
+      "code": "OK",
+      "effective_package": "analyze_20261214_23_26_04UTC",
+      "effective_version": "8",
+      "hint": "FALSE",
+      "operators": [
+        "Distributed Union",
+        "Distributed Cross Apply",
+        "Create Batch",
+        "RowToDataBlock",
+        "Distributed Union",
+        "Scan",
+        "Serialize Result",
+        "Cross Apply",
+        "KeyRangeAccumulator",
+        "DataBlockToRow",
+        "Scan",
+        "Distributed Union",
+        "Filter Scan",
+        "Scan"
+      ],
+      "package": "analyze_20261214_23_26_04UTC",
+      "results": [
+        7
+      ],
+      "scanned": "2",
+      "scans": [
+        "$v2",
+        "FKCustomers",
+        "FKOrders"
+      ],
+      "stage": "default",
+      "version": "8"
+    },
+    {
+      "code": "OK",
+      "effective_package": "analyze_20261214_23_26_04UTC",
+      "effective_version": "9",
+      "hint": "",
+      "operators": [
+        "Distributed Union",
+        "Distributed Union",
+        "Serialize Result",
+        "Scan"
+      ],
+      "package": "analyze_20261214_23_26_04UTC",
+      "results": [
+        7
+      ],
+      "scanned": "1",
+      "scans": [
+        "FKOrders"
+      ],
+      "stage": "default",
+      "version": "9"
+    },
+    {
+      "code": "OK",
+      "effective_package": "analyze_20261214_23_26_04UTC",
+      "effective_version": "9",
+      "hint": "TRUE",
+      "operators": [
+        "Distributed Union",
+        "Distributed Union",
+        "Serialize Result",
+        "Scan"
+      ],
+      "package": "analyze_20261214_23_26_04UTC",
+      "results": [
+        7
+      ],
+      "scanned": "1",
+      "scans": [
+        "FKOrders"
+      ],
+      "stage": "default",
+      "version": "9"
+    },
+    {
+      "code": "OK",
+      "effective_package": "analyze_20261214_23_26_04UTC",
+      "effective_version": "9",
+      "hint": "FALSE",
+      "operators": [
+        "Distributed Union",
+        "Distributed Cross Apply",
+        "Create Batch",
+        "RowToDataBlock",
+        "Distributed Union",
+        "Scan",
+        "Serialize Result",
+        "Cross Apply",
+        "KeyRangeAccumulator",
+        "DataBlockToRow",
+        "Scan",
+        "Distributed Union",
+        "Filter Scan",
+        "Scan"
+      ],
+      "package": "analyze_20261214_23_26_04UTC",
+      "results": [
+        7
+      ],
+      "scanned": "2",
+      "scans": [
+        "$v2",
+        "FKCustomers",
+        "FKOrders"
+      ],
+      "stage": "default",
+      "version": "9"
+    },
+    {
+      "code": "InvalidArgument",
+      "ddl": "ALTER DATABASE `DB` SET OPTIONS (use_unenforced_foreign_key_for_query_optimization=false)",
+      "reason": "rpc error: code = InvalidArgument desc ="
+    },
+    {
+      "code": "OK",
+      "get_ddl": [
+        "ALTER DATABASE DB SET OPTIONS (\n  version_retention_period = '2d'\n)"
+      ],
+      "options": {
+        "version_retention_period": "2d"
+      },
+      "stage": "false"
+    },
+    {
+      "code": "InvalidArgument",
+      "ddl": "ALTER DATABASE `DB` SET OPTIONS (use_unenforced_foreign_key_for_query_optimization=true)",
+      "reason": "rpc error: code = InvalidArgument desc ="
+    },
+    {
+      "code": "OK",
+      "get_ddl": [
+        "ALTER DATABASE DB SET OPTIONS (\n  version_retention_period = '2d'\n)"
+      ],
+      "options": {
+        "version_retention_period": "2d"
+      },
+      "stage": "true"
+    },
+    {
+      "code": "InvalidArgument",
+      "ddl": "ALTER DATABASE `DB` SET OPTIONS (use_unenforced_foreign_key_for_query_optimization=false)",
+      "reason": "rpc error: code = InvalidArgument desc ="
+    },
+    {
+      "code": "OK",
+      "get_ddl": [
+        "ALTER DATABASE DB SET OPTIONS (\n  version_retention_period = '2d'\n)"
+      ],
+      "options": {
+        "version_retention_period": "2d"
+      },
+      "stage": "false"
+    }
+  ]
+}

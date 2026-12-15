@@ -1,0 +1,8 @@
+target	identical_metadata	name_only	runtime_reject_only	both_reject	analyzer_only_reject	generated_despite_runtime_rejection	vet_pass_despite_runtime_rejection
+lts	57	2	10	1	0	5	5
+r52	57	2	10	1	0	5	5
+r6	57	2	10	1	0	5	5
+r61	57	2	10	1	0	5	5
+e59	55	2	12	1	0	7	7
+e59amd	55	2	12	1	0	7	7
+e61amd	55	2	12	1	0	7	7

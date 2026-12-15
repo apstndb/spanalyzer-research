@@ -1,0 +1,77 @@
+{
+  "listed_once": {
+    "config_sha256": "fe20b17949e99dfaf2488f5c12ce1881115ca3afb38650982adaa4ee6a7a29ce",
+    "target": {
+      "kind": "omni",
+      "version": "2026.r4-lts.3",
+      "image_digest": "sha256:e1ee15b1b1f9e2f32ce9b9935998ce96f584ef60d3abe550d67dbc2a5eca521b",
+      "source": "runtime_targets"
+    },
+    "settings": {
+      "requested": {
+        "version": "9",
+        "statistics_package": "not_pinned"
+      },
+      "effective": {
+        "version": "not_recorded",
+        "statistics_package": "not_recorded"
+      }
+    },
+    "queries": [
+      {
+        "sql": "SELECT OrderInfo.order_number FROM Orders",
+        "status": "ok",
+        "ddl_sha256": "b005ee0a89d63e98ad3feeb6fee5588f111e8b6479621c16e8149f8e1036d72f",
+        "proto_descriptor_sha256": "54f19a45a01ee03a99845ef4662deb46f80571b5cdbab069bd063040e617fa37",
+        "operator_tree_sha256": "47d4a00c971a028dfe16a824c21f53aa26fd2ddb7bdce86dceef3407e0a3e80d",
+        "operators": 8
+      },
+      {
+        "sql": "SELECT OrderInfo FROM Orders",
+        "status": "ok",
+        "ddl_sha256": "b005ee0a89d63e98ad3feeb6fee5588f111e8b6479621c16e8149f8e1036d72f",
+        "proto_descriptor_sha256": "54f19a45a01ee03a99845ef4662deb46f80571b5cdbab069bd063040e617fa37",
+        "operator_tree_sha256": "4098951cbc5cd6558255145978538471770fa37bbc0fb873a9dbb5d027ebb2e3",
+        "operators": 7
+      }
+    ]
+  },
+  "listed_twice": {
+    "config_sha256": "03c01e0a87b93bc86ef496064d9c5c8b288aae7c426d63aad350bf9d4ece9e9d",
+    "target": {
+      "kind": "omni",
+      "version": "2026.r4-lts.3",
+      "image_digest": "sha256:e1ee15b1b1f9e2f32ce9b9935998ce96f584ef60d3abe550d67dbc2a5eca521b",
+      "source": "runtime_targets"
+    },
+    "settings": {
+      "requested": {
+        "version": "9",
+        "statistics_package": "not_pinned"
+      },
+      "effective": {
+        "version": "not_recorded",
+        "statistics_package": "not_recorded"
+      }
+    },
+    "queries": [
+      {
+        "sql": "SELECT OrderInfo.order_number FROM Orders",
+        "status": "ok",
+        "ddl_sha256": "b005ee0a89d63e98ad3feeb6fee5588f111e8b6479621c16e8149f8e1036d72f",
+        "proto_descriptor_sha256": "54f19a45a01ee03a99845ef4662deb46f80571b5cdbab069bd063040e617fa37",
+        "operator_tree_sha256": "47d4a00c971a028dfe16a824c21f53aa26fd2ddb7bdce86dceef3407e0a3e80d",
+        "operators": 8
+      },
+      {
+        "sql": "SELECT OrderInfo FROM Orders",
+        "status": "ok",
+        "ddl_sha256": "b005ee0a89d63e98ad3feeb6fee5588f111e8b6479621c16e8149f8e1036d72f",
+        "proto_descriptor_sha256": "54f19a45a01ee03a99845ef4662deb46f80571b5cdbab069bd063040e617fa37",
+        "operator_tree_sha256": "4098951cbc5cd6558255145978538471770fa37bbc0fb873a9dbb5d027ebb2e3",
+        "operators": 7
+      }
+    ]
+  },
+  "same_observed_fields": true
+}

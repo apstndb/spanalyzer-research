@@ -1,0 +1,75 @@
+"""Run selected offline assertion scripts on a disposable copy of the archive."""
+import argparse
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = Path("knowledge/research/runtime-verification/evidence")
+
+# An evidence folder may also contain producers that contact a database.
+# Only run the offline checks enumerated here.
+LOCAL = [
+    "docs-diff-20261010/verify.py",
+    "emulator-1.5.60-20261208/verify.py",
+    "fk-index-resolution-20261118/verify.py",
+    "fts-index-choice-20260915/verify.py",
+    "join-matrix-20260916/verify.py",
+    "json-cross-engine-20261010/verify.py",
+    "managed-recheck-20260929/verify.py",
+    "managed-recheck-20261005/verify.py",
+    "managed-recheck-20261007/verify.py",
+    "managed-recheck-20261009/verify.py",
+    "managed-recheck-20261011/verify.py",
+    "omni-r3-20260926/verify.py",
+    "omni-r4-20261004/verify.py",
+    "queues-20260918/verify-catalog.py",
+    "queues-20260918/verify-plan.py",
+    "queues-20260918/verify.py",
+    "release-notes-20260922/verify.py",
+    "vector-rebuild-20260921/verify.py",
+]
+HISTORY = ["fk-backing-index-20261112/verify.py", "research-retention-20261112/verify.py"]
+FARMHASH = "fk-name-analysis-20261113"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("group", choices=("local", "history", "fk"), default="local", nargs="?")
+    args = parser.parse_args()
+    commands = LOCAL
+    env = os.environ.copy()
+    if args.group == "history":
+        if not env.get("SPANALYZER_SOURCE"):
+            raise SystemExit("Set SPANALYZER_SOURCE to a local clone with history.")
+        env["SPANALYZER_SOURCE"] = str(Path(env["SPANALYZER_SOURCE"]).resolve())
+        commands = HISTORY
+    elif args.group == "fk":
+        commands = [FARMHASH + "/verify.py", FARMHASH + "/check_prefix.py"]
+
+    with tempfile.TemporaryDirectory() as tmp:
+        here = Path(tmp)
+        evidence = here / BASE
+        shutil.copytree(ROOT / BASE, evidence)
+        for name in commands:
+            path = evidence / name
+            cmd = [sys.executable, "-E", "-B", str(path)]
+            if name == "emulator-1.5.60-20261208/verify.py":
+                cmd.extend([str(path.parent), str(here / "emulator")])
+            result = subprocess.run(cmd, cwd=here, env=env, timeout=120, stdout=subprocess.PIPE)
+            if result.returncode:
+                sys.stderr.buffer.write(result.stdout)
+                raise SystemExit(f"{name} failed ({result.returncode})")
+            if name == FARMHASH + "/check_prefix.py":
+                expected = json.loads(path.with_name("prefix-result.json").read_bytes())
+                if json.loads(result.stdout) != expected:
+                    raise SystemExit("FK prefix results changed")
+            print(f"Checked {name}")
+
+
+if __name__ == "__main__":
+    main()

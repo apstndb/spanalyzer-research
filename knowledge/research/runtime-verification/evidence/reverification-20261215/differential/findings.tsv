@@ -1,0 +1,679 @@
+target	set	phase	case	mode	decision	code	plan_nodes	error	values	metadata_on_delta
+lts	rowtype	original	anon_expr	PLAN	metadata_delta	OK	11			"{""fields"":[{""type"":{""code"":""INT64""}},{""name"":""S"",""type"":{""code"":""STRING""}}]}"
+lts	rowtype	original	anon_literal	PLAN	metadata_delta	OK	6			"{""fields"":[{""type"":{""code"":""INT64""}},{""type"":{""code"":""STRING""}},{""type"":{""code"":""INT64""}}]}"
+lts	rowtype	original	struct_named	PLAN	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+lts	rowtype	original	struct_anon	PLAN	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+lts	rowtype	original	struct_mixed	PLAN	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+lts	rowtype	original	select_as_value	PLAN	runtime_reject	Unimplemented		Unsupported query shape: Top level queries may not specify value tables. 'SELECT AS STRUCT' and 'SELECT AS VALUE' are only supported in subqueries, not at the top level.		
+lts	rowtype	original	window	PLAN	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+lts	rowtype	original	array_agg_struct	PLAN	runtime_reject	Unimplemented		Unsupported query shape: This query can return a null-valued array of struct, which is not supported by Spanner. ARRAY<STRUCT<Id INT64, S STRING>> is the type that might contain null values. Use IFNULL/COALESCE to convert potentially null values to non-null values.		
+lts	rowtype	original	search_score	PLAN	runtime_reject	InvalidArgument		The function SEARCH can only be used in a WHERE clause.		
+lts	rowtype	original	group_by_struct	PLAN	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+lts	shape	empty	aggregate_struct	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+lts	shape	empty	array_struct	NORMAL	equal	OK			"[[[[""1""]]]]"	
+lts	shape	empty	array_struct_nested	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+lts	shape	empty	as_struct	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: Top level queries may not specify value tables. 'SELECT AS STRUCT' and 'SELECT AS VALUE' are only supported in subqueries, not at the top level.		
+lts	shape	empty	as_value_pipe	NORMAL	equal	OK			"[[""2""]]"	
+lts	shape	empty	as_value_scalar	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: Top level queries may not specify value tables. 'SELECT AS STRUCT' and 'SELECT AS VALUE' are only supported in subqueries, not at the top level.		
+lts	shape	empty	as_value_struct	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: Top level queries may not specify value tables. 'SELECT AS STRUCT' and 'SELECT AS VALUE' are only supported in subqueries, not at the top level.		
+lts	shape	empty	direct_struct_second	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+lts	shape	empty	flatten	NORMAL	equal	OK			"[[""1""]]"	
+lts	shape	empty	named_scalar	NORMAL	equal	OK			"[[""1""]]"	
+lts	shape	empty	nested_union_value	NORMAL	equal	OK			"[[""1""],[""2""]]"	
+lts	shape	empty	pipe_after_value	NORMAL	equal	OK			"[[""1""]]"	
+lts	shape	empty	pipe_value_last	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: Top level queries may not specify value tables. 'SELECT AS STRUCT' and 'SELECT AS VALUE' are only supported in subqueries, not at the top level.		
+lts	shape	empty	scalar_dollar_value	NORMAL	metadata_delta	OK			"[[""1""]]"	"{""fields"":[{""type"":{""code"":""INT64""}}]}"
+lts	shape	empty	set_first_value	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: Top level queries may not specify value tables. 'SELECT AS STRUCT' and 'SELECT AS VALUE' are only supported in subqueries, not at the top level.		
+lts	shape	empty	set_second_value	NORMAL	equal	OK			"[[""1""],[""2""]]"	
+lts	shape	empty	struct_anon	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+lts	shape	empty	struct_named	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+lts	shape	empty	struct_tuple	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+lts	shape	empty	subquery_value	NORMAL	equal	OK			"[[""1""]]"	
+lts	shape	empty	unnamed_scalar	NORMAL	metadata_delta	OK			"[[""3""]]"	"{""fields"":[{""type"":{""code"":""INT64""}}]}"
+lts	shape	empty	with_value	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: Top level queries may not specify value tables. 'SELECT AS STRUCT' and 'SELECT AS VALUE' are only supported in subqueries, not at the top level.		
+lts	shape	empty	wrapped_value	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: Top level queries may not specify value tables. 'SELECT AS STRUCT' and 'SELECT AS VALUE' are only supported in subqueries, not at the top level.		
+lts	controls	empty	agg	PLAN	runtime_reject	Unimplemented		Unsupported query shape: This query can return a null-valued array of struct, which is not supported by Spanner. ARRAY<STRUCT<Id INT64, S STRING>> is the type that might contain null values. Use IFNULL/COALESCE to convert potentially null values to non-null values.		
+lts	controls	empty	agg	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: This query can return a null-valued array of struct, which is not supported by Spanner. ARRAY<STRUCT<Id INT64, S STRING>> is the type that might contain null values. Use IFNULL/COALESCE to convert potentially null values to non-null values.		
+lts	controls	empty	agg_n	PLAN	runtime_reject	Unimplemented		Unsupported query shape: This query can return a null-valued array of struct, which is not supported by Spanner. ARRAY<STRUCT<Id INT64, S STRING>> is the type that might contain null values. Use IFNULL/COALESCE to convert potentially null values to non-null values.		
+lts	controls	empty	agg_n	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: This query can return a null-valued array of struct, which is not supported by Spanner. ARRAY<STRUCT<Id INT64, S STRING>> is the type that might contain null values. Use IFNULL/COALESCE to convert potentially null values to non-null values.		
+lts	controls	empty	agg_guard	PLAN	equal	OK	25			
+lts	controls	empty	agg_guard	NORMAL	equal	OK			[[[]]]	
+lts	controls	empty	agg_guard_n	PLAN	equal	OK	49			
+lts	controls	empty	agg_guard_n	NORMAL	equal	OK			[[[]]]	
+lts	controls	empty	agg_subquery	PLAN	equal	OK	14			
+lts	controls	empty	agg_subquery	NORMAL	equal	OK			[[[]]]	
+lts	controls	empty	row	PLAN	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+lts	controls	empty	row	NORMAL	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+lts	controls	empty	sum	PLAN	runtime_reject	Unimplemented		Unsupported built-in function: SUM.		
+lts	controls	empty	sum	NORMAL	runtime_reject	Unimplemented		Unsupported built-in function: SUM.		
+lts	controls	empty	combined_same	PLAN	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+lts	controls	empty	combined_same	NORMAL	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+lts	controls	empty	combined_diff	PLAN	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+lts	controls	empty	combined_diff	NORMAL	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+lts	controls	empty	combined_two_sums	PLAN	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+lts	controls	empty	combined_two_sums	NORMAL	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+lts	controls	empty	combined_cross	PLAN	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+lts	controls	empty	combined_cross	NORMAL	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+lts	controls	empty	combined_cte	PLAN	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+lts	controls	empty	combined_cte	NORMAL	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+lts	controls	populated	agg	PLAN	runtime_reject	Unimplemented		Unsupported query shape: This query can return a null-valued array of struct, which is not supported by Spanner. ARRAY<STRUCT<Id INT64, S STRING>> is the type that might contain null values. Use IFNULL/COALESCE to convert potentially null values to non-null values.		
+lts	controls	populated	agg	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: This query can return a null-valued array of struct, which is not supported by Spanner. ARRAY<STRUCT<Id INT64, S STRING>> is the type that might contain null values. Use IFNULL/COALESCE to convert potentially null values to non-null values.		
+lts	controls	populated	agg_n	PLAN	runtime_reject	Unimplemented		Unsupported query shape: This query can return a null-valued array of struct, which is not supported by Spanner. ARRAY<STRUCT<Id INT64, S STRING>> is the type that might contain null values. Use IFNULL/COALESCE to convert potentially null values to non-null values.		
+lts	controls	populated	agg_n	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: This query can return a null-valued array of struct, which is not supported by Spanner. ARRAY<STRUCT<Id INT64, S STRING>> is the type that might contain null values. Use IFNULL/COALESCE to convert potentially null values to non-null values.		
+lts	controls	populated	agg_guard	PLAN	equal	OK	25			
+lts	controls	populated	agg_guard	NORMAL	equal	OK			"[[[[""1"",""alpha""],[""2"",""beta""]]]]"	
+lts	controls	populated	agg_guard_n	PLAN	equal	OK	49			
+lts	controls	populated	agg_guard_n	NORMAL	equal	OK			"[[[[""1"",""alpha""],[""2"",""beta""]]]]"	
+lts	controls	populated	agg_subquery	PLAN	equal	OK	14			
+lts	controls	populated	agg_subquery	NORMAL	equal	OK			"[[[[""1"",""alpha""],[""2"",""beta""]]]]"	
+lts	controls	populated	row	PLAN	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+lts	controls	populated	row	NORMAL	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+lts	controls	populated	sum	PLAN	runtime_reject	Unimplemented		Unsupported built-in function: SUM.		
+lts	controls	populated	sum	NORMAL	runtime_reject	Unimplemented		Unsupported built-in function: SUM.		
+lts	controls	populated	combined_same	PLAN	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+lts	controls	populated	combined_same	NORMAL	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+lts	controls	populated	combined_diff	PLAN	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+lts	controls	populated	combined_diff	NORMAL	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+lts	controls	populated	combined_two_sums	PLAN	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+lts	controls	populated	combined_two_sums	NORMAL	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+lts	controls	populated	combined_cross	PLAN	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+lts	controls	populated	combined_cross	NORMAL	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+lts	controls	populated	combined_cte	PLAN	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+lts	controls	populated	combined_cte	NORMAL	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+lts	funcs	original	pending_ts	PLAN	runtime_reject	InvalidArgument		The PENDING_COMMIT_TIMESTAMP() function may only be used as a value for INSERT or UPDATE of an appropriately typed column. It cannot be used in SELECT, or as the input to any other scalar expression.		
+lts	funcs	original	tokenize_select	PLAN	both_reject	InvalidArgument		TOKENLIST is an internal-only type and cannot be returned to the user by SQL query. Please use DEBUG_TOKENLIST(<tokenlist_column>) to inspect the content of TOKENLIST for diagnostic purposes.		
+lts	funcs	original	approx_vector	PLAN	runtime_reject	InvalidArgument		The use of function APPROX_COSINE_DISTANCE is not supported in this query. This function can only be used to sort vectors in a table based solely on their approximate distances to another vector with an ORDER BY clause. The ORDER BY must be followed by a mandatory LIMIT clause. Please use COSINE_DISTANCE in all other cases.		
+lts	contexts	populated	search_select	PLAN	runtime_reject	InvalidArgument		The function SEARCH can only be used in a WHERE clause.		
+lts	contexts	populated	search_select	NORMAL	runtime_reject	InvalidArgument		The function SEARCH can only be used in a WHERE clause.		
+lts	contexts	populated	search_where	PLAN	equal	OK	17			
+lts	contexts	populated	search_where	NORMAL	equal	OK			"[[""1""]]"	
+lts	contexts	populated	pending_select	PLAN	runtime_reject	InvalidArgument		The PENDING_COMMIT_TIMESTAMP() function may only be used as a value for INSERT or UPDATE of an appropriately typed column. It cannot be used in SELECT, or as the input to any other scalar expression.		
+lts	contexts	populated	pending_select	NORMAL	runtime_reject	InvalidArgument		The PENDING_COMMIT_TIMESTAMP() function may only be used as a value for INSERT or UPDATE of an appropriately typed column. It cannot be used in SELECT, or as the input to any other scalar expression.		
+lts	contexts	populated	no_order	PLAN	runtime_reject	InvalidArgument		The use of function APPROX_COSINE_DISTANCE is not supported in this query. This function can only be used to sort vectors in a table based solely on their approximate distances to another vector with an ORDER BY clause. The ORDER BY must be followed by a mandatory LIMIT clause. Please use COSINE_DISTANCE in all other cases.		
+lts	contexts	populated	no_order	NORMAL	runtime_reject	InvalidArgument		The use of function APPROX_COSINE_DISTANCE is not supported in this query. This function can only be used to sort vectors in a table based solely on their approximate distances to another vector with an ORDER BY clause. The ORDER BY must be followed by a mandatory LIMIT clause. Please use COSINE_DISTANCE in all other cases.		
+lts	contexts	populated	order	PLAN	equal	OK	80			
+lts	contexts	populated	order	NORMAL	equal	OK			"[[""1"",0]]"	
+lts	contexts	populated	forced	PLAN	equal	OK	80			
+lts	contexts	populated	forced	NORMAL	equal	OK			"[[""1"",0]]"	
+r52	rowtype	original	anon_expr	PLAN	metadata_delta	OK	11			"{""fields"":[{""type"":{""code"":""INT64""}},{""name"":""S"",""type"":{""code"":""STRING""}}]}"
+r52	rowtype	original	anon_literal	PLAN	metadata_delta	OK	6			"{""fields"":[{""type"":{""code"":""INT64""}},{""type"":{""code"":""STRING""}},{""type"":{""code"":""INT64""}}]}"
+r52	rowtype	original	struct_named	PLAN	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+r52	rowtype	original	struct_anon	PLAN	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+r52	rowtype	original	struct_mixed	PLAN	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+r52	rowtype	original	select_as_value	PLAN	runtime_reject	Unimplemented		Unsupported query shape: Top level queries may not specify value tables. 'SELECT AS STRUCT' and 'SELECT AS VALUE' are only supported in subqueries, not at the top level.		
+r52	rowtype	original	window	PLAN	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+r52	rowtype	original	array_agg_struct	PLAN	runtime_reject	Unimplemented		Unsupported query shape: This query can return a null-valued array of struct, which is not supported by Spanner. ARRAY<STRUCT<Id INT64, S STRING>> is the type that might contain null values. Use IFNULL/COALESCE to convert potentially null values to non-null values.		
+r52	rowtype	original	search_score	PLAN	runtime_reject	InvalidArgument		The function SEARCH can only be used in a WHERE clause.		
+r52	rowtype	original	group_by_struct	PLAN	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+r52	shape	empty	aggregate_struct	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+r52	shape	empty	array_struct	NORMAL	equal	OK			"[[[[""1""]]]]"	
+r52	shape	empty	array_struct_nested	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+r52	shape	empty	as_struct	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: Top level queries may not specify value tables. 'SELECT AS STRUCT' and 'SELECT AS VALUE' are only supported in subqueries, not at the top level.		
+r52	shape	empty	as_value_pipe	NORMAL	equal	OK			"[[""2""]]"	
+r52	shape	empty	as_value_scalar	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: Top level queries may not specify value tables. 'SELECT AS STRUCT' and 'SELECT AS VALUE' are only supported in subqueries, not at the top level.		
+r52	shape	empty	as_value_struct	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: Top level queries may not specify value tables. 'SELECT AS STRUCT' and 'SELECT AS VALUE' are only supported in subqueries, not at the top level.		
+r52	shape	empty	direct_struct_second	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+r52	shape	empty	flatten	NORMAL	equal	OK			"[[""1""]]"	
+r52	shape	empty	named_scalar	NORMAL	equal	OK			"[[""1""]]"	
+r52	shape	empty	nested_union_value	NORMAL	equal	OK			"[[""1""],[""2""]]"	
+r52	shape	empty	pipe_after_value	NORMAL	equal	OK			"[[""1""]]"	
+r52	shape	empty	pipe_value_last	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: Top level queries may not specify value tables. 'SELECT AS STRUCT' and 'SELECT AS VALUE' are only supported in subqueries, not at the top level.		
+r52	shape	empty	scalar_dollar_value	NORMAL	metadata_delta	OK			"[[""1""]]"	"{""fields"":[{""type"":{""code"":""INT64""}}]}"
+r52	shape	empty	set_first_value	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: Top level queries may not specify value tables. 'SELECT AS STRUCT' and 'SELECT AS VALUE' are only supported in subqueries, not at the top level.		
+r52	shape	empty	set_second_value	NORMAL	equal	OK			"[[""1""],[""2""]]"	
+r52	shape	empty	struct_anon	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+r52	shape	empty	struct_named	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+r52	shape	empty	struct_tuple	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+r52	shape	empty	subquery_value	NORMAL	equal	OK			"[[""1""]]"	
+r52	shape	empty	unnamed_scalar	NORMAL	metadata_delta	OK			"[[""3""]]"	"{""fields"":[{""type"":{""code"":""INT64""}}]}"
+r52	shape	empty	with_value	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: Top level queries may not specify value tables. 'SELECT AS STRUCT' and 'SELECT AS VALUE' are only supported in subqueries, not at the top level.		
+r52	shape	empty	wrapped_value	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: Top level queries may not specify value tables. 'SELECT AS STRUCT' and 'SELECT AS VALUE' are only supported in subqueries, not at the top level.		
+r52	controls	empty	agg	PLAN	runtime_reject	Unimplemented		Unsupported query shape: This query can return a null-valued array of struct, which is not supported by Spanner. ARRAY<STRUCT<Id INT64, S STRING>> is the type that might contain null values. Use IFNULL/COALESCE to convert potentially null values to non-null values.		
+r52	controls	empty	agg	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: This query can return a null-valued array of struct, which is not supported by Spanner. ARRAY<STRUCT<Id INT64, S STRING>> is the type that might contain null values. Use IFNULL/COALESCE to convert potentially null values to non-null values.		
+r52	controls	empty	agg_n	PLAN	runtime_reject	Unimplemented		Unsupported query shape: This query can return a null-valued array of struct, which is not supported by Spanner. ARRAY<STRUCT<Id INT64, S STRING>> is the type that might contain null values. Use IFNULL/COALESCE to convert potentially null values to non-null values.		
+r52	controls	empty	agg_n	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: This query can return a null-valued array of struct, which is not supported by Spanner. ARRAY<STRUCT<Id INT64, S STRING>> is the type that might contain null values. Use IFNULL/COALESCE to convert potentially null values to non-null values.		
+r52	controls	empty	agg_guard	PLAN	equal	OK	25			
+r52	controls	empty	agg_guard	NORMAL	equal	OK			[[[]]]	
+r52	controls	empty	agg_guard_n	PLAN	equal	OK	49			
+r52	controls	empty	agg_guard_n	NORMAL	equal	OK			[[[]]]	
+r52	controls	empty	agg_subquery	PLAN	equal	OK	14			
+r52	controls	empty	agg_subquery	NORMAL	equal	OK			[[[]]]	
+r52	controls	empty	row	PLAN	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+r52	controls	empty	row	NORMAL	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+r52	controls	empty	sum	PLAN	runtime_reject	Unimplemented		Unsupported built-in function: SUM.		
+r52	controls	empty	sum	NORMAL	runtime_reject	Unimplemented		Unsupported built-in function: SUM.		
+r52	controls	empty	combined_same	PLAN	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+r52	controls	empty	combined_same	NORMAL	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+r52	controls	empty	combined_diff	PLAN	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+r52	controls	empty	combined_diff	NORMAL	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+r52	controls	empty	combined_two_sums	PLAN	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+r52	controls	empty	combined_two_sums	NORMAL	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+r52	controls	empty	combined_cross	PLAN	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+r52	controls	empty	combined_cross	NORMAL	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+r52	controls	empty	combined_cte	PLAN	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+r52	controls	empty	combined_cte	NORMAL	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+r52	controls	populated	agg	PLAN	runtime_reject	Unimplemented		Unsupported query shape: This query can return a null-valued array of struct, which is not supported by Spanner. ARRAY<STRUCT<Id INT64, S STRING>> is the type that might contain null values. Use IFNULL/COALESCE to convert potentially null values to non-null values.		
+r52	controls	populated	agg	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: This query can return a null-valued array of struct, which is not supported by Spanner. ARRAY<STRUCT<Id INT64, S STRING>> is the type that might contain null values. Use IFNULL/COALESCE to convert potentially null values to non-null values.		
+r52	controls	populated	agg_n	PLAN	runtime_reject	Unimplemented		Unsupported query shape: This query can return a null-valued array of struct, which is not supported by Spanner. ARRAY<STRUCT<Id INT64, S STRING>> is the type that might contain null values. Use IFNULL/COALESCE to convert potentially null values to non-null values.		
+r52	controls	populated	agg_n	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: This query can return a null-valued array of struct, which is not supported by Spanner. ARRAY<STRUCT<Id INT64, S STRING>> is the type that might contain null values. Use IFNULL/COALESCE to convert potentially null values to non-null values.		
+r52	controls	populated	agg_guard	PLAN	equal	OK	25			
+r52	controls	populated	agg_guard	NORMAL	equal	OK			"[[[[""1"",""alpha""],[""2"",""beta""]]]]"	
+r52	controls	populated	agg_guard_n	PLAN	equal	OK	49			
+r52	controls	populated	agg_guard_n	NORMAL	equal	OK			"[[[[""1"",""alpha""],[""2"",""beta""]]]]"	
+r52	controls	populated	agg_subquery	PLAN	equal	OK	14			
+r52	controls	populated	agg_subquery	NORMAL	equal	OK			"[[[[""1"",""alpha""],[""2"",""beta""]]]]"	
+r52	controls	populated	row	PLAN	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+r52	controls	populated	row	NORMAL	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+r52	controls	populated	sum	PLAN	runtime_reject	Unimplemented		Unsupported built-in function: SUM.		
+r52	controls	populated	sum	NORMAL	runtime_reject	Unimplemented		Unsupported built-in function: SUM.		
+r52	controls	populated	combined_same	PLAN	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+r52	controls	populated	combined_same	NORMAL	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+r52	controls	populated	combined_diff	PLAN	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+r52	controls	populated	combined_diff	NORMAL	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+r52	controls	populated	combined_two_sums	PLAN	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+r52	controls	populated	combined_two_sums	NORMAL	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+r52	controls	populated	combined_cross	PLAN	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+r52	controls	populated	combined_cross	NORMAL	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+r52	controls	populated	combined_cte	PLAN	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+r52	controls	populated	combined_cte	NORMAL	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+r52	funcs	original	pending_ts	PLAN	runtime_reject	InvalidArgument		The PENDING_COMMIT_TIMESTAMP() function may only be used as a value for INSERT or UPDATE of an appropriately typed column. It cannot be used in SELECT, or as the input to any other scalar expression.		
+r52	funcs	original	tokenize_select	PLAN	both_reject	InvalidArgument		TOKENLIST is an internal-only type and cannot be returned to the user by SQL query. Please use DEBUG_TOKENLIST(<tokenlist_column>) to inspect the content of TOKENLIST for diagnostic purposes.		
+r52	funcs	original	approx_vector	PLAN	runtime_reject	InvalidArgument		The use of function APPROX_COSINE_DISTANCE is not supported in this query. This function can only be used to sort vectors in a table based solely on their approximate distances to another vector with an ORDER BY clause. The ORDER BY must be followed by a mandatory LIMIT clause. Please use COSINE_DISTANCE in all other cases.		
+r52	contexts	populated	search_select	PLAN	runtime_reject	InvalidArgument		The function SEARCH can only be used in a WHERE clause.		
+r52	contexts	populated	search_select	NORMAL	runtime_reject	InvalidArgument		The function SEARCH can only be used in a WHERE clause.		
+r52	contexts	populated	search_where	PLAN	equal	OK	17			
+r52	contexts	populated	search_where	NORMAL	equal	OK			"[[""1""]]"	
+r52	contexts	populated	pending_select	PLAN	runtime_reject	InvalidArgument		The PENDING_COMMIT_TIMESTAMP() function may only be used as a value for INSERT or UPDATE of an appropriately typed column. It cannot be used in SELECT, or as the input to any other scalar expression.		
+r52	contexts	populated	pending_select	NORMAL	runtime_reject	InvalidArgument		The PENDING_COMMIT_TIMESTAMP() function may only be used as a value for INSERT or UPDATE of an appropriately typed column. It cannot be used in SELECT, or as the input to any other scalar expression.		
+r52	contexts	populated	no_order	PLAN	runtime_reject	InvalidArgument		The use of function APPROX_COSINE_DISTANCE is not supported in this query. This function can only be used to sort vectors in a table based solely on their approximate distances to another vector with an ORDER BY clause. The ORDER BY must be followed by a mandatory LIMIT clause. Please use COSINE_DISTANCE in all other cases.		
+r52	contexts	populated	no_order	NORMAL	runtime_reject	InvalidArgument		The use of function APPROX_COSINE_DISTANCE is not supported in this query. This function can only be used to sort vectors in a table based solely on their approximate distances to another vector with an ORDER BY clause. The ORDER BY must be followed by a mandatory LIMIT clause. Please use COSINE_DISTANCE in all other cases.		
+r52	contexts	populated	order	PLAN	equal	OK	80			
+r52	contexts	populated	order	NORMAL	equal	OK			"[[""1"",0]]"	
+r52	contexts	populated	forced	PLAN	equal	OK	80			
+r52	contexts	populated	forced	NORMAL	equal	OK			"[[""1"",0]]"	
+r6	rowtype	original	anon_expr	PLAN	metadata_delta	OK	11			"{""fields"":[{""type"":{""code"":""INT64""}},{""name"":""S"",""type"":{""code"":""STRING""}}]}"
+r6	rowtype	original	anon_literal	PLAN	metadata_delta	OK	6			"{""fields"":[{""type"":{""code"":""INT64""}},{""type"":{""code"":""STRING""}},{""type"":{""code"":""INT64""}}]}"
+r6	rowtype	original	struct_named	PLAN	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+r6	rowtype	original	struct_anon	PLAN	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+r6	rowtype	original	struct_mixed	PLAN	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+r6	rowtype	original	select_as_value	PLAN	runtime_reject	Unimplemented		Unsupported query shape: Top level queries may not specify value tables. 'SELECT AS STRUCT' and 'SELECT AS VALUE' are only supported in subqueries, not at the top level.		
+r6	rowtype	original	window	PLAN	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+r6	rowtype	original	array_agg_struct	PLAN	runtime_reject	Unimplemented		Unsupported query shape: This query can return a null-valued array of struct, which is not supported by Spanner. ARRAY<STRUCT<Id INT64, S STRING>> is the type that might contain null values. Use IFNULL/COALESCE to convert potentially null values to non-null values.		
+r6	rowtype	original	search_score	PLAN	runtime_reject	InvalidArgument		The function SEARCH can only be used in a WHERE clause.		
+r6	rowtype	original	group_by_struct	PLAN	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+r6	shape	empty	aggregate_struct	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+r6	shape	empty	array_struct	NORMAL	equal	OK			"[[[[""1""]]]]"	
+r6	shape	empty	array_struct_nested	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+r6	shape	empty	as_struct	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: Top level queries may not specify value tables. 'SELECT AS STRUCT' and 'SELECT AS VALUE' are only supported in subqueries, not at the top level.		
+r6	shape	empty	as_value_pipe	NORMAL	equal	OK			"[[""2""]]"	
+r6	shape	empty	as_value_scalar	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: Top level queries may not specify value tables. 'SELECT AS STRUCT' and 'SELECT AS VALUE' are only supported in subqueries, not at the top level.		
+r6	shape	empty	as_value_struct	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: Top level queries may not specify value tables. 'SELECT AS STRUCT' and 'SELECT AS VALUE' are only supported in subqueries, not at the top level.		
+r6	shape	empty	direct_struct_second	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+r6	shape	empty	flatten	NORMAL	equal	OK			"[[""1""]]"	
+r6	shape	empty	named_scalar	NORMAL	equal	OK			"[[""1""]]"	
+r6	shape	empty	nested_union_value	NORMAL	equal	OK			"[[""1""],[""2""]]"	
+r6	shape	empty	pipe_after_value	NORMAL	equal	OK			"[[""1""]]"	
+r6	shape	empty	pipe_value_last	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: Top level queries may not specify value tables. 'SELECT AS STRUCT' and 'SELECT AS VALUE' are only supported in subqueries, not at the top level.		
+r6	shape	empty	scalar_dollar_value	NORMAL	metadata_delta	OK			"[[""1""]]"	"{""fields"":[{""type"":{""code"":""INT64""}}]}"
+r6	shape	empty	set_first_value	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: Top level queries may not specify value tables. 'SELECT AS STRUCT' and 'SELECT AS VALUE' are only supported in subqueries, not at the top level.		
+r6	shape	empty	set_second_value	NORMAL	equal	OK			"[[""1""],[""2""]]"	
+r6	shape	empty	struct_anon	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+r6	shape	empty	struct_named	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+r6	shape	empty	struct_tuple	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+r6	shape	empty	subquery_value	NORMAL	equal	OK			"[[""1""]]"	
+r6	shape	empty	unnamed_scalar	NORMAL	metadata_delta	OK			"[[""3""]]"	"{""fields"":[{""type"":{""code"":""INT64""}}]}"
+r6	shape	empty	with_value	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: Top level queries may not specify value tables. 'SELECT AS STRUCT' and 'SELECT AS VALUE' are only supported in subqueries, not at the top level.		
+r6	shape	empty	wrapped_value	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: Top level queries may not specify value tables. 'SELECT AS STRUCT' and 'SELECT AS VALUE' are only supported in subqueries, not at the top level.		
+r6	controls	empty	agg	PLAN	runtime_reject	Unimplemented		Unsupported query shape: This query can return a null-valued array of struct, which is not supported by Spanner. ARRAY<STRUCT<Id INT64, S STRING>> is the type that might contain null values. Use IFNULL/COALESCE to convert potentially null values to non-null values.		
+r6	controls	empty	agg	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: This query can return a null-valued array of struct, which is not supported by Spanner. ARRAY<STRUCT<Id INT64, S STRING>> is the type that might contain null values. Use IFNULL/COALESCE to convert potentially null values to non-null values.		
+r6	controls	empty	agg_n	PLAN	runtime_reject	Unimplemented		Unsupported query shape: This query can return a null-valued array of struct, which is not supported by Spanner. ARRAY<STRUCT<Id INT64, S STRING>> is the type that might contain null values. Use IFNULL/COALESCE to convert potentially null values to non-null values.		
+r6	controls	empty	agg_n	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: This query can return a null-valued array of struct, which is not supported by Spanner. ARRAY<STRUCT<Id INT64, S STRING>> is the type that might contain null values. Use IFNULL/COALESCE to convert potentially null values to non-null values.		
+r6	controls	empty	agg_guard	PLAN	equal	OK	25			
+r6	controls	empty	agg_guard	NORMAL	equal	OK			[[[]]]	
+r6	controls	empty	agg_guard_n	PLAN	equal	OK	49			
+r6	controls	empty	agg_guard_n	NORMAL	equal	OK			[[[]]]	
+r6	controls	empty	agg_subquery	PLAN	equal	OK	14			
+r6	controls	empty	agg_subquery	NORMAL	equal	OK			[[[]]]	
+r6	controls	empty	row	PLAN	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+r6	controls	empty	row	NORMAL	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+r6	controls	empty	sum	PLAN	runtime_reject	Unimplemented		Unsupported built-in function: SUM.		
+r6	controls	empty	sum	NORMAL	runtime_reject	Unimplemented		Unsupported built-in function: SUM.		
+r6	controls	empty	combined_same	PLAN	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+r6	controls	empty	combined_same	NORMAL	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+r6	controls	empty	combined_diff	PLAN	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+r6	controls	empty	combined_diff	NORMAL	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+r6	controls	empty	combined_two_sums	PLAN	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+r6	controls	empty	combined_two_sums	NORMAL	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+r6	controls	empty	combined_cross	PLAN	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+r6	controls	empty	combined_cross	NORMAL	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+r6	controls	empty	combined_cte	PLAN	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+r6	controls	empty	combined_cte	NORMAL	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+r6	controls	populated	agg	PLAN	runtime_reject	Unimplemented		Unsupported query shape: This query can return a null-valued array of struct, which is not supported by Spanner. ARRAY<STRUCT<Id INT64, S STRING>> is the type that might contain null values. Use IFNULL/COALESCE to convert potentially null values to non-null values.		
+r6	controls	populated	agg	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: This query can return a null-valued array of struct, which is not supported by Spanner. ARRAY<STRUCT<Id INT64, S STRING>> is the type that might contain null values. Use IFNULL/COALESCE to convert potentially null values to non-null values.		
+r6	controls	populated	agg_n	PLAN	runtime_reject	Unimplemented		Unsupported query shape: This query can return a null-valued array of struct, which is not supported by Spanner. ARRAY<STRUCT<Id INT64, S STRING>> is the type that might contain null values. Use IFNULL/COALESCE to convert potentially null values to non-null values.		
+r6	controls	populated	agg_n	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: This query can return a null-valued array of struct, which is not supported by Spanner. ARRAY<STRUCT<Id INT64, S STRING>> is the type that might contain null values. Use IFNULL/COALESCE to convert potentially null values to non-null values.		
+r6	controls	populated	agg_guard	PLAN	equal	OK	25			
+r6	controls	populated	agg_guard	NORMAL	equal	OK			"[[[[""1"",""alpha""],[""2"",""beta""]]]]"	
+r6	controls	populated	agg_guard_n	PLAN	equal	OK	49			
+r6	controls	populated	agg_guard_n	NORMAL	equal	OK			"[[[[""1"",""alpha""],[""2"",""beta""]]]]"	
+r6	controls	populated	agg_subquery	PLAN	equal	OK	14			
+r6	controls	populated	agg_subquery	NORMAL	equal	OK			"[[[[""1"",""alpha""],[""2"",""beta""]]]]"	
+r6	controls	populated	row	PLAN	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+r6	controls	populated	row	NORMAL	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+r6	controls	populated	sum	PLAN	runtime_reject	Unimplemented		Unsupported built-in function: SUM.		
+r6	controls	populated	sum	NORMAL	runtime_reject	Unimplemented		Unsupported built-in function: SUM.		
+r6	controls	populated	combined_same	PLAN	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+r6	controls	populated	combined_same	NORMAL	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+r6	controls	populated	combined_diff	PLAN	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+r6	controls	populated	combined_diff	NORMAL	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+r6	controls	populated	combined_two_sums	PLAN	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+r6	controls	populated	combined_two_sums	NORMAL	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+r6	controls	populated	combined_cross	PLAN	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+r6	controls	populated	combined_cross	NORMAL	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+r6	controls	populated	combined_cte	PLAN	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+r6	controls	populated	combined_cte	NORMAL	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+r6	funcs	original	pending_ts	PLAN	runtime_reject	InvalidArgument		The PENDING_COMMIT_TIMESTAMP() function may only be used as a value for INSERT or UPDATE of an appropriately typed column. It cannot be used in SELECT, or as the input to any other scalar expression.		
+r6	funcs	original	tokenize_select	PLAN	both_reject	InvalidArgument		TOKENLIST is an internal-only type and cannot be returned to the user by SQL query. Please use DEBUG_TOKENLIST(<tokenlist_column>) to inspect the content of TOKENLIST for diagnostic purposes.		
+r6	funcs	original	approx_vector	PLAN	runtime_reject	InvalidArgument		The use of function APPROX_COSINE_DISTANCE is not supported in this query. This function can only be used to sort vectors in a table based solely on their approximate distances to another vector with an ORDER BY clause. The ORDER BY must be followed by a mandatory LIMIT clause. Please use COSINE_DISTANCE in all other cases.		
+r6	contexts	populated	search_select	PLAN	runtime_reject	InvalidArgument		The function SEARCH can only be used in a WHERE clause.		
+r6	contexts	populated	search_select	NORMAL	runtime_reject	InvalidArgument		The function SEARCH can only be used in a WHERE clause.		
+r6	contexts	populated	search_where	PLAN	equal	OK	17			
+r6	contexts	populated	search_where	NORMAL	equal	OK			"[[""1""]]"	
+r6	contexts	populated	pending_select	PLAN	runtime_reject	InvalidArgument		The PENDING_COMMIT_TIMESTAMP() function may only be used as a value for INSERT or UPDATE of an appropriately typed column. It cannot be used in SELECT, or as the input to any other scalar expression.		
+r6	contexts	populated	pending_select	NORMAL	runtime_reject	InvalidArgument		The PENDING_COMMIT_TIMESTAMP() function may only be used as a value for INSERT or UPDATE of an appropriately typed column. It cannot be used in SELECT, or as the input to any other scalar expression.		
+r6	contexts	populated	no_order	PLAN	runtime_reject	InvalidArgument		The use of function APPROX_COSINE_DISTANCE is not supported in this query. This function can only be used to sort vectors in a table based solely on their approximate distances to another vector with an ORDER BY clause. The ORDER BY must be followed by a mandatory LIMIT clause. Please use COSINE_DISTANCE in all other cases.		
+r6	contexts	populated	no_order	NORMAL	runtime_reject	InvalidArgument		The use of function APPROX_COSINE_DISTANCE is not supported in this query. This function can only be used to sort vectors in a table based solely on their approximate distances to another vector with an ORDER BY clause. The ORDER BY must be followed by a mandatory LIMIT clause. Please use COSINE_DISTANCE in all other cases.		
+r6	contexts	populated	order	PLAN	equal	OK	87			
+r6	contexts	populated	order	NORMAL	equal	OK			"[[""1"",0]]"	
+r6	contexts	populated	forced	PLAN	equal	OK	87			
+r6	contexts	populated	forced	NORMAL	equal	OK			"[[""1"",0]]"	
+r61	rowtype	original	anon_expr	PLAN	metadata_delta	OK	11			"{""fields"":[{""type"":{""code"":""INT64""}},{""name"":""S"",""type"":{""code"":""STRING""}}]}"
+r61	rowtype	original	anon_literal	PLAN	metadata_delta	OK	6			"{""fields"":[{""type"":{""code"":""INT64""}},{""type"":{""code"":""STRING""}},{""type"":{""code"":""INT64""}}]}"
+r61	rowtype	original	struct_named	PLAN	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+r61	rowtype	original	struct_anon	PLAN	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+r61	rowtype	original	struct_mixed	PLAN	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+r61	rowtype	original	select_as_value	PLAN	runtime_reject	Unimplemented		Unsupported query shape: Top level queries may not specify value tables. 'SELECT AS STRUCT' and 'SELECT AS VALUE' are only supported in subqueries, not at the top level.		
+r61	rowtype	original	window	PLAN	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+r61	rowtype	original	array_agg_struct	PLAN	runtime_reject	Unimplemented		Unsupported query shape: This query can return a null-valued array of struct, which is not supported by Spanner. ARRAY<STRUCT<Id INT64, S STRING>> is the type that might contain null values. Use IFNULL/COALESCE to convert potentially null values to non-null values.		
+r61	rowtype	original	search_score	PLAN	runtime_reject	InvalidArgument		The function SEARCH can only be used in a WHERE clause.		
+r61	rowtype	original	group_by_struct	PLAN	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+r61	shape	empty	aggregate_struct	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+r61	shape	empty	array_struct	NORMAL	equal	OK			"[[[[""1""]]]]"	
+r61	shape	empty	array_struct_nested	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+r61	shape	empty	as_struct	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: Top level queries may not specify value tables. 'SELECT AS STRUCT' and 'SELECT AS VALUE' are only supported in subqueries, not at the top level.		
+r61	shape	empty	as_value_pipe	NORMAL	equal	OK			"[[""2""]]"	
+r61	shape	empty	as_value_scalar	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: Top level queries may not specify value tables. 'SELECT AS STRUCT' and 'SELECT AS VALUE' are only supported in subqueries, not at the top level.		
+r61	shape	empty	as_value_struct	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: Top level queries may not specify value tables. 'SELECT AS STRUCT' and 'SELECT AS VALUE' are only supported in subqueries, not at the top level.		
+r61	shape	empty	direct_struct_second	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+r61	shape	empty	flatten	NORMAL	equal	OK			"[[""1""]]"	
+r61	shape	empty	named_scalar	NORMAL	equal	OK			"[[""1""]]"	
+r61	shape	empty	nested_union_value	NORMAL	equal	OK			"[[""1""],[""2""]]"	
+r61	shape	empty	pipe_after_value	NORMAL	equal	OK			"[[""1""]]"	
+r61	shape	empty	pipe_value_last	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: Top level queries may not specify value tables. 'SELECT AS STRUCT' and 'SELECT AS VALUE' are only supported in subqueries, not at the top level.		
+r61	shape	empty	scalar_dollar_value	NORMAL	metadata_delta	OK			"[[""1""]]"	"{""fields"":[{""type"":{""code"":""INT64""}}]}"
+r61	shape	empty	set_first_value	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: Top level queries may not specify value tables. 'SELECT AS STRUCT' and 'SELECT AS VALUE' are only supported in subqueries, not at the top level.		
+r61	shape	empty	set_second_value	NORMAL	equal	OK			"[[""1""],[""2""]]"	
+r61	shape	empty	struct_anon	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+r61	shape	empty	struct_named	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+r61	shape	empty	struct_tuple	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+r61	shape	empty	subquery_value	NORMAL	equal	OK			"[[""1""]]"	
+r61	shape	empty	unnamed_scalar	NORMAL	metadata_delta	OK			"[[""3""]]"	"{""fields"":[{""type"":{""code"":""INT64""}}]}"
+r61	shape	empty	with_value	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: Top level queries may not specify value tables. 'SELECT AS STRUCT' and 'SELECT AS VALUE' are only supported in subqueries, not at the top level.		
+r61	shape	empty	wrapped_value	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: Top level queries may not specify value tables. 'SELECT AS STRUCT' and 'SELECT AS VALUE' are only supported in subqueries, not at the top level.		
+r61	controls	empty	agg	PLAN	runtime_reject	Unimplemented		Unsupported query shape: This query can return a null-valued array of struct, which is not supported by Spanner. ARRAY<STRUCT<Id INT64, S STRING>> is the type that might contain null values. Use IFNULL/COALESCE to convert potentially null values to non-null values.		
+r61	controls	empty	agg	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: This query can return a null-valued array of struct, which is not supported by Spanner. ARRAY<STRUCT<Id INT64, S STRING>> is the type that might contain null values. Use IFNULL/COALESCE to convert potentially null values to non-null values.		
+r61	controls	empty	agg_n	PLAN	runtime_reject	Unimplemented		Unsupported query shape: This query can return a null-valued array of struct, which is not supported by Spanner. ARRAY<STRUCT<Id INT64, S STRING>> is the type that might contain null values. Use IFNULL/COALESCE to convert potentially null values to non-null values.		
+r61	controls	empty	agg_n	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: This query can return a null-valued array of struct, which is not supported by Spanner. ARRAY<STRUCT<Id INT64, S STRING>> is the type that might contain null values. Use IFNULL/COALESCE to convert potentially null values to non-null values.		
+r61	controls	empty	agg_guard	PLAN	equal	OK	25			
+r61	controls	empty	agg_guard	NORMAL	equal	OK			[[[]]]	
+r61	controls	empty	agg_guard_n	PLAN	equal	OK	49			
+r61	controls	empty	agg_guard_n	NORMAL	equal	OK			[[[]]]	
+r61	controls	empty	agg_subquery	PLAN	equal	OK	14			
+r61	controls	empty	agg_subquery	NORMAL	equal	OK			[[[]]]	
+r61	controls	empty	row	PLAN	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+r61	controls	empty	row	NORMAL	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+r61	controls	empty	sum	PLAN	runtime_reject	Unimplemented		Unsupported built-in function: SUM.		
+r61	controls	empty	sum	NORMAL	runtime_reject	Unimplemented		Unsupported built-in function: SUM.		
+r61	controls	empty	combined_same	PLAN	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+r61	controls	empty	combined_same	NORMAL	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+r61	controls	empty	combined_diff	PLAN	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+r61	controls	empty	combined_diff	NORMAL	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+r61	controls	empty	combined_two_sums	PLAN	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+r61	controls	empty	combined_two_sums	NORMAL	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+r61	controls	empty	combined_cross	PLAN	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+r61	controls	empty	combined_cross	NORMAL	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+r61	controls	empty	combined_cte	PLAN	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+r61	controls	empty	combined_cte	NORMAL	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+r61	controls	populated	agg	PLAN	runtime_reject	Unimplemented		Unsupported query shape: This query can return a null-valued array of struct, which is not supported by Spanner. ARRAY<STRUCT<Id INT64, S STRING>> is the type that might contain null values. Use IFNULL/COALESCE to convert potentially null values to non-null values.		
+r61	controls	populated	agg	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: This query can return a null-valued array of struct, which is not supported by Spanner. ARRAY<STRUCT<Id INT64, S STRING>> is the type that might contain null values. Use IFNULL/COALESCE to convert potentially null values to non-null values.		
+r61	controls	populated	agg_n	PLAN	runtime_reject	Unimplemented		Unsupported query shape: This query can return a null-valued array of struct, which is not supported by Spanner. ARRAY<STRUCT<Id INT64, S STRING>> is the type that might contain null values. Use IFNULL/COALESCE to convert potentially null values to non-null values.		
+r61	controls	populated	agg_n	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: This query can return a null-valued array of struct, which is not supported by Spanner. ARRAY<STRUCT<Id INT64, S STRING>> is the type that might contain null values. Use IFNULL/COALESCE to convert potentially null values to non-null values.		
+r61	controls	populated	agg_guard	PLAN	equal	OK	25			
+r61	controls	populated	agg_guard	NORMAL	equal	OK			"[[[[""1"",""alpha""],[""2"",""beta""]]]]"	
+r61	controls	populated	agg_guard_n	PLAN	equal	OK	49			
+r61	controls	populated	agg_guard_n	NORMAL	equal	OK			"[[[[""1"",""alpha""],[""2"",""beta""]]]]"	
+r61	controls	populated	agg_subquery	PLAN	equal	OK	14			
+r61	controls	populated	agg_subquery	NORMAL	equal	OK			"[[[[""1"",""alpha""],[""2"",""beta""]]]]"	
+r61	controls	populated	row	PLAN	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+r61	controls	populated	row	NORMAL	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+r61	controls	populated	sum	PLAN	runtime_reject	Unimplemented		Unsupported built-in function: SUM.		
+r61	controls	populated	sum	NORMAL	runtime_reject	Unimplemented		Unsupported built-in function: SUM.		
+r61	controls	populated	combined_same	PLAN	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+r61	controls	populated	combined_same	NORMAL	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+r61	controls	populated	combined_diff	PLAN	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+r61	controls	populated	combined_diff	NORMAL	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+r61	controls	populated	combined_two_sums	PLAN	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+r61	controls	populated	combined_two_sums	NORMAL	runtime_reject	Unimplemented		Unsupported analytic scan: multiple analytic functions aren't supported		
+r61	controls	populated	combined_cross	PLAN	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+r61	controls	populated	combined_cross	NORMAL	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+r61	controls	populated	combined_cte	PLAN	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+r61	controls	populated	combined_cte	NORMAL	runtime_reject	Unimplemented		Unsupported built-in function: ROW_NUMBER.		
+r61	funcs	original	pending_ts	PLAN	runtime_reject	InvalidArgument		The PENDING_COMMIT_TIMESTAMP() function may only be used as a value for INSERT or UPDATE of an appropriately typed column. It cannot be used in SELECT, or as the input to any other scalar expression.		
+r61	funcs	original	tokenize_select	PLAN	both_reject	InvalidArgument		TOKENLIST is an internal-only type and cannot be returned to the user by SQL query. Please use DEBUG_TOKENLIST(<tokenlist_column>) to inspect the content of TOKENLIST for diagnostic purposes.		
+r61	funcs	original	approx_vector	PLAN	runtime_reject	InvalidArgument		The use of function APPROX_COSINE_DISTANCE is not supported in this query. This function can only be used to sort vectors in a table based solely on their approximate distances to another vector with an ORDER BY clause. The ORDER BY must be followed by a mandatory LIMIT clause. Please use COSINE_DISTANCE in all other cases.		
+r61	contexts	populated	search_select	PLAN	runtime_reject	InvalidArgument		The function SEARCH can only be used in a WHERE clause.		
+r61	contexts	populated	search_select	NORMAL	runtime_reject	InvalidArgument		The function SEARCH can only be used in a WHERE clause.		
+r61	contexts	populated	search_where	PLAN	equal	OK	17			
+r61	contexts	populated	search_where	NORMAL	equal	OK			"[[""1""]]"	
+r61	contexts	populated	pending_select	PLAN	runtime_reject	InvalidArgument		The PENDING_COMMIT_TIMESTAMP() function may only be used as a value for INSERT or UPDATE of an appropriately typed column. It cannot be used in SELECT, or as the input to any other scalar expression.		
+r61	contexts	populated	pending_select	NORMAL	runtime_reject	InvalidArgument		The PENDING_COMMIT_TIMESTAMP() function may only be used as a value for INSERT or UPDATE of an appropriately typed column. It cannot be used in SELECT, or as the input to any other scalar expression.		
+r61	contexts	populated	no_order	PLAN	runtime_reject	InvalidArgument		The use of function APPROX_COSINE_DISTANCE is not supported in this query. This function can only be used to sort vectors in a table based solely on their approximate distances to another vector with an ORDER BY clause. The ORDER BY must be followed by a mandatory LIMIT clause. Please use COSINE_DISTANCE in all other cases.		
+r61	contexts	populated	no_order	NORMAL	runtime_reject	InvalidArgument		The use of function APPROX_COSINE_DISTANCE is not supported in this query. This function can only be used to sort vectors in a table based solely on their approximate distances to another vector with an ORDER BY clause. The ORDER BY must be followed by a mandatory LIMIT clause. Please use COSINE_DISTANCE in all other cases.		
+r61	contexts	populated	order	PLAN	equal	OK	87			
+r61	contexts	populated	order	NORMAL	equal	OK			"[[""1"",0]]"	
+r61	contexts	populated	forced	PLAN	equal	OK	87			
+r61	contexts	populated	forced	NORMAL	equal	OK			"[[""1"",0]]"	
+e59	rowtype	original	anon_expr	PLAN	metadata_delta	OK	0			"{""fields"":[{""type"":{""code"":""INT64""}},{""name"":""S"",""type"":{""code"":""STRING""}}]}"
+e59	rowtype	original	anon_literal	PLAN	metadata_delta	OK	0			"{""fields"":[{""type"":{""code"":""INT64""}},{""type"":{""code"":""STRING""}},{""type"":{""code"":""INT64""}}]}"
+e59	rowtype	original	struct_named	PLAN	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+e59	rowtype	original	struct_anon	PLAN	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+e59	rowtype	original	struct_mixed	PLAN	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+e59	rowtype	original	select_as_value	PLAN	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+e59	rowtype	original	window	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER () AS tot FROM T            ^		
+e59	rowtype	original	group_by_struct	PLAN	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+e59	shape	empty	aggregate_struct	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+e59	shape	empty	array_struct	NORMAL	equal	OK			"[[[[""1""]]]]"	
+e59	shape	empty	array_struct_nested	NORMAL	equal	OK			"[[[[[""1""]]]]]"	
+e59	shape	empty	as_struct	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+e59	shape	empty	as_value_pipe	NORMAL	runtime_reject	InvalidArgument		Pipe query syntax not supported [at 1:19] SELECT AS VALUE 1 |> SELECT 2 AS n                   ^		
+e59	shape	empty	as_value_scalar	NORMAL	metadata_delta	OK			"[[""1""]]"	"{""fields"":[{""type"":{""code"":""INT64""}}]}"
+e59	shape	empty	as_value_struct	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+e59	shape	empty	direct_struct_second	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+e59	shape	empty	flatten	NORMAL	equal	OK			"[[""1""]]"	
+e59	shape	empty	named_scalar	NORMAL	equal	OK			"[[""1""]]"	
+e59	shape	empty	nested_union_value	NORMAL	equal	OK			"[[""2""],[""1""]]"	
+e59	shape	empty	pipe_after_value	NORMAL	runtime_reject	InvalidArgument		Syntax error: Unexpected FROM [at 1:1] FROM (SELECT AS VALUE 1) AS v |> SELECT v AS n ^		
+e59	shape	empty	pipe_value_last	NORMAL	runtime_reject	InvalidArgument		Pipe query syntax not supported [at 1:15] SELECT 1 AS n |> SELECT AS VALUE n               ^		
+e59	shape	empty	scalar_dollar_value	NORMAL	metadata_delta	OK			"[[""1""]]"	"{""fields"":[{""type"":{""code"":""INT64""}}]}"
+e59	shape	empty	set_first_value	NORMAL	metadata_delta	OK			"[[""2""],[""1""]]"	"{""fields"":[{""type"":{""code"":""INT64""}}]}"
+e59	shape	empty	set_second_value	NORMAL	equal	OK			"[[""2""],[""1""]]"	
+e59	shape	empty	struct_anon	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+e59	shape	empty	struct_named	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+e59	shape	empty	struct_tuple	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+e59	shape	empty	subquery_value	NORMAL	equal	OK			"[[""1""]]"	
+e59	shape	empty	unnamed_scalar	NORMAL	metadata_delta	OK			"[[""3""]]"	"{""fields"":[{""type"":{""code"":""INT64""}}]}"
+e59	shape	empty	with_value	NORMAL	metadata_delta	OK			"[[""1""]]"	"{""fields"":[{""type"":{""code"":""INT64""}}]}"
+e59	shape	empty	wrapped_value	NORMAL	metadata_delta	OK			"[[""1""]]"	"{""fields"":[{""type"":{""code"":""INT64""}}]}"
+e59	controls	empty	agg	PLAN	equal	OK	0			
+e59	controls	empty	agg	NORMAL	equal	OK			[[null]]	
+e59	controls	empty	agg_n	PLAN	equal	OK	0			
+e59	controls	empty	agg_n	NORMAL	equal	OK			[[null]]	
+e59	controls	empty	agg_guard	PLAN	equal	OK	0			
+e59	controls	empty	agg_guard	NORMAL	equal	OK			[[[]]]	
+e59	controls	empty	agg_guard_n	PLAN	equal	OK	0			
+e59	controls	empty	agg_guard_n	NORMAL	equal	OK			[[[]]]	
+e59	controls	empty	agg_subquery	PLAN	equal	OK	0			
+e59	controls	empty	agg_subquery	NORMAL	equal	OK			[[[]]]	
+e59	controls	empty	row	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn FROM T ORDER BY Id            ^		
+e59	controls	empty	row	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn FROM T ORDER BY Id            ^		
+e59	controls	empty	sum	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, SUM(F64) OVER () AS tot FROM T ORDER BY Id            ^		
+e59	controls	empty	sum	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, SUM(F64) OVER () AS tot FROM T ORDER BY Id            ^		
+e59	controls	empty	combined_same	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER (ORDER BY Id)...            ^		
+e59	controls	empty	combined_same	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER (ORDER BY Id)...            ^		
+e59	controls	empty	combined_diff	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER () AS tot FRO...            ^		
+e59	controls	empty	combined_diff	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER () AS tot FRO...            ^		
+e59	controls	empty	combined_two_sums	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, SUM(F64) OVER () AS tot, SUM(Id) OVER () AS ids FROM T ORDER BY Id            ^		
+e59	controls	empty	combined_two_sums	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, SUM(F64) OVER () AS tot, SUM(Id) OVER () AS ids FROM T ORDER BY Id            ^		
+e59	controls	empty	combined_cross	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, tot FROM T CROSS JOIN (SELE...            ^		
+e59	controls	empty	combined_cross	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, tot FROM T CROSS JOIN (SELE...            ^		
+e59	controls	empty	combined_cte	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:28] WITH W AS (SELECT Id, F64, ROW_NUMBER() OVER (ORDER BY Id) AS rn FROM T) SELE...                            ^		
+e59	controls	empty	combined_cte	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:28] WITH W AS (SELECT Id, F64, ROW_NUMBER() OVER (ORDER BY Id) AS rn FROM T) SELE...                            ^		
+e59	controls	populated	agg	PLAN	equal	OK	0			
+e59	controls	populated	agg	NORMAL	equal	OK			"[[[[""2"",""beta""],[""1"",""alpha""]]]]"	
+e59	controls	populated	agg_n	PLAN	equal	OK	0			
+e59	controls	populated	agg_n	NORMAL	equal	OK			"[[[[""2"",""beta""],[""1"",""alpha""]]]]"	
+e59	controls	populated	agg_guard	PLAN	equal	OK	0			
+e59	controls	populated	agg_guard	NORMAL	equal	OK			"[[[[""2"",""beta""],[""1"",""alpha""]]]]"	
+e59	controls	populated	agg_guard_n	PLAN	equal	OK	0			
+e59	controls	populated	agg_guard_n	NORMAL	equal	OK			"[[[[""1"",""alpha""],[""2"",""beta""]]]]"	
+e59	controls	populated	agg_subquery	PLAN	equal	OK	0			
+e59	controls	populated	agg_subquery	NORMAL	equal	OK			"[[[[""1"",""alpha""],[""2"",""beta""]]]]"	
+e59	controls	populated	row	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn FROM T ORDER BY Id            ^		
+e59	controls	populated	row	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn FROM T ORDER BY Id            ^		
+e59	controls	populated	sum	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, SUM(F64) OVER () AS tot FROM T ORDER BY Id            ^		
+e59	controls	populated	sum	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, SUM(F64) OVER () AS tot FROM T ORDER BY Id            ^		
+e59	controls	populated	combined_same	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER (ORDER BY Id)...            ^		
+e59	controls	populated	combined_same	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER (ORDER BY Id)...            ^		
+e59	controls	populated	combined_diff	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER () AS tot FRO...            ^		
+e59	controls	populated	combined_diff	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER () AS tot FRO...            ^		
+e59	controls	populated	combined_two_sums	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, SUM(F64) OVER () AS tot, SUM(Id) OVER () AS ids FROM T ORDER BY Id            ^		
+e59	controls	populated	combined_two_sums	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, SUM(F64) OVER () AS tot, SUM(Id) OVER () AS ids FROM T ORDER BY Id            ^		
+e59	controls	populated	combined_cross	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, tot FROM T CROSS JOIN (SELE...            ^		
+e59	controls	populated	combined_cross	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, tot FROM T CROSS JOIN (SELE...            ^		
+e59	controls	populated	combined_cte	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:28] WITH W AS (SELECT Id, F64, ROW_NUMBER() OVER (ORDER BY Id) AS rn FROM T) SELE...                            ^		
+e59	controls	populated	combined_cte	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:28] WITH W AS (SELECT Id, F64, ROW_NUMBER() OVER (ORDER BY Id) AS rn FROM T) SELE...                            ^		
+e59	funcs	original	debug_tokenlist	PLAN	runtime_reject	InvalidArgument		Function not found: DEBUG_TOKENLIST [at 1:8] SELECT DEBUG_TOKENLIST(Tok) AS d FROM D        ^		
+e59	funcs	original	next_seq	PLAN	runtime_reject	InvalidArgument		The following functions can only be used in a read-write or partitioned-dml transaction. Current transaction type is ReadOnly: get_next_sequence_value		
+e59	funcs	original	pending_ts	PLAN	runtime_reject	InvalidArgument		The PENDING_COMMIT_TIMESTAMP() function may only be used as a value for INSERT or UPDATE of an appropriately typed column. It cannot be used in SELECT, or as the input to any other scalar expression.		
+e59	funcs	original	tokenize_select	PLAN	both_reject	InvalidArgument		TOKENLIST is an internal-only type and cannot be returned to the user by SQL query.;  when converting column t of type 0x31c1bfc48a20 at position 0 in row cursor		
+e59	funcs	original	approx_vector	PLAN	runtime_reject	InvalidArgument		The use of function APPROX_COSINE_DISTANCE is not supported in this query. This function can only be used to sort vectors in a table based solely on their approximate distances to another constant vector with an ORDER BY clause. The ORDER BY must be followed by a mandatory LIMIT clause. Please use COSINE_DISTANCE in all other cases.		
+e59	funcs	original	hll	PLAN	runtime_reject	InvalidArgument		Function not found: HLL_COUNT.`EXTRACT` [at 1:8] SELECT HLL_COUNT.EXTRACT(HLL_COUNT.INIT(Id)) AS h FROM D        ^		
+e59	funcs	original	stats_agg	PLAN	runtime_reject	Unimplemented		Unsupported built-in function: APPROX_COUNT_DISTINCT		
+e59	contexts	populated	search_select	PLAN	equal	OK	0			
+e59	contexts	populated	search_select	NORMAL	equal	OK			[[true]]	
+e59	contexts	populated	search_where	PLAN	equal	OK	0			
+e59	contexts	populated	search_where	NORMAL	equal	OK			"[[""1""]]"	
+e59	contexts	populated	pending_select	PLAN	runtime_reject	InvalidArgument		The PENDING_COMMIT_TIMESTAMP() function may only be used as a value for INSERT or UPDATE of an appropriately typed column. It cannot be used in SELECT, or as the input to any other scalar expression.		
+e59	contexts	populated	pending_select	NORMAL	runtime_reject	InvalidArgument		The PENDING_COMMIT_TIMESTAMP() function may only be used as a value for INSERT or UPDATE of an appropriately typed column. It cannot be used in SELECT, or as the input to any other scalar expression.		
+e59	contexts	populated	no_order	PLAN	runtime_reject	InvalidArgument		The use of function APPROX_COSINE_DISTANCE is not supported in this query. This function can only be used to sort vectors in a table based solely on their approximate distances to another constant vector with an ORDER BY clause. The ORDER BY must be followed by a mandatory LIMIT clause. Please use COSINE_DISTANCE in all other cases.		
+e59	contexts	populated	no_order	NORMAL	runtime_reject	InvalidArgument		The use of function APPROX_COSINE_DISTANCE is not supported in this query. This function can only be used to sort vectors in a table based solely on their approximate distances to another constant vector with an ORDER BY clause. The ORDER BY must be followed by a mandatory LIMIT clause. Please use COSINE_DISTANCE in all other cases.		
+e59	contexts	populated	order	PLAN	equal	OK	0			
+e59	contexts	populated	order	NORMAL	equal	OK			"[[""1"",0]]"	
+e59	contexts	populated	forced	PLAN	equal	OK	0			
+e59	contexts	populated	forced	NORMAL	equal	OK			"[[""1"",0]]"	
+e59amd	rowtype	original	anon_expr	PLAN	metadata_delta	OK	0			"{""fields"":[{""type"":{""code"":""INT64""}},{""name"":""S"",""type"":{""code"":""STRING""}}]}"
+e59amd	rowtype	original	anon_literal	PLAN	metadata_delta	OK	0			"{""fields"":[{""type"":{""code"":""INT64""}},{""type"":{""code"":""STRING""}},{""type"":{""code"":""INT64""}}]}"
+e59amd	rowtype	original	struct_named	PLAN	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+e59amd	rowtype	original	struct_anon	PLAN	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+e59amd	rowtype	original	struct_mixed	PLAN	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+e59amd	rowtype	original	select_as_value	PLAN	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+e59amd	rowtype	original	window	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER () AS tot FROM T            ^		
+e59amd	rowtype	original	group_by_struct	PLAN	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+e59amd	shape	empty	aggregate_struct	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+e59amd	shape	empty	array_struct	NORMAL	equal	OK			"[[[[""1""]]]]"	
+e59amd	shape	empty	array_struct_nested	NORMAL	equal	OK			"[[[[[""1""]]]]]"	
+e59amd	shape	empty	as_struct	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+e59amd	shape	empty	as_value_pipe	NORMAL	runtime_reject	InvalidArgument		Pipe query syntax not supported [at 1:19] SELECT AS VALUE 1 |> SELECT 2 AS n                   ^		
+e59amd	shape	empty	as_value_scalar	NORMAL	metadata_delta	OK			"[[""1""]]"	"{""fields"":[{""type"":{""code"":""INT64""}}]}"
+e59amd	shape	empty	as_value_struct	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+e59amd	shape	empty	direct_struct_second	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+e59amd	shape	empty	flatten	NORMAL	equal	OK			"[[""1""]]"	
+e59amd	shape	empty	named_scalar	NORMAL	equal	OK			"[[""1""]]"	
+e59amd	shape	empty	nested_union_value	NORMAL	equal	OK			"[[""2""],[""1""]]"	
+e59amd	shape	empty	pipe_after_value	NORMAL	runtime_reject	InvalidArgument		Syntax error: Unexpected FROM [at 1:1] FROM (SELECT AS VALUE 1) AS v |> SELECT v AS n ^		
+e59amd	shape	empty	pipe_value_last	NORMAL	runtime_reject	InvalidArgument		Pipe query syntax not supported [at 1:15] SELECT 1 AS n |> SELECT AS VALUE n               ^		
+e59amd	shape	empty	scalar_dollar_value	NORMAL	metadata_delta	OK			"[[""1""]]"	"{""fields"":[{""type"":{""code"":""INT64""}}]}"
+e59amd	shape	empty	set_first_value	NORMAL	metadata_delta	OK			"[[""2""],[""1""]]"	"{""fields"":[{""type"":{""code"":""INT64""}}]}"
+e59amd	shape	empty	set_second_value	NORMAL	equal	OK			"[[""2""],[""1""]]"	
+e59amd	shape	empty	struct_anon	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+e59amd	shape	empty	struct_named	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+e59amd	shape	empty	struct_tuple	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+e59amd	shape	empty	subquery_value	NORMAL	equal	OK			"[[""1""]]"	
+e59amd	shape	empty	unnamed_scalar	NORMAL	metadata_delta	OK			"[[""3""]]"	"{""fields"":[{""type"":{""code"":""INT64""}}]}"
+e59amd	shape	empty	with_value	NORMAL	metadata_delta	OK			"[[""1""]]"	"{""fields"":[{""type"":{""code"":""INT64""}}]}"
+e59amd	shape	empty	wrapped_value	NORMAL	metadata_delta	OK			"[[""1""]]"	"{""fields"":[{""type"":{""code"":""INT64""}}]}"
+e59amd	controls	empty	agg	PLAN	equal	OK	0			
+e59amd	controls	empty	agg	NORMAL	equal	OK			[[null]]	
+e59amd	controls	empty	agg_n	PLAN	equal	OK	0			
+e59amd	controls	empty	agg_n	NORMAL	equal	OK			[[null]]	
+e59amd	controls	empty	agg_guard	PLAN	equal	OK	0			
+e59amd	controls	empty	agg_guard	NORMAL	equal	OK			[[[]]]	
+e59amd	controls	empty	agg_guard_n	PLAN	equal	OK	0			
+e59amd	controls	empty	agg_guard_n	NORMAL	equal	OK			[[[]]]	
+e59amd	controls	empty	agg_subquery	PLAN	equal	OK	0			
+e59amd	controls	empty	agg_subquery	NORMAL	equal	OK			[[[]]]	
+e59amd	controls	empty	row	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn FROM T ORDER BY Id            ^		
+e59amd	controls	empty	row	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn FROM T ORDER BY Id            ^		
+e59amd	controls	empty	sum	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, SUM(F64) OVER () AS tot FROM T ORDER BY Id            ^		
+e59amd	controls	empty	sum	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, SUM(F64) OVER () AS tot FROM T ORDER BY Id            ^		
+e59amd	controls	empty	combined_same	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER (ORDER BY Id)...            ^		
+e59amd	controls	empty	combined_same	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER (ORDER BY Id)...            ^		
+e59amd	controls	empty	combined_diff	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER () AS tot FRO...            ^		
+e59amd	controls	empty	combined_diff	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER () AS tot FRO...            ^		
+e59amd	controls	empty	combined_two_sums	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, SUM(F64) OVER () AS tot, SUM(Id) OVER () AS ids FROM T ORDER BY Id            ^		
+e59amd	controls	empty	combined_two_sums	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, SUM(F64) OVER () AS tot, SUM(Id) OVER () AS ids FROM T ORDER BY Id            ^		
+e59amd	controls	empty	combined_cross	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, tot FROM T CROSS JOIN (SELE...            ^		
+e59amd	controls	empty	combined_cross	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, tot FROM T CROSS JOIN (SELE...            ^		
+e59amd	controls	empty	combined_cte	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:28] WITH W AS (SELECT Id, F64, ROW_NUMBER() OVER (ORDER BY Id) AS rn FROM T) SELE...                            ^		
+e59amd	controls	empty	combined_cte	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:28] WITH W AS (SELECT Id, F64, ROW_NUMBER() OVER (ORDER BY Id) AS rn FROM T) SELE...                            ^		
+e59amd	controls	populated	agg	PLAN	equal	OK	0			
+e59amd	controls	populated	agg	NORMAL	equal	OK			"[[[[""2"",""beta""],[""1"",""alpha""]]]]"	
+e59amd	controls	populated	agg_n	PLAN	equal	OK	0			
+e59amd	controls	populated	agg_n	NORMAL	equal	OK			"[[[[""2"",""beta""],[""1"",""alpha""]]]]"	
+e59amd	controls	populated	agg_guard	PLAN	equal	OK	0			
+e59amd	controls	populated	agg_guard	NORMAL	equal	OK			"[[[[""2"",""beta""],[""1"",""alpha""]]]]"	
+e59amd	controls	populated	agg_guard_n	PLAN	equal	OK	0			
+e59amd	controls	populated	agg_guard_n	NORMAL	equal	OK			"[[[[""1"",""alpha""],[""2"",""beta""]]]]"	
+e59amd	controls	populated	agg_subquery	PLAN	equal	OK	0			
+e59amd	controls	populated	agg_subquery	NORMAL	equal	OK			"[[[[""1"",""alpha""],[""2"",""beta""]]]]"	
+e59amd	controls	populated	row	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn FROM T ORDER BY Id            ^		
+e59amd	controls	populated	row	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn FROM T ORDER BY Id            ^		
+e59amd	controls	populated	sum	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, SUM(F64) OVER () AS tot FROM T ORDER BY Id            ^		
+e59amd	controls	populated	sum	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, SUM(F64) OVER () AS tot FROM T ORDER BY Id            ^		
+e59amd	controls	populated	combined_same	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER (ORDER BY Id)...            ^		
+e59amd	controls	populated	combined_same	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER (ORDER BY Id)...            ^		
+e59amd	controls	populated	combined_diff	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER () AS tot FRO...            ^		
+e59amd	controls	populated	combined_diff	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER () AS tot FRO...            ^		
+e59amd	controls	populated	combined_two_sums	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, SUM(F64) OVER () AS tot, SUM(Id) OVER () AS ids FROM T ORDER BY Id            ^		
+e59amd	controls	populated	combined_two_sums	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, SUM(F64) OVER () AS tot, SUM(Id) OVER () AS ids FROM T ORDER BY Id            ^		
+e59amd	controls	populated	combined_cross	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, tot FROM T CROSS JOIN (SELE...            ^		
+e59amd	controls	populated	combined_cross	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, tot FROM T CROSS JOIN (SELE...            ^		
+e59amd	controls	populated	combined_cte	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:28] WITH W AS (SELECT Id, F64, ROW_NUMBER() OVER (ORDER BY Id) AS rn FROM T) SELE...                            ^		
+e59amd	controls	populated	combined_cte	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:28] WITH W AS (SELECT Id, F64, ROW_NUMBER() OVER (ORDER BY Id) AS rn FROM T) SELE...                            ^		
+e59amd	funcs	original	debug_tokenlist	PLAN	runtime_reject	InvalidArgument		Function not found: DEBUG_TOKENLIST [at 1:8] SELECT DEBUG_TOKENLIST(Tok) AS d FROM D        ^		
+e59amd	funcs	original	next_seq	PLAN	runtime_reject	InvalidArgument		The following functions can only be used in a read-write or partitioned-dml transaction. Current transaction type is ReadOnly: get_next_sequence_value		
+e59amd	funcs	original	pending_ts	PLAN	runtime_reject	InvalidArgument		The PENDING_COMMIT_TIMESTAMP() function may only be used as a value for INSERT or UPDATE of an appropriately typed column. It cannot be used in SELECT, or as the input to any other scalar expression.		
+e59amd	funcs	original	tokenize_select	PLAN	both_reject	InvalidArgument		TOKENLIST is an internal-only type and cannot be returned to the user by SQL query.;  when converting column t of type 0x33b0bfc48a20 at position 0 in row cursor		
+e59amd	funcs	original	approx_vector	PLAN	runtime_reject	InvalidArgument		The use of function APPROX_COSINE_DISTANCE is not supported in this query. This function can only be used to sort vectors in a table based solely on their approximate distances to another constant vector with an ORDER BY clause. The ORDER BY must be followed by a mandatory LIMIT clause. Please use COSINE_DISTANCE in all other cases.		
+e59amd	funcs	original	hll	PLAN	runtime_reject	InvalidArgument		Function not found: HLL_COUNT.`EXTRACT` [at 1:8] SELECT HLL_COUNT.EXTRACT(HLL_COUNT.INIT(Id)) AS h FROM D        ^		
+e59amd	funcs	original	stats_agg	PLAN	runtime_reject	Unimplemented		Unsupported built-in function: APPROX_COUNT_DISTINCT		
+e59amd	contexts	populated	search_select	PLAN	equal	OK	0			
+e59amd	contexts	populated	search_select	NORMAL	equal	OK			[[true]]	
+e59amd	contexts	populated	search_where	PLAN	equal	OK	0			
+e59amd	contexts	populated	search_where	NORMAL	equal	OK			"[[""1""]]"	
+e59amd	contexts	populated	pending_select	PLAN	runtime_reject	InvalidArgument		The PENDING_COMMIT_TIMESTAMP() function may only be used as a value for INSERT or UPDATE of an appropriately typed column. It cannot be used in SELECT, or as the input to any other scalar expression.		
+e59amd	contexts	populated	pending_select	NORMAL	runtime_reject	InvalidArgument		The PENDING_COMMIT_TIMESTAMP() function may only be used as a value for INSERT or UPDATE of an appropriately typed column. It cannot be used in SELECT, or as the input to any other scalar expression.		
+e59amd	contexts	populated	no_order	PLAN	runtime_reject	InvalidArgument		The use of function APPROX_COSINE_DISTANCE is not supported in this query. This function can only be used to sort vectors in a table based solely on their approximate distances to another constant vector with an ORDER BY clause. The ORDER BY must be followed by a mandatory LIMIT clause. Please use COSINE_DISTANCE in all other cases.		
+e59amd	contexts	populated	no_order	NORMAL	runtime_reject	InvalidArgument		The use of function APPROX_COSINE_DISTANCE is not supported in this query. This function can only be used to sort vectors in a table based solely on their approximate distances to another constant vector with an ORDER BY clause. The ORDER BY must be followed by a mandatory LIMIT clause. Please use COSINE_DISTANCE in all other cases.		
+e59amd	contexts	populated	order	PLAN	equal	OK	0			
+e59amd	contexts	populated	order	NORMAL	equal	OK			"[[""1"",0]]"	
+e59amd	contexts	populated	forced	PLAN	equal	OK	0			
+e59amd	contexts	populated	forced	NORMAL	equal	OK			"[[""1"",0]]"	
+e61amd	rowtype	original	anon_expr	PLAN	metadata_delta	OK	0			"{""fields"":[{""type"":{""code"":""INT64""}},{""name"":""S"",""type"":{""code"":""STRING""}}]}"
+e61amd	rowtype	original	anon_literal	PLAN	metadata_delta	OK	0			"{""fields"":[{""type"":{""code"":""INT64""}},{""type"":{""code"":""STRING""}},{""type"":{""code"":""INT64""}}]}"
+e61amd	rowtype	original	struct_named	PLAN	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+e61amd	rowtype	original	struct_anon	PLAN	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+e61amd	rowtype	original	struct_mixed	PLAN	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+e61amd	rowtype	original	select_as_value	PLAN	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+e61amd	rowtype	original	window	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER () AS tot FROM T            ^		
+e61amd	rowtype	original	group_by_struct	PLAN	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+e61amd	shape	empty	aggregate_struct	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+e61amd	shape	empty	array_struct	NORMAL	equal	OK			"[[[[""1""]]]]"	
+e61amd	shape	empty	array_struct_nested	NORMAL	equal	OK			"[[[[[""1""]]]]]"	
+e61amd	shape	empty	as_struct	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+e61amd	shape	empty	as_value_pipe	NORMAL	runtime_reject	InvalidArgument		Pipe query syntax not supported [at 1:19] SELECT AS VALUE 1 |> SELECT 2 AS n                   ^		
+e61amd	shape	empty	as_value_scalar	NORMAL	metadata_delta	OK			"[[""1""]]"	"{""fields"":[{""type"":{""code"":""INT64""}}]}"
+e61amd	shape	empty	as_value_struct	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+e61amd	shape	empty	direct_struct_second	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+e61amd	shape	empty	flatten	NORMAL	equal	OK			"[[""1""]]"	
+e61amd	shape	empty	named_scalar	NORMAL	equal	OK			"[[""1""]]"	
+e61amd	shape	empty	nested_union_value	NORMAL	equal	OK			"[[""2""],[""1""]]"	
+e61amd	shape	empty	pipe_after_value	NORMAL	runtime_reject	InvalidArgument		Syntax error: Unexpected FROM [at 1:1] FROM (SELECT AS VALUE 1) AS v |> SELECT v AS n ^		
+e61amd	shape	empty	pipe_value_last	NORMAL	runtime_reject	InvalidArgument		Pipe query syntax not supported [at 1:15] SELECT 1 AS n |> SELECT AS VALUE n               ^		
+e61amd	shape	empty	scalar_dollar_value	NORMAL	metadata_delta	OK			"[[""1""]]"	"{""fields"":[{""type"":{""code"":""INT64""}}]}"
+e61amd	shape	empty	set_first_value	NORMAL	metadata_delta	OK			"[[""2""],[""1""]]"	"{""fields"":[{""type"":{""code"":""INT64""}}]}"
+e61amd	shape	empty	set_second_value	NORMAL	equal	OK			"[[""2""],[""1""]]"	
+e61amd	shape	empty	struct_anon	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+e61amd	shape	empty	struct_named	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+e61amd	shape	empty	struct_tuple	NORMAL	runtime_reject	Unimplemented		Unsupported query shape: A struct value cannot be returned as a column value. Rewrite the query to flatten the struct fields in the result.		
+e61amd	shape	empty	subquery_value	NORMAL	equal	OK			"[[""1""]]"	
+e61amd	shape	empty	unnamed_scalar	NORMAL	metadata_delta	OK			"[[""3""]]"	"{""fields"":[{""type"":{""code"":""INT64""}}]}"
+e61amd	shape	empty	with_value	NORMAL	metadata_delta	OK			"[[""1""]]"	"{""fields"":[{""type"":{""code"":""INT64""}}]}"
+e61amd	shape	empty	wrapped_value	NORMAL	metadata_delta	OK			"[[""1""]]"	"{""fields"":[{""type"":{""code"":""INT64""}}]}"
+e61amd	controls	empty	agg	PLAN	equal	OK	0			
+e61amd	controls	empty	agg	NORMAL	equal	OK			[[null]]	
+e61amd	controls	empty	agg_n	PLAN	equal	OK	0			
+e61amd	controls	empty	agg_n	NORMAL	equal	OK			[[null]]	
+e61amd	controls	empty	agg_guard	PLAN	equal	OK	0			
+e61amd	controls	empty	agg_guard	NORMAL	equal	OK			[[[]]]	
+e61amd	controls	empty	agg_guard_n	PLAN	equal	OK	0			
+e61amd	controls	empty	agg_guard_n	NORMAL	equal	OK			[[[]]]	
+e61amd	controls	empty	agg_subquery	PLAN	equal	OK	0			
+e61amd	controls	empty	agg_subquery	NORMAL	equal	OK			[[[]]]	
+e61amd	controls	empty	row	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn FROM T ORDER BY Id            ^		
+e61amd	controls	empty	row	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn FROM T ORDER BY Id            ^		
+e61amd	controls	empty	sum	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, SUM(F64) OVER () AS tot FROM T ORDER BY Id            ^		
+e61amd	controls	empty	sum	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, SUM(F64) OVER () AS tot FROM T ORDER BY Id            ^		
+e61amd	controls	empty	combined_same	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER (ORDER BY Id)...            ^		
+e61amd	controls	empty	combined_same	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER (ORDER BY Id)...            ^		
+e61amd	controls	empty	combined_diff	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER () AS tot FRO...            ^		
+e61amd	controls	empty	combined_diff	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER () AS tot FRO...            ^		
+e61amd	controls	empty	combined_two_sums	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, SUM(F64) OVER () AS tot, SUM(Id) OVER () AS ids FROM T ORDER BY Id            ^		
+e61amd	controls	empty	combined_two_sums	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, SUM(F64) OVER () AS tot, SUM(Id) OVER () AS ids FROM T ORDER BY Id            ^		
+e61amd	controls	empty	combined_cross	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, tot FROM T CROSS JOIN (SELE...            ^		
+e61amd	controls	empty	combined_cross	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, tot FROM T CROSS JOIN (SELE...            ^		
+e61amd	controls	empty	combined_cte	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:28] WITH W AS (SELECT Id, F64, ROW_NUMBER() OVER (ORDER BY Id) AS rn FROM T) SELE...                            ^		
+e61amd	controls	empty	combined_cte	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:28] WITH W AS (SELECT Id, F64, ROW_NUMBER() OVER (ORDER BY Id) AS rn FROM T) SELE...                            ^		
+e61amd	controls	populated	agg	PLAN	equal	OK	0			
+e61amd	controls	populated	agg	NORMAL	equal	OK			"[[[[""2"",""beta""],[""1"",""alpha""]]]]"	
+e61amd	controls	populated	agg_n	PLAN	equal	OK	0			
+e61amd	controls	populated	agg_n	NORMAL	equal	OK			"[[[[""2"",""beta""],[""1"",""alpha""]]]]"	
+e61amd	controls	populated	agg_guard	PLAN	equal	OK	0			
+e61amd	controls	populated	agg_guard	NORMAL	equal	OK			"[[[[""2"",""beta""],[""1"",""alpha""]]]]"	
+e61amd	controls	populated	agg_guard_n	PLAN	equal	OK	0			
+e61amd	controls	populated	agg_guard_n	NORMAL	equal	OK			"[[[[""1"",""alpha""],[""2"",""beta""]]]]"	
+e61amd	controls	populated	agg_subquery	PLAN	equal	OK	0			
+e61amd	controls	populated	agg_subquery	NORMAL	equal	OK			"[[[[""1"",""alpha""],[""2"",""beta""]]]]"	
+e61amd	controls	populated	row	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn FROM T ORDER BY Id            ^		
+e61amd	controls	populated	row	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn FROM T ORDER BY Id            ^		
+e61amd	controls	populated	sum	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, SUM(F64) OVER () AS tot FROM T ORDER BY Id            ^		
+e61amd	controls	populated	sum	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, SUM(F64) OVER () AS tot FROM T ORDER BY Id            ^		
+e61amd	controls	populated	combined_same	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER (ORDER BY Id)...            ^		
+e61amd	controls	populated	combined_same	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER (ORDER BY Id)...            ^		
+e61amd	controls	populated	combined_diff	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER () AS tot FRO...            ^		
+e61amd	controls	populated	combined_diff	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER () AS tot FRO...            ^		
+e61amd	controls	populated	combined_two_sums	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, SUM(F64) OVER () AS tot, SUM(Id) OVER () AS ids FROM T ORDER BY Id            ^		
+e61amd	controls	populated	combined_two_sums	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, SUM(F64) OVER () AS tot, SUM(Id) OVER () AS ids FROM T ORDER BY Id            ^		
+e61amd	controls	populated	combined_cross	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, tot FROM T CROSS JOIN (SELE...            ^		
+e61amd	controls	populated	combined_cross	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:12] SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, tot FROM T CROSS JOIN (SELE...            ^		
+e61amd	controls	populated	combined_cte	PLAN	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:28] WITH W AS (SELECT Id, F64, ROW_NUMBER() OVER (ORDER BY Id) AS rn FROM T) SELE...                            ^		
+e61amd	controls	populated	combined_cte	NORMAL	runtime_reject	InvalidArgument		Analytic functions not supported [at 1:28] WITH W AS (SELECT Id, F64, ROW_NUMBER() OVER (ORDER BY Id) AS rn FROM T) SELE...                            ^		
+e61amd	funcs	original	debug_tokenlist	PLAN	runtime_reject	InvalidArgument		Function not found: DEBUG_TOKENLIST [at 1:8] SELECT DEBUG_TOKENLIST(Tok) AS d FROM D        ^		
+e61amd	funcs	original	next_seq	PLAN	runtime_reject	InvalidArgument		The following functions can only be used in a read-write or partitioned-dml transaction. Current transaction type is ReadOnly: get_next_sequence_value		
+e61amd	funcs	original	pending_ts	PLAN	runtime_reject	InvalidArgument		The PENDING_COMMIT_TIMESTAMP() function may only be used as a value for INSERT or UPDATE of an appropriately typed column. It cannot be used in SELECT, or as the input to any other scalar expression.		
+e61amd	funcs	original	tokenize_select	PLAN	both_reject	InvalidArgument		TOKENLIST is an internal-only type and cannot be returned to the user by SQL query.;  when converting column t of type 0x3008ffc31cc0 at position 0 in row cursor		
+e61amd	funcs	original	approx_vector	PLAN	runtime_reject	InvalidArgument		The use of function APPROX_COSINE_DISTANCE is not supported in this query. This function can only be used to sort vectors in a table based solely on their approximate distances to another constant vector with an ORDER BY clause. The ORDER BY must be followed by a mandatory LIMIT clause. Please use COSINE_DISTANCE in all other cases.		
+e61amd	funcs	original	hll	PLAN	runtime_reject	InvalidArgument		Function not found: HLL_COUNT.`EXTRACT` [at 1:8] SELECT HLL_COUNT.EXTRACT(HLL_COUNT.INIT(Id)) AS h FROM D        ^		
+e61amd	funcs	original	stats_agg	PLAN	runtime_reject	Unimplemented		Unsupported built-in function: APPROX_COUNT_DISTINCT		
+e61amd	contexts	populated	search_select	PLAN	equal	OK	0			
+e61amd	contexts	populated	search_select	NORMAL	equal	OK			[[true]]	
+e61amd	contexts	populated	search_where	PLAN	equal	OK	0			
+e61amd	contexts	populated	search_where	NORMAL	equal	OK			"[[""1""]]"	
+e61amd	contexts	populated	pending_select	PLAN	runtime_reject	InvalidArgument		The PENDING_COMMIT_TIMESTAMP() function may only be used as a value for INSERT or UPDATE of an appropriately typed column. It cannot be used in SELECT, or as the input to any other scalar expression.		
+e61amd	contexts	populated	pending_select	NORMAL	runtime_reject	InvalidArgument		The PENDING_COMMIT_TIMESTAMP() function may only be used as a value for INSERT or UPDATE of an appropriately typed column. It cannot be used in SELECT, or as the input to any other scalar expression.		
+e61amd	contexts	populated	no_order	PLAN	runtime_reject	InvalidArgument		The use of function APPROX_COSINE_DISTANCE is not supported in this query. This function can only be used to sort vectors in a table based solely on their approximate distances to another constant vector with an ORDER BY clause. The ORDER BY must be followed by a mandatory LIMIT clause. Please use COSINE_DISTANCE in all other cases.		
+e61amd	contexts	populated	no_order	NORMAL	runtime_reject	InvalidArgument		The use of function APPROX_COSINE_DISTANCE is not supported in this query. This function can only be used to sort vectors in a table based solely on their approximate distances to another constant vector with an ORDER BY clause. The ORDER BY must be followed by a mandatory LIMIT clause. Please use COSINE_DISTANCE in all other cases.		
+e61amd	contexts	populated	order	PLAN	equal	OK	0			
+e61amd	contexts	populated	order	NORMAL	equal	OK			"[[""1"",0]]"	
+e61amd	contexts	populated	forced	PLAN	equal	OK	0			
+e61amd	contexts	populated	forced	NORMAL	equal	OK			"[[""1"",0]]"	

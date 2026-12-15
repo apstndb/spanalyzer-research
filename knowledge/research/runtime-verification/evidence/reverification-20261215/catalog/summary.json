@@ -1,0 +1,697 @@
+{
+  "prior_files": {
+    "is": "survey/infoschem/evidence/managed/20261105T030544Z-89b4ab9e231d.json",
+    "sys": "survey/spannersys/evidence/managed/20261130T080529Z-8576197c6f20.json"
+  },
+  "managed_repeated_metadata": "two identical passes",
+  "targets": {
+    "managed": {
+      "status": {
+        "OK": 49,
+        "Unimplemented": 32,
+        "InvalidArgument": 19
+      },
+      "is": {
+        "tables": 48,
+        "columns": 310,
+        "sha256_of_sorted_json_rows": "8e85f93b85a90a6d24ca305df5056cfc18d3255e3dd902cfdd8fc5b9a45c1399",
+        "same_as_managed_baseline": true
+      },
+      "sys": {
+        "tables": 52,
+        "columns": 630,
+        "sha256_of_sorted_json_rows": "12b657a88fe167df1515d44c9c5fe1f14bd006f0ab6cadb7d5cfd2d9c780a503",
+        "same_as_managed_baseline": true
+      },
+      "versions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "default": [
+        9
+      ],
+      "status_vs_managed": [],
+      "acceptance_vs_managed": [],
+      "feature_success": [
+        "feature/FEATURE_ORDER_BY_IN_AGGREGATE",
+        "feature/FEATURE_LIMIT_IN_AGGREGATE",
+        "feature/FEATURE_WITH_EXPRESSION",
+        "feature/FEATURE_IS_DISTINCT",
+        "feature/FEATURE_CAST_TO_JSON_TYPE",
+        "feature/FEATURE_NUMERIC_TYPE",
+        "feature/FEATURE_INTERVAL_TYPE",
+        "feature/FEATURE_SELECT_STAR_EXCEPT_REPLACE",
+        "feature/FEATURE_SAFE_FUNCTION_CALL",
+        "feature/FEATURE_JSON_KEYS_FUNCTION",
+        "feature/FEATURE_JSON_MUTATOR_FUNCTIONS",
+        "feature/FEATURE_JSON_LAX_VALUE_EXTRACTION_FUNCTIONS",
+        "feature/FEATURE_DOT_PRODUCT",
+        "feature/FEATURE_NAMED_ARGUMENTS",
+        "feature/FEATURE_PIPES",
+        "feature/FEATURE_HAVING_IN_AGGREGATE",
+        "feature/FEATURE_NULL_HANDLING_MODIFIER_IN_AGGREGATE",
+        "feature/FEATURE_TABLESAMPLE"
+      ],
+      "comparable_value_deltas": [],
+      "vs_prior_feature_controls": [],
+      "syntax_status_vs_historical_r6": [
+        "syntax/aggregate.delimiter-order"
+      ]
+    },
+    "lts": {
+      "status": {
+        "OK": 48,
+        "InvalidArgument": 19,
+        "Unimplemented": 32,
+        "Internal": 1
+      },
+      "is": {
+        "tables": 48,
+        "columns": 310,
+        "sha256_of_sorted_json_rows": "8e85f93b85a90a6d24ca305df5056cfc18d3255e3dd902cfdd8fc5b9a45c1399",
+        "same_as_managed_baseline": true
+      },
+      "sys": {
+        "tables": 51,
+        "columns": 598,
+        "sha256_of_sorted_json_rows": "5fcb336c13ebe210053a477acd65e4e42a71b74ba30de7b10cdee0539916fe6e",
+        "same_as_managed_baseline": false
+      },
+      "versions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "default": [
+        9
+      ],
+      "status_vs_managed": [
+        "syntax/aggregate.delimiter-order"
+      ],
+      "acceptance_vs_managed": [
+        "syntax/aggregate.delimiter-order"
+      ],
+      "feature_success": [
+        "feature/FEATURE_ORDER_BY_IN_AGGREGATE",
+        "feature/FEATURE_LIMIT_IN_AGGREGATE",
+        "feature/FEATURE_WITH_EXPRESSION",
+        "feature/FEATURE_IS_DISTINCT",
+        "feature/FEATURE_CAST_TO_JSON_TYPE",
+        "feature/FEATURE_NUMERIC_TYPE",
+        "feature/FEATURE_INTERVAL_TYPE",
+        "feature/FEATURE_SELECT_STAR_EXCEPT_REPLACE",
+        "feature/FEATURE_SAFE_FUNCTION_CALL",
+        "feature/FEATURE_JSON_KEYS_FUNCTION",
+        "feature/FEATURE_JSON_MUTATOR_FUNCTIONS",
+        "feature/FEATURE_JSON_LAX_VALUE_EXTRACTION_FUNCTIONS",
+        "feature/FEATURE_DOT_PRODUCT",
+        "feature/FEATURE_NAMED_ARGUMENTS",
+        "feature/FEATURE_PIPES",
+        "feature/FEATURE_HAVING_IN_AGGREGATE",
+        "feature/FEATURE_NULL_HANDLING_MODIFIER_IN_AGGREGATE",
+        "feature/FEATURE_TABLESAMPLE"
+      ],
+      "comparable_value_deltas": [],
+      "vs_prior_feature_controls": [],
+      "syntax_status_vs_historical_r6": []
+    },
+    "r52": {
+      "status": {
+        "OK": 48,
+        "InvalidArgument": 19,
+        "Unimplemented": 32,
+        "Internal": 1
+      },
+      "is": {
+        "tables": 48,
+        "columns": 310,
+        "sha256_of_sorted_json_rows": "8e85f93b85a90a6d24ca305df5056cfc18d3255e3dd902cfdd8fc5b9a45c1399",
+        "same_as_managed_baseline": true
+      },
+      "sys": {
+        "tables": 51,
+        "columns": 598,
+        "sha256_of_sorted_json_rows": "5fcb336c13ebe210053a477acd65e4e42a71b74ba30de7b10cdee0539916fe6e",
+        "same_as_managed_baseline": false
+      },
+      "versions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "default": [
+        9
+      ],
+      "status_vs_managed": [
+        "syntax/aggregate.delimiter-order"
+      ],
+      "acceptance_vs_managed": [
+        "syntax/aggregate.delimiter-order"
+      ],
+      "feature_success": [
+        "feature/FEATURE_ORDER_BY_IN_AGGREGATE",
+        "feature/FEATURE_LIMIT_IN_AGGREGATE",
+        "feature/FEATURE_WITH_EXPRESSION",
+        "feature/FEATURE_IS_DISTINCT",
+        "feature/FEATURE_CAST_TO_JSON_TYPE",
+        "feature/FEATURE_NUMERIC_TYPE",
+        "feature/FEATURE_INTERVAL_TYPE",
+        "feature/FEATURE_SELECT_STAR_EXCEPT_REPLACE",
+        "feature/FEATURE_SAFE_FUNCTION_CALL",
+        "feature/FEATURE_JSON_KEYS_FUNCTION",
+        "feature/FEATURE_JSON_MUTATOR_FUNCTIONS",
+        "feature/FEATURE_JSON_LAX_VALUE_EXTRACTION_FUNCTIONS",
+        "feature/FEATURE_DOT_PRODUCT",
+        "feature/FEATURE_NAMED_ARGUMENTS",
+        "feature/FEATURE_PIPES",
+        "feature/FEATURE_HAVING_IN_AGGREGATE",
+        "feature/FEATURE_NULL_HANDLING_MODIFIER_IN_AGGREGATE",
+        "feature/FEATURE_TABLESAMPLE"
+      ],
+      "comparable_value_deltas": [],
+      "vs_prior_feature_controls": [],
+      "syntax_status_vs_historical_r6": []
+    },
+    "r6": {
+      "status": {
+        "OK": 48,
+        "InvalidArgument": 19,
+        "Unimplemented": 32,
+        "Internal": 1
+      },
+      "is": {
+        "tables": 48,
+        "columns": 310,
+        "sha256_of_sorted_json_rows": "8e85f93b85a90a6d24ca305df5056cfc18d3255e3dd902cfdd8fc5b9a45c1399",
+        "same_as_managed_baseline": true
+      },
+      "sys": {
+        "tables": 52,
+        "columns": 624,
+        "sha256_of_sorted_json_rows": "b98efba42b67a20bab4e470670077f4f63bec42e9cb190c36e9c2b861db82b99",
+        "same_as_managed_baseline": false
+      },
+      "versions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "default": [
+        9
+      ],
+      "status_vs_managed": [
+        "syntax/aggregate.delimiter-order"
+      ],
+      "acceptance_vs_managed": [
+        "syntax/aggregate.delimiter-order"
+      ],
+      "feature_success": [
+        "feature/FEATURE_ORDER_BY_IN_AGGREGATE",
+        "feature/FEATURE_LIMIT_IN_AGGREGATE",
+        "feature/FEATURE_WITH_EXPRESSION",
+        "feature/FEATURE_IS_DISTINCT",
+        "feature/FEATURE_CAST_TO_JSON_TYPE",
+        "feature/FEATURE_NUMERIC_TYPE",
+        "feature/FEATURE_INTERVAL_TYPE",
+        "feature/FEATURE_SELECT_STAR_EXCEPT_REPLACE",
+        "feature/FEATURE_SAFE_FUNCTION_CALL",
+        "feature/FEATURE_JSON_KEYS_FUNCTION",
+        "feature/FEATURE_JSON_MUTATOR_FUNCTIONS",
+        "feature/FEATURE_JSON_LAX_VALUE_EXTRACTION_FUNCTIONS",
+        "feature/FEATURE_DOT_PRODUCT",
+        "feature/FEATURE_NAMED_ARGUMENTS",
+        "feature/FEATURE_PIPES",
+        "feature/FEATURE_HAVING_IN_AGGREGATE",
+        "feature/FEATURE_NULL_HANDLING_MODIFIER_IN_AGGREGATE",
+        "feature/FEATURE_TABLESAMPLE"
+      ],
+      "comparable_value_deltas": [],
+      "vs_prior_feature_controls": [],
+      "syntax_status_vs_historical_r6": []
+    },
+    "r61": {
+      "status": {
+        "OK": 48,
+        "InvalidArgument": 19,
+        "Unimplemented": 32,
+        "Internal": 1
+      },
+      "is": {
+        "tables": 48,
+        "columns": 310,
+        "sha256_of_sorted_json_rows": "8e85f93b85a90a6d24ca305df5056cfc18d3255e3dd902cfdd8fc5b9a45c1399",
+        "same_as_managed_baseline": true
+      },
+      "sys": {
+        "tables": 52,
+        "columns": 624,
+        "sha256_of_sorted_json_rows": "b98efba42b67a20bab4e470670077f4f63bec42e9cb190c36e9c2b861db82b99",
+        "same_as_managed_baseline": false
+      },
+      "versions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "default": [
+        9
+      ],
+      "status_vs_managed": [
+        "syntax/aggregate.delimiter-order"
+      ],
+      "acceptance_vs_managed": [
+        "syntax/aggregate.delimiter-order"
+      ],
+      "feature_success": [
+        "feature/FEATURE_ORDER_BY_IN_AGGREGATE",
+        "feature/FEATURE_LIMIT_IN_AGGREGATE",
+        "feature/FEATURE_WITH_EXPRESSION",
+        "feature/FEATURE_IS_DISTINCT",
+        "feature/FEATURE_CAST_TO_JSON_TYPE",
+        "feature/FEATURE_NUMERIC_TYPE",
+        "feature/FEATURE_INTERVAL_TYPE",
+        "feature/FEATURE_SELECT_STAR_EXCEPT_REPLACE",
+        "feature/FEATURE_SAFE_FUNCTION_CALL",
+        "feature/FEATURE_JSON_KEYS_FUNCTION",
+        "feature/FEATURE_JSON_MUTATOR_FUNCTIONS",
+        "feature/FEATURE_JSON_LAX_VALUE_EXTRACTION_FUNCTIONS",
+        "feature/FEATURE_DOT_PRODUCT",
+        "feature/FEATURE_NAMED_ARGUMENTS",
+        "feature/FEATURE_PIPES",
+        "feature/FEATURE_HAVING_IN_AGGREGATE",
+        "feature/FEATURE_NULL_HANDLING_MODIFIER_IN_AGGREGATE",
+        "feature/FEATURE_TABLESAMPLE"
+      ],
+      "comparable_value_deltas": [],
+      "vs_prior_feature_controls": [],
+      "syntax_status_vs_historical_r6": []
+    },
+    "e59": {
+      "status": {
+        "OK": 54,
+        "InvalidArgument": 38,
+        "Unimplemented": 7,
+        "Internal": 1
+      },
+      "is": {
+        "tables": 30,
+        "columns": 204,
+        "sha256_of_sorted_json_rows": "de4e8818b8ef0aee89dd177c4ddb34dd396304d52458c662dbea2589f0b2fd6a",
+        "same_as_managed_baseline": false
+      },
+      "sys": {
+        "tables": 0,
+        "columns": 0,
+        "sha256_of_sorted_json_rows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "same_as_managed_baseline": false
+      },
+      "versions": [
+        42
+      ],
+      "default": [
+        42
+      ],
+      "status_vs_managed": [
+        "shapes/as_value_scalar",
+        "shapes/set_first_value",
+        "shapes/wrapped_value",
+        "shapes/with_value",
+        "shapes/pipe_after_value",
+        "shapes/as_value_pipe",
+        "shapes/pipe_value_last",
+        "shapes/array_struct_nested",
+        "empty/agg",
+        "empty/agg_n",
+        "empty/row",
+        "empty/sum",
+        "empty/combined_same",
+        "empty/combined_diff",
+        "empty/combined_two_sums",
+        "empty/combined_cross",
+        "empty/combined_cte",
+        "populated/agg",
+        "populated/agg_n",
+        "populated/row",
+        "populated/sum",
+        "populated/combined_same",
+        "populated/combined_diff",
+        "populated/combined_two_sums",
+        "populated/combined_cross",
+        "populated/combined_cte",
+        "feature/FEATURE_PIPES",
+        "feature/FEATURE_ANALYTIC_FUNCTIONS",
+        "syntax/aggregate.delimiter-order"
+      ],
+      "acceptance_vs_managed": [
+        "shapes/as_value_scalar",
+        "shapes/set_first_value",
+        "shapes/wrapped_value",
+        "shapes/with_value",
+        "shapes/pipe_after_value",
+        "shapes/as_value_pipe",
+        "shapes/array_struct_nested",
+        "empty/agg",
+        "empty/agg_n",
+        "populated/agg",
+        "populated/agg_n",
+        "feature/FEATURE_PIPES",
+        "syntax/aggregate.delimiter-order"
+      ],
+      "feature_success": [
+        "feature/FEATURE_ORDER_BY_IN_AGGREGATE",
+        "feature/FEATURE_LIMIT_IN_AGGREGATE",
+        "feature/FEATURE_WITH_EXPRESSION",
+        "feature/FEATURE_IS_DISTINCT",
+        "feature/FEATURE_CAST_TO_JSON_TYPE",
+        "feature/FEATURE_NUMERIC_TYPE",
+        "feature/FEATURE_INTERVAL_TYPE",
+        "feature/FEATURE_SELECT_STAR_EXCEPT_REPLACE",
+        "feature/FEATURE_SAFE_FUNCTION_CALL",
+        "feature/FEATURE_JSON_KEYS_FUNCTION",
+        "feature/FEATURE_JSON_MUTATOR_FUNCTIONS",
+        "feature/FEATURE_JSON_LAX_VALUE_EXTRACTION_FUNCTIONS",
+        "feature/FEATURE_DOT_PRODUCT",
+        "feature/FEATURE_NAMED_ARGUMENTS",
+        "feature/FEATURE_HAVING_IN_AGGREGATE",
+        "feature/FEATURE_NULL_HANDLING_MODIFIER_IN_AGGREGATE",
+        "feature/FEATURE_TABLESAMPLE"
+      ],
+      "comparable_value_deltas": [],
+      "vs_prior_feature_controls": [],
+      "syntax_status_vs_historical_r6": []
+    },
+    "e59amd": {
+      "status": {
+        "OK": 54,
+        "InvalidArgument": 38,
+        "Unimplemented": 7,
+        "Internal": 1
+      },
+      "is": {
+        "tables": 30,
+        "columns": 204,
+        "sha256_of_sorted_json_rows": "de4e8818b8ef0aee89dd177c4ddb34dd396304d52458c662dbea2589f0b2fd6a",
+        "same_as_managed_baseline": false
+      },
+      "sys": {
+        "tables": 0,
+        "columns": 0,
+        "sha256_of_sorted_json_rows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "same_as_managed_baseline": false
+      },
+      "versions": [
+        42
+      ],
+      "default": [
+        42
+      ],
+      "status_vs_managed": [
+        "shapes/as_value_scalar",
+        "shapes/set_first_value",
+        "shapes/wrapped_value",
+        "shapes/with_value",
+        "shapes/pipe_after_value",
+        "shapes/as_value_pipe",
+        "shapes/pipe_value_last",
+        "shapes/array_struct_nested",
+        "empty/agg",
+        "empty/agg_n",
+        "empty/row",
+        "empty/sum",
+        "empty/combined_same",
+        "empty/combined_diff",
+        "empty/combined_two_sums",
+        "empty/combined_cross",
+        "empty/combined_cte",
+        "populated/agg",
+        "populated/agg_n",
+        "populated/row",
+        "populated/sum",
+        "populated/combined_same",
+        "populated/combined_diff",
+        "populated/combined_two_sums",
+        "populated/combined_cross",
+        "populated/combined_cte",
+        "feature/FEATURE_PIPES",
+        "feature/FEATURE_ANALYTIC_FUNCTIONS",
+        "syntax/aggregate.delimiter-order"
+      ],
+      "acceptance_vs_managed": [
+        "shapes/as_value_scalar",
+        "shapes/set_first_value",
+        "shapes/wrapped_value",
+        "shapes/with_value",
+        "shapes/pipe_after_value",
+        "shapes/as_value_pipe",
+        "shapes/array_struct_nested",
+        "empty/agg",
+        "empty/agg_n",
+        "populated/agg",
+        "populated/agg_n",
+        "feature/FEATURE_PIPES",
+        "syntax/aggregate.delimiter-order"
+      ],
+      "feature_success": [
+        "feature/FEATURE_ORDER_BY_IN_AGGREGATE",
+        "feature/FEATURE_LIMIT_IN_AGGREGATE",
+        "feature/FEATURE_WITH_EXPRESSION",
+        "feature/FEATURE_IS_DISTINCT",
+        "feature/FEATURE_CAST_TO_JSON_TYPE",
+        "feature/FEATURE_NUMERIC_TYPE",
+        "feature/FEATURE_INTERVAL_TYPE",
+        "feature/FEATURE_SELECT_STAR_EXCEPT_REPLACE",
+        "feature/FEATURE_SAFE_FUNCTION_CALL",
+        "feature/FEATURE_JSON_KEYS_FUNCTION",
+        "feature/FEATURE_JSON_MUTATOR_FUNCTIONS",
+        "feature/FEATURE_JSON_LAX_VALUE_EXTRACTION_FUNCTIONS",
+        "feature/FEATURE_DOT_PRODUCT",
+        "feature/FEATURE_NAMED_ARGUMENTS",
+        "feature/FEATURE_HAVING_IN_AGGREGATE",
+        "feature/FEATURE_NULL_HANDLING_MODIFIER_IN_AGGREGATE",
+        "feature/FEATURE_TABLESAMPLE"
+      ],
+      "comparable_value_deltas": [],
+      "vs_prior_feature_controls": [],
+      "syntax_status_vs_historical_r6": []
+    },
+    "e60amd": {
+      "status": {
+        "OK": 54,
+        "InvalidArgument": 38,
+        "Unimplemented": 7,
+        "Internal": 1
+      },
+      "is": {
+        "tables": 30,
+        "columns": 204,
+        "sha256_of_sorted_json_rows": "de4e8818b8ef0aee89dd177c4ddb34dd396304d52458c662dbea2589f0b2fd6a",
+        "same_as_managed_baseline": false
+      },
+      "sys": {
+        "tables": 0,
+        "columns": 0,
+        "sha256_of_sorted_json_rows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "same_as_managed_baseline": false
+      },
+      "versions": [
+        42
+      ],
+      "default": [
+        42
+      ],
+      "status_vs_managed": [
+        "shapes/as_value_scalar",
+        "shapes/set_first_value",
+        "shapes/wrapped_value",
+        "shapes/with_value",
+        "shapes/pipe_after_value",
+        "shapes/as_value_pipe",
+        "shapes/pipe_value_last",
+        "shapes/array_struct_nested",
+        "empty/agg",
+        "empty/agg_n",
+        "empty/row",
+        "empty/sum",
+        "empty/combined_same",
+        "empty/combined_diff",
+        "empty/combined_two_sums",
+        "empty/combined_cross",
+        "empty/combined_cte",
+        "populated/agg",
+        "populated/agg_n",
+        "populated/row",
+        "populated/sum",
+        "populated/combined_same",
+        "populated/combined_diff",
+        "populated/combined_two_sums",
+        "populated/combined_cross",
+        "populated/combined_cte",
+        "feature/FEATURE_PIPES",
+        "feature/FEATURE_ANALYTIC_FUNCTIONS",
+        "syntax/aggregate.delimiter-order"
+      ],
+      "acceptance_vs_managed": [
+        "shapes/as_value_scalar",
+        "shapes/set_first_value",
+        "shapes/wrapped_value",
+        "shapes/with_value",
+        "shapes/pipe_after_value",
+        "shapes/as_value_pipe",
+        "shapes/array_struct_nested",
+        "empty/agg",
+        "empty/agg_n",
+        "populated/agg",
+        "populated/agg_n",
+        "feature/FEATURE_PIPES",
+        "syntax/aggregate.delimiter-order"
+      ],
+      "feature_success": [
+        "feature/FEATURE_ORDER_BY_IN_AGGREGATE",
+        "feature/FEATURE_LIMIT_IN_AGGREGATE",
+        "feature/FEATURE_WITH_EXPRESSION",
+        "feature/FEATURE_IS_DISTINCT",
+        "feature/FEATURE_CAST_TO_JSON_TYPE",
+        "feature/FEATURE_NUMERIC_TYPE",
+        "feature/FEATURE_INTERVAL_TYPE",
+        "feature/FEATURE_SELECT_STAR_EXCEPT_REPLACE",
+        "feature/FEATURE_SAFE_FUNCTION_CALL",
+        "feature/FEATURE_JSON_KEYS_FUNCTION",
+        "feature/FEATURE_JSON_MUTATOR_FUNCTIONS",
+        "feature/FEATURE_JSON_LAX_VALUE_EXTRACTION_FUNCTIONS",
+        "feature/FEATURE_DOT_PRODUCT",
+        "feature/FEATURE_NAMED_ARGUMENTS",
+        "feature/FEATURE_HAVING_IN_AGGREGATE",
+        "feature/FEATURE_NULL_HANDLING_MODIFIER_IN_AGGREGATE",
+        "feature/FEATURE_TABLESAMPLE"
+      ],
+      "comparable_value_deltas": [],
+      "vs_prior_feature_controls": [],
+      "syntax_status_vs_historical_r6": []
+    },
+    "e61amd": {
+      "status": {
+        "OK": 54,
+        "InvalidArgument": 38,
+        "Unimplemented": 7,
+        "Internal": 1
+      },
+      "is": {
+        "tables": 30,
+        "columns": 204,
+        "sha256_of_sorted_json_rows": "de4e8818b8ef0aee89dd177c4ddb34dd396304d52458c662dbea2589f0b2fd6a",
+        "same_as_managed_baseline": false
+      },
+      "sys": {
+        "tables": 0,
+        "columns": 0,
+        "sha256_of_sorted_json_rows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "same_as_managed_baseline": false
+      },
+      "versions": [
+        42
+      ],
+      "default": [
+        42
+      ],
+      "status_vs_managed": [
+        "shapes/as_value_scalar",
+        "shapes/set_first_value",
+        "shapes/wrapped_value",
+        "shapes/with_value",
+        "shapes/pipe_after_value",
+        "shapes/as_value_pipe",
+        "shapes/pipe_value_last",
+        "shapes/array_struct_nested",
+        "empty/agg",
+        "empty/agg_n",
+        "empty/row",
+        "empty/sum",
+        "empty/combined_same",
+        "empty/combined_diff",
+        "empty/combined_two_sums",
+        "empty/combined_cross",
+        "empty/combined_cte",
+        "populated/agg",
+        "populated/agg_n",
+        "populated/row",
+        "populated/sum",
+        "populated/combined_same",
+        "populated/combined_diff",
+        "populated/combined_two_sums",
+        "populated/combined_cross",
+        "populated/combined_cte",
+        "feature/FEATURE_PIPES",
+        "feature/FEATURE_ANALYTIC_FUNCTIONS",
+        "syntax/aggregate.delimiter-order"
+      ],
+      "acceptance_vs_managed": [
+        "shapes/as_value_scalar",
+        "shapes/set_first_value",
+        "shapes/wrapped_value",
+        "shapes/with_value",
+        "shapes/pipe_after_value",
+        "shapes/as_value_pipe",
+        "shapes/array_struct_nested",
+        "empty/agg",
+        "empty/agg_n",
+        "populated/agg",
+        "populated/agg_n",
+        "feature/FEATURE_PIPES",
+        "syntax/aggregate.delimiter-order"
+      ],
+      "feature_success": [
+        "feature/FEATURE_ORDER_BY_IN_AGGREGATE",
+        "feature/FEATURE_LIMIT_IN_AGGREGATE",
+        "feature/FEATURE_WITH_EXPRESSION",
+        "feature/FEATURE_IS_DISTINCT",
+        "feature/FEATURE_CAST_TO_JSON_TYPE",
+        "feature/FEATURE_NUMERIC_TYPE",
+        "feature/FEATURE_INTERVAL_TYPE",
+        "feature/FEATURE_SELECT_STAR_EXCEPT_REPLACE",
+        "feature/FEATURE_SAFE_FUNCTION_CALL",
+        "feature/FEATURE_JSON_KEYS_FUNCTION",
+        "feature/FEATURE_JSON_MUTATOR_FUNCTIONS",
+        "feature/FEATURE_JSON_LAX_VALUE_EXTRACTION_FUNCTIONS",
+        "feature/FEATURE_DOT_PRODUCT",
+        "feature/FEATURE_NAMED_ARGUMENTS",
+        "feature/FEATURE_HAVING_IN_AGGREGATE",
+        "feature/FEATURE_NULL_HANDLING_MODIFIER_IN_AGGREGATE",
+        "feature/FEATURE_TABLESAMPLE"
+      ],
+      "comparable_value_deltas": [],
+      "vs_prior_feature_controls": [],
+      "syntax_status_vs_historical_r6": []
+    }
+  }
+}
