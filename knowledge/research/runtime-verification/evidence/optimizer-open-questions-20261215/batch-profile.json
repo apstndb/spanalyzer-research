@@ -1,0 +1,34 @@
+[
+  {"package": 1, "val": 0, "k": 16, "rows_scanned": "743",
+   "nodes": [
+      {"displayName": "Limit", "metadata": {"call_type": "Global", "execution_method": "Row"}, "children": [1, 68], "metrics": {"rows": {"total": "16", "unit": "rows"}}, "num_executions": 1},
+      {"index": 3, "displayName": "Distributed Cross Apply", "metadata": {"execution_method": "Row", "order_preserving": "true", "subquery_cluster_node": "15"}, "children": [4, 15, 60, 63, 64, 65], "metrics": {"Number of Batches": {"total": "1", "unit": "batches"}, "remote_calls": {"total": "0", "unit": "calls"}, "rows": {"total": "16", "unit": "rows"}}, "num_executions": 1},
+      {"index": 7, "displayName": "Scan", "metadata": {"Full scan": "true", "execution_method": "Row", "scan_method": "Row", "scan_target": "SouthRows", "scan_type": "TableScan"}, "children": [8, 9], "metrics": {"rows": {"total": "726", "unit": "rows"}, "scanned_rows": {"total": "726", "unit": "rows"}}, "num_executions": 1},
+      {"index": 24, "displayName": "Scan", "metadata": {"execution_method": "Row", "scan_method": "Row", "scan_target": "$v2", "scan_type": "BatchScan"}, "children": [25, 26, 27, 28], "metrics": {"rows": {"total": "19", "unit": "rows"}}, "num_executions": 1},
+      {"index": 39, "displayName": "Scan", "metadata": {"execution_method": "Row", "scan_method": "Row", "scan_target": "SouthMap", "scan_type": "TableScan"}, "children": [40, 41, 48], "metrics": {"rows": {"mean": "1", "std_deviation": "0", "total": "17", "unit": "rows"}, "scanned_rows": {"total": "17", "unit": "rows"}}, "num_executions": 17}
+    ]},
+  {"package": 1, "val": 25, "k": 16, "rows_scanned": "27200",
+   "nodes": [
+      {"displayName": "Limit", "metadata": {"call_type": "Global", "execution_method": "Row"}, "children": [1, 68], "metrics": {"rows": {"total": "0", "unit": "rows"}}, "num_executions": 1},
+      {"index": 3, "displayName": "Distributed Cross Apply", "metadata": {"execution_method": "Row", "order_preserving": "true", "subquery_cluster_node": "15"}, "children": [4, 15, 60, 63, 64, 65], "metrics": {"Number of Batches": {"total": "5", "unit": "batches"}, "remote_calls": {"total": "0", "unit": "calls"}, "rows": {"total": "0", "unit": "rows"}}, "num_executions": 1},
+      {"index": 7, "displayName": "Scan", "metadata": {"Full scan": "true", "execution_method": "Row", "scan_method": "Row", "scan_target": "SouthRows", "scan_type": "TableScan"}, "children": [8, 9], "metrics": {"rows": {"total": "13600", "unit": "rows"}, "scanned_rows": {"total": "13600", "unit": "rows"}}, "num_executions": 1},
+      {"index": 24, "displayName": "Scan", "metadata": {"execution_method": "Row", "scan_method": "Row", "scan_target": "$v2", "scan_type": "BatchScan"}, "children": [25, 26, 27, 28], "metrics": {"rows": {"histogram": [{"count": "1", "lower_bound": "100", "percentage": "20", "upper_bound": "1000"}, {"count": "4", "lower_bound": "1000", "percentage": "80", "upper_bound": "10000"}], "mean": "2720", "std_deviation": "1740.89", "total": "13600", "unit": "rows"}}, "num_executions": 5},
+      {"index": 39, "displayName": "Scan", "metadata": {"execution_method": "Row", "scan_method": "Row", "scan_target": "SouthMap", "scan_type": "TableScan"}, "children": [40, 41, 48], "metrics": {"rows": {"mean": "0", "std_deviation": "0", "total": "0", "unit": "rows"}, "scanned_rows": {"total": "13600", "unit": "rows"}}, "num_executions": 13600}
+    ]},
+  {"package": 9, "val": 0, "k": 16, "rows_scanned": "13617",
+   "nodes": [
+      {"displayName": "Limit", "metadata": {"call_type": "Global", "execution_method": "Row"}, "children": [1, 68], "metrics": {"rows": {"total": "16", "unit": "rows"}}, "num_executions": 1},
+      {"index": 3, "displayName": "Distributed Cross Apply", "metadata": {"execution_method": "Row", "order_preserving": "true", "subquery_cluster_node": "15"}, "children": [4, 15, 60, 63, 64, 65], "metrics": {"Number of Batches": {"total": "1", "unit": "batches"}, "remote_calls": {"total": "0", "unit": "calls"}, "rows": {"total": "16", "unit": "rows"}}, "num_executions": 1},
+      {"index": 7, "displayName": "Scan", "metadata": {"Full scan": "true", "execution_method": "Row", "scan_method": "Row", "scan_target": "SouthRows", "scan_type": "TableScan"}, "children": [8, 9], "metrics": {"rows": {"total": "13600", "unit": "rows"}, "scanned_rows": {"total": "13600", "unit": "rows"}}, "num_executions": 1},
+      {"index": 24, "displayName": "Scan", "metadata": {"execution_method": "Row", "scan_method": "Row", "scan_target": "$v2", "scan_type": "BatchScan"}, "children": [25, 26, 27, 28], "metrics": {"rows": {"total": "19", "unit": "rows"}}, "num_executions": 1},
+      {"index": 39, "displayName": "Scan", "metadata": {"execution_method": "Row", "scan_method": "Row", "scan_target": "SouthMap", "scan_type": "TableScan"}, "children": [40, 41, 48], "metrics": {"rows": {"mean": "1", "std_deviation": "0", "total": "17", "unit": "rows"}, "scanned_rows": {"total": "17", "unit": "rows"}}, "num_executions": 17}
+    ]},
+  {"package": 9, "val": 25, "k": 16, "rows_scanned": "27200",
+   "nodes": [
+      {"displayName": "Limit", "metadata": {"call_type": "Global", "execution_method": "Row"}, "children": [1, 68], "metrics": {"rows": {"total": "0", "unit": "rows"}}, "num_executions": 1},
+      {"index": 3, "displayName": "Distributed Cross Apply", "metadata": {"execution_method": "Row", "order_preserving": "true", "subquery_cluster_node": "15"}, "children": [4, 15, 60, 63, 64, 65], "metrics": {"Number of Batches": {"total": "1", "unit": "batches"}, "remote_calls": {"total": "0", "unit": "calls"}, "rows": {"total": "0", "unit": "rows"}}, "num_executions": 1},
+      {"index": 7, "displayName": "Scan", "metadata": {"Full scan": "true", "execution_method": "Row", "scan_method": "Row", "scan_target": "SouthRows", "scan_type": "TableScan"}, "children": [8, 9], "metrics": {"rows": {"total": "13600", "unit": "rows"}, "scanned_rows": {"total": "13600", "unit": "rows"}}, "num_executions": 1},
+      {"index": 24, "displayName": "Scan", "metadata": {"execution_method": "Row", "scan_method": "Row", "scan_target": "$v2", "scan_type": "BatchScan"}, "children": [25, 26, 27, 28], "metrics": {"rows": {"total": "13600", "unit": "rows"}}, "num_executions": 1},
+      {"index": 39, "displayName": "Scan", "metadata": {"execution_method": "Row", "scan_method": "Row", "scan_target": "SouthMap", "scan_type": "TableScan"}, "children": [40, 41, 48], "metrics": {"rows": {"mean": "0", "std_deviation": "0", "total": "0", "unit": "rows"}, "scanned_rows": {"total": "13600", "unit": "rows"}}, "num_executions": 13600}
+    ]}
+]

@@ -1,0 +1,162 @@
+[
+  {
+    "runs": [
+      "par-lts"
+    ],
+    "remote_server_calls": "32/32",
+    "scan": {
+      "index": 6,
+      "displayName": "Scan",
+      "metadata": {
+        "execution_method": "Row",
+        "scan_method": "Row",
+        "scan_target": "Singers",
+        "scan_type": "TableScan"
+      },
+      "children": [
+        7,
+        12
+      ],
+      "metrics": {
+        "Seek Count": {
+          "histogram": [
+            {
+              "count": "2",
+              "lower_bound": "0",
+              "percentage": "5",
+              "upper_bound": "1"
+            },
+            {
+              "count": "33",
+              "lower_bound": "1",
+              "percentage": "94",
+              "upper_bound": "4"
+            }
+          ],
+          "mean": "0.94",
+          "std_deviation": "0.23",
+          "total": "33",
+          "unit": "times"
+        },
+        "rows": {
+          "histogram": [
+            {
+              "count": "1",
+              "lower_bound": "100",
+              "percentage": "3",
+              "upper_bound": "1000"
+            },
+            {
+              "count": "32",
+              "lower_bound": "1000",
+              "percentage": "96",
+              "upper_bound": "10000"
+            }
+          ],
+          "mean": "1985.94",
+          "std_deviation": "271.73",
+          "total": "65536",
+          "unit": "rows"
+        },
+        "scanned_rows": {
+          "histogram": [
+            {
+              "count": "2",
+              "lower_bound": "0",
+              "percentage": "5",
+              "upper_bound": "1"
+            },
+            {
+              "count": "1",
+              "lower_bound": "256",
+              "percentage": "2",
+              "upper_bound": "1024"
+            },
+            {
+              "count": "32",
+              "lower_bound": "1024",
+              "percentage": "91",
+              "upper_bound": "4096"
+            }
+          ],
+          "mean": "1872.46",
+          "std_deviation": "531.14",
+          "total": "65536",
+          "unit": "rows"
+        }
+      },
+      "num_executions": 33
+    }
+  },
+  {
+    "runs": [
+      "par-lts-check",
+      "par-r61",
+      "par-r61-check"
+    ],
+    "remote_server_calls": "32/32",
+    "scan": {
+      "index": 6,
+      "displayName": "Scan",
+      "metadata": {
+        "execution_method": "Row",
+        "scan_method": "Row",
+        "scan_target": "Singers",
+        "scan_type": "TableScan"
+      },
+      "children": [
+        7,
+        12
+      ],
+      "metrics": {
+        "Seek Count": {
+          "histogram": [
+            {
+              "count": "1",
+              "lower_bound": "0",
+              "percentage": "3",
+              "upper_bound": "1"
+            },
+            {
+              "count": "32",
+              "lower_bound": "1",
+              "percentage": "96",
+              "upper_bound": "4"
+            }
+          ],
+          "mean": "0.97",
+          "std_deviation": "0.17",
+          "total": "32",
+          "unit": "times"
+        },
+        "rows": {
+          "mean": "2048",
+          "std_deviation": "0",
+          "total": "65536",
+          "unit": "rows"
+        },
+        "scanned_rows": {
+          "histogram": [
+            {
+              "count": "1",
+              "lower_bound": "0",
+              "percentage": "3",
+              "upper_bound": "1"
+            },
+            {
+              "count": "32",
+              "lower_bound": "1024",
+              "percentage": "96",
+              "upper_bound": "4096"
+            }
+          ],
+          "mean": "1985.94",
+          "std_deviation": "351.07",
+          "total": "65536",
+          "unit": "rows"
+        }
+      },
+      "num_executions": 32
+    }
+  }
+]

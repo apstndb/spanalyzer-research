@@ -122,6 +122,8 @@ Track version-history rows separately. Rerun unisolated costs only with an obser
 
 [December 15 control](../research/runtime-verification/evidence/reverification-20261215/options/profiles.tsv)
 
+- [Open questions about Spanner query plans and execution](../research/runtime-verification/optimizer-open-questions.md) — update each question and its next test here.
+- [What does a public Spanner plan leave open?](../research/runtime-verification/optimizer-open-questions-20261215.md)
 - [Join type and method matrix](../research/runtime-verification/join-type-method-matrix.md)
 - [When does a hash join read Probe again?](../research/runtime-verification/managed-hash-join-20261213.md)
 - [Which optimizer changes carried over to managed Spanner?](../research/runtime-verification/managed-optimizer-replay-20261213.md)

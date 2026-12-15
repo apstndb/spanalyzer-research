@@ -1,0 +1,13 @@
+cuts,stage,array,asked,scanned,seek_count,profiles
+hit,both,ghost-control,10,8,12,50
+hit,both,ghost-key,10,8,12,50
+hit,both,points,8,8,10,50
+hit,uncut,ghost-control,10,8,10,50
+hit,uncut,ghost-key,10,8,10,50
+hit,uncut,points,8,8,8,50
+miss,both,ghost-control,10,8,10,50
+miss,both,ghost-key,10,8,12,50
+miss,both,points,8,8,8,50
+miss,uncut,ghost-control,10,8,10,50
+miss,uncut,ghost-key,10,8,10,50
+miss,uncut,points,8,8,8,50

@@ -1,0 +1,327 @@
+{
+  "runs": {
+    "lts": {
+      "pin": "lts",
+      "package": "analyze_20261215_06_05_38UTC",
+      "layouts": "L1",
+      "groups": {
+        "g1": [
+          "sort11",
+          "sort51"
+        ],
+        "g2": [
+          "sort21",
+          "sort41"
+        ],
+        "g3": [
+          "v5",
+          "v1250"
+        ],
+        "g4": [
+          "single3",
+          "single15",
+          "cross3",
+          "cross15",
+          "narrow3",
+          "narrow15",
+          "straddle3",
+          "straddle15"
+        ]
+      }
+    },
+    "ltspair": {
+      "pin": "lts",
+      "package": null,
+      "layouts": "L1",
+      "groups": {
+        "g5": [
+          "sort21",
+          "v5"
+        ]
+      }
+    },
+    "ltsskew": {
+      "pin": "lts",
+      "package": null,
+      "layouts": "L2",
+      "groups": {
+        "g2": [
+          "sort21"
+        ],
+        "g6": [
+          "v5",
+          "v1250"
+        ]
+      }
+    },
+    "r52pair": {
+      "pin": "r52",
+      "package": null,
+      "layouts": "L1",
+      "groups": {
+        "g5": [
+          "sort21",
+          "v5"
+        ]
+      }
+    },
+    "r52quick": {
+      "pin": "r52",
+      "package": null,
+      "layouts": "L1",
+      "groups": {
+        "g6": [
+          "sort11",
+          "sort51",
+          "v5",
+          "v1250"
+        ],
+        "g2": [
+          "sort21"
+        ],
+        "g7": [
+          "sort41"
+        ],
+        "g8": [
+          "single3",
+          "single15",
+          "cross3",
+          "cross15",
+          "narrow3",
+          "narrow15",
+          "straddle3",
+          "straddle15"
+        ]
+      }
+    },
+    "r52skew": {
+      "pin": "r52",
+      "package": null,
+      "layouts": "L2",
+      "groups": {
+        "g2": [
+          "sort21"
+        ],
+        "g6": [
+          "v5",
+          "v1250"
+        ]
+      }
+    },
+    "r61": {
+      "pin": "r61",
+      "package": "analyze_20261215_06_05_41UTC",
+      "layouts": "L1",
+      "groups": {
+        "g1": [
+          "sort11",
+          "sort51"
+        ],
+        "g2": [
+          "sort21",
+          "sort41"
+        ],
+        "g3": [
+          "v5",
+          "v1250"
+        ],
+        "g4": [
+          "single3",
+          "single15",
+          "cross3",
+          "cross15",
+          "narrow3",
+          "narrow15",
+          "straddle3",
+          "straddle15"
+        ]
+      }
+    },
+    "r61pair": {
+      "pin": "r61",
+      "package": null,
+      "layouts": "L1",
+      "groups": {
+        "g5": [
+          "sort21",
+          "v5"
+        ]
+      }
+    },
+    "r61skew": {
+      "pin": "r61",
+      "package": null,
+      "layouts": "L2",
+      "groups": {
+        "g2": [
+          "sort21"
+        ],
+        "g6": [
+          "v5",
+          "v1250"
+        ]
+      }
+    }
+  },
+  "layouts": {
+    "L1": {
+      "eight": [
+        "Ranked(125,125)",
+        "Ranked(250,250)",
+        "Ranked(375,375)",
+        "Ranked(500,500)",
+        "Ranked(625,625)",
+        "Ranked(750,750)",
+        "Ranked(875,875)"
+      ],
+      "four": [
+        "Ranked(250,250)",
+        "Ranked(500,500)",
+        "Ranked(750,750)"
+      ],
+      "inside": [
+        "Ranked(0,5000)",
+        "Ranked(10,5010)",
+        "Ranked(12,5012)",
+        "Ranked(125,125)",
+        "Ranked(250,250)",
+        "Ranked(375,375)",
+        "Ranked(500,500)",
+        "Ranked(500,5500)",
+        "Ranked(625,625)",
+        "Ranked(750,750)",
+        "Ranked(875,875)",
+        "Ranked(999,5999)"
+      ],
+      "two": [
+        "Ranked(500,500)"
+      ],
+      "uncut": []
+    },
+    "L2": {
+      "eight": [
+        "Ranked(0,1000)",
+        "Ranked(0,2000)",
+        "Ranked(0,3000)",
+        "Ranked(0,4000)",
+        "Ranked(0,5000)",
+        "Ranked(0,6000)",
+        "Ranked(0,7000)"
+      ],
+      "four": [
+        "Ranked(0,1000)",
+        "Ranked(0,2000)",
+        "Ranked(0,3000)"
+      ],
+      "left": [
+        "Ranked(0,1000)",
+        "Ranked(0,2000)",
+        "Ranked(0,3000)",
+        "Ranked(0,4000)",
+        "Ranked(0,5000)",
+        "Ranked(0,6000)",
+        "Ranked(0,7000)",
+        "Ranked(10,5010)",
+        "Ranked(12,5012)"
+      ],
+      "middle": [
+        "Ranked(0,1000)",
+        "Ranked(0,2000)",
+        "Ranked(0,3000)",
+        "Ranked(0,4000)",
+        "Ranked(0,5000)",
+        "Ranked(0,6000)",
+        "Ranked(0,7000)",
+        "Ranked(10,5010)",
+        "Ranked(11,5011)",
+        "Ranked(12,5012)"
+      ],
+      "right": [
+        "Ranked(0,1000)",
+        "Ranked(0,2000)",
+        "Ranked(0,3000)",
+        "Ranked(0,4000)",
+        "Ranked(0,5000)",
+        "Ranked(0,6000)",
+        "Ranked(0,7000)",
+        "Ranked(12,5012)"
+      ],
+      "two": [
+        "Ranked(0,1000)"
+      ],
+      "uncut": []
+    }
+  },
+  "sql": {
+    "sort11": "SELECT Id FROM Ranked ORDER BY Id LIMIT 10",
+    "sort21": "SELECT Id FROM Ranked ORDER BY V,Id LIMIT 10",
+    "sort41": "SELECT Id FROM Ranked ORDER BY K DESC, Id DESC LIMIT 10",
+    "sort51": "SELECT Id FROM Ranked ORDER BY V DESC, Id LIMIT 10",
+    "v5": "SELECT Id FROM Ranked ORDER BY V,Id LIMIT 10 OFFSET 5",
+    "v1250": "SELECT Id FROM Ranked ORDER BY V,Id LIMIT 10 OFFSET 1250",
+    "single3": "SELECT Id FROM Ranked WHERE K BETWEEN 10 AND 19 ORDER BY V,Id LIMIT 3",
+    "single15": "SELECT Id FROM Ranked WHERE K BETWEEN 10 AND 19 ORDER BY V,Id LIMIT 15",
+    "cross3": "SELECT Id FROM Ranked WHERE K BETWEEN 120 AND 129 ORDER BY V,Id LIMIT 3",
+    "cross15": "SELECT Id FROM Ranked WHERE K BETWEEN 120 AND 129 ORDER BY V,Id LIMIT 15",
+    "narrow3": "SELECT Id FROM Ranked WHERE K BETWEEN 124 AND 125 ORDER BY V,Id LIMIT 3",
+    "narrow15": "SELECT Id FROM Ranked WHERE K BETWEEN 124 AND 125 ORDER BY V,Id LIMIT 15",
+    "straddle3": "SELECT Id FROM Ranked WHERE K BETWEEN 499 AND 500 ORDER BY V,Id LIMIT 3",
+    "straddle15": "SELECT Id FROM Ranked WHERE K BETWEEN 499 AND 500 ORDER BY V,Id LIMIT 15"
+  },
+  "version_hint_repeats": {
+    "g1": {
+      "2": 4,
+      "3": 4,
+      "5": 4,
+      "9": 4,
+      "9/off": 4
+    },
+    "g2": {
+      "2": 4,
+      "3": 4,
+      "5": 4,
+      "9": 4,
+      "9/off": 4,
+      "2/on": 4,
+      "3/off": 4,
+      "9/on": 4,
+      "9/more": 4,
+      "9/less": 4
+    },
+    "g3": {
+      "2": 4,
+      "3": 4,
+      "9": 4,
+      "9/off": 4
+    },
+    "g4": {
+      "2": 3,
+      "3": 3,
+      "9": 3,
+      "9/off": 3
+    },
+    "g5": {
+      "9": 4,
+      "9/less": 4,
+      "9/more": 4,
+      "9/off": 4,
+      "9/offLess": 4,
+      "9/offMore": 4
+    },
+    "g6": {
+      "9": 4,
+      "9/off": 4
+    },
+    "g7": {
+      "9": 4,
+      "9/off": 4,
+      "9/on": 4,
+      "9/more": 4,
+      "9/less": 4
+    },
+    "g8": {
+      "9": 3,
+      "9/off": 3
+    }
+  }
+}
