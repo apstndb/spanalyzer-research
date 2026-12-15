@@ -55,7 +55,7 @@ def check_register():
 def source_files(source):
     # Read the committed blobs directly. Local edits, ignored files, checkout
     # filters and archive attributes must not affect verification or recovery.
-    listing = git(source, "ls-tree", "-r", "-t", "-z", SOURCE).split(b"\0")
+    listing = git(source, "ls-tree", "--full-tree", "-r", "-t", "-z", SOURCE).split(b"\0")
     trees = {".": git(source, "rev-parse", SOURCE + "^{tree}").decode().strip()}
     files = {}
     for entry in listing:
@@ -90,14 +90,24 @@ def source_files(source):
     return files, contents, trees
 
 
-def recovery_directory(target, source, archive):
+def checkouts(repo):
+    # A linked worktree and the original checkout have different top levels.
+    entries = git(repo, "worktree", "list", "--porcelain", "-z").split(b"\0")
+    for field in entries:
+        if field.startswith(b"worktree "):
+            path = Path(field[len(b"worktree "):].decode())
+            if path.is_dir():
+                yield path
+
+
+def recovery_directory(target, *checkouts):
     # Resolve the parent before creating anything. A symlink into another
     # checkout must not turn historical source-only material into local changes.
     target = target.absolute()
     require(not target.is_symlink() and not target.exists(), "Choose a new directory")
     parent = target.parent.resolve(strict=True)
     require(parent == target.parent, "Use a canonical destination without linked parents")
-    for checkout in (source, archive):
+    for checkout in checkouts:
         # Compare identities too. Two spellings can name one directory on macOS.
         inside = any(p.samefile(checkout) for p in target.parents)
         require(not inside, f"Choose a directory outside {checkout}")
@@ -105,9 +115,8 @@ def recovery_directory(target, source, archive):
 
 
 def verify_source(source, restore):
-    source = Path(git(source, "rev-parse", "--show-toplevel").decode().strip()).resolve()
     if restore is not None:
-        restore = recovery_directory(restore, source, ROOT)
+        restore = recovery_directory(restore, *checkouts(source), *checkouts(ROOT))
     files, data, trees = source_files(source)
     imported = rows(IMPORT)
     scope = sorted(p for p in data if p.startswith((

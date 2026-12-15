@@ -1,9 +1,10 @@
 """Regression checks for the destination of a historical export."""
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 
-from verify import recovery_directory
+from verify import checkouts, recovery_directory
 
 
 class RecoveryDirectoryTest(unittest.TestCase):
@@ -25,6 +26,16 @@ class RecoveryDirectoryTest(unittest.TestCase):
             self.assertFalse(destination.exists())
             self.assertEqual(list(archive.iterdir()), [])
             self.assertEqual(list(source.iterdir()), [])
+
+    def test_registered_checkout_from_subdirectory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp).resolve()
+            subprocess.run(["git", "init", "--quiet", str(repo)], check=True)
+            nested = repo / "some directory"
+            nested.mkdir()
+            self.assertEqual(list(checkouts(nested)), [repo])
+            with self.assertRaises(SystemExit):
+                recovery_directory(nested / "restore", *checkouts(nested))
 
 
 if __name__ == "__main__":
