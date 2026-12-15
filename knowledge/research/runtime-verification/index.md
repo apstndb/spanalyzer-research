@@ -20,6 +20,8 @@ scopes. A later report does not refresh unrelated cases or engines.
 Start with [Spanner query optimizer versions and observed behavior](optimizer-version-history.md)
 to look up a change by version. Each entry links the original passage to the
 query, measurements and remaining questions.
+See [open questions about plans and execution](optimizer-open-questions-20261215.md)
+for split, batching and counter experiments and the next tests.
 
 ## Selected investigations
 

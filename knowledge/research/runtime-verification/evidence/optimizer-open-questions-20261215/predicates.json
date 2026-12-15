@@ -1,0 +1,30 @@
+{
+  "@{OPTIMIZER_VERSION=9,AUTO_PARAMETER='OFF'} SELECT Pos FROM Steps@{FORCE_INDEX=_BASE_TABLE,SEEKABLE_KEY_SIZE=0} WHERE A=2 AND ((Pos BETWEEN 20 AND 50) OR (Pos BETWEEN 280 AND 310)) ORDER BY Pos": {
+    "Distributed Union / Split Range": "(($A = 2) AND ((($Pos >= 20) AND ($Pos <= 50)) OR (($Pos >= 280) AND ($Pos <= 310))))",
+    "Filter Scan / Residual Condition": "((($Pos >= 20) AND ($Pos <= 50)) OR (($Pos >= 280) AND ($Pos <= 310)))",
+    "Scan / Seek Condition": "($A = 2)"
+  },
+  "@{OPTIMIZER_VERSION=9,AUTO_PARAMETER='OFF'} SELECT Pos FROM Steps@{FORCE_INDEX=_BASE_TABLE,SEEKABLE_KEY_SIZE=0} WHERE A=2 AND Pos IN UNNEST(@points) ORDER BY Pos": {
+    "Distributed Union / Split Range": "(($A = 2) AND ($Pos IN @points(array)))",
+    "Filter Scan / Residual Condition": "($Pos IN @points(array))",
+    "Scan / Seek Condition": "($A = 2)"
+  },
+  "@{OPTIMIZER_VERSION=9,AUTO_PARAMETER='OFF'} SELECT Pos FROM Steps@{FORCE_INDEX=_BASE_TABLE,SEEKABLE_KEY_SIZE=0} WHERE A=2 AND Pos BETWEEN 20 AND 310 AND IF(Pos>50 AND Pos<280,0,1)=1 ORDER BY Pos": {
+    "Distributed Union / Split Range": "(($A = 2) AND ($Pos >= 20) AND ($Pos <= 310) AND (IF((($Pos > 50) AND ($Pos < 280)), 0, 1) = 1))",
+    "Filter Scan / Residual Condition": "(($Pos >= 20) AND ($Pos <= 310) AND (IF((($Pos > 50) AND ($Pos < 280)), 0, 1) = 1))",
+    "Scan / Seek Condition": "($A = 2)"
+  },
+  "@{OPTIMIZER_VERSION=9,AUTO_PARAMETER='OFF'} SELECT Pos FROM Steps@{FORCE_INDEX=_BASE_TABLE,SEEKABLE_KEY_SIZE=2} WHERE A=2 AND ((Pos BETWEEN 20 AND 50) OR (Pos BETWEEN 280 AND 310)) ORDER BY Pos": {
+    "Distributed Union / Split Range": "(($A = 2) AND ((($Pos >= 20) AND ($Pos <= 50)) OR (($Pos >= 280) AND ($Pos <= 310))))",
+    "Scan / Seek Condition": "($A = 2) AND ((($Pos >= 20) AND ($Pos <= 50)) OR (($Pos >= 280) AND ($Pos <= 310)))"
+  },
+  "@{OPTIMIZER_VERSION=9,AUTO_PARAMETER='OFF'} SELECT Pos FROM Steps@{FORCE_INDEX=_BASE_TABLE,SEEKABLE_KEY_SIZE=2} WHERE A=2 AND Pos IN UNNEST(@points) ORDER BY Pos": {
+    "Distributed Union / Split Range": "(($A = 2) AND ($Pos IN @points(array)))",
+    "Scan / Seek Condition": "($A = 2) AND ($Pos IN @points(array))"
+  },
+  "@{OPTIMIZER_VERSION=9,AUTO_PARAMETER='OFF'} SELECT Pos FROM Steps@{FORCE_INDEX=_BASE_TABLE,SEEKABLE_KEY_SIZE=2} WHERE A=2 AND Pos BETWEEN 20 AND 310 AND IF(Pos>50 AND Pos<280,0,1)=1 ORDER BY Pos": {
+    "Distributed Union / Split Range": "(($A = 2) AND ($Pos >= 20) AND ($Pos <= 310) AND (IF((($Pos > 50) AND ($Pos < 280)), 0, 1) = 1))",
+    "Filter Scan / Residual Condition": "(IF((($Pos > 50) AND ($Pos < 280)), 0, 1) = 1)",
+    "Scan / Seek Condition": "($A = 2) AND (($Pos >= 20) AND ($Pos <= 310))"
+  }
+}

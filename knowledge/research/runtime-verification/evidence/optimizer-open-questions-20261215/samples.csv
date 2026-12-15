@@ -1,0 +1,16 @@
+case,pin,batched,exec,method,scanned,samples,mean,sd,histogram,n
+sum,lts,,1,Automatic,10000,2,5000,4000,256-1024:1/4096-16384:1,2
+sum,lts,,1,Row,10000,,,,,2
+sum,lts,,1,Batch,10000,,,,,2
+lookup,lts,TRUE,81,Row,81,3,27,22.05,0-1:1/16-64:2,12
+lookup,lts,FALSE,81,Row,81,55,1.47,3.47,1-4:54/16-64:1,8
+lookup,lts,FALSE,81,Row,81,28,2.89,9.84,1-4:27/16-64:1,4
+sum,r61,,1,Automatic,10000,2,5000,4000,256-1024:1/4096-16384:1,2
+sum,r61,,1,Row,10000,,,,,2
+sum,r61,,1,Batch,10000,,,,,2
+lookup,r61,TRUE,81,Row,81,3,27,22.05,0-1:1/16-64:2,12
+lookup,r61,FALSE,81,Row,81,55,1.47,3.47,1-4:54/16-64:1,5
+lookup,r61,FALSE,81,Row,81,28,2.89,9.84,1-4:27/16-64:1,7
+lookup,r52,TRUE,81,Row,81,3,27,22.05,0-1:1/16-64:2,12
+lookup,r52,FALSE,81,Row,81,28,2.89,9.84,1-4:27/16-64:1,8
+lookup,r52,FALSE,81,Row,81,55,1.47,3.47,1-4:54/16-64:1,4

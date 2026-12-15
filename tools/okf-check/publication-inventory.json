@@ -512,6 +512,12 @@
       "document_kind": "concept"
     },
     {
+      "entry_id": "research/runtime-verification/optimizer-open-questions-20261215",
+      "path": "knowledge/research/runtime-verification/optimizer-open-questions-20261215.md",
+      "parent_entry_id": "research/runtime-verification/index",
+      "document_kind": "concept"
+    },
+    {
       "entry_id": "research/runtime-verification/optimizer-version-history",
       "path": "knowledge/research/runtime-verification/optimizer-version-history.md",
       "parent_entry_id": "research/runtime-verification/index",

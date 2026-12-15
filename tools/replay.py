@@ -27,6 +27,7 @@ LOCAL = [
     "managed-recheck-20261011/verify.py",
     "omni-r3-20260926/verify.py",
     "omni-r4-20261004/verify.py",
+    "optimizer-open-questions-20261215/verify.py",
     "queues-20260918/verify-catalog.py",
     "queues-20260918/verify-plan.py",
     "queues-20260918/verify.py",
