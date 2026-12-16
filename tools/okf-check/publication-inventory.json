@@ -458,6 +458,12 @@
       "document_kind": "concept"
     },
     {
+      "entry_id": "research/runtime-verification/omni-node-clocks-20261217",
+      "path": "knowledge/research/runtime-verification/omni-node-clocks-20261217.md",
+      "parent_entry_id": "research/runtime-verification/index",
+      "document_kind": "concept"
+    },
+    {
       "entry_id": "research/runtime-verification/omni-optimizer-access-20261213",
       "path": "knowledge/research/runtime-verification/omni-optimizer-access-20261213.md",
       "parent_entry_id": "research/runtime-verification/index",
@@ -562,6 +568,12 @@
     {
       "entry_id": "research/runtime-verification/plan-summary-omni-lts-20261108",
       "path": "knowledge/research/runtime-verification/plan-summary-omni-lts-20261108.md",
+      "parent_entry_id": "research/runtime-verification/index",
+      "document_kind": "concept"
+    },
+    {
+      "entry_id": "research/runtime-verification/profile-statistics",
+      "path": "knowledge/research/runtime-verification/profile-statistics.md",
       "parent_entry_id": "research/runtime-verification/index",
       "document_kind": "concept"
     },

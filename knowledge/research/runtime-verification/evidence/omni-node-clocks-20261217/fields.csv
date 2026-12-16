@@ -1,0 +1,69 @@
+field,units,operators,archive_present,archive_zero,archive_empty,previous_present,previous_zero,previous_empty,new_present,new_zero,new_empty
+e.Disk Usage (KBytes),KiB,Aggregate|Distributed Cross Apply|Minor Sort Limit|Sort|Sort Limit,261,261,0,6608,6608,0,736,736,0
+e.Disk Write Latency (msecs),msecs,Aggregate|Distributed Cross Apply|Minor Sort Limit|Sort|Sort Limit,261,261,0,6608,6608,0,736,736,0
+e.Number of Batches,batches,Distributed Cross Apply,24,0,0,3044,0,0,160,0,0
+e.Peak Buffering Memory Usage (KBytes),KiB,Aggregate|Distributed Cross Apply|Minor Sort Limit|Sort|Sort Limit,261,0,0,6608,2816,0,736,128,0
+e.Peak Memory Usage (KBytes),KiB,Aggregate|Apply Mutations|Distributed Cross Apply|Minor Sort Limit|Sort|Sort Limit|TVF,264,261,0,6608,6608,0,736,736,0
+e.Rows Spooled,rows,Aggregate|Distributed Cross Apply|Minor Sort Limit|Sort|Sort Limit,261,261,0,6608,6608,0,736,736,0
+e.Search Backjoin Count,times,Scan,233,0,0,0,0,0,0,0,0
+e.Search Bytes Read,B,Scan,233,233,0,0,0,0,0,0,0
+e.Search File Seeks,times,Scan,233,233,0,0,0,0,0,0,0
+e.Search Leaf Seeks,times,Scan,233,0,0,0,0,0,0,0,0
+e.Search Term Count,times,Scan,233,0,0,0,0,0,0,0,0
+e.Seek Count,times,Scan,12,0,0,1692,0,0,3616,0,0
+e.cpu_time,msecs,Aggregate|Apply Mutations|Compute Struct|Cross Apply|Distributed Cross Apply|Distributed Union|Filter Scan|Function|KeyRangeAccumulator|Limit|MiniBatchAssign|Minor Sort Limit|RowCount|RowToDataBlock|Scan|Serialize Result|Sort|Sort Limit|TVF|Union All|Unit Relation|VerifyDeterminism,3409,122,0,197846,1458,0,65232,26,0
+e.deleted_rows,rows,Scan,458,446,0,29850,28722,0,9888,9888,0
+e.filesystem_delay_seconds,msecs,Scan,458,458,0,29850,29761,0,9888,9888,0
+e.filtered_rows,rows,Scan,458,281,0,29850,19306,0,9888,8782,0
+e.latency,msecs|secs,Aggregate|Apply Mutations|Compute Struct|Cross Apply|Distributed Cross Apply|Distributed Union|Filter Scan|Limit|Minor Sort Limit|Scan|Serialize Result|Sort|Sort Limit|TVF|Union All|Unit Relation,3300,70,0,185670,829,0,64656,23,0
+e.local_parallel_execs,times,Distributed Union,0,0,0,0,0,0,1120,1120,0
+e.remote_calls,calls,Distributed Cross Apply|Distributed Union,1382,1382,0,59700,50172,0,19776,13820,0
+e.rows,rows,Aggregate|Apply Mutations|Compute Struct|Cross Apply|Distributed Cross Apply|Distributed Union|Filter Scan|Limit|Minor Sort Limit|Scan|Serialize Result|Sort|Sort Limit|TVF|Union All|Unit Relation,3300,8,0,185670,56216,0,64656,2144,0
+e.scanned_rows,rows,Scan,458,1,0,29850,2040,0,9888,96,0
+h.count,,,826,0,0,159137,0,0,32155,0,0
+h.lower_bound,,,826,407,0,159137,32811,0,32155,12257,0
+h.percentage,,,826,0,0,159137,624,0,32155,110,0
+h.upper_bound,,,826,0,0,159137,0,0,32155,0,0
+m.histogram,,,413,0,0,71269,0,0,14773,0,0
+m.mean,,,1072,591,0,237108,96465,0,83506,27250,0
+m.std_deviation,,,1072,591,0,237108,103986,0,83506,41703,0
+m.total,,,15732,4278,0,786062,217752,0,262448,48859,0
+m.unit,,,15732,0,0,786062,0,0,262448,0,0
+q.auto_parameters,,,129,0,0,0,0,0,0,0,0
+q.bytes_returned,,,668,3,0,25856,1752,0,9568,192,0
+q.client_wait_time,msecs,,0,0,0,0,0,0,11,1,0
+q.cpu_time,msecs,,668,0,0,25856,0,0,9568,0,0
+q.data_bytes_read,,,413,411,0,25856,4444,0,9568,3104,0
+q.deleted_rows_scanned,,,668,664,0,25856,24848,0,9568,9568,0
+q.elapsed_time,msecs,,668,0,0,25856,0,0,9568,0,0
+q.filesystem_delay_seconds,msecs,,668,668,0,25856,25767,0,9568,9568,0
+q.is_graph_query,,,668,0,0,25856,0,0,9568,0,0
+q.locking_delay,msecs,,668,668,0,25856,25856,0,9568,9568,0
+q.memory_peak_usage_bytes,,,668,2,0,25856,0,0,9568,0,0
+q.memory_usage_percentage,,,668,649,0,25856,25856,0,9568,7408,0
+q.optimizer_statistics_package,,,668,0,561,25856,0,0,9568,0,0
+q.optimizer_version,,,668,0,0,25856,0,0,9568,0,0
+q.query_plan_cached,,,25,0,0,24249,0,0,9432,0,0
+q.query_plan_creation_time,msecs,,643,0,0,1607,0,0,136,0,0
+q.query_text,,,668,0,0,25856,0,0,9568,0,0
+q.remote_server_calls,,,668,668,0,25856,16328,0,9568,3748,0
+q.remote_service_bytes_received,,,18,18,0,0,0,0,0,0,0
+q.remote_service_bytes_sent,,,18,18,0,0,0,0,0,0,0
+q.remote_service_calls_failed,,,18,18,0,0,0,0,0,0,0
+q.remote_service_calls_returned,,,18,0,0,0,0,0,0,0,0
+q.remote_service_rows_failed,,,18,18,0,0,0,0,0,0,0
+q.remote_service_rows_returned,,,18,0,0,0,0,0,0,0,0
+q.rows_returned,,,668,3,0,25856,1752,0,9568,192,0
+q.rows_scanned,,,668,23,0,25856,2040,0,9568,96,0
+q.runtime_cached,,,12,0,0,24248,0,0,9432,0,0
+q.runtime_creation_time,msecs,,656,0,0,1608,0,0,136,0,0
+q.server_queue_delay,msecs,,668,297,0,25856,10509,0,9568,3949,0
+q.statistics_load_time,,,668,668,0,25856,25856,0,9568,9568,0
+q.time_to_first_row,msecs,,665,0,0,24104,0,0,9376,0,0
+q.total_memory_peak_usage_byte,,,668,2,0,25856,0,0,9568,0,0
+q.trace_id,,,4,0,0,280,0,0,95,0,0
+s.checkpoint_time,msecs,Compute Struct|Cross Apply|Distributed Cross Apply|Distributed Union|Filter Scan|Limit|Minor Sort Limit|Scan|Serialize Result,6,3,0,9132,4179,0,1395,672,0
+s.execution_end_timestamp,,Aggregate|Compute Struct|Cross Apply|Distributed Cross Apply|Distributed Union|Filter Scan|Limit|Minor Sort Limit|Scan|Serialize Result|Sort|Sort Limit|TVF|Union All|Unit Relation,3298,0,0,185670,0,0,64656,0,0
+s.execution_start_timestamp,,Aggregate|Compute Struct|Cross Apply|Distributed Cross Apply|Distributed Union|Filter Scan|Limit|Minor Sort Limit|Scan|Serialize Result|Sort|Sort Limit|TVF|Union All|Unit Relation,3298,0,0,185670,0,0,64656,0,0
+s.num_checkpoints,,Compute Struct|Cross Apply|Distributed Cross Apply|Distributed Union|Filter Scan|Limit|Minor Sort Limit|Scan|Serialize Result,6,0,0,9132,0,0,1395,0,0
+s.num_executions,,Aggregate|Apply Mutations|Compute Struct|Cross Apply|Distributed Cross Apply|Distributed Union|Filter Scan|Limit|Minor Sort Limit|Scan|Serialize Result|Sort|Sort Limit|TVF|Union All|Unit Relation,3300,0,0,185670,0,0,64656,0,0

@@ -26,6 +26,7 @@ LOCAL = [
     "managed-recheck-20261007/verify.py",
     "managed-recheck-20261009/verify.py",
     "managed-recheck-20261011/verify.py",
+    "omni-node-clocks-20261217/verify.py",
     "omni-optimizer-counterprobes-20261217/verify.py",
     "omni-r3-20260926/verify.py",
     "omni-r4-20261004/verify.py",

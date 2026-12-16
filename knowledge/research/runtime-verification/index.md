@@ -15,6 +15,10 @@ explain how to append observations without rewriting earlier conclusions.
 Each selected investigation retains its own observation dates and engine
 scopes. A later report does not refresh unrelated cases or engines.
 
+## PROFILE statistics
+
+Start with [How to read Spanner PROFILE statistics](profile-statistics.md) for the current interpretation of query and node fields, counterexamples and tests that could distinguish the remaining explanations.
+
 ## Query optimizer versions
 
 Start with [Spanner query optimizer versions and observed behavior](optimizer-version-history.md)
@@ -25,6 +29,8 @@ to choose the next test. The [original split and batching experiments](optimizer
 preserve the baseline.
 
 ## Selected investigations
+
+- [When a child ends after its parent](omni-node-clocks-20261217.md) compares early stops, downstream work, overlapping executions and the counters on each side of a Distributed Union.
 
 - [When the same query reads differently on Omni](omni-optimizer-counterprobes-20261217.md) tests first use of a statistics package, partial scans, repeated index moves and histograms at a fixed read timestamp.
 

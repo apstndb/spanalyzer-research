@@ -1,0 +1,4 @@
+corpus,vectors,sum_count,no_exec,diff_exec,sum_not_100,positive_zero_pct,max_rounded_delta,not_floor
+archive,413,36924,0,382,0,0,0,0
+previous,71269,6581343,2805,27546,27690,624,13269,0
+new,14773,632825,0,8285,8945,110,6336,0

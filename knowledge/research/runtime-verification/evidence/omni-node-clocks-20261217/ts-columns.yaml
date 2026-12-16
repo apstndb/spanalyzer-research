@@ -1,0 +1,12 @@
+- name: ID
+  template: '{{.ID}}'
+- name: Operator
+  template: '{{.Text}}'
+- name: Exec
+  template: '{{.ExecutionStats.ExecutionSummary.NumExecutions}}'
+- name: Start
+  template: '{{.ExecutionStats.ExecutionSummary.ExecutionStartTimestamp}}'
+- name: End
+  template: '{{.ExecutionStats.ExecutionSummary.ExecutionEndTimestamp}}'
+- name: Latency
+  template: '{{.ExecutionStats.Latency.Total}}'

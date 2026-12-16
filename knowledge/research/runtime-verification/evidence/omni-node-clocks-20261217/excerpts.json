@@ -1,0 +1,2514 @@
+{
+  "page-65": {
+    "build": "lts",
+    "meta": [
+      "stop",
+      1,
+      "page",
+      null,
+      0,
+      64,
+      65,
+      0
+    ],
+    "remote_server_calls": "0/0",
+    "rows_scanned": "64",
+    "sql": "@{AUTO_PARAMETER='OFF'} SELECT Id FROM ClockRows WHERE Id < @n ORDER BY Id LIMIT @k",
+    "parameters": {
+      "k": 65,
+      "n": 64
+    },
+    "plan": "88ad83113169",
+    "result": "efa33a8911fc",
+    "schema": "01e0345fcc2e",
+    "nodes": [
+      {
+        "id": 0,
+        "name": "Limit",
+        "call_type": "Global",
+        "subquery_cluster_node": null,
+        "links": [
+          1
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797457954.170745",
+          "execution_start_timestamp": "1797457954.170678",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.05",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "64"
+      },
+      {
+        "id": 1,
+        "name": "Distributed Union",
+        "call_type": null,
+        "subquery_cluster_node": "2",
+        "links": [
+          2
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797457954.170741",
+          "execution_start_timestamp": "1797457954.170688",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.05",
+          "unit": "msecs"
+        },
+        "remote_calls": "0",
+        "rows": "64"
+      },
+      {
+        "id": 2,
+        "name": "Serialize Result",
+        "call_type": null,
+        "subquery_cluster_node": null,
+        "links": [
+          3
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797457954.170741",
+          "execution_start_timestamp": "1797457954.170695",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.04",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "64"
+      },
+      {
+        "id": 3,
+        "name": "Limit",
+        "call_type": "Local",
+        "subquery_cluster_node": null,
+        "links": [
+          4
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797457954.170741",
+          "execution_start_timestamp": "1797457954.170697",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.04",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "64"
+      },
+      {
+        "id": 6,
+        "name": "Scan",
+        "call_type": null,
+        "subquery_cluster_node": null,
+        "links": [],
+        "execution_summary": {
+          "execution_end_timestamp": "1797457954.170740",
+          "execution_start_timestamp": "1797457954.170701",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.03",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "64"
+      }
+    ]
+  },
+  "page-64": {
+    "build": "lts",
+    "meta": [
+      "stop",
+      1,
+      "page",
+      null,
+      0,
+      64,
+      64,
+      0
+    ],
+    "remote_server_calls": "0/0",
+    "rows_scanned": "64",
+    "sql": "@{AUTO_PARAMETER='OFF'} SELECT Id FROM ClockRows WHERE Id < @n ORDER BY Id LIMIT @k",
+    "parameters": {
+      "k": 64,
+      "n": 64
+    },
+    "plan": "88ad83113169",
+    "result": "efa33a8911fc",
+    "schema": "01e0345fcc2e",
+    "nodes": [
+      {
+        "id": 0,
+        "name": "Limit",
+        "call_type": "Global",
+        "subquery_cluster_node": null,
+        "links": [
+          1
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797457954.199374",
+          "execution_start_timestamp": "1797457954.199295",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.06",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "64"
+      },
+      {
+        "id": 1,
+        "name": "Distributed Union",
+        "call_type": null,
+        "subquery_cluster_node": "2",
+        "links": [
+          2
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797457954.199370",
+          "execution_start_timestamp": "1797457954.199304",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.06",
+          "unit": "msecs"
+        },
+        "remote_calls": "0",
+        "rows": "64"
+      },
+      {
+        "id": 2,
+        "name": "Serialize Result",
+        "call_type": null,
+        "subquery_cluster_node": null,
+        "links": [
+          3
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797457954.199376",
+          "execution_start_timestamp": "1797457954.199314",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.05",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "64"
+      },
+      {
+        "id": 3,
+        "name": "Limit",
+        "call_type": "Local",
+        "subquery_cluster_node": null,
+        "links": [
+          4
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797457954.199370",
+          "execution_start_timestamp": "1797457954.199316",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.04",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "64"
+      },
+      {
+        "id": 6,
+        "name": "Scan",
+        "call_type": null,
+        "subquery_cluster_node": null,
+        "links": [],
+        "execution_summary": {
+          "execution_end_timestamp": "1797457954.199370",
+          "execution_start_timestamp": "1797457954.199320",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.03",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "64"
+      }
+    ]
+  },
+  "work-1-default-32": {
+    "build": "lts",
+    "meta": [
+      "work",
+      1,
+      "auto",
+      null,
+      0,
+      32
+    ],
+    "remote_server_calls": "0/0",
+    "rows_scanned": "8192",
+    "sql": "@{AUTO_PARAMETER='OFF'} SELECT SUM(BYTE_LENGTH(SHA256(REPEAT(Pad,@factor)))) FROM ClockRows",
+    "parameters": {
+      "factor": 32
+    },
+    "plan": "eeda46260de0",
+    "result": "b50eea1c6e80",
+    "schema": "9bf5e39ef4e6",
+    "nodes": [
+      {
+        "id": 2,
+        "name": "Distributed Union",
+        "call_type": null,
+        "subquery_cluster_node": "3",
+        "links": [
+          3
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797457969.908692",
+          "execution_start_timestamp": "1797457969.884008",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "24.68",
+          "unit": "msecs"
+        },
+        "remote_calls": "0",
+        "rows": "1"
+      },
+      {
+        "id": 3,
+        "name": "Aggregate",
+        "call_type": "Local",
+        "subquery_cluster_node": null,
+        "links": [
+          4
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797457969.908691",
+          "execution_start_timestamp": "1797457969.884016",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "24.67",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "1"
+      },
+      {
+        "id": 5,
+        "name": "Scan",
+        "call_type": null,
+        "subquery_cluster_node": null,
+        "links": [],
+        "execution_summary": {
+          "execution_end_timestamp": "1797457969.908689",
+          "execution_start_timestamp": "1797457969.884022",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.56",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "8192"
+      }
+    ]
+  },
+  "work-1-default-1": {
+    "build": "lts",
+    "meta": [
+      "work",
+      1,
+      "auto",
+      null,
+      0,
+      1
+    ],
+    "remote_server_calls": "0/0",
+    "rows_scanned": "8192",
+    "sql": "@{AUTO_PARAMETER='OFF'} SELECT SUM(BYTE_LENGTH(SHA256(REPEAT(Pad,@factor)))) FROM ClockRows",
+    "parameters": {
+      "factor": 1
+    },
+    "plan": "eeda46260de0",
+    "result": "b50eea1c6e80",
+    "schema": "9bf5e39ef4e6",
+    "nodes": [
+      {
+        "id": 2,
+        "name": "Distributed Union",
+        "call_type": null,
+        "subquery_cluster_node": "3",
+        "links": [
+          3
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797457969.927622",
+          "execution_start_timestamp": "1797457969.925855",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "1.77",
+          "unit": "msecs"
+        },
+        "remote_calls": "0",
+        "rows": "1"
+      },
+      {
+        "id": 3,
+        "name": "Aggregate",
+        "call_type": "Local",
+        "subquery_cluster_node": null,
+        "links": [
+          4
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797457969.927622",
+          "execution_start_timestamp": "1797457969.925864",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "1.76",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "1"
+      },
+      {
+        "id": 5,
+        "name": "Scan",
+        "call_type": null,
+        "subquery_cluster_node": null,
+        "links": [],
+        "execution_summary": {
+          "execution_end_timestamp": "1797457969.927620",
+          "execution_start_timestamp": "1797457969.925869",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.34",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "8192"
+      }
+    ]
+  },
+  "same-page-remote-0": {
+    "build": "lts",
+    "meta": [
+      "stop",
+      8,
+      "page",
+      null,
+      0,
+      64,
+      64,
+      0
+    ],
+    "remote_server_calls": "0/0",
+    "rows_scanned": "64",
+    "sql": "@{AUTO_PARAMETER='OFF'} SELECT Id FROM ClockRows WHERE Id < @n ORDER BY Id LIMIT @k",
+    "parameters": {
+      "k": 64,
+      "n": 64
+    },
+    "plan": "88ad83113169",
+    "result": "efa33a8911fc",
+    "schema": "01e0345fcc2e",
+    "nodes": [
+      {
+        "id": 1,
+        "name": "Distributed Union",
+        "call_type": null,
+        "subquery_cluster_node": "2",
+        "links": [
+          2
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797457990.448016",
+          "execution_start_timestamp": "1797457990.447916",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.1",
+          "unit": "msecs"
+        },
+        "remote_calls": "0",
+        "rows": "64"
+      },
+      {
+        "id": 2,
+        "name": "Serialize Result",
+        "call_type": null,
+        "subquery_cluster_node": null,
+        "links": [
+          3
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797457990.448023",
+          "execution_start_timestamp": "1797457990.447924",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.08",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "64"
+      }
+    ]
+  },
+  "same-page-remote-1": {
+    "build": "lts",
+    "meta": [
+      "stop",
+      8,
+      "page",
+      null,
+      1,
+      64,
+      64,
+      0
+    ],
+    "remote_server_calls": "1/1",
+    "rows_scanned": "64",
+    "sql": "@{AUTO_PARAMETER='OFF'} SELECT Id FROM ClockRows WHERE Id < @n ORDER BY Id LIMIT @k",
+    "parameters": {
+      "k": 64,
+      "n": 64
+    },
+    "plan": "88ad83113169",
+    "result": "efa33a8911fc",
+    "schema": "01e0345fcc2e",
+    "nodes": [
+      {
+        "id": 1,
+        "name": "Distributed Union",
+        "call_type": null,
+        "subquery_cluster_node": "2",
+        "links": [
+          2
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797457990.539870",
+          "execution_start_timestamp": "1797457990.539404",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.46",
+          "unit": "msecs"
+        },
+        "remote_calls": "1",
+        "rows": "64"
+      },
+      {
+        "id": 2,
+        "name": "Serialize Result",
+        "call_type": null,
+        "subquery_cluster_node": null,
+        "links": [
+          3
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797457990.539698",
+          "execution_start_timestamp": "1797457990.539612",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.07",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "64"
+      }
+    ]
+  },
+  "late-other-lts": {
+    "build": "lts",
+    "meta": [
+      "stop",
+      8,
+      "filter",
+      null,
+      1,
+      64,
+      63,
+      0
+    ],
+    "remote_server_calls": "8/8",
+    "rows_scanned": "8192",
+    "sql": "@{AUTO_PARAMETER='OFF'} SELECT Id FROM ClockRows WHERE Score < @n ORDER BY Id LIMIT @k",
+    "parameters": {
+      "k": 63,
+      "n": 64
+    },
+    "plan": "335c05b2818d",
+    "result": "d70f1214778e",
+    "schema": "01e0345fcc2e",
+    "nodes": [
+      {
+        "id": 2,
+        "name": "Serialize Result",
+        "call_type": null,
+        "subquery_cluster_node": null,
+        "links": [
+          3
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797457990.824855",
+          "execution_start_timestamp": "1797457990.824095",
+          "num_executions": "8"
+        },
+        "latency": {
+          "mean": "0.09",
+          "std_deviation": "0.02",
+          "total": "0.7",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "64"
+      },
+      {
+        "id": 3,
+        "name": "Limit",
+        "call_type": "Local",
+        "subquery_cluster_node": null,
+        "links": [
+          4
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797457990.824856",
+          "execution_start_timestamp": "1797457990.824101",
+          "num_executions": "8"
+        },
+        "latency": {
+          "mean": "0.09",
+          "std_deviation": "0.02",
+          "total": "0.69",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "64"
+      }
+    ]
+  },
+  "work-8-true-32": {
+    "build": "lts",
+    "meta": [
+      "work",
+      8,
+      "auto",
+      true,
+      0,
+      32
+    ],
+    "remote_server_calls": "8/8",
+    "rows_scanned": "8192",
+    "sql": "@{AUTO_PARAMETER='OFF',USE_ADDITIONAL_PARALLELISM=TRUE} SELECT SUM(BYTE_LENGTH(SHA256(REPEAT(Pad,@factor)))) FROM ClockRows",
+    "parameters": {
+      "factor": 32
+    },
+    "plan": "eeda46260de0",
+    "result": "b50eea1c6e80",
+    "schema": "9bf5e39ef4e6",
+    "nodes": [
+      {
+        "id": 2,
+        "name": "Distributed Union",
+        "call_type": null,
+        "subquery_cluster_node": "3",
+        "links": [
+          3
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797458010.327035",
+          "execution_start_timestamp": "1797458010.316906",
+          "num_executions": "9"
+        },
+        "latency": {
+          "histogram": [
+            {
+              "count": "8",
+              "lower_bound": "4",
+              "percentage": "88",
+              "upper_bound": "8"
+            },
+            {
+              "count": "1",
+              "lower_bound": "8",
+              "percentage": "11",
+              "upper_bound": "16"
+            }
+          ],
+          "mean": "6.39",
+          "std_deviation": "1.81",
+          "total": "57.5",
+          "unit": "msecs"
+        },
+        "remote_calls": "8",
+        "rows": "16"
+      },
+      {
+        "id": 3,
+        "name": "Aggregate",
+        "call_type": "Local",
+        "subquery_cluster_node": null,
+        "links": [
+          4
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797458010.326892",
+          "execution_start_timestamp": "1797458010.317290",
+          "num_executions": "8"
+        },
+        "latency": {
+          "mean": "5.88",
+          "std_deviation": "1.3",
+          "total": "47.05",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "8"
+      },
+      {
+        "id": 5,
+        "name": "Scan",
+        "call_type": null,
+        "subquery_cluster_node": null,
+        "links": [],
+        "execution_summary": {
+          "execution_end_timestamp": "1797458010.326890",
+          "execution_start_timestamp": "1797458010.317295",
+          "num_executions": "8"
+        },
+        "latency": {
+          "histogram": [
+            {
+              "count": "7",
+              "lower_bound": "0",
+              "percentage": "87",
+              "upper_bound": "1"
+            },
+            {
+              "count": "1",
+              "lower_bound": "1",
+              "percentage": "12",
+              "upper_bound": "2"
+            }
+          ],
+          "mean": "0.52",
+          "std_deviation": "0.44",
+          "total": "4.2",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "8192"
+      }
+    ]
+  },
+  "work-8-default-32": {
+    "build": "lts",
+    "meta": [
+      "work",
+      8,
+      "auto",
+      null,
+      0,
+      32
+    ],
+    "remote_server_calls": "8/8",
+    "rows_scanned": "8192",
+    "sql": "@{AUTO_PARAMETER='OFF'} SELECT SUM(BYTE_LENGTH(SHA256(REPEAT(Pad,@factor)))) FROM ClockRows",
+    "parameters": {
+      "factor": 32
+    },
+    "plan": "eeda46260de0",
+    "result": "b50eea1c6e80",
+    "schema": "9bf5e39ef4e6",
+    "nodes": [
+      {
+        "id": 2,
+        "name": "Distributed Union",
+        "call_type": null,
+        "subquery_cluster_node": "3",
+        "links": [
+          3
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797458010.425804",
+          "execution_start_timestamp": "1797458010.415424",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "10.38",
+          "unit": "msecs"
+        },
+        "remote_calls": "8",
+        "rows": "8"
+      },
+      {
+        "id": 3,
+        "name": "Aggregate",
+        "call_type": "Local",
+        "subquery_cluster_node": null,
+        "links": [
+          4
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797458010.425689",
+          "execution_start_timestamp": "1797458010.415657",
+          "num_executions": "8"
+        },
+        "latency": {
+          "histogram": [
+            {
+              "count": "3",
+              "lower_bound": "2",
+              "percentage": "37",
+              "upper_bound": "4"
+            },
+            {
+              "count": "5",
+              "lower_bound": "4",
+              "percentage": "62",
+              "upper_bound": "8"
+            }
+          ],
+          "mean": "4.69",
+          "std_deviation": "1.34",
+          "total": "37.51",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "8"
+      },
+      {
+        "id": 5,
+        "name": "Scan",
+        "call_type": null,
+        "subquery_cluster_node": null,
+        "links": [],
+        "execution_summary": {
+          "execution_end_timestamp": "1797458010.425682",
+          "execution_start_timestamp": "1797458010.415675",
+          "num_executions": "8"
+        },
+        "latency": {
+          "mean": "0.33",
+          "std_deviation": "0.26",
+          "total": "2.63",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "8192"
+      }
+    ]
+  },
+  "work-8-default-1": {
+    "build": "lts",
+    "meta": [
+      "work",
+      8,
+      "auto",
+      null,
+      0,
+      1
+    ],
+    "remote_server_calls": "8/8",
+    "rows_scanned": "8192",
+    "sql": "@{AUTO_PARAMETER='OFF'} SELECT SUM(BYTE_LENGTH(SHA256(REPEAT(Pad,@factor)))) FROM ClockRows",
+    "parameters": {
+      "factor": 1
+    },
+    "plan": "eeda46260de0",
+    "result": "b50eea1c6e80",
+    "schema": "9bf5e39ef4e6",
+    "nodes": [
+      {
+        "id": 2,
+        "name": "Distributed Union",
+        "call_type": null,
+        "subquery_cluster_node": "3",
+        "links": [
+          3
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797458010.444818",
+          "execution_start_timestamp": "1797458010.443309",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "1.51",
+          "unit": "msecs"
+        },
+        "remote_calls": "8",
+        "rows": "8"
+      },
+      {
+        "id": 3,
+        "name": "Aggregate",
+        "call_type": "Local",
+        "subquery_cluster_node": null,
+        "links": [
+          4
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797458010.444708",
+          "execution_start_timestamp": "1797458010.443492",
+          "num_executions": "8"
+        },
+        "latency": {
+          "histogram": [
+            {
+              "count": "7",
+              "lower_bound": "0",
+              "percentage": "87",
+              "upper_bound": "1"
+            },
+            {
+              "count": "1",
+              "lower_bound": "1",
+              "percentage": "12",
+              "upper_bound": "2"
+            }
+          ],
+          "mean": "0.54",
+          "std_deviation": "0.27",
+          "total": "4.3",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "8"
+      },
+      {
+        "id": 5,
+        "name": "Scan",
+        "call_type": null,
+        "subquery_cluster_node": null,
+        "links": [],
+        "execution_summary": {
+          "execution_end_timestamp": "1797458010.444698",
+          "execution_start_timestamp": "1797458010.443503",
+          "num_executions": "8"
+        },
+        "latency": {
+          "mean": "0.36",
+          "std_deviation": "0.27",
+          "total": "2.86",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "8192"
+      }
+    ]
+  },
+  "late-other-r61": {
+    "build": "r61",
+    "meta": [
+      "stop",
+      8,
+      "filter",
+      null,
+      2,
+      64,
+      64,
+      0
+    ],
+    "remote_server_calls": "8/8",
+    "rows_scanned": "8192",
+    "sql": "@{AUTO_PARAMETER='OFF'} SELECT Id FROM ClockRows WHERE Score < @n ORDER BY Id LIMIT @k",
+    "parameters": {
+      "k": 64,
+      "n": 64
+    },
+    "plan": "335c05b2818d",
+    "result": "ea8238fa7ded",
+    "schema": "01e0345fcc2e",
+    "nodes": [
+      {
+        "id": 2,
+        "name": "Serialize Result",
+        "call_type": null,
+        "subquery_cluster_node": null,
+        "links": [
+          3
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797458234.719377",
+          "execution_start_timestamp": "1797458234.718676",
+          "num_executions": "8"
+        },
+        "latency": {
+          "mean": "0.07",
+          "std_deviation": "0.01",
+          "total": "0.59",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "64"
+      },
+      {
+        "id": 3,
+        "name": "Limit",
+        "call_type": "Local",
+        "subquery_cluster_node": null,
+        "links": [
+          4
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797458234.719378",
+          "execution_start_timestamp": "1797458234.718680",
+          "num_executions": "8"
+        },
+        "latency": {
+          "mean": "0.07",
+          "std_deviation": "0.01",
+          "total": "0.58",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "64"
+      }
+    ]
+  },
+  "nonzero-r61": {
+    "build": "r61",
+    "meta": [
+      "control",
+      8,
+      "min",
+      true,
+      6
+    ],
+    "remote_server_calls": "6/8",
+    "rows_scanned": "6",
+    "sql": "@{AUTO_PARAMETER='OFF',USE_ADDITIONAL_PARALLELISM=TRUE} SELECT MIN(Id) FROM ClockRows",
+    "parameters": {},
+    "plan": "d20182249f88",
+    "result": "aa6885079e7e",
+    "schema": "9bf5e39ef4e6",
+    "nodes": [
+      {
+        "id": 3,
+        "name": "Distributed Union",
+        "call_type": null,
+        "subquery_cluster_node": "4",
+        "links": [
+          4
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797458250.935784",
+          "execution_start_timestamp": "1797458250.935117",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.66",
+          "unit": "msecs"
+        },
+        "remote_calls": "8",
+        "rows": "1"
+      },
+      {
+        "id": 4,
+        "name": "Limit",
+        "call_type": "Local",
+        "subquery_cluster_node": null,
+        "links": [
+          5
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797458250.935817",
+          "execution_start_timestamp": "1797458250.935443",
+          "num_executions": "6"
+        },
+        "latency": {
+          "mean": "0.03",
+          "std_deviation": "0.01",
+          "total": "0.15",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "6"
+      }
+    ]
+  },
+  "end-work-65-131072": {
+    "build": "lts",
+    "meta": [
+      "post",
+      1,
+      "agg",
+      0,
+      65,
+      true,
+      131072
+    ],
+    "remote_server_calls": "0/0",
+    "rows_scanned": "64",
+    "sql": "@{AUTO_PARAMETER='OFF'} SELECT BYTE_LENGTH(SHA256(REPEAT(CONCAT('p',CAST(SUM(Id) AS STRING)),@f))) FROM (SELECT Id FROM ClockRows WHERE Id<@n ORDER BY Id LIMIT @k)",
+    "parameters": {
+      "f": 131072,
+      "k": 65,
+      "n": 64
+    },
+    "plan": "27bb3b757d6c",
+    "result": "c793c287f8fe",
+    "schema": "9bf5e39ef4e6",
+    "nodes": [
+      {
+        "id": 0,
+        "name": "Serialize Result",
+        "call_type": null,
+        "subquery_cluster_node": null,
+        "links": [
+          1
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797458773.647136",
+          "execution_start_timestamp": "1797458773.646234",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.87",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "1"
+      },
+      {
+        "id": 3,
+        "name": "Distributed Union",
+        "call_type": null,
+        "subquery_cluster_node": "4",
+        "links": [
+          4
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797458773.646316",
+          "execution_start_timestamp": "1797458773.646259",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.05",
+          "unit": "msecs"
+        },
+        "remote_calls": "0",
+        "rows": "64"
+      },
+      {
+        "id": 4,
+        "name": "Limit",
+        "call_type": "Local",
+        "subquery_cluster_node": null,
+        "links": [
+          5
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797458773.646316",
+          "execution_start_timestamp": "1797458773.646270",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.04",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "64"
+      },
+      {
+        "id": 5,
+        "name": "Distributed Union",
+        "call_type": "Local",
+        "subquery_cluster_node": "6",
+        "links": [
+          6
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797458773.646316",
+          "execution_start_timestamp": "1797458773.646272",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.04",
+          "unit": "msecs"
+        },
+        "remote_calls": "0",
+        "rows": "64"
+      }
+    ],
+    "inputs": [
+      {
+        "node": 0,
+        "name": "Serialize Result",
+        "parameters": [
+          "BYTE_LENGTH(SHA256(REPEAT(CONCAT('p', CAST<STRING>($agg1)), @f)))"
+        ]
+      },
+      {
+        "node": 1,
+        "name": "Aggregate",
+        "parameters": [
+          "SUM($Id)"
+        ]
+      },
+      {
+        "node": 2,
+        "name": "Limit",
+        "parameters": [
+          "@k"
+        ]
+      },
+      {
+        "node": 3,
+        "name": "Distributed Union",
+        "parameters": [
+          "($Id < @n)"
+        ]
+      },
+      {
+        "node": 4,
+        "name": "Limit",
+        "parameters": [
+          "@k"
+        ]
+      },
+      {
+        "node": 7,
+        "name": "Scan",
+        "parameters": [
+          "Id",
+          "($Id < @n)"
+        ]
+      }
+    ]
+  },
+  "end-work-65-1": {
+    "build": "lts",
+    "meta": [
+      "post",
+      1,
+      "agg",
+      0,
+      65,
+      true,
+      1
+    ],
+    "remote_server_calls": "0/0",
+    "rows_scanned": "64",
+    "sql": "@{AUTO_PARAMETER='OFF'} SELECT BYTE_LENGTH(SHA256(REPEAT(CONCAT('p',CAST(SUM(Id) AS STRING)),@f))) FROM (SELECT Id FROM ClockRows WHERE Id<@n ORDER BY Id LIMIT @k)",
+    "parameters": {
+      "f": 1,
+      "k": 65,
+      "n": 64
+    },
+    "plan": "27bb3b757d6c",
+    "result": "c793c287f8fe",
+    "schema": "9bf5e39ef4e6",
+    "nodes": [
+      {
+        "id": 0,
+        "name": "Serialize Result",
+        "call_type": null,
+        "subquery_cluster_node": null,
+        "links": [
+          1
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797458773.680753",
+          "execution_start_timestamp": "1797458773.680658",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.07",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "1"
+      },
+      {
+        "id": 3,
+        "name": "Distributed Union",
+        "call_type": null,
+        "subquery_cluster_node": "4",
+        "links": [
+          4
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797458773.680741",
+          "execution_start_timestamp": "1797458773.680676",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.06",
+          "unit": "msecs"
+        },
+        "remote_calls": "0",
+        "rows": "64"
+      },
+      {
+        "id": 4,
+        "name": "Limit",
+        "call_type": "Local",
+        "subquery_cluster_node": null,
+        "links": [
+          5
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797458773.680741",
+          "execution_start_timestamp": "1797458773.680685",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.05",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "64"
+      },
+      {
+        "id": 5,
+        "name": "Distributed Union",
+        "call_type": "Local",
+        "subquery_cluster_node": "6",
+        "links": [
+          6
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797458773.680741",
+          "execution_start_timestamp": "1797458773.680686",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.05",
+          "unit": "msecs"
+        },
+        "remote_calls": "0",
+        "rows": "64"
+      }
+    ],
+    "inputs": [
+      {
+        "node": 0,
+        "name": "Serialize Result",
+        "parameters": [
+          "BYTE_LENGTH(SHA256(REPEAT(CONCAT('p', CAST<STRING>($agg1)), @f)))"
+        ]
+      },
+      {
+        "node": 1,
+        "name": "Aggregate",
+        "parameters": [
+          "SUM($Id)"
+        ]
+      },
+      {
+        "node": 2,
+        "name": "Limit",
+        "parameters": [
+          "@k"
+        ]
+      },
+      {
+        "node": 3,
+        "name": "Distributed Union",
+        "parameters": [
+          "($Id < @n)"
+        ]
+      },
+      {
+        "node": 4,
+        "name": "Limit",
+        "parameters": [
+          "@k"
+        ]
+      },
+      {
+        "node": 7,
+        "name": "Scan",
+        "parameters": [
+          "Id",
+          "($Id < @n)"
+        ]
+      }
+    ]
+  },
+  "end-work-64-131072": {
+    "build": "lts",
+    "meta": [
+      "post",
+      1,
+      "agg",
+      0,
+      64,
+      true,
+      131072
+    ],
+    "remote_server_calls": "0/0",
+    "rows_scanned": "64",
+    "sql": "@{AUTO_PARAMETER='OFF'} SELECT BYTE_LENGTH(SHA256(REPEAT(CONCAT('p',CAST(SUM(Id) AS STRING)),@f))) FROM (SELECT Id FROM ClockRows WHERE Id<@n ORDER BY Id LIMIT @k)",
+    "parameters": {
+      "f": 131072,
+      "k": 64,
+      "n": 64
+    },
+    "plan": "27bb3b757d6c",
+    "result": "c793c287f8fe",
+    "schema": "9bf5e39ef4e6",
+    "nodes": [
+      {
+        "id": 0,
+        "name": "Serialize Result",
+        "call_type": null,
+        "subquery_cluster_node": null,
+        "links": [
+          1
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797458773.712263",
+          "execution_start_timestamp": "1797458773.711538",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.7",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "1"
+      },
+      {
+        "id": 3,
+        "name": "Distributed Union",
+        "call_type": null,
+        "subquery_cluster_node": "4",
+        "links": [
+          4
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797458773.711612",
+          "execution_start_timestamp": "1797458773.711554",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.05",
+          "unit": "msecs"
+        },
+        "remote_calls": "0",
+        "rows": "64"
+      },
+      {
+        "id": 4,
+        "name": "Limit",
+        "call_type": "Local",
+        "subquery_cluster_node": null,
+        "links": [
+          5
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797458773.712272",
+          "execution_start_timestamp": "1797458773.711563",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.04",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "64"
+      },
+      {
+        "id": 5,
+        "name": "Distributed Union",
+        "call_type": "Local",
+        "subquery_cluster_node": "6",
+        "links": [
+          6
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797458773.711612",
+          "execution_start_timestamp": "1797458773.711564",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.04",
+          "unit": "msecs"
+        },
+        "remote_calls": "0",
+        "rows": "64"
+      }
+    ],
+    "inputs": [
+      {
+        "node": 0,
+        "name": "Serialize Result",
+        "parameters": [
+          "BYTE_LENGTH(SHA256(REPEAT(CONCAT('p', CAST<STRING>($agg1)), @f)))"
+        ]
+      },
+      {
+        "node": 1,
+        "name": "Aggregate",
+        "parameters": [
+          "SUM($Id)"
+        ]
+      },
+      {
+        "node": 2,
+        "name": "Limit",
+        "parameters": [
+          "@k"
+        ]
+      },
+      {
+        "node": 3,
+        "name": "Distributed Union",
+        "parameters": [
+          "($Id < @n)"
+        ]
+      },
+      {
+        "node": 4,
+        "name": "Limit",
+        "parameters": [
+          "@k"
+        ]
+      },
+      {
+        "node": 7,
+        "name": "Scan",
+        "parameters": [
+          "Id",
+          "($Id < @n)"
+        ]
+      }
+    ]
+  },
+  "end-work-64-1": {
+    "build": "lts",
+    "meta": [
+      "post",
+      1,
+      "agg",
+      0,
+      64,
+      true,
+      1
+    ],
+    "remote_server_calls": "0/0",
+    "rows_scanned": "64",
+    "sql": "@{AUTO_PARAMETER='OFF'} SELECT BYTE_LENGTH(SHA256(REPEAT(CONCAT('p',CAST(SUM(Id) AS STRING)),@f))) FROM (SELECT Id FROM ClockRows WHERE Id<@n ORDER BY Id LIMIT @k)",
+    "parameters": {
+      "f": 1,
+      "k": 64,
+      "n": 64
+    },
+    "plan": "27bb3b757d6c",
+    "result": "c793c287f8fe",
+    "schema": "9bf5e39ef4e6",
+    "nodes": [
+      {
+        "id": 0,
+        "name": "Serialize Result",
+        "call_type": null,
+        "subquery_cluster_node": null,
+        "links": [
+          1
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797458773.742811",
+          "execution_start_timestamp": "1797458773.742720",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.07",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "1"
+      },
+      {
+        "id": 3,
+        "name": "Distributed Union",
+        "call_type": null,
+        "subquery_cluster_node": "4",
+        "links": [
+          4
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797458773.742798",
+          "execution_start_timestamp": "1797458773.742741",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.05",
+          "unit": "msecs"
+        },
+        "remote_calls": "0",
+        "rows": "64"
+      },
+      {
+        "id": 4,
+        "name": "Limit",
+        "call_type": "Local",
+        "subquery_cluster_node": null,
+        "links": [
+          5
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797458773.742814",
+          "execution_start_timestamp": "1797458773.742752",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.04",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "64"
+      },
+      {
+        "id": 5,
+        "name": "Distributed Union",
+        "call_type": "Local",
+        "subquery_cluster_node": "6",
+        "links": [
+          6
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797458773.742798",
+          "execution_start_timestamp": "1797458773.742754",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.04",
+          "unit": "msecs"
+        },
+        "remote_calls": "0",
+        "rows": "64"
+      }
+    ],
+    "inputs": [
+      {
+        "node": 0,
+        "name": "Serialize Result",
+        "parameters": [
+          "BYTE_LENGTH(SHA256(REPEAT(CONCAT('p', CAST<STRING>($agg1)), @f)))"
+        ]
+      },
+      {
+        "node": 1,
+        "name": "Aggregate",
+        "parameters": [
+          "SUM($Id)"
+        ]
+      },
+      {
+        "node": 2,
+        "name": "Limit",
+        "parameters": [
+          "@k"
+        ]
+      },
+      {
+        "node": 3,
+        "name": "Distributed Union",
+        "parameters": [
+          "($Id < @n)"
+        ]
+      },
+      {
+        "node": 4,
+        "name": "Limit",
+        "parameters": [
+          "@k"
+        ]
+      },
+      {
+        "node": 7,
+        "name": "Scan",
+        "parameters": [
+          "Id",
+          "($Id < @n)"
+        ]
+      }
+    ]
+  },
+  "skew-remote-page": {
+    "build": "lts",
+    "meta": [
+      "skew",
+      32,
+      "page",
+      true,
+      2,
+      0,
+      1
+    ],
+    "remote_server_calls": "21/32",
+    "rows_scanned": "21",
+    "sql": "@{AUTO_PARAMETER='OFF',USE_ADDITIONAL_PARALLELISM=TRUE} SELECT Id FROM ClockRows WHERE IF(MOD(Id,256)=0 AND IF(@first=1,Id=0,Id>0),BYTE_LENGTH(SHA256(REPEAT(Pad,@f)))=32,TRUE) ORDER BY Id LIMIT 1",
+    "parameters": {
+      "f": 1,
+      "first": 0
+    },
+    "plan": "92fb89e64d1c",
+    "result": "aa6885079e7e",
+    "schema": "01e0345fcc2e",
+    "nodes": [
+      {
+        "id": 0,
+        "name": "Limit",
+        "call_type": "Global",
+        "subquery_cluster_node": null,
+        "links": [
+          1
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797459210.153559",
+          "execution_start_timestamp": "1797459210.151451",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "1.48",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "1"
+      },
+      {
+        "id": 1,
+        "name": "Distributed Union",
+        "call_type": null,
+        "subquery_cluster_node": "2",
+        "links": [
+          2
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797459210.152947",
+          "execution_start_timestamp": "1797459210.151467",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "1.48",
+          "unit": "msecs"
+        },
+        "remote_calls": "32",
+        "rows": "1"
+      },
+      {
+        "id": 2,
+        "name": "Serialize Result",
+        "call_type": null,
+        "subquery_cluster_node": null,
+        "links": [
+          3
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797459210.153084",
+          "execution_start_timestamp": "1797459210.152254",
+          "num_executions": "21"
+        },
+        "latency": {
+          "mean": "0.02",
+          "std_deviation": "0.01",
+          "total": "0.35",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "21"
+      }
+    ]
+  },
+  "skew-remote-min": {
+    "build": "lts",
+    "meta": [
+      "skew",
+      32,
+      "min",
+      false,
+      2,
+      null,
+      null
+    ],
+    "remote_server_calls": "29/32",
+    "rows_scanned": "29",
+    "sql": "@{AUTO_PARAMETER='OFF',USE_ADDITIONAL_PARALLELISM=FALSE} SELECT MIN(Id) FROM ClockRows",
+    "parameters": {},
+    "plan": "d20182249f88",
+    "result": "aa6885079e7e",
+    "schema": "9bf5e39ef4e6",
+    "nodes": [
+      {
+        "id": 0,
+        "name": "Serialize Result",
+        "call_type": null,
+        "subquery_cluster_node": null,
+        "links": [
+          1
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797459210.926362",
+          "execution_start_timestamp": "1797459210.923916",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "1.68",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "1"
+      },
+      {
+        "id": 3,
+        "name": "Distributed Union",
+        "call_type": null,
+        "subquery_cluster_node": "4",
+        "links": [
+          4
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797459210.925607",
+          "execution_start_timestamp": "1797459210.923935",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "1.67",
+          "unit": "msecs"
+        },
+        "remote_calls": "32",
+        "rows": "1"
+      },
+      {
+        "id": 4,
+        "name": "Limit",
+        "call_type": "Local",
+        "subquery_cluster_node": null,
+        "links": [
+          5
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797459210.925790",
+          "execution_start_timestamp": "1797459210.924529",
+          "num_executions": "29"
+        },
+        "latency": {
+          "mean": "0.02",
+          "std_deviation": "0.01",
+          "total": "0.44",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "29"
+      }
+    ]
+  },
+  "all-32-r61": {
+    "build": "r61",
+    "meta": [
+      "skew",
+      32,
+      "page",
+      false,
+      0,
+      1,
+      3072
+    ],
+    "remote_server_calls": "32/32",
+    "rows_scanned": "32",
+    "sql": "@{AUTO_PARAMETER='OFF',USE_ADDITIONAL_PARALLELISM=FALSE} SELECT Id FROM ClockRows WHERE IF(MOD(Id,256)=0 AND IF(@first=1,Id=0,Id>0),BYTE_LENGTH(SHA256(REPEAT(Pad,@f)))=32,TRUE) ORDER BY Id LIMIT 1",
+    "parameters": {
+      "f": 3072,
+      "first": 1
+    },
+    "plan": "92fb89e64d1c",
+    "result": "aa6885079e7e",
+    "schema": "01e0345fcc2e",
+    "nodes": [
+      {
+        "id": 0,
+        "name": "Limit",
+        "call_type": "Global",
+        "subquery_cluster_node": null,
+        "links": [
+          1
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797459421.407956",
+          "execution_start_timestamp": "1797459421.404295",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "2.9",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "1"
+      },
+      {
+        "id": 1,
+        "name": "Distributed Union",
+        "call_type": null,
+        "subquery_cluster_node": "2",
+        "links": [
+          2
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797459421.407212",
+          "execution_start_timestamp": "1797459421.404310",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "2.9",
+          "unit": "msecs"
+        },
+        "remote_calls": "32",
+        "rows": "1"
+      },
+      {
+        "id": 2,
+        "name": "Serialize Result",
+        "call_type": null,
+        "subquery_cluster_node": null,
+        "links": [
+          3
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797459421.407282",
+          "execution_start_timestamp": "1797459421.404792",
+          "num_executions": "32"
+        },
+        "latency": {
+          "mean": "0.04",
+          "std_deviation": "0.08",
+          "total": "1.17",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "32"
+      }
+    ]
+  },
+  "swap-65-1-393216": {
+    "build": "lts",
+    "meta": [
+      "swap",
+      1,
+      "swap",
+      null,
+      0,
+      65,
+      1,
+      393216
+    ],
+    "remote_server_calls": "0/0",
+    "rows_scanned": "64",
+    "sql": "@{AUTO_PARAMETER='OFF'} SELECT BYTE_LENGTH(SHA256(REPEAT(CAST(SUM(v) AS STRING),@fo)))\nFROM (\n  SELECT IF(Id=@slot, BYTE_LENGTH(SHA256(REPEAT(CAST(Id AS STRING),@fi))),0) AS v\n  FROM ClockRows WHERE Id<@n ORDER BY Id LIMIT @k\n)",
+    "parameters": {
+      "fi": 1,
+      "fo": 393216,
+      "k": 65,
+      "n": 64,
+      "slot": 32
+    },
+    "plan": "7fc7c70f4081",
+    "result": "c793c287f8fe",
+    "schema": "9bf5e39ef4e6",
+    "nodes": [
+      {
+        "id": 0,
+        "name": "Serialize Result",
+        "call_type": null,
+        "subquery_cluster_node": null,
+        "links": [
+          1
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797459624.486464",
+          "execution_start_timestamp": "1797459624.484388",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "2.06",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "1"
+      },
+      {
+        "id": 3,
+        "name": "Distributed Union",
+        "call_type": null,
+        "subquery_cluster_node": "4",
+        "links": [
+          4
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797459624.484530",
+          "execution_start_timestamp": "1797459624.484399",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.08",
+          "unit": "msecs"
+        },
+        "remote_calls": "0",
+        "rows": "64"
+      },
+      {
+        "id": 4,
+        "name": "Limit",
+        "call_type": "Local",
+        "subquery_cluster_node": null,
+        "links": [
+          5
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797459624.484530",
+          "execution_start_timestamp": "1797459624.484421",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.06",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "64"
+      },
+      {
+        "id": 5,
+        "name": "Distributed Union",
+        "call_type": "Local",
+        "subquery_cluster_node": "6",
+        "links": [
+          6
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797459624.484530",
+          "execution_start_timestamp": "1797459624.484425",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.06",
+          "unit": "msecs"
+        },
+        "remote_calls": "0",
+        "rows": "64"
+      }
+    ],
+    "inputs": [
+      {
+        "node": 0,
+        "name": "Serialize Result",
+        "parameters": [
+          "BYTE_LENGTH(SHA256(REPEAT(CAST<STRING>($agg1), @fo)))"
+        ]
+      },
+      {
+        "node": 1,
+        "name": "Aggregate",
+        "parameters": [
+          "SUM(IF(($Id = @slot), BYTE_LENGTH(SHA256(REPEAT(CAST<STRING>($Id), @fi))), 0))"
+        ]
+      },
+      {
+        "node": 2,
+        "name": "Limit",
+        "parameters": [
+          "@k"
+        ]
+      },
+      {
+        "node": 3,
+        "name": "Distributed Union",
+        "parameters": [
+          "($Id < @n)"
+        ]
+      },
+      {
+        "node": 4,
+        "name": "Limit",
+        "parameters": [
+          "@k"
+        ]
+      },
+      {
+        "node": 7,
+        "name": "Scan",
+        "parameters": [
+          "Id",
+          "($Id < @n)"
+        ]
+      }
+    ]
+  },
+  "swap-64-1-393216": {
+    "build": "lts",
+    "meta": [
+      "swap",
+      1,
+      "swap",
+      null,
+      0,
+      64,
+      1,
+      393216
+    ],
+    "remote_server_calls": "0/0",
+    "rows_scanned": "64",
+    "sql": "@{AUTO_PARAMETER='OFF'} SELECT BYTE_LENGTH(SHA256(REPEAT(CAST(SUM(v) AS STRING),@fo)))\nFROM (\n  SELECT IF(Id=@slot, BYTE_LENGTH(SHA256(REPEAT(CAST(Id AS STRING),@fi))),0) AS v\n  FROM ClockRows WHERE Id<@n ORDER BY Id LIMIT @k\n)",
+    "parameters": {
+      "fi": 1,
+      "fo": 393216,
+      "k": 64,
+      "n": 64,
+      "slot": 32
+    },
+    "plan": "7fc7c70f4081",
+    "result": "c793c287f8fe",
+    "schema": "9bf5e39ef4e6",
+    "nodes": [
+      {
+        "id": 0,
+        "name": "Serialize Result",
+        "call_type": null,
+        "subquery_cluster_node": null,
+        "links": [
+          1
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797459624.520628",
+          "execution_start_timestamp": "1797459624.519226",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "1.37",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "1"
+      },
+      {
+        "id": 3,
+        "name": "Distributed Union",
+        "call_type": null,
+        "subquery_cluster_node": "4",
+        "links": [
+          4
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797459624.519326",
+          "execution_start_timestamp": "1797459624.519252",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.06",
+          "unit": "msecs"
+        },
+        "remote_calls": "0",
+        "rows": "64"
+      },
+      {
+        "id": 4,
+        "name": "Limit",
+        "call_type": "Local",
+        "subquery_cluster_node": null,
+        "links": [
+          5
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797459624.520639",
+          "execution_start_timestamp": "1797459624.519262",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.05",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "64"
+      },
+      {
+        "id": 5,
+        "name": "Distributed Union",
+        "call_type": "Local",
+        "subquery_cluster_node": "6",
+        "links": [
+          6
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797459624.519326",
+          "execution_start_timestamp": "1797459624.519265",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.05",
+          "unit": "msecs"
+        },
+        "remote_calls": "0",
+        "rows": "64"
+      }
+    ],
+    "inputs": [
+      {
+        "node": 0,
+        "name": "Serialize Result",
+        "parameters": [
+          "BYTE_LENGTH(SHA256(REPEAT(CAST<STRING>($agg1), @fo)))"
+        ]
+      },
+      {
+        "node": 1,
+        "name": "Aggregate",
+        "parameters": [
+          "SUM(IF(($Id = @slot), BYTE_LENGTH(SHA256(REPEAT(CAST<STRING>($Id), @fi))), 0))"
+        ]
+      },
+      {
+        "node": 2,
+        "name": "Limit",
+        "parameters": [
+          "@k"
+        ]
+      },
+      {
+        "node": 3,
+        "name": "Distributed Union",
+        "parameters": [
+          "($Id < @n)"
+        ]
+      },
+      {
+        "node": 4,
+        "name": "Limit",
+        "parameters": [
+          "@k"
+        ]
+      },
+      {
+        "node": 7,
+        "name": "Scan",
+        "parameters": [
+          "Id",
+          "($Id < @n)"
+        ]
+      }
+    ]
+  },
+  "swap-65-393216-1": {
+    "build": "lts",
+    "meta": [
+      "swap",
+      1,
+      "swap",
+      null,
+      0,
+      65,
+      393216,
+      1
+    ],
+    "remote_server_calls": "0/0",
+    "rows_scanned": "64",
+    "sql": "@{AUTO_PARAMETER='OFF'} SELECT BYTE_LENGTH(SHA256(REPEAT(CAST(SUM(v) AS STRING),@fo)))\nFROM (\n  SELECT IF(Id=@slot, BYTE_LENGTH(SHA256(REPEAT(CAST(Id AS STRING),@fi))),0) AS v\n  FROM ClockRows WHERE Id<@n ORDER BY Id LIMIT @k\n)",
+    "parameters": {
+      "fi": 393216,
+      "fo": 1,
+      "k": 65,
+      "n": 64,
+      "slot": 32
+    },
+    "plan": "7fc7c70f4081",
+    "result": "c793c287f8fe",
+    "schema": "9bf5e39ef4e6",
+    "nodes": [
+      {
+        "id": 0,
+        "name": "Serialize Result",
+        "call_type": null,
+        "subquery_cluster_node": null,
+        "links": [
+          1
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797459624.553735",
+          "execution_start_timestamp": "1797459624.552145",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "1.55",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "1"
+      },
+      {
+        "id": 3,
+        "name": "Distributed Union",
+        "call_type": null,
+        "subquery_cluster_node": "4",
+        "links": [
+          4
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797459624.553725",
+          "execution_start_timestamp": "1797459624.552177",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.06",
+          "unit": "msecs"
+        },
+        "remote_calls": "0",
+        "rows": "64"
+      },
+      {
+        "id": 4,
+        "name": "Limit",
+        "call_type": "Local",
+        "subquery_cluster_node": null,
+        "links": [
+          5
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797459624.553724",
+          "execution_start_timestamp": "1797459624.552193",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.04",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "64"
+      },
+      {
+        "id": 5,
+        "name": "Distributed Union",
+        "call_type": "Local",
+        "subquery_cluster_node": "6",
+        "links": [
+          6
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797459624.553724",
+          "execution_start_timestamp": "1797459624.552197",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.04",
+          "unit": "msecs"
+        },
+        "remote_calls": "0",
+        "rows": "64"
+      }
+    ],
+    "inputs": [
+      {
+        "node": 0,
+        "name": "Serialize Result",
+        "parameters": [
+          "BYTE_LENGTH(SHA256(REPEAT(CAST<STRING>($agg1), @fo)))"
+        ]
+      },
+      {
+        "node": 1,
+        "name": "Aggregate",
+        "parameters": [
+          "SUM(IF(($Id = @slot), BYTE_LENGTH(SHA256(REPEAT(CAST<STRING>($Id), @fi))), 0))"
+        ]
+      },
+      {
+        "node": 2,
+        "name": "Limit",
+        "parameters": [
+          "@k"
+        ]
+      },
+      {
+        "node": 3,
+        "name": "Distributed Union",
+        "parameters": [
+          "($Id < @n)"
+        ]
+      },
+      {
+        "node": 4,
+        "name": "Limit",
+        "parameters": [
+          "@k"
+        ]
+      },
+      {
+        "node": 7,
+        "name": "Scan",
+        "parameters": [
+          "Id",
+          "($Id < @n)"
+        ]
+      }
+    ]
+  },
+  "swap-64-393216-1": {
+    "build": "lts",
+    "meta": [
+      "swap",
+      1,
+      "swap",
+      null,
+      0,
+      64,
+      393216,
+      1
+    ],
+    "remote_server_calls": "0/0",
+    "rows_scanned": "64",
+    "sql": "@{AUTO_PARAMETER='OFF'} SELECT BYTE_LENGTH(SHA256(REPEAT(CAST(SUM(v) AS STRING),@fo)))\nFROM (\n  SELECT IF(Id=@slot, BYTE_LENGTH(SHA256(REPEAT(CAST(Id AS STRING),@fi))),0) AS v\n  FROM ClockRows WHERE Id<@n ORDER BY Id LIMIT @k\n)",
+    "parameters": {
+      "fi": 393216,
+      "fo": 1,
+      "k": 64,
+      "n": 64,
+      "slot": 32
+    },
+    "plan": "7fc7c70f4081",
+    "result": "c793c287f8fe",
+    "schema": "9bf5e39ef4e6",
+    "nodes": [
+      {
+        "id": 0,
+        "name": "Serialize Result",
+        "call_type": null,
+        "subquery_cluster_node": null,
+        "links": [
+          1
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797459624.588772",
+          "execution_start_timestamp": "1797459624.587385",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "1.37",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "1"
+      },
+      {
+        "id": 3,
+        "name": "Distributed Union",
+        "call_type": null,
+        "subquery_cluster_node": "4",
+        "links": [
+          4
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797459624.588762",
+          "execution_start_timestamp": "1797459624.587402",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.06",
+          "unit": "msecs"
+        },
+        "remote_calls": "0",
+        "rows": "64"
+      },
+      {
+        "id": 4,
+        "name": "Limit",
+        "call_type": "Local",
+        "subquery_cluster_node": null,
+        "links": [
+          5
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797459624.588784",
+          "execution_start_timestamp": "1797459624.587415",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.05",
+          "unit": "msecs"
+        },
+        "remote_calls": null,
+        "rows": "64"
+      },
+      {
+        "id": 5,
+        "name": "Distributed Union",
+        "call_type": "Local",
+        "subquery_cluster_node": "6",
+        "links": [
+          6
+        ],
+        "execution_summary": {
+          "execution_end_timestamp": "1797459624.588762",
+          "execution_start_timestamp": "1797459624.587418",
+          "num_executions": "1"
+        },
+        "latency": {
+          "total": "0.05",
+          "unit": "msecs"
+        },
+        "remote_calls": "0",
+        "rows": "64"
+      }
+    ],
+    "inputs": [
+      {
+        "node": 0,
+        "name": "Serialize Result",
+        "parameters": [
+          "BYTE_LENGTH(SHA256(REPEAT(CAST<STRING>($agg1), @fo)))"
+        ]
+      },
+      {
+        "node": 1,
+        "name": "Aggregate",
+        "parameters": [
+          "SUM(IF(($Id = @slot), BYTE_LENGTH(SHA256(REPEAT(CAST<STRING>($Id), @fi))), 0))"
+        ]
+      },
+      {
+        "node": 2,
+        "name": "Limit",
+        "parameters": [
+          "@k"
+        ]
+      },
+      {
+        "node": 3,
+        "name": "Distributed Union",
+        "parameters": [
+          "($Id < @n)"
+        ]
+      },
+      {
+        "node": 4,
+        "name": "Limit",
+        "parameters": [
+          "@k"
+        ]
+      },
+      {
+        "node": 7,
+        "name": "Scan",
+        "parameters": [
+          "Id",
+          "($Id < @n)"
+        ]
+      }
+    ]
+  }
+}

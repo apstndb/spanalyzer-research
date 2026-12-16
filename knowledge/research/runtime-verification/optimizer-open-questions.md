@@ -5,6 +5,12 @@ description: What the current evidence leaves unresolved about Spanner optimizer
 tags: [spanner-omni, managed-spanner, query-plan, profile, optimizer, research-questions]
 status: draft
 sources:
+  - id: profile-fields
+    resource: profile-statistics.md
+    title: How to read Spanner PROFILE statistics
+  - id: node-clocks
+    resource: omni-node-clocks-20261217.md
+    title: Early stops, node timestamps and cumulative latency
   - id: counterprobes-1217
     resource: omni-optimizer-counterprobes-20261217.md
     title: Omni follow-up on statistics, partial scans, index history and histograms
@@ -28,7 +34,7 @@ Use this page to choose the next experiment. The [original study](optimizer-open
 
 Keep question IDs and links stable. When evidence changes, link the dated run, revise the question, and replace the next test. When a question closes, keep its ID with a link to the answer. Give new questions unused IDs.
 
-- [Work across splits](#work-across-splits) — [Q4 dispatch](#q4), [Q5 union rows](#q5), [Q6 local sorts](#q6), [Q17 histogram samples](#q17)
+- [Work across splits](#work-across-splits) — [Q4 dispatch](#q4), [Q5 union rows](#q5), [Q6 local sorts](#q6), [Q17 histogram samples](#q17), [Q18 child end times](#q18), [Q19 latency](#q19)
 - [Plans and runtime state](#plans-and-runtime-state) — [Q7 batching](#q7), [Q8 effective version](#q8), [Q11 bindings](#q11), [Q12 automatic parameters](#q12), [Q16 managed comparisons](#q16)
 - [Seek and scan boundaries](#seek-and-scan-boundaries) — [Q1 missing keys](#q1), [Q2 hint limits](#q2), [Q3 clipping](#q3), [Q9 timestamps](#q9), [Q10 hash joins](#q10)
 - [Indexes and write costs](#indexes-and-write-costs) — [Q13 advice](#q13), [Q14 mutation counts](#q14), [Q15 foreign keys](#q15)
@@ -37,9 +43,11 @@ Keep question IDs and links stable. When evidence changes, link the dated run, r
 
 ### Q4
 
-**What does the second number in `remote_server_calls` count?**
+**Which operations account for the gap between the two parts of `remote_server_calls`?**
 
 For an ordered `LIMIT 1` over 32 ranges, the second value was 5 with `USE_ADDITIONAL_PARALLELISM` omitted and 32 with either explicit setting.
+
+The [field audit](profile-statistics.md#dispatch) reconciled both parts with the plan. Sum the positive callers' `remote_calls.total` for the denominator and the execution counts of their `subquery_cluster_node` targets for the numerator. One query yielded `6/8` with just one caller execution. The counters leave the physical meaning of the two unpaired calls open.
 
 **Next test** — Move the last required row across a split boundary, and compare the reported number with ranges scheduled, started, and cancelled if a trace exposes them.
 
@@ -75,7 +83,25 @@ In the [historical reads](omni-optimizer-counterprobes-20261217.md#q17), widenin
 
 Changing an unrelated column in one row per selected 1,001-row interval took the small-bucket count from four down to zero, one step per interval. At the latest timestamp it stayed at four.
 
+The [field audit](profile-statistics.md#distributions) also found that nonempty buckets can display 0%. Use the counts to follow small samples across these boundaries.
+
 **Next test** — Repeat the same one-row changes at fixed boundaries with 1,003, 1,004 and 1,005 rows per long interval. A model based on remainders after 1,000 rows predicts that the affected samples also shift across the bucket boundary at four.
+
+### Q18
+
+**When does a child record its end after its parent?**
+
+In the [timing experiment](omni-node-clocks-20261217.md#when-the-child-ends-later), a 64-row input produced a late child for `LIMIT 64` and none for `LIMIT 65` on one range. Work after the last consumed row widened the gap, which fits deferred finalization. In the split tests some children ended later even with positive call counts, including one `32/32` case.
+
+**Next test** — Delay a consumer while keeping its input and placement fixed. Compare the last output, the last request for more input and cleanup if an execution trace distinguishes them.
+
+### Q19
+
+**Which intervals contribute to a node's cumulative latency?**
+
+The [fixed-plan comparison](omni-node-clocks-20261217.md#latency-and-the-node-window) changed only the hash input length. At eight executions, Scan latency shifted from above the observed time window to below it. A sum over active intervals could include overlap while excluding consumer work, and the endpoints do not reveal either quantity.
+
+**Next test** — Vary the number of simultaneously active ranges independently of the number of executions. Compare the summed durations from a worker trace against `latency.total` and the first-to-last window.
 
 ## Plans and runtime state
 
