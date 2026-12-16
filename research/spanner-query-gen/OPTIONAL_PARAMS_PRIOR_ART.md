@@ -224,7 +224,7 @@ typically lives. They were not fetched during this write-up and should
 be re-checked before being included in normative documentation.
 
 - Doma 2: <https://doma.readthedocs.io/>
-- uroboroSQL: <https://future-architect.github.io/uroborosql/>
+- uroboroSQL: <https://future-architect.github.io/uroborosql-doc/background/>
 - MyBatis Dynamic SQL: <https://mybatis.org/mybatis-dynamic-sql/>
 - sqlc: <https://docs.sqlc.dev/> (look for `sqlc.narg` and nullable
   arguments)

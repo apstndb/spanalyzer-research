@@ -62,7 +62,7 @@ statistics, or latency remain only partially covered.
 Source page:
 
 - <https://docs.cloud.google.com/spanner/docs/query-optimizer/versions>
-- <https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#statement-hints>
+- <https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#statement_hints>
 
 The optimizer-version page was checked with `dkcli` on 2026-05-06. The page
 reported `updateTime: 2026-05-03T18:17:15Z`, current default version 8, and

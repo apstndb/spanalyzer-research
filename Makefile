@@ -3,7 +3,7 @@ PYTHON ?= python3
 OKF := go -C tools tool okf-check --repo-root .. --repository spanalyzer-research
 REQUIREMENTS := knowledge/research/runtime-verification/evidence/fk-name-analysis-20261113/requirements.txt
 
-.PHONY: check publication refresh source-check fk-check
+.PHONY: check publication refresh source-check fk-check links
 check:
 	go -C tools mod tidy -diff
 	go -C tools mod verify
@@ -13,6 +13,10 @@ check:
 	$(PYTHON) -B tools/test_verify.py
 	$(PYTHON) -B tools/check_reverification.py
 	$(PYTHON) -B tools/replay.py
+
+links:
+	$(PYTHON) -B tools/test_check_links.py
+	$(PYTHON) -B tools/check_links.py
 
 publication:
 	$(PYTHON) -B tools/manifest.py

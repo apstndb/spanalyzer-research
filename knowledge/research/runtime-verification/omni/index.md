@@ -124,6 +124,7 @@ observation date. Same-day rows without exact times have no claimed order.
 | 2026-12-15 JST, r4 LTS.3 and r5.2, GoogleSQL | Follow-up | [Seek expressions](../seek-expression-controls-20261215.md). 228 `PLAN`/`PROFILE` pairs across 38 stage cases on Spanner Omni `2026.r4-lts.3` and `2026.r5.2` extended `seek-boundary-controls-20261211.md` for join selectivity, expression-wrapped keys, `ARRAY` guards, inequality bounds, `BETWEEN` directions, and nullable `STRING` indexes. |
 | 2026-12-16 JST, r4 LTS.3 and r6.1, GoogleSQL | Follow-up | Both builds matched managed scan counts at the microsecond boundary. Six-range controls reproduced the eight-range payload result. | [Major compaction](../major-compaction-20261216.md) |
 | 2026-12-16 JST, r4 LTS.3 and r6.1, GoogleSQL | Follow-up | Isolating two updated keys raised the Scan count from one to nine. The empty-result query still scanned 33,792 rows until the next compaction, then scanned two. | [Split points and major compaction](../omni-split-compaction-20261216.md) |
+| 2026-12-17 JST, r4 LTS.3 and r6.1, GoogleSQL | Follow-up | With one Scan execution and zero matches, filling 1,024 gaps cost 1,024 live reads before compaction and 8,192 after. With 20 index matches, a direct load and two update histories gave 0, 4,980 and 9,980 deleted reads. | [First use, timestamps, index moves and histograms](../omni-optimizer-counterprobes-20261217.md) |
 
 ## Publication and source context
 

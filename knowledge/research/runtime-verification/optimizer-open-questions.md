@@ -5,6 +5,9 @@ description: What the current evidence leaves unresolved about Spanner optimizer
 tags: [spanner-omni, managed-spanner, query-plan, profile, optimizer, research-questions]
 status: draft
 sources:
+  - id: counterprobes-1217
+    resource: omni-optimizer-counterprobes-20261217.md
+    title: Omni follow-up on statistics, partial scans, index history and histograms
   - id: compaction
     resource: major-compaction-20261216.md
     title: Managed and Omni compaction controls
@@ -68,7 +71,11 @@ With eight intervals alternating between 999 and 1,001 rows, the automatic full 
 
 On both single-server Omni builds, the same histogram transitions occurred when the query read the payload length or tested the stored bytes. The results reflected each update before the `PROFILE` histogram changed. Each query kept its own plan fingerprint through the writes and compactions.
 
-**Next test** — Separate the effects of retained versions and current rows by comparing identical narrow payloads on a fresh table and on a table with older, wider versions, keeping the boundaries fixed and checking historical reads on both sides of compaction.
+In the [historical reads](omni-optimizer-counterprobes-20261217.md#q17), widening 64-byte values to 512 bytes and compacting changed the old snapshot's small-bucket count from four to zero. Narrowing wide values gave four on the new snapshot even with the old wide version readable. With a 512 → 64 → 64 sequence the same middle snapshot changed twice, from zero to four and back to zero.
+
+Changing an unrelated column in one row per selected 1,001-row interval took the small-bucket count from four down to zero, one step per interval. At the latest timestamp it stayed at four.
+
+**Next test** — Repeat the same one-row changes at fixed boundaries with 1,003, 1,004 and 1,005 rows per long interval. A model based on remainders after 1,000 rows predicts that the affected samples also shift across the bucket boundary at four.
 
 ## Plans and runtime state
 
@@ -80,7 +87,11 @@ The first study associated package selection with different scan totals under th
 
 The [compaction controls](major-compaction-20261216.md#other-controls-and-limits) kept the batched child scan at 13,600 rows with limit 16 on managed and one Omni database. The other Omni database stayed at 726.
 
-**Next test** — After separate restarts, run a narrow or a wide projection first. Then issue the same query with identical bindings and statistics to test whether the first execution influences later batches.
+In the [first-use tests](omni-optimizer-counterprobes-20261217.md#q7), starting with the payload, IDs alone or the target query itself gave 726 child reads after restart with the first package. The third package still gave 13,600 on both builds at the first restart and 726 at the second. In another run, a package unused for 121 seconds gave 726 without a restart. Both packages used earlier still gave 13,600. We reversed which of two adjacent packages was held back on the second build.
+
+On both builds, an early count with a filter on G led to 13,600 child reads even when that filter matched no parent rows. An equivalent filter on `MOD(Id,25)` led to 726. Both filters at zero select the same 32 parents in this fixture. Computing the equality inside an aggregate without filtering also led to 726. The later joins all returned the same 16 rows in one reported batch.
+
+**Next test** — Add a column H with the same values as G. Cross early filters on G and H with later joins filtering on G and H. If the effect follows the column rather than the table, only matching columns should give the larger scan.
 
 ### Q8
 
@@ -116,7 +127,9 @@ The [compaction replay](major-compaction-20261216.md#deleted-entries-and-histori
 
 On both Omni builds a [separate index test](omni-split-compaction-20261216.md) took the equality from one to four Scan executions and preserved the total number of deleted entries. Only the Omni tests varied these index points.
 
-**Next test** — Compare the same plan, package and bindings across independent loads. Measure immediately after writes and before each manual call. An initial zero deleted-row count can hide the transition.
+The [independent loads](omni-optimizer-counterprobes-20261217.md#q16) matched the archived managed starting counters, plan prefixes and result prefixes for the single move. Across 13 Omni loads, counting distinct obsolete index entries since the last compaction or insert reproduced all four deleted counters. Repeating the same moves added no further entries. This prediction concerns the initial work and leaves the timing of its disappearance open.
+
+**Next test** — Repeat the moves on the same table object in disjoint key ranges. Leave one copy idle and sample another at fixed intervals without manual compaction. If the counts fall, check that the old snapshots still return their original rows.
 
 ## Seek and scan boundaries
 
@@ -156,7 +169,9 @@ In the [distribution test](major-compaction-20261216.md#other-effects-of-compact
 
 In the [Omni split timing test](omni-split-compaction-20261216.md), two payload writes left all visible timestamps unchanged. A strict bound at the first write scanned 33,792, 4,224 or 1,056 rows in one, eight or 32 equal ranges after compaction. Isolating each write in a one-key range reduced that figure to one. Adding the same points after compaction changed the number of Scan executions immediately, but the scan total fell only after another compaction.
 
-**Next test** — Keep a single confirmed range and the same keys. Compare a uniform load with staggered bulk writes and independent rewrites. Look for a reproducible partial-range scan without a new split or a key predicate.
+The [single-execution tests](omni-optimizer-counterprobes-20261217.md#q9) produced a partial scan without a key predicate or manual split points. After filling gaps in 7,168 compacted rows, the same bound read 1,024 rows with zero or 1,024 matches. It read all 8,192 after compaction. Payload-only updates could raise the deleted counter even when there were no SQL deletes.
+
+**Next test** — Insert the same keys in two waves. Compact between the waves in one database and only after both waves in a second database. Vary the cutoff through both commit times and check the live and deleted counters with and without a payload projection.
 
 ### Q10
 

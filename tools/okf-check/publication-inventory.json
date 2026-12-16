@@ -470,6 +470,12 @@
       "document_kind": "concept"
     },
     {
+      "entry_id": "research/runtime-verification/omni-optimizer-counterprobes-20261217",
+      "path": "knowledge/research/runtime-verification/omni-optimizer-counterprobes-20261217.md",
+      "parent_entry_id": "research/runtime-verification/index",
+      "document_kind": "concept"
+    },
+    {
       "entry_id": "research/runtime-verification/omni-optimizer-joins-20261212",
       "path": "knowledge/research/runtime-verification/omni-optimizer-joins-20261212.md",
       "parent_entry_id": "research/runtime-verification/index",

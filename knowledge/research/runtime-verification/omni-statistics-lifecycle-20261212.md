@@ -96,7 +96,7 @@ Four fresh databases gave the same [scan observations](evidence/omni-statistics-
 
 On Omni `2026.r6.1`, rebuilding statistics after deleting 40,000 of 50,000 rows in `swapb` reduced the scan count for one self-join in both dialects. Before the server restart, its self-join at v5, v8, and v9 scanned 50,010 rows with either pre-delete package and 110 with either post-delete package. Both paths returned a count of 50 on the same 10,000 remaining rows, whereas at v4 all four packages produced 50,010 reads. This comparison measures scan work only.
 
-The [optimizer overview](https://docs.cloud.google.com/spanner/docs/query-optimizer/overview#construct-a-new-statistics-package) recommends running `ANALYZE` after bulk changes. To isolate package selection, we made all measurements on the surviving rows. We ran two builds before the deletes (`pre1`, `pre2`) and two afterward (`post1`, `post2`). Every query named a package explicitly.
+The [optimizer overview](https://docs.cloud.google.com/spanner/docs/query-optimizer/overview#construct-statistics-package) recommends running `ANALYZE` after bulk changes. To isolate package selection, we made all measurements on the surviving rows. We ran two builds before the deletes (`pre1`, `pre2`) and two afterward (`post1`, `post2`). Every query named a package explicitly.
 
 | Table | Rows before → after | Distinct A / B before → after |
 | --- | ---: | --- |
@@ -289,7 +289,7 @@ In both dialects, pinning a package on the database made an `ALLOW_GC=TRUE` pack
 
 We also retained a same-named manual package `X` only in the GoogleSQL database and another package `Y` only in the PostgreSQL database. Each name worked only in the database where garbage collection had been disabled. Scope package identifiers to the database.
 
-The [optimizer overview](https://docs.cloud.google.com/spanner/docs/query-optimizer/overview#garbage-collection-of-statistics-packages) allows selecting a package if the database pins it or if garbage collection is disabled. The `ALTER STATISTICS` sections of the [GoogleSQL](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language) and [PostgreSQL](https://docs.cloud.google.com/spanner/docs/reference/postgresql/data-definition-language) references state the stricter rule for hints. Both Omni tests reproduced the pin exception.
+The [optimizer overview](https://docs.cloud.google.com/spanner/docs/query-optimizer/overview#statistics-gc) allows selecting a package if the database pins it or if garbage collection is disabled. The `ALTER STATISTICS` sections of the [GoogleSQL](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language) and [PostgreSQL](https://docs.cloud.google.com/spanner/docs/reference/postgresql/data-definition-language) references state the stricter rule for hints. Both Omni tests reproduced the pin exception.
 
 | Dialect | Pin A, last rejection → first success (s) | Switch to Q, last rejection → first success (s) |
 | --- | ---: | ---: |
