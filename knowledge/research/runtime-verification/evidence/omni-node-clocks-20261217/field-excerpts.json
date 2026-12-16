@@ -1,0 +1,215 @@
+{
+  "archive": {
+    "cache": {
+      "run": "archive",
+      "fields": {
+        "query_plan_cached": "true",
+        "query_plan_creation_time": null,
+        "runtime_creation_time": "0.22 msecs",
+        "runtime_cached": null,
+        "statistics_load_time": "0"
+      }
+    },
+    "search": {
+      "path": "knowledge/research/runtime-verification/evidence/cross-engine-doc-delta-20261029/omni-lts.jsonl",
+      "rows_scanned": "4",
+      "node_scans": "0",
+      "nodes": [
+        "Distributed Union",
+        "Serialize Result",
+        "Sort",
+        "Distributed Union",
+        "Scan"
+      ]
+    },
+    "sec": {
+      "path": "knowledge/research/runtime-verification/evidence/queues-20260918/plan.jsonl",
+      "op": "Serialize Result",
+      "n": 0,
+      "latency": {
+        "total": "4.63",
+        "unit": "secs"
+      }
+    }
+  },
+  "previous": {
+    "hist0": {
+      "run": "prime7-lts",
+      "op": "Limit",
+      "field": "cpu_time",
+      "executions": "13600",
+      "buckets": [
+        {
+          "count": "13599",
+          "lower_bound": "0",
+          "percentage": "99",
+          "upper_bound": "1"
+        },
+        {
+          "count": "1",
+          "lower_bound": "2",
+          "percentage": "0",
+          "upper_bound": "4"
+        }
+      ]
+    },
+    "cp": {
+      "run": "prime7-lts",
+      "op": "Distributed Union",
+      "n": 5,
+      "fields": {
+        "checkpoint_time": "0.12 msecs",
+        "execution_end_timestamp": "1797436050.934398",
+        "execution_start_timestamp": "1797436050.862612",
+        "num_checkpoints": 12.0,
+        "num_executions": "1"
+      }
+    },
+    "cache": {
+      "run": "prime7-lts",
+      "fields": {
+        "query_plan_cached": "true",
+        "query_plan_creation_time": null,
+        "runtime_creation_time": "1.17 msecs",
+        "runtime_cached": null,
+        "statistics_load_time": "0"
+      }
+    }
+  },
+  "new": {
+    "none": {
+      "run": "matrix-lts",
+      "value": "0/0",
+      "nodes": [
+        [
+          1,
+          "Distributed Union",
+          0,
+          "1",
+          "2",
+          "1"
+        ],
+        [
+          4,
+          "Distributed Union",
+          0,
+          "1",
+          "5",
+          "1"
+        ]
+      ]
+    },
+    "hist": {
+      "run": "matrix-lts",
+      "op": "Distributed Union",
+      "field": "rows",
+      "executions": "512",
+      "buckets": [
+        {
+          "count": "448",
+          "lower_bound": "0",
+          "percentage": "87",
+          "upper_bound": "1"
+        },
+        {
+          "count": "64",
+          "lower_bound": "1",
+          "percentage": "12",
+          "upper_bound": "10"
+        }
+      ]
+    },
+    "hist0": {
+      "run": "matrix-lts",
+      "op": "Scan",
+      "field": "filtered_rows",
+      "executions": "512",
+      "buckets": [
+        {
+          "count": "2",
+          "lower_bound": "0",
+          "percentage": "0",
+          "upper_bound": "1"
+        },
+        {
+          "count": "512",
+          "lower_bound": "1",
+          "percentage": "99",
+          "upper_bound": "4"
+        }
+      ]
+    },
+    "multiple": {
+      "run": "matrix-lts",
+      "value": "513/513",
+      "nodes": [
+        [
+          1,
+          "Distributed Union",
+          1,
+          "1",
+          "2",
+          "1"
+        ],
+        [
+          4,
+          "Distributed Union",
+          0,
+          "1",
+          "5",
+          "1"
+        ],
+        [
+          14,
+          "Distributed Union",
+          512,
+          "512",
+          "15",
+          "512"
+        ],
+        [
+          16,
+          "Distributed Union",
+          0,
+          "512",
+          "17",
+          null
+        ]
+      ]
+    },
+    "cp": {
+      "run": "matrix-lts",
+      "op": "Distributed Union",
+      "n": 1,
+      "fields": {
+        "checkpoint_time": "0.02 msecs",
+        "execution_end_timestamp": "1797457989.065467",
+        "execution_start_timestamp": "1797457988.942945",
+        "num_checkpoints": 3.0,
+        "num_executions": "1"
+      }
+    },
+    "partial": {
+      "run": "matrix-lts",
+      "value": "1/2",
+      "nodes": [
+        [
+          1,
+          "Distributed Union",
+          2,
+          "1",
+          "2",
+          "1"
+        ],
+        [
+          4,
+          "Distributed Union",
+          0,
+          "1",
+          "5",
+          "1"
+        ]
+      ]
+    }
+  }
+}

@@ -21,6 +21,12 @@ Use the [verification register](../references/verification-register.md) to find 
 
 Link runtime findings to their [retained evidence](../references/repository-assets.md). Record changes in each affected engine history.
 
+## How to maintain an ongoing investigation
+
+For a recurring question, keep the current answer at an undated topic path such as [PROFILE statistics](runtime-verification/profile-statistics.md). Separate the strongest supported fact, the leading explanation, its scope and any counterexample. Link the dated evidence next to each claim.
+
+Give each run a dated note with the runtime, inputs, controls and observed results. When a later run changes the interpretation, update the topic page and link the new run. Keep earlier measurements available and mark corrections explicitly. For questions about plans and execution, use [Open Questions](runtime-verification/optimizer-open-questions.md) to record the specific test that could change the answer. Engine histories link to the dated runs. A one-off experiment needs only the dated note.
+
 ## Research Note policy
 
 Use `type: Research Note` for environment-scoped probe results, design

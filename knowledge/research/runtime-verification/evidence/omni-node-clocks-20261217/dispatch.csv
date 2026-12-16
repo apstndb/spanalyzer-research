@@ -1,0 +1,139 @@
+corpus,server_calls,reports,callers,own_exec,remote_totals,targets,target_exec
+archive,0/0,668,-,-,-,-,-
+new,0/0,3748,-,-,-,-,-
+new,1/1,13,Distributed Cross Apply,1,1,Serialize Result,1
+new,1/1,14,Distributed Union,1,1,Distributed Union,1
+new,1/1,455,Distributed Union,1,1,Limit,1
+new,1/1,455,Distributed Union,1,1,Serialize Result,1
+new,1/2,1,Distributed Union,1,2,Serialize Result,1
+new,1/32,19,Distributed Union,1,32,Limit,1
+new,1/32,24,Distributed Union,1,32,Serialize Result,1
+new,1/5,5,Distributed Union,1,5,Aggregate,1
+new,1/5,64,Distributed Union,1,5,Limit,1
+new,1/5,102,Distributed Union,1,5,Serialize Result,1
+new,1/8,2,Distributed Union,1,8,Aggregate,1
+new,1/8,19,Distributed Union,1,8,Limit,1
+new,1/8,22,Distributed Union,1,8,Serialize Result,1
+new,1/8,1,Distributed Union,2,8,Aggregate,1
+new,10/32,5,Distributed Union,1,32,Limit,10
+new,10/32,6,Distributed Union,1,32,Serialize Result,10
+new,11/32,4,Distributed Union,1,32,Limit,11
+new,11/32,3,Distributed Union,1,32,Serialize Result,11
+new,12/32,4,Distributed Union,1,32,Limit,12
+new,12/32,3,Distributed Union,1,32,Serialize Result,12
+new,13/32,6,Distributed Union,1,32,Limit,13
+new,13/32,2,Distributed Union,1,32,Serialize Result,13
+new,14/32,4,Distributed Union,1,32,Limit,14
+new,14/32,6,Distributed Union,1,32,Serialize Result,14
+new,15/32,5,Distributed Union,1,32,Limit,15
+new,15/32,4,Distributed Union,1,32,Serialize Result,15
+new,16/16,288,Distributed Union,1,16,Aggregate,16
+new,16/16,144,Distributed Union,17,16,Aggregate,16
+new,16/32,3,Distributed Union,1,32,Limit,16
+new,16/32,9,Distributed Union,1,32,Serialize Result,16
+new,17/32,6,Distributed Union,1,32,Limit,17
+new,17/32,8,Distributed Union,1,32,Serialize Result,17
+new,18/32,7,Distributed Union,1,32,Limit,18
+new,18/32,8,Distributed Union,1,32,Serialize Result,18
+new,19/32,5,Distributed Union,1,32,Limit,19
+new,19/32,2,Distributed Union,1,32,Serialize Result,19
+new,2/2,12,Distributed Cross Apply|Distributed Union,1|1,1|1,Serialize Result|Distributed Cross Apply,1|1
+new,2/2,55,Distributed Cross Apply|Distributed Union,1|1,1|1,Serialize Result|Limit,1|1
+new,2/2,288,Distributed Union,1,2,Aggregate,2
+new,2/2,47,Distributed Union,1,2,Serialize Result,2
+new,2/2,144,Distributed Union,3,2,Aggregate,2
+new,2/32,8,Distributed Union,1,32,Limit,2
+new,2/32,4,Distributed Union,1,32,Serialize Result,2
+new,2/5,3,Distributed Union,1,5,Aggregate,2
+new,2/5,14,Distributed Union,1,5,Limit,2
+new,2/5,28,Distributed Union,1,5,Serialize Result,2
+new,2/8,10,Distributed Union,1,8,Limit,2
+new,2/8,6,Distributed Union,1,8,Serialize Result,2
+new,20/32,8,Distributed Union,1,32,Limit,20
+new,20/32,5,Distributed Union,1,32,Serialize Result,20
+new,21/32,5,Distributed Union,1,32,Limit,21
+new,21/32,14,Distributed Union,1,32,Serialize Result,21
+new,22/32,10,Distributed Union,1,32,Limit,22
+new,22/32,2,Distributed Union,1,32,Serialize Result,22
+new,23/32,5,Distributed Union,1,32,Limit,23
+new,23/32,2,Distributed Union,1,32,Serialize Result,23
+new,24/32,5,Distributed Union,1,32,Limit,24
+new,24/32,5,Distributed Union,1,32,Serialize Result,24
+new,25/32,5,Distributed Union,1,32,Limit,25
+new,25/32,8,Distributed Union,1,32,Serialize Result,25
+new,26/32,12,Distributed Union,1,32,Limit,26
+new,26/32,12,Distributed Union,1,32,Serialize Result,26
+new,27/32,9,Distributed Union,1,32,Limit,27
+new,27/32,10,Distributed Union,1,32,Serialize Result,27
+new,28/32,7,Distributed Union,1,32,Limit,28
+new,28/32,10,Distributed Union,1,32,Serialize Result,28
+new,29/32,12,Distributed Union,1,32,Limit,29
+new,29/32,10,Distributed Union,1,32,Serialize Result,29
+new,3/32,1,Distributed Union,1,32,Limit,3
+new,3/32,4,Distributed Union,1,32,Serialize Result,3
+new,3/5,8,Distributed Union,1,5,Aggregate,3
+new,3/5,47,Distributed Union,1,5,Limit,3
+new,3/5,61,Distributed Union,1,5,Serialize Result,3
+new,3/8,12,Distributed Union,1,8,Limit,3
+new,3/8,8,Distributed Union,1,8,Serialize Result,3
+new,3/8,2,Distributed Union,4,8,Aggregate,3
+new,30/32,19,Distributed Union,1,32,Limit,30
+new,30/32,11,Distributed Union,1,32,Serialize Result,30
+new,31/32,14,Distributed Union,1,32,Limit,31
+new,31/32,19,Distributed Union,1,32,Serialize Result,31
+new,32/32,240,Distributed Union,1,32,Aggregate,32
+new,32/32,34,Distributed Union,1,32,Limit,32
+new,32/32,27,Distributed Union,1,32,Serialize Result,32
+new,32/32,120,Distributed Union,33,32,Aggregate,32
+new,399/399,1,Distributed Union,399,399,Limit,399
+new,4/32,3,Distributed Union,1,32,Limit,4
+new,4/32,1,Distributed Union,1,32,Serialize Result,4
+new,4/4,288,Distributed Union,1,4,Aggregate,4
+new,4/4,32,Distributed Union,1,4,Serialize Result,4
+new,4/4,144,Distributed Union,5,4,Aggregate,4
+new,4/5,6,Distributed Union,1,5,Aggregate,4
+new,4/5,54,Distributed Union,1,5,Limit,4
+new,4/5,62,Distributed Union,1,5,Serialize Result,4
+new,4/8,2,Distributed Union,1,8,Aggregate,4
+new,4/8,23,Distributed Union,1,8,Limit,4
+new,4/8,19,Distributed Union,1,8,Serialize Result,4
+new,4/8,2,Distributed Union,5,8,Aggregate,4
+new,400/400,15,Distributed Union|Distributed Union,1|399,1|399,Serialize Result|Limit,1|399
+new,400/400,2,Distributed Union,400,400,Limit,400
+new,401/401,14,Distributed Union|Distributed Union,1|400,1|400,Serialize Result|Limit,1|400
+new,5/32,3,Distributed Union,1,32,Limit,5
+new,5/32,7,Distributed Union,1,32,Serialize Result,5
+new,5/5,26,Distributed Union,1,5,Aggregate,5
+new,5/5,173,Distributed Union,1,5,Limit,5
+new,5/5,115,Distributed Union,1,5,Serialize Result,5
+new,5/8,1,Distributed Union,1,8,Aggregate,5
+new,5/8,31,Distributed Union,1,8,Limit,5
+new,5/8,27,Distributed Union,1,8,Serialize Result,5
+new,5/8,1,Distributed Union,6,8,Aggregate,5
+new,512/512,2,Distributed Union,512,512,Distributed Union,512
+new,512/512,6,Distributed Union,512,512,Limit,512
+new,513/513,14,Distributed Union|Distributed Union,1|512,1|512,Distributed Union|Distributed Union,1|512
+new,513/513,26,Distributed Union|Distributed Union,1|512,1|512,Serialize Result|Limit,1|512
+new,6/32,4,Distributed Union,1,32,Limit,6
+new,6/32,4,Distributed Union,1,32,Serialize Result,6
+new,6/8,2,Distributed Union,1,8,Aggregate,6
+new,6/8,34,Distributed Union,1,8,Limit,6
+new,6/8,34,Distributed Union,1,8,Serialize Result,6
+new,6/8,2,Distributed Union,7,8,Aggregate,6
+new,7/32,3,Distributed Union,1,32,Limit,7
+new,7/32,3,Distributed Union,1,32,Serialize Result,7
+new,7/8,1,Distributed Union,1,8,Aggregate,7
+new,7/8,51,Distributed Union,1,8,Limit,7
+new,7/8,34,Distributed Union,1,8,Serialize Result,7
+new,7/8,4,Distributed Union,8,8,Aggregate,7
+new,8/32,2,Distributed Union,1,32,Limit,8
+new,8/32,4,Distributed Union,1,32,Serialize Result,8
+new,8/8,696,Distributed Union,1,8,Aggregate,8
+new,8/8,16,Distributed Union,1,8,Distributed Union,8
+new,8/8,156,Distributed Union,1,8,Limit,8
+new,8/8,218,Distributed Union,1,8,Serialize Result,8
+new,8/8,316,Distributed Union,9,8,Aggregate,8
+new,9/32,3,Distributed Union,1,32,Limit,9
+new,9/32,3,Distributed Union,1,32,Serialize Result,9
+previous,0/0,16328,-,-,-,-,-
+previous,8/8,9528,Distributed Union,1,8,Aggregate,8

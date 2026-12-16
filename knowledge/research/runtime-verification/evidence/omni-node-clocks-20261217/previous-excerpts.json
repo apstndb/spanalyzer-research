@@ -1,0 +1,161 @@
+{
+  "excerpts": {
+    "local/lts/edge": {
+      "child": [
+        2,
+        "Limit",
+        {
+          "execution_end_timestamp": "1797436244.087481",
+          "execution_start_timestamp": "1797436244.085189",
+          "num_executions": "1"
+        }
+      ],
+      "key": [
+        "prime7-lts",
+        751,
+        [
+          "matrix0",
+          "Wide",
+          "ids",
+          0,
+          16,
+          "TRUE"
+        ]
+      ],
+      "parent": [
+        1,
+        "Distributed Union",
+        {
+          "execution_end_timestamp": "1797436244.087372",
+          "execution_start_timestamp": "1797436244.085174",
+          "num_executions": "1"
+        }
+      ],
+      "sql": "@{AUTO_PARAMETER='OFF',FORCE_JOIN_ORDER=TRUE} SELECT c.Pid,c.N FROM Wide c JOIN@{JOIN_METHOD=APPLY_JOIN,BATCH_MODE=TRUE} SouthMap p ON c.Pid=p.Id WHERE p.G=@val ORDER BY c.Pid,c.N LIMIT @k"
+    },
+    "local/lts/Scan/many/shorter": {
+      "interval_us": 1242,
+      "key": [
+        "snap17-lts",
+        112,
+        [
+          "base",
+          "now",
+          "ThinFresh",
+          "auto",
+          "id",
+          0
+        ]
+      ],
+      "latency": {
+        "mean": "0.43",
+        "std_deviation": "0.29",
+        "total": "3.46",
+        "unit": "msecs"
+      },
+      "node": 5,
+      "sql": "SELECT SUM(Id) FROM ThinFresh",
+      "summary": {
+        "execution_end_timestamp": "1797436118.576554",
+        "execution_start_timestamp": "1797436118.575312",
+        "num_executions": "8"
+      }
+    },
+    "local/r61/Scan/one/longer": {
+      "interval_us": 6749,
+      "key": [
+        "prime7-r61",
+        86,
+        [
+          "target",
+          "SouthRows",
+          "ids",
+          0,
+          16,
+          "TRUE"
+        ]
+      ],
+      "latency": {
+        "total": "2.26",
+        "unit": "msecs"
+      },
+      "node": 7,
+      "sql": "@{AUTO_PARAMETER='OFF',FORCE_JOIN_ORDER=TRUE} SELECT c.Pid,c.N FROM SouthRows c JOIN@{JOIN_METHOD=APPLY_JOIN,BATCH_MODE=TRUE} SouthMap p ON c.Pid=p.Id WHERE p.G=@val ORDER BY c.Pid,c.N LIMIT @k",
+      "summary": {
+        "checkpoint_time": "0 msecs",
+        "execution_end_timestamp": "1797436489.934342",
+        "execution_start_timestamp": "1797436489.927593",
+        "num_checkpoints": 1.0,
+        "num_executions": "1"
+      }
+    },
+    "local/r61/scan-over-10us": {
+      "key": [
+        "touch9-r61",
+        [
+          "base",
+          "KeepStamp",
+          "current",
+          "base",
+          "y",
+          "FALSE"
+        ]
+      ],
+      "node": 6,
+      "sql": "@{ALLOW_TIMESTAMP_PREDICATE_PUSHDOWN=FALSE} SELECT COUNT(*),COALESCE(SUM(BYTE_LENGTH(Y)),0) FROM KeepStamp WHERE CommitTs > @x",
+      "summary": {
+        "execution_end_timestamp": "1797438491.449291",
+        "execution_start_timestamp": "1797438491.447105",
+        "num_executions": "1"
+      },
+      "latency": {
+        "total": "2.2",
+        "unit": "msecs"
+      },
+      "interval_us": 2186
+    }
+  },
+  "render_check": {
+    "archive/PROFILE": {
+      "captures": 668,
+      "compared": 3112,
+      "no_summary": 579,
+      "rendered_nodes": 3691,
+      "summaries": 3112,
+      "timed": 3112
+    },
+    "local-lts/PROFILE": {
+      "captures": 456,
+      "compared": 3218,
+      "no_summary": 654,
+      "rendered_nodes": 3872,
+      "summaries": 3218,
+      "timed": 3218
+    },
+    "local-r61/PROFILE": {
+      "captures": 456,
+      "compared": 3218,
+      "no_summary": 654,
+      "rendered_nodes": 3872,
+      "summaries": 3218,
+      "timed": 3218
+    },
+    "version-trees/PLAN": {
+      "captures": 20,
+      "compared": 2,
+      "missing": 2,
+      "no_summary": 251,
+      "rendered_nodes": 253,
+      "summaries": 2
+    },
+    "version-trees/PROFILE": {
+      "captures": 20,
+      "compared": 188,
+      "missing": 2,
+      "no_summary": 65,
+      "rendered_nodes": 253,
+      "summaries": 188,
+      "timed": 186
+    }
+  }
+}
