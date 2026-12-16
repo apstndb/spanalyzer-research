@@ -167,7 +167,7 @@ column remain unchanged throughout. The sampled option metadata also tracks
 the requested values.
 
 The separate formal tracking action is `SET FOR ALL`, as specified in the
-[DDL reference](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#alter_change_stream).
+[DDL reference](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#alter-change-stream).
 The exploratory `FOR ALL`-only control also lacks SET and is rejected; it is
 not evidence that the correctly spelled tracking action is unavailable.
 

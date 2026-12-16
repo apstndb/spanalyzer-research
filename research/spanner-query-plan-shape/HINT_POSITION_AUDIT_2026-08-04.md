@@ -55,7 +55,7 @@ but does not return a query plan in either mode. The integration test therefore
 uses the execution API for Emulator syntax classification. Omni supports query
 plans, so the separate Omni probes below use `AnalyzeQuery` with `PLAN` for
 plan-shape evidence. See the
-[Cloud Spanner Emulator README](https://github.com/GoogleCloudPlatform/cloud-spanner-emulator/blob/master/README.md#limitations-and-restrictions).
+[Cloud Spanner Emulator README](https://github.com/GoogleCloudPlatform/cloud-spanner-emulator/blob/v1.5.55/README.md#features-and-limitations).
 
 ## Result matrix
 

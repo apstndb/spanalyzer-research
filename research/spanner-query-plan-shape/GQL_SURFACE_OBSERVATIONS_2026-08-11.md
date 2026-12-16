@@ -268,7 +268,7 @@ keeps all six rows and marks three as true; a direct `FILTER` and a one-hop
 edge-valued `IN` subquery both return those same three selected edges. The
 direct and one-hop forms contain two `Crowd` operators in v1-v5 and three in
 v6-v8. The quantified edge-valued form uses the documented
-[`FILTER`-inside-edge predicate pattern](https://docs.cloud.google.com/spanner/docs/graph/best-practices-tuning-queries#limit-traversed-edges-to-improve-query-performance): it retains `Recursive Union` and Limit-based selection, with no `Crowd` in this v1-v8 matrix. On the fixture it reduces the unfiltered `{1,3}` traversal from ten result rows to three.
+[`FILTER`-inside-edge predicate pattern](https://docs.cloud.google.com/spanner/docs/graph/best-practices-tuning-queries#limit-traversed-edges): it retains `Recursive Union` and Limit-based selection, with no `Crowd` in this v1-v8 matrix. On the fixture it reduces the unfiltered `{1,3}` traversal from ten result rows to three.
 
 When `IS_FIRST` filters the intermediate result before a second `NEXT`
 traversal, the unordered plan contains exactly two `Crowd` operators at every

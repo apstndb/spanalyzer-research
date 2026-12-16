@@ -49,7 +49,7 @@ We built two statistics packages from 10,000 rows. The number of distinct values
 
 Under `S1`, `B` had the higher NDV in the seed used for statistics. In the live table, however, all ten outer rows had `B = 1`, shared by 5,000 rows. The inner scan sought on `B` and checked `A` as a residual predicate. Under `S2` the scan sought on `A`, which had just ten entries per outer value. The covering indexes store the other column, so neither path fetched the base row for the inner lookup. [Scan and predicate excerpts](evidence/ndv-index-choice-20261212/excerpts.json)
 
-The [v5 release history](https://docs.cloud.google.com/spanner/docs/query-optimizer/versions#version-5) describes changes to the index-selection cost model. The observed switch fits that description. The packages also differ in value frequencies, and the [underlying statistics](https://docs.cloud.google.com/spanner/docs/query-optimizer/overview#query-optimizer-statistics-packages) are private to the optimizer. This experiment cannot identify a specific NDV formula.
+The [v5 release history](https://docs.cloud.google.com/spanner/docs/query-optimizer/versions#version-5) describes changes to the index-selection cost model. The observed switch fits that description. The packages also differ in value frequencies, and the [underlying statistics](https://docs.cloud.google.com/spanner/docs/query-optimizer/overview#statistics-packages) are private to the optimizer. This experiment cannot identify a specific NDV formula.
 
 ## Where the boundary changes
 

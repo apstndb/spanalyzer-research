@@ -12,7 +12,7 @@ sources:
     resource: https://docs.cloud.google.com/spanner/docs/release-notes?hl=en
     title: "Spanner release notes, directly retrieved 2026-09-22"
   - id: hints
-    resource: https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#statement-hints
+    resource: https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#statement_hints
     title: "GoogleSQL statement hints"
   - id: pg
     resource: https://docs.cloud.google.com/spanner/docs/reference/postgresql/query-syntax

@@ -15,7 +15,7 @@ sources:
     resource: evidence/managed-profile-184-20261212/unforced/omni-adoption-20261214.json
     title: December 14 Omni statistics package selection and plan digests
   - id: optimizer-statistics
-    resource: https://docs.cloud.google.com/spanner/docs/query-optimizer/overview#construct_a_new_statistics_package
+    resource: https://docs.cloud.google.com/spanner/docs/query-optimizer/overview#construct-statistics-package
     title: Query optimizer statistics packages and ANALYZE
   - id: implementation
     resource: https://github.com/apstndb/spanalyzer/pull/184
@@ -138,7 +138,7 @@ The probe waited for the `ANALYZE` DDL operation, listed packages through
 `INFORMATION_SCHEMA.SPANNER_STATISTICS`, and read the effective package
 from `PROFILE` query statistics. Google documents a delay of up to ten
 minutes after the DDL completes before planning accounts for the new
-package. [Query optimizer overview](https://docs.cloud.google.com/spanner/docs/query-optimizer/overview#construct_a_new_statistics_package)
+package. [Query optimizer overview](https://docs.cloud.google.com/spanner/docs/query-optimizer/overview#construct-statistics-package)
 
 The initial run generated a distinct `analyze_*` package on each engine.
 PLAN shapes and scan counts stayed the same. Both attempts stopped

@@ -13,3 +13,13 @@ make check
 ```
 
 The check uses Git, Go 1.26.12 and Python 3.10 or later. It reads local evidence and resolves pinned Go tools on the first run. It does not need an adjacent checkout, a database or cloud credentials. [Design and provenance](DESIGN.md) explains how to recover the original snapshot and verify it against an optional source clone. See [open checks](TODO.md) for outstanding experiments.
+
+## Follow a reference
+
+After `make check` loads the pinned Go modules, run `make links` for an optional offline check with Python, Go and Pandoc (tested with Pandoc 3.14). It checks local paths and Markdown headings in tracked files, including OKF `resource` entries. It also checks that a reader can reach every Markdown page from this README. A directory link can lead to its `README.md`. Metadata and embedded images do not count as navigation.
+
+```sh
+python3 -B tools/check_links.py --to 'knowledge/research/runtime-verification/optimizer-open-questions.md#q9'
+```
+
+The command prints a shortest route to the page and checks the heading. Use `--from` to change the starting page or `--external` to list external URLs for separate verification. The checker uses Git path spelling and Pandoc's GitHub Flavored Markdown heading IDs. Stage new paths before running it.

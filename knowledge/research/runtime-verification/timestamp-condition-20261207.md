@@ -12,7 +12,7 @@ sources:
     resource: evidence/timestamp-condition-20261207/probe.go.txt
     title: DDL, transaction seed and PROFILE replay
   - id: commit-timestamps
-    resource: https://docs.cloud.google.com/spanner/docs/commit-timestamp#optimize-recent-data-queries-with-commit-timestamps
+    resource: https://docs.cloud.google.com/spanner/docs/commit-timestamp#optimize
     title: Optimize recent-data queries with commit timestamps
   - id: tiered-storage
     resource: https://docs.cloud.google.com/spanner/docs/sql-best-practices#optimize-timestamp-predicate-pushdown
@@ -65,7 +65,7 @@ scan counters, and failed all 24 explicitly hinted queries with
 Use the scan counters to quantify the effect for a given cutoff. These
 measurements cover scan row counts for this fixture. HDD reads, physical
 read bytes, and latency effects were outside the comparison. The
-[commit timestamp guide](https://docs.cloud.google.com/spanner/docs/commit-timestamp#optimize-recent-data-queries-with-commit-timestamps)
+[commit timestamp guide](https://docs.cloud.google.com/spanner/docs/commit-timestamp#optimize)
 covers general I/O reduction for recent-data queries, and the
 [SQL best practices](https://docs.cloud.google.com/spanner/docs/sql-best-practices#optimize-timestamp-predicate-pushdown)
 state the additional conditions for reading only from SSD when a spill

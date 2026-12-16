@@ -93,7 +93,7 @@ In the two separate suffix-filter queries, Id appeared as a
 The sparse case shows why seek count and rows scanned must be read together.
 A single PROFILE execution per variant establishes these counts. Latency
 comparisons need repeated runs on representative managed data, including the
-effects of deleted rows. [Hint definition](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#table-hints) · [Scan counters](https://docs.cloud.google.com/spanner/docs/query-operators-leaf)
+effects of deleted rows. [Hint definition](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#table_hints) · [Scan counters](https://docs.cloud.google.com/spanner/docs/query-operators-leaf)
 
 ## Timestamp pagination in managed Spanner
 
@@ -356,7 +356,7 @@ that work visible in latency or CPU. A selective suffix can instead
 skip useful amounts of data, and the best choice then depends on
 the eligible row density within the time range. The larger-page timing
 sweep is local Omni evidence. The managed result directly covers
-`LIMIT 100`. [Scattered seeks and sequential reads](https://docs.cloud.google.com/spanner/docs/query-execution-plans#sequential-scan-versus-scattered-seeks)
+`LIMIT 100`. [Scattered seeks and sequential reads](https://docs.cloud.google.com/spanner/docs/query-execution-plans#sequential-reads-vs-scattered-seeks)
 
 ### 2026-11-28 what Seek Count measures
 
@@ -596,7 +596,7 @@ ByStatusUpdatedAt). Both rejected in-range values above that width as
 invalid argument.” message in 5,040 attempts. Omni returned the same
 code with an empty message. Both engines reported an explicit
 invalid-hint message for -1 and 17. The documented hint value range is
-0 through 16. [Table hints](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#table-hints)
+0 through 16. [Table hints](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#table_hints)
 
 Each accepted explicit size kept its seek and residual placement and
 its counters across the optimizer versions and parameterization choices.

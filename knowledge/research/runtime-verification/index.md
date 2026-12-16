@@ -26,6 +26,8 @@ preserve the baseline.
 
 ## Selected investigations
 
+- [When the same query reads differently on Omni](omni-optimizer-counterprobes-20261217.md) tests first use of a statistics package, partial scans, repeated index moves and histograms at a fixed read timestamp.
+
 - [Major compaction and timestamp boundaries](major-compaction-20261216.md) compares current index work, exact historical reads and timestamp pruning on managed Spanner and Omni.
 
 - [Split points and major compaction on Omni](omni-split-compaction-20261216.md) separates registered split points, Scan execution counts and timestamp pruning with the same keys.

@@ -12,7 +12,7 @@ sources:
     resource: https://github.com/apstndb/spanner-docs-mirror/commit/12599355b809e2995701ad1fa8ff4fdb0ed4fcdf
     title: "Inspected documentation update"
   - id: google-ddl
-    resource: https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#alter_vector_index
+    resource: https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#alter-vector-index
     title: "GoogleSQL ALTER VECTOR INDEX, retrieved 2026-09-19"
   - id: pg-ddl
     resource: https://docs.cloud.google.com/spanner/docs/reference/postgresql/data-definition-language#reindex_index

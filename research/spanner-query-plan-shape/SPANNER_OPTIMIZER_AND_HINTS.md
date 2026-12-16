@@ -291,7 +291,7 @@ Details:
 
 - [Other Hint Matrix](QUERY_EXECUTION_OPERATORS_OBSERVATIONS.md#other-hint-matrix)
 - [Broad Statement-Hint Query Matrix](QUERY_EXECUTION_OPERATORS_OBSERVATIONS.md#broad-statement-hint-query-matrix)
-- [Scan and execution method notes](QUERY_EXECUTION_OPERATORS_OBSERVATIONS.md#scan-and-execution-method-hints)
+- [Scan and execution method notes](QUERY_EXECUTION_OPERATORS_OBSERVATIONS.md#rowdatablock-conversion-and-method-hints)
 - [ALLOW_DISTRIBUTED_MERGE Cross-Check](OPTIMIZER_VERSION_MATRIX_OBSERVATIONS.md#allow_distributed_merge-cross-check)
 
 ### Table Hints
