@@ -1,0 +1,315 @@
+{
+  "index": {
+    "plan_sha256": "5fda2db8200a862e36292eed476cfa540c4a9310bb7b5656e0066ef31619ad9c",
+    "sql": "@{AUTO_PARAMETER='OFF'} SELECT COUNT(*) FROM ReplayT@{FORCE_INDEX=ReplayTByA} WHERE A=0 AND Id>=@lo",
+    "scan": "ReplayTByA",
+    "conditions": {
+      "2 Distributed Union / Split Range": "(($A = 0) AND ($Id >= @lo))",
+      "6 Scan / Seek Condition": "IS_NOT_DISTINCT_FROM($A, 0) AND ($Id >= @lo)"
+    },
+    "samples": [
+      {
+        "stage": "immediate",
+        "bind": {
+          "lo": 0
+        },
+        "package": "analyze_20261215_21_47_49UTC",
+        "result": [
+          "20"
+        ],
+        "scan_totals": {
+          "rows": 20,
+          "scanned_rows": 20,
+          "deleted_rows": 4980,
+          "filtered_rows": 0,
+          "Seek Count": 1
+        }
+      },
+      {
+        "stage": "pre_lro",
+        "bind": {
+          "lo": 0
+        },
+        "package": "analyze_20261215_21_47_49UTC",
+        "result": [
+          "20"
+        ],
+        "scan_totals": {
+          "rows": 20,
+          "scanned_rows": 20,
+          "deleted_rows": 4980,
+          "filtered_rows": 0,
+          "Seek Count": 1
+        }
+      },
+      {
+        "stage": "post_lro",
+        "bind": {
+          "lo": 0
+        },
+        "package": "analyze_20261215_21_47_49UTC",
+        "result": [
+          "20"
+        ],
+        "scan_totals": {
+          "rows": 20,
+          "scanned_rows": 20,
+          "deleted_rows": 0,
+          "filtered_rows": 0,
+          "Seek Count": 1
+        }
+      }
+    ]
+  },
+  "payload >": {
+    "plan_sha256": "02afbdeacefcab06659ba4edb73a0175ff2b30d7f8b22e9f45eae1283fe06870",
+    "sql": "@{ALLOW_TIMESTAMP_PREDICATE_PUSHDOWN=TRUE} SELECT COUNT(*),COALESCE(SUM(BYTE_LENGTH(Payload)),0) FROM U WHERE Id BETWEEN 0 AND 4223 AND CommitTs > @x",
+    "scan": "U",
+    "conditions": {
+      "2 Distributed Union / Split Range": "(($Id >= 0) AND ($Id <= 4223))",
+      "5 Filter Scan / Residual Condition": "($CommitTs > @x)",
+      "6 Scan / Seek Condition": "(($Id >= 0) AND ($Id <= 4223))",
+      "6 Scan / Timestamp Condition": "($CommitTs >= IF((@x < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@x, 1, NANOSECOND)))"
+    },
+    "samples": [
+      {
+        "stage": "before",
+        "bind": {
+          "x": [
+            "TIMESTAMP",
+            "2026-12-15T22:06:52.638269Z"
+          ]
+        },
+        "package": "analyze_20261215_22_05_54UTC",
+        "result": [
+          "0",
+          "0"
+        ],
+        "scan_totals": {
+          "rows": 0,
+          "scanned_rows": 0,
+          "deleted_rows": 1,
+          "filtered_rows": 0,
+          "Seek Count": 1
+        }
+      },
+      {
+        "stage": "after",
+        "bind": {
+          "x": [
+            "TIMESTAMP",
+            "2026-12-15T22:06:52.638269Z"
+          ]
+        },
+        "package": "analyze_20261215_22_05_54UTC",
+        "result": [
+          "0",
+          "0"
+        ],
+        "scan_totals": {
+          "rows": 0,
+          "scanned_rows": 4224,
+          "deleted_rows": 0,
+          "filtered_rows": 4224,
+          "Seek Count": 1
+        }
+      }
+    ]
+  },
+  "payload >=": {
+    "plan_sha256": "21b769b931834eaa2f441fa48907507cd9845d6b6a86f8dc4cb602e6536ea668",
+    "sql": "@{ALLOW_TIMESTAMP_PREDICATE_PUSHDOWN=TRUE} SELECT COUNT(*),COALESCE(SUM(BYTE_LENGTH(Payload)),0) FROM U WHERE Id BETWEEN 0 AND 4223 AND CommitTs >= @x",
+    "scan": "U",
+    "conditions": {
+      "2 Distributed Union / Split Range": "(($Id >= 0) AND ($Id <= 4223))",
+      "5 Filter Scan / Residual Condition": "($CommitTs >= @x)",
+      "6 Scan / Seek Condition": "(($Id >= 0) AND ($Id <= 4223))",
+      "6 Scan / Timestamp Condition": "($CommitTs >= @x)"
+    },
+    "samples": [
+      {
+        "stage": "before",
+        "bind": {
+          "x": [
+            "TIMESTAMP",
+            "2026-12-15T22:06:52.638269Z"
+          ]
+        },
+        "package": "analyze_20261215_22_05_54UTC",
+        "result": [
+          "0",
+          "0"
+        ],
+        "scan_totals": {
+          "rows": 0,
+          "scanned_rows": 0,
+          "deleted_rows": 1,
+          "filtered_rows": 0,
+          "Seek Count": 1
+        }
+      },
+      {
+        "stage": "after",
+        "bind": {
+          "x": [
+            "TIMESTAMP",
+            "2026-12-15T22:06:52.638269Z"
+          ]
+        },
+        "package": "analyze_20261215_22_05_54UTC",
+        "result": [
+          "0",
+          "0"
+        ],
+        "scan_totals": {
+          "rows": 0,
+          "scanned_rows": 4224,
+          "deleted_rows": 0,
+          "filtered_rows": 4224,
+          "Seek Count": 1
+        }
+      }
+    ]
+  },
+  "pushdown off": {
+    "plan_sha256": "2eb0f787a8fbbf3bc265afc650f5e99630d1089ca1929a0784c99d5538f981d1",
+    "sql": "@{ALLOW_TIMESTAMP_PREDICATE_PUSHDOWN=FALSE} SELECT COUNT(*),COALESCE(SUM(BYTE_LENGTH(Payload)),0) FROM U WHERE Id BETWEEN 0 AND 4223 AND CommitTs > @x",
+    "scan": "U",
+    "conditions": {
+      "2 Distributed Union / Split Range": "(($Id >= 0) AND ($Id <= 4223))",
+      "5 Filter Scan / Residual Condition": "($CommitTs > @x)",
+      "6 Scan / Seek Condition": "(($Id >= 0) AND ($Id <= 4223))"
+    },
+    "samples": [
+      {
+        "stage": "after",
+        "bind": {
+          "x": [
+            "TIMESTAMP",
+            "2026-12-15T22:06:52.638269Z"
+          ]
+        },
+        "package": "analyze_20261215_22_05_54UTC",
+        "result": [
+          "0",
+          "0"
+        ],
+        "scan_totals": {
+          "rows": 0,
+          "scanned_rows": 4224,
+          "deleted_rows": 0,
+          "filtered_rows": 4224,
+          "Seek Count": 1
+        }
+      }
+    ]
+  },
+  "fresh count": {
+    "plan_sha256": "bae6e683be9c6be78e7423f4846835396ba0939e48db5ea8210da490dc639b70",
+    "sql": "@{ALLOW_TIMESTAMP_PREDICATE_PUSHDOWN=TRUE} SELECT COUNT(*) FROM ChangeP WHERE Id BETWEEN 0 AND 4223 AND CommitTs > @x",
+    "scan": "ChangeP",
+    "conditions": {
+      "2 Distributed Union / Split Range": "(($Id >= 0) AND ($Id <= 4223))",
+      "5 Filter Scan / Residual Condition": "($CommitTs > @x)",
+      "6 Scan / Seek Condition": "(($Id >= 0) AND ($Id <= 4223))",
+      "6 Scan / Timestamp Condition": "($CommitTs >= IF((@x < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@x, 1, NANOSECOND)))"
+    },
+    "samples": [
+      {
+        "stage": "before",
+        "bind": {
+          "x": [
+            "TIMESTAMP",
+            "2026-12-15T22:30:44.344093Z"
+          ]
+        },
+        "package": "analyze_20261215_22_29_37UTC",
+        "result": [
+          "0"
+        ],
+        "scan_totals": {
+          "rows": 0,
+          "scanned_rows": 0,
+          "deleted_rows": 0,
+          "filtered_rows": 0,
+          "Seek Count": 1
+        }
+      },
+      {
+        "stage": "after",
+        "bind": {
+          "x": [
+            "TIMESTAMP",
+            "2026-12-15T22:30:44.344093Z"
+          ]
+        },
+        "package": "analyze_20261215_22_29_37UTC",
+        "result": [
+          "0"
+        ],
+        "scan_totals": {
+          "rows": 0,
+          "scanned_rows": 4224,
+          "deleted_rows": 0,
+          "filtered_rows": 4224,
+          "Seek Count": 1
+        }
+      }
+    ]
+  },
+  "fresh sum": {
+    "plan_sha256": "18bea25ee21686793747fbbea33abba1235a766a14abe9660be1a52835a09487",
+    "sql": "@{ALLOW_TIMESTAMP_PREDICATE_PUSHDOWN=TRUE} SELECT COUNT(*),COALESCE(SUM(BYTE_LENGTH(Payload)),0) FROM ChangeP WHERE Id BETWEEN 0 AND 4223 AND CommitTs > @x",
+    "scan": "ChangeP",
+    "conditions": {
+      "2 Distributed Union / Split Range": "(($Id >= 0) AND ($Id <= 4223))",
+      "5 Filter Scan / Residual Condition": "($CommitTs > @x)",
+      "6 Scan / Seek Condition": "(($Id >= 0) AND ($Id <= 4223))",
+      "6 Scan / Timestamp Condition": "($CommitTs >= IF((@x < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@x, 1, NANOSECOND)))"
+    },
+    "samples": [
+      {
+        "stage": "before",
+        "bind": {
+          "x": [
+            "TIMESTAMP",
+            "2026-12-15T22:30:44.344093Z"
+          ]
+        },
+        "package": "analyze_20261215_22_29_37UTC",
+        "result": [
+          "0",
+          "0"
+        ],
+        "scan_totals": {
+          "rows": 0,
+          "scanned_rows": 0,
+          "deleted_rows": 1,
+          "filtered_rows": 0,
+          "Seek Count": 1
+        }
+      },
+      {
+        "stage": "after",
+        "bind": {
+          "x": [
+            "TIMESTAMP",
+            "2026-12-15T22:30:44.344093Z"
+          ]
+        },
+        "package": "analyze_20261215_22_29_37UTC",
+        "result": [
+          "0",
+          "0"
+        ],
+        "scan_totals": {
+          "rows": 0,
+          "scanned_rows": 4224,
+          "deleted_rows": 0,
+          "filtered_rows": 4224,
+          "Seek Count": 1
+        }
+      }
+    ]
+  }
+}

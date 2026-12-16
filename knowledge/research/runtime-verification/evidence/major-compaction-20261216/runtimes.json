@@ -1,0 +1,48 @@
+{
+  "date_jst": "2026-12-16",
+  "sql": "GoogleSQL",
+  "optimizer_version": "9",
+  "statistics": "Explicit analyze_* package verified against PROFILE for each measured condition",
+  "managed": {
+    "edition": "Enterprise",
+    "fixture": "Two disposable databases on one trial instance"
+  },
+  "omni": {
+    "platform": "linux/arm64",
+    "mode": "start-single-server",
+    "images": [
+      {
+        "suffix": "lts",
+        "version": "2026.r4-lts.3",
+        "local_image_id": "sha256:e1ee15b1b1f9e2f32ce9b9935998ce96f584ef60d3abe550d67dbc2a5eca521b"
+      },
+      {
+        "suffix": "r61",
+        "version": "2026.r6.1",
+        "local_image_id": "sha256:74127626211574f815c09b5cda709ad20edbf9806925ece768e3b7148e821f2c"
+      }
+    ]
+  },
+  "workload_profile_checks": {
+    "comparison-lts": {
+      "responses": 5512,
+      "version_9_with_requested_package": 5512
+    },
+    "comparison-managed": {
+      "responses": 4709,
+      "version_9_with_requested_package": 4709
+    },
+    "comparison-r61": {
+      "responses": 6544,
+      "version_9_with_requested_package": 6544
+    },
+    "split-lts": {
+      "responses": 9190,
+      "version_9_with_requested_package": 9190
+    },
+    "split-r61": {
+      "responses": 9190,
+      "version_9_with_requested_package": 9190
+    }
+  }
+}

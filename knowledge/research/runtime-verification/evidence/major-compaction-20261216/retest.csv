@@ -1,0 +1,13 @@
+run,db,order,layout,stage,package,enabled,disabled,default
+managed,B,0,Striped,base,analyze_20261215_22_18_00UTC,0,33792,0
+managed,B,0,Striped,dirty,analyze_20261215_22_18_00UTC,12672,33792,12672
+managed,B,0,Striped,wait,analyze_20261215_22_18_00UTC,12672,33792,12672
+managed,B,0,Striped,after,analyze_20261215_22_18_00UTC,12672,33792,12672
+managed,B,1,Clustered,base,analyze_20261215_22_19_27UTC,0,33792,0
+managed,B,1,Clustered,dirty,analyze_20261215_22_19_27UTC,12672,33792,12672
+managed,B,1,Clustered,wait,analyze_20261215_22_19_27UTC,12672,33792,12672
+managed,B,1,Clustered,after,analyze_20261215_22_19_27UTC,12672,33792,12672
+managed,B,2,Striped,base,analyze_20261215_22_20_53UTC,0,33792,0
+managed,B,2,Striped,dirty,analyze_20261215_22_20_53UTC,12672,33792,12672
+managed,B,2,Striped,wait,analyze_20261215_22_20_53UTC,12672,33792,12672
+managed,B,2,Striped,after,analyze_20261215_22_20_53UTC,12672,33792,12672

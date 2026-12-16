@@ -1,0 +1,27 @@
+build,step,request,ttl_seconds,outcome,message,visible
+lts,same-prefix,I7-11/I7-22,7200,INVALID_ARGUMENT,"Duplicate split point Index: SampleByA on SampleT, Index Key: (7), Primary Table Key: (22) found for index SampleByA in the request.",
+lts,same-point,I8-11/I8-11,7200,INVALID_ARGUMENT,"Duplicate split point Index: SampleByA on SampleT, Index Key: (8), Primary Table Key: (11) found for index SampleByA in the request.",
+lts,different-prefix,I1-11/I2-11,7200,OK,,I1-11/I2-11
+lts,explicit,E7-11/E7-22,7200,OK,,E7-11/E7-22/I1-11/I2-11
+lts,two-indexes,I9-33/E9-33,7200,OK,,E7-11/E7-22/E9-33/I1-11/I2-11/I9-33
+lts,single-key,F5-11,7200,INVALID_ARGUMENT,Wrong number of key parts for SampleByA. Expected: 1.,E7-11/E7-22/E9-33/I1-11/I2-11/I9-33
+lts,separate-11,I3-11,7200,OK,,E7-11/E7-22/E9-33/I1-11/I2-11/I3-11/I9-33
+lts,separate-22,I3-22,7200,OK,,E7-11/E7-22/E9-33/I1-11/I2-11/I3-22/I9-33
+lts,unknown-id,I3-99,-60,OK,,E7-11/E7-22/E9-33/I1-11/I2-11/I9-33
+lts,unknown-explicit,E7-99,-60,OK,,E7-11/E7-22/E9-33/I1-11/I2-11/I9-33
+lts,unknown-prefix,I4-11,-60,OK,,E7-11/E7-22/E9-33/I1-11/I2-11/I9-33
+lts,reactivate,I3-22,7200,OK,,E7-11/E7-22/E9-33/I1-11/I2-11/I3-22/I9-33
+lts,reversed,I3-11,7200,OK,,E7-11/E7-22/E9-33/I1-11/I2-11/I3-11/I9-33
+r61,same-prefix,I7-11/I7-22,7200,INVALID_ARGUMENT,"Duplicate split point Index: SampleByA on SampleT, Index Key: (7), Primary Table Key: (22) found for index SampleByA in the request.",
+r61,same-point,I8-11/I8-11,7200,INVALID_ARGUMENT,"Duplicate split point Index: SampleByA on SampleT, Index Key: (8), Primary Table Key: (11) found for index SampleByA in the request.",
+r61,different-prefix,I1-11/I2-11,7200,OK,,I1-11/I2-11
+r61,explicit,E7-11/E7-22,7200,OK,,E7-11/E7-22/I1-11/I2-11
+r61,two-indexes,I9-33/E9-33,7200,OK,,E7-11/E7-22/E9-33/I1-11/I2-11/I9-33
+r61,single-key,F5-11,7200,INVALID_ARGUMENT,Wrong number of key parts for SampleByA. Expected: 1.,E7-11/E7-22/E9-33/I1-11/I2-11/I9-33
+r61,separate-11,I3-11,7200,OK,,E7-11/E7-22/E9-33/I1-11/I2-11/I3-11/I9-33
+r61,separate-22,I3-22,7200,OK,,E7-11/E7-22/E9-33/I1-11/I2-11/I3-22/I9-33
+r61,unknown-id,I3-99,-60,OK,,E7-11/E7-22/E9-33/I1-11/I2-11/I3-99/I9-33
+r61,unknown-explicit,E7-99,-60,OK,,E7-11/E7-22/E7-99/E9-33/I1-11/I2-11/I9-33
+r61,unknown-prefix,I4-11,-60,OK,,E7-11/E7-22/E9-33/I1-11/I2-11/I4-11/I9-33
+r61,reactivate,I3-22,7200,OK,,E7-11/E7-22/E9-33/I1-11/I2-11/I3-22/I9-33
+r61,reversed,I3-11,7200,OK,,E7-11/E7-22/E9-33/I1-11/I2-11/I3-11/I9-33
