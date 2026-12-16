@@ -1,0 +1,12 @@
+run,db,stage,package,batch16_child,batches,batch19_child,nonbatch19_child,seeks_partial,seeks_full,gap0,gap2,scan_exec,histogram_samples,hist_unhinted_method,size3_without_m
+managed,B,flat,analyze_20261215_22_02_11UTC,13600,1,13600,427,9,9,424,12,1,,Row,INVALID_ARGUMENT
+managed,B,raw,analyze_20261215_22_02_11UTC,13600,1,13600,427,12,9,424,12,4,5,Row,INVALID_ARGUMENT
+managed,B,after,analyze_20261215_22_02_11UTC,13600,1,13600,427,12,9,424,12,4,5,Row,INVALID_ARGUMENT
+fixed-lts,normaldb,raw,analyze_20261215_16_18_53UTC,726,1,749,427,12,9,424,12,8,9,Row,INVALID_ARGUMENT
+fixed-lts,compactdb,raw,analyze_20261215_16_21_53UTC,13600,1,13600,427,12,9,424,12,8,9,Row,INVALID_ARGUMENT
+fixed-lts,normaldb,after,analyze_20261215_16_18_53UTC,726,1,749,427,12,9,424,12,8,9,Row,INVALID_ARGUMENT
+fixed-lts,compactdb,after,analyze_20261215_16_21_53UTC,13600,1,13600,427,12,9,424,12,8,9,Row,INVALID_ARGUMENT
+fixed-r61,normaldb,raw,analyze_20261215_16_08_53UTC,726,1,749,427,12,9,424,12,8,9,Row,INVALID_ARGUMENT
+fixed-r61,compactdb,raw,analyze_20261215_16_11_27UTC,13600,1,13600,427,12,9,424,12,8,9,Row,INVALID_ARGUMENT
+fixed-r61,normaldb,after,analyze_20261215_16_08_53UTC,726,1,749,427,12,9,424,12,8,9,Row,INVALID_ARGUMENT
+fixed-r61,compactdb,after,analyze_20261215_16_11_27UTC,13600,1,13600,427,12,9,424,12,8,9,Row,INVALID_ARGUMENT

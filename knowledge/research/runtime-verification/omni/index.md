@@ -122,6 +122,8 @@ observation date. Same-day rows without exact times have no claimed order.
 | 2026-12-15 JST, r4 LTS.3 and r6.1, GoogleSQL | Recheck | Across uneven ranges, all 2,016 ordinary local sorts matched the per-range model from the [first split tests](../optimizer-open-questions-20261215.md). | [Current question](../optimizer-open-questions.md#q6), [measurements](../evidence/optimizer-counterprobes-20261215/observations.json) |
 | 2026-12-15 JST, r4 LTS.3 and r6.1, GoogleSQL | First coverage | With statistics pinned and public plan nodes unchanged, the first restart changed reads or batch counts in three of four runs. | [Runtime state](../optimizer-open-questions.md#q7), [measurements](../evidence/optimizer-counterprobes-20261215/observations.json) |
 | 2026-12-15 JST, r4 LTS.3 and r5.2, GoogleSQL | Follow-up | [Seek expressions](../seek-expression-controls-20261215.md). 228 `PLAN`/`PROFILE` pairs across 38 stage cases on Spanner Omni `2026.r4-lts.3` and `2026.r5.2` extended `seek-boundary-controls-20261211.md` for join selectivity, expression-wrapped keys, `ARRAY` guards, inequality bounds, `BETWEEN` directions, and nullable `STRING` indexes. |
+| 2026-12-16 JST, r4 LTS.3 and r6.1, GoogleSQL | Follow-up | Both builds matched managed scan counts at the microsecond boundary. Six-range controls reproduced the eight-range payload result. | [Major compaction](../major-compaction-20261216.md) |
+| 2026-12-16 JST, r4 LTS.3 and r6.1, GoogleSQL | Follow-up | Isolating two updated keys raised the Scan count from one to nine. The empty-result query still scanned 33,792 rows until the next compaction, then scanned two. | [Split points and major compaction](../omni-split-compaction-20261216.md) |
 
 ## Publication and source context
 

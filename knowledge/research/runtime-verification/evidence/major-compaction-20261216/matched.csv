@@ -1,0 +1,11 @@
+series,left_run,right_run,pairs,same_rows_scanned,same_deleted,same_plan,same_result,same_condition
+micro,managed,six-micro-lts,432,432,432,432,432,432
+micro,managed,six-micro-r61,432,432,432,432,432,432
+micro,eight-managed,micro-r61,432,432,432,432,432,432
+micro,eight-managed,micro-lts,432,432,432,432,432,432
+micro,managed,eight-managed,432,432,432,432,432,432
+backdate,managed,six-backdate-lts,432,432,432,432,432,432
+backdate,managed,six-backdate-r61,432,432,432,432,432,432
+backdate,eight-managed,backdate-r61,432,432,432,432,432,432
+backdate,eight-managed,backdate-lts,432,432,432,432,432,432
+backdate,managed,eight-managed,432,432,432,432,432,432

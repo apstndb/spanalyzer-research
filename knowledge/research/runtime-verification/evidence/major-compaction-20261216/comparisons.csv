@@ -1,0 +1,17 @@
+series,omni,pairs,same_rows_scanned,same_deleted,same_plan,same_result,same_condition
+large,extra-lts,210,208,208,0,210,210
+large,extra-r61,210,208,208,0,210,210
+batch,fixed-lts,82,82,82,82,82,82
+batch,fixed-r61,82,82,82,82,82,82
+hist,fixed-lts,42,42,42,42,42,42
+hist,fixed-r61,42,42,42,42,42,42
+seek,fixed-lts,18,18,18,18,18,18
+seek,fixed-r61,18,18,18,18,18,18
+gap,fixed-lts,16,16,16,16,16,16
+gap,fixed-r61,16,16,16,16,16,16
+dual,dual-lts,168,168,168,168,168,168
+dual,dual-r61,168,168,168,168,168,168
+history,fixed-lts,144,144,132,144,144,144
+history,fixed-r61,144,144,132,144,144,144
+page,fixed-lts,48,12,44,12,48,48
+page,fixed-r61,48,12,44,12,48,48

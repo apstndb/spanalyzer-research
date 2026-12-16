@@ -26,6 +26,10 @@ preserve the baseline.
 
 ## Selected investigations
 
+- [Major compaction and timestamp boundaries](major-compaction-20261216.md) compares current index work, exact historical reads and timestamp pruning on managed Spanner and Omni.
+
+- [Split points and major compaction on Omni](omni-split-compaction-20261216.md) separates registered split points, Scan execution counts and timestamp pruning with the same keys.
+
 - [December 15 cross-engine rechecks](reverification-20261215.md) cover result shapes, catalog reads, queues, foreign keys and optimizer controls. The [verification register](../../references/verification-register.md) lists the next test for each topic.
 
 These are selected dated observations, not a claim about every deployment or

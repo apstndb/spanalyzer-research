@@ -5,6 +5,12 @@ description: What the current evidence leaves unresolved about Spanner optimizer
 tags: [spanner-omni, managed-spanner, query-plan, profile, optimizer, research-questions]
 status: draft
 sources:
+  - id: compaction
+    resource: major-compaction-20261216.md
+    title: Managed and Omni compaction controls
+  - id: split-compaction
+    resource: omni-split-compaction-20261216.md
+    title: Omni split timing and index boundaries
   - id: baseline
     resource: optimizer-open-questions-20261215.md
     title: Original split and batching experiments
@@ -15,7 +21,7 @@ sources:
 
 # Open questions about Spanner query plans and execution
 
-Use this page to choose the next experiment. The [original study](optimizer-open-questions-20261215.md) records the first tests. The [follow-up observations](evidence/optimizer-counterprobes-20261215/observations.json) summarize 42 local runs on single-server Spanner Omni 2026.r4-lts.3 or 2026.r6.1 by question ID. The offline verifier covers the original study. The follow-up probes and their local source manifest are outside the repository. [Q16](#q16) uses saved managed results. A missing counter is distinct from a reported zero.
+Use this page to choose the next experiment. The [original study](optimizer-open-questions-20261215.md) records the first tests. The [follow-up observations](evidence/optimizer-counterprobes-20261215/observations.json) summarize 42 local runs on single-server Spanner Omni 2026.r4-lts.3 or 2026.r6.1 by question ID. The offline verifier covers the original study. The follow-up probes and their local source manifest are outside the repository. [Q16](#q16) also includes fresh managed measurements. A missing counter is distinct from a reported zero.
 
 Keep question IDs and links stable. When evidence changes, link the dated run, revise the question, and replace the next test. When a question closes, keep its ID with a link to the answer. Give new questions unused IDs.
 
@@ -56,7 +62,13 @@ All 2,016 ordinary `Local Sort Limit` profiles matched the sum of `min(eligible 
 
 With `USE_ADDITIONAL_PARALLELISM=TRUE` over 65,536 rows in 32 ranges, individual runs on both builds reproduced 33 Scan executions and 35 `scanned_rows` samples at `remote_server_calls=32/32`, while other r6.1 runs gave 32 executions and 33 samples. In one LTS run, 257 rows within one manual range gave `0/0`, two executions, and three samples. Omitting the hint gave one execution and no histogram for that interval.
 
-**Next test** — Reload the same keys in a different order and check whether the inferred boundary moves. Track empty ranges, samples with value zero and omitted histograms separately.
+[Changing only the split points](omni-split-compaction-20261216.md) raised the execution count to 32. The default scan method gave 66 histogram samples and forced `ROW` or `BATCH` gave 33. At the same 32 executions, compaction changed the count of live rows scanned from 33,792 to 1,056 for the last 128 matches. The sum of bucket counts stayed the same for each scan method.
+
+With eight intervals alternating between 999 and 1,001 rows, the automatic full scan reported 18 samples. Four fell in the 1–4 bucket. Widening an unprojected payload from 64 to 512 bytes left the four samples in place until compaction. Restoring the payload brought them back only after another compaction. Eight equal intervals of 1,000 rows never contributed to that bucket. A separate query bounded to an individual interval selected the Row scan method and had no histogram.
+
+On both single-server Omni builds, the same histogram transitions occurred when the query read the payload length or tested the stored bytes. The results reflected each update before the `PROFILE` histogram changed. Each query kept its own plan fingerprint through the writes and compactions.
+
+**Next test** — Separate the effects of retained versions and current rows by comparing identical narrow payloads on a fresh table and on a table with older, wider versions, keeping the boundaries fixed and checking historical reads on both sides of compaction.
 
 ## Plans and runtime state
 
@@ -65,6 +77,8 @@ With `USE_ADDITIONAL_PARALLELISM=TRUE` over 65,536 rows in 32 ranges, individual
 **Which state changes batched reads under the same public plan?**
 
 The first study associated package selection with different scan totals under the same plan, without identifying internal batch sizes. Package creation order and server state could also matter. In the follow-up, reads or batch counts changed after the first restart in three of four runs with the same package pinned for each comparison. One `LIMIT 16` query read 13,600 child rows before restart and 726 after. Changing sessions alone left reads and batch counts unchanged in all 2,520 pairs.
+
+The [compaction controls](major-compaction-20261216.md#other-controls-and-limits) kept the batched child scan at 13,600 rows with limit 16 on managed and one Omni database. The other Omni database stayed at 726.
 
 **Next test** — After separate restarts, run a narrow or a wide projection first. Then issue the same query with identical bindings and statistics to test whether the first execution influences later batches.
 
@@ -98,7 +112,11 @@ Switching statistics packages preserved recorded SQL and rows scanned across 64 
 
 Single-server Omni r6.1 matched all 60 archived managed result digests and effective versions. Scan totals matched in 53 of 60 cases, down from 54 in the [original comparison](managed-optimizer-replay-20261213.md#does-the-choice-survive-another-analyze). The six earlier differences persisted, and only setting 2 (`page_literal`, v9) changed. Omni package A matched the 40 live rows scanned on managed. A fresh package built at the same point yielded 4,858 live rows scanned, as earlier packages B, C, and D had. These totals exclude deleted rows. The same seven differences persisted in both execution orders after restart and after adding splits to `BigT`.
 
-**Next test** — Repeat setting 2 across independently built packages on the same Omni data. Compare the other six cases scan by scan with matched statistics build points and split layouts.
+The [compaction replay](major-compaction-20261216.md#deleted-entries-and-historical-reads) separated current scan work from snapshot availability. A managed index read stopped counting 4,980 deleted rows while its old snapshot still returned 5,000 matches. The page query still had plan-dependent differences across the engines.
+
+On both Omni builds a [separate index test](omni-split-compaction-20261216.md) took the equality from one to four Scan executions and preserved the total number of deleted entries. Only the Omni tests varied these index points.
+
+**Next test** — Compare the same plan, package and bindings across independent loads. Measure immediately after writes and before each manual call. An initial zero deleted-row count can hide the transition.
 
 ## Seek and scan boundaries
 
@@ -132,7 +150,13 @@ At width 0 or 1, a cut inside the gap reduced reads from 230 to 8 for `OR` and `
 
 The same 1,024 matches cost 4,224 reads when clustered and 33,792 when striped. Even with zero matches, changing when the split points were created changed the scan totals after three payload-only writes.
 
-**Next test** — Hold split points fixed and repeat after a confirmed storage rewrite. Test pruning below the minimum only when the plan shows a Timestamp Condition.
+In the [one-microsecond test](major-compaction-20261216.md#where-the-timestamp-boundary-moved), a payload-only update changed the post-compaction scan boundary even though all visible timestamps stayed earlier. Counts alone do not establish the physical pruning unit.
+
+In the [distribution test](major-compaction-20261216.md#other-effects-of-compaction), the first set of payload writes sometimes increased reads before compaction. The next two sets changed the observed scan total only after each call. What accounts for the difference on the first set?
+
+In the [Omni split timing test](omni-split-compaction-20261216.md), two payload writes left all visible timestamps unchanged. A strict bound at the first write scanned 33,792, 4,224 or 1,056 rows in one, eight or 32 equal ranges after compaction. Isolating each write in a one-key range reduced that figure to one. Adding the same points after compaction changed the number of Scan executions immediately, but the scan total fell only after another compaction.
+
+**Next test** — Keep a single confirmed range and the same keys. Compare a uniform load with staggered bulk writes and independent rewrites. Look for a reproducible partial-range scan without a new split or a key predicate.
 
 ### Q10
 
