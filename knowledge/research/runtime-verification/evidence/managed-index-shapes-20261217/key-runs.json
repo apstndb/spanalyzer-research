@@ -1,0 +1,572 @@
+{
+  "runs": [
+    {
+      "stage": "keys",
+      "run": "lts-gsql",
+      "first_plan_utc": "2026-12-17T07:57:27.228+00:00",
+      "last_profile_utc": "2026-12-17T07:57:33.855+00:00",
+      "pairs": 134,
+      "requested_and_returned_version": "9",
+      "requested_and_returned_package": "analyze_20261217_07_55_58UTC",
+      "profiles_sha256": "d80e4a6c7aa8011b6e757ab7578d0f45bdcbc383cf8d42dfc1d6c61ece8cefb1"
+    },
+    {
+      "stage": "keys",
+      "run": "r61-gsql",
+      "first_plan_utc": "2026-12-17T07:59:48.282+00:00",
+      "last_profile_utc": "2026-12-17T07:59:56.027+00:00",
+      "pairs": 134,
+      "requested_and_returned_version": "9",
+      "requested_and_returned_package": "analyze_20261217_07_58_22UTC",
+      "profiles_sha256": "2067884c24ba101aad12326297483e6ce9b6632e2b927f37d8d62ee77d8d75a8"
+    },
+    {
+      "stage": "keys",
+      "run": "lts-pg",
+      "first_plan_utc": "2026-12-17T08:00:13.871+00:00",
+      "last_profile_utc": "2026-12-17T08:00:21.039+00:00",
+      "pairs": 134,
+      "requested_and_returned_version": "9",
+      "requested_and_returned_package": "analyze_20261217_07_58_30UTC",
+      "profiles_sha256": "b6dc3db40e3c073ff4b8c984ffb9fb9de86d3969f53929df63df8eb0eb26af9f"
+    },
+    {
+      "stage": "keys",
+      "run": "r61-pg",
+      "first_plan_utc": "2026-12-17T08:02:20.739+00:00",
+      "last_profile_utc": "2026-12-17T08:02:28.031+00:00",
+      "pairs": 134,
+      "requested_and_returned_version": "9",
+      "requested_and_returned_package": "analyze_20261217_08_00_53UTC",
+      "profiles_sha256": "2cb5672686466d4e7edf375663e2a66a37e173ccfb5da1eb5ea9e9e2034840b5"
+    },
+    {
+      "stage": "nulls",
+      "run": "r61-gsql",
+      "first_plan_utc": "2026-12-17T08:05:25.348+00:00",
+      "last_profile_utc": "2026-12-17T08:05:25.769+00:00",
+      "pairs": 7,
+      "requested_and_returned_version": "9",
+      "requested_and_returned_package": "analyze_20261217_08_03_34UTC",
+      "profiles_sha256": "cc4269585ca8c8e84a061daab2ae7361377eb0ee7dc6377c69276af601b03c56"
+    },
+    {
+      "stage": "nulls",
+      "run": "r61-pg",
+      "first_plan_utc": "2026-12-17T08:08:01.253+00:00",
+      "last_profile_utc": "2026-12-17T08:08:02.556+00:00",
+      "pairs": 21,
+      "requested_and_returned_version": "9",
+      "requested_and_returned_package": "analyze_20261217_08_06_03UTC",
+      "profiles_sha256": "86cb3244bfd08a3c0322c608e92363e417392e9c7b600ea9335569b5511638ec"
+    }
+  ],
+  "per_kind": {
+    "lookup": {
+      "rows": 5,
+      "ordered_rows_sha256": "6550fc7cff4a12a013e2bf2d1a05d2ca4b352f49b3c0a3b3aaf689c25a621333",
+      "row_type_sha256": "55f1ce39200ead5a2b4358006dffe5b792388b69d25fd673d857a13016917510"
+    },
+    "desc": {
+      "rows": 5,
+      "ordered_rows_sha256": "f509de21f8672d1a6bc7e185651fa6cc3e2d564c755a009b098cb1af22bb26de",
+      "row_type_sha256": "55f1ce39200ead5a2b4358006dffe5b792388b69d25fd673d857a13016917510"
+    },
+    "detail": {
+      "rows": 5,
+      "ordered_rows_sha256": "6bbfdfe56a0b4a19f4fc7a932d33fae0bc6ae19b5ad23477f368624b1af3b69e",
+      "row_type_sha256": "666de4a37c4f22a005e629b9c7a3a610c393b09804b1ea2ecf1106d40ad5d024"
+    },
+    "raw": {
+      "rows": 5,
+      "ordered_rows_sha256": "3c4444a41f2c06e666f73a1eee5424d56626cfcfdef698997c9e96774bda2e62",
+      "row_type_sha256": "55f1ce39200ead5a2b4358006dffe5b792388b69d25fd673d857a13016917510"
+    },
+    "group": {
+      "rows": 39,
+      "ordered_rows_sha256": "35f6b1b83764df77baaf45ac9bfb3d9b3d41a4772cae286d38dbf012b2340278",
+      "row_type_sha256": "241ae2d42bc79cb59296cbdb3be8d5ffc0981fd0efef23fb38e898bed2fe6e38"
+    },
+    "null": {
+      "rows": 5,
+      "ordered_rows_sha256": "94cc8c06df932dac77e4d7ad3bb8b7fa844e001ec033ada7fbcb051d080690f4",
+      "row_type_sha256": "55f1ce39200ead5a2b4358006dffe5b792388b69d25fd673d857a13016917510"
+    }
+  },
+  "mutations": {
+    "base": 4000,
+    "plain": 5000,
+    "time": 5000,
+    "expr": 7000,
+    "gen": 7000,
+    "store": 6000,
+    "short": 5000,
+    "cover": 8000,
+    "flip": 7000,
+    "pair": 9000,
+    "first": 9000
+  },
+  "columns": [
+    [
+      "peoplebase",
+      "PRIMARY_KEY",
+      "id",
+      "1",
+      "ASC"
+    ],
+    [
+      "peoplecover",
+      "PRIMARY_KEY",
+      "id",
+      "1",
+      "ASC"
+    ],
+    [
+      "peoplecover",
+      "ixcover",
+      "_ExpressionIndex_ixcover_0",
+      "2",
+      "ASC"
+    ],
+    [
+      "peoplecover",
+      "ixcover",
+      "created_at",
+      "3",
+      "DESC"
+    ],
+    [
+      "peoplecover",
+      "ixcover",
+      "email",
+      null,
+      null
+    ],
+    [
+      "peoplecover",
+      "ixcover",
+      "tenant_id",
+      "1",
+      "ASC"
+    ],
+    [
+      "peopleexpr",
+      "PRIMARY_KEY",
+      "id",
+      "1",
+      "ASC"
+    ],
+    [
+      "peopleexpr",
+      "ixexpr",
+      "_ExpressionIndex_ixexpr_0",
+      "2",
+      "ASC"
+    ],
+    [
+      "peopleexpr",
+      "ixexpr",
+      "created_at",
+      "3",
+      "DESC"
+    ],
+    [
+      "peopleexpr",
+      "ixexpr",
+      "tenant_id",
+      "1",
+      "ASC"
+    ],
+    [
+      "peoplefirst",
+      "PRIMARY_KEY",
+      "bucket",
+      "1",
+      "ASC"
+    ],
+    [
+      "peoplefirst",
+      "PRIMARY_KEY",
+      "id",
+      "2",
+      "ASC"
+    ],
+    [
+      "peoplefirst",
+      "ixfirst",
+      "_ExpressionIndex_ixfirst_0",
+      "2",
+      "ASC"
+    ],
+    [
+      "peoplefirst",
+      "ixfirst",
+      "created_at",
+      "3",
+      "DESC"
+    ],
+    [
+      "peoplefirst",
+      "ixfirst",
+      "id",
+      "4",
+      "ASC"
+    ],
+    [
+      "peoplefirst",
+      "ixfirst",
+      "tenant_id",
+      "1",
+      "ASC"
+    ],
+    [
+      "peopleflip",
+      "PRIMARY_KEY",
+      "id",
+      "1",
+      "ASC"
+    ],
+    [
+      "peopleflip",
+      "ixflip",
+      "_ExpressionIndex_ixflip_0",
+      "2",
+      "ASC"
+    ],
+    [
+      "peopleflip",
+      "ixflip",
+      "created_at",
+      "3",
+      "DESC"
+    ],
+    [
+      "peopleflip",
+      "ixflip",
+      "id",
+      "4",
+      "DESC"
+    ],
+    [
+      "peopleflip",
+      "ixflip",
+      "tenant_id",
+      "1",
+      "ASC"
+    ],
+    [
+      "peoplegen",
+      "PRIMARY_KEY",
+      "id",
+      "1",
+      "ASC"
+    ],
+    [
+      "peoplegen",
+      "ixgen",
+      "created_at",
+      "3",
+      "DESC"
+    ],
+    [
+      "peoplegen",
+      "ixgen",
+      "email_lower",
+      "2",
+      "ASC"
+    ],
+    [
+      "peoplegen",
+      "ixgen",
+      "tenant_id",
+      "1",
+      "ASC"
+    ],
+    [
+      "peoplepair",
+      "PRIMARY_KEY",
+      "bucket",
+      "1",
+      "ASC"
+    ],
+    [
+      "peoplepair",
+      "PRIMARY_KEY",
+      "id",
+      "2",
+      "ASC"
+    ],
+    [
+      "peoplepair",
+      "ixpair",
+      "_ExpressionIndex_ixpair_0",
+      "2",
+      "ASC"
+    ],
+    [
+      "peoplepair",
+      "ixpair",
+      "created_at",
+      "3",
+      "DESC"
+    ],
+    [
+      "peoplepair",
+      "ixpair",
+      "tenant_id",
+      "1",
+      "ASC"
+    ],
+    [
+      "peopleplain",
+      "PRIMARY_KEY",
+      "id",
+      "1",
+      "ASC"
+    ],
+    [
+      "peopleplain",
+      "ixplain",
+      "created_at",
+      "3",
+      "DESC"
+    ],
+    [
+      "peopleplain",
+      "ixplain",
+      "email",
+      "2",
+      "ASC"
+    ],
+    [
+      "peopleplain",
+      "ixplain",
+      "tenant_id",
+      "1",
+      "ASC"
+    ],
+    [
+      "peopleshort",
+      "PRIMARY_KEY",
+      "id",
+      "1",
+      "ASC"
+    ],
+    [
+      "peopleshort",
+      "ixshort",
+      "created_at",
+      "2",
+      "DESC"
+    ],
+    [
+      "peopleshort",
+      "ixshort",
+      "tenant_id",
+      "1",
+      "ASC"
+    ],
+    [
+      "peoplestore",
+      "PRIMARY_KEY",
+      "id",
+      "1",
+      "ASC"
+    ],
+    [
+      "peoplestore",
+      "ixstore",
+      "created_at",
+      "2",
+      "DESC"
+    ],
+    [
+      "peoplestore",
+      "ixstore",
+      "email",
+      null,
+      null
+    ],
+    [
+      "peoplestore",
+      "ixstore",
+      "tenant_id",
+      "1",
+      "ASC"
+    ],
+    [
+      "peopletime",
+      "PRIMARY_KEY",
+      "id",
+      "1",
+      "ASC"
+    ],
+    [
+      "peopletime",
+      "ixtime",
+      "created_at",
+      "2",
+      "DESC"
+    ],
+    [
+      "peopletime",
+      "ixtime",
+      "email",
+      "3",
+      "ASC"
+    ],
+    [
+      "peopletime",
+      "ixtime",
+      "tenant_id",
+      "1",
+      "ASC"
+    ]
+  ],
+  "keys_sha256": {
+    "gsql": "57982bffbe0d89a98bb62cabc85c5c79673d4729c33c78dc1404d05d24c069c5",
+    "pg": "3dfd5f75678d828b6287ad571d629702f4d076c104b179841777283053e4a6b6"
+  },
+  "null_orders": {
+    "gsql.def": {
+      "positions": {
+        "lookup": [
+          102,
+          103,
+          104,
+          105,
+          106,
+          227,
+          228,
+          229,
+          230,
+          231
+        ],
+        "null": [
+          1,
+          2,
+          26,
+          27,
+          51,
+          52,
+          76,
+          101,
+          126,
+          151,
+          176,
+          201,
+          226
+        ]
+      },
+      "ordered_rows_sha256": "a574091e287a2b5fef544173e2fabacce708ed5e8eed887e0c4c4add61b525fc",
+      "row_type_sha256": "666de4a37c4f22a005e629b9c7a3a610c393b09804b1ea2ecf1106d40ad5d024",
+      "rows": 250
+    },
+    "pg.def": {
+      "positions": {
+        "lookup": [
+          101,
+          102,
+          103,
+          104,
+          105,
+          226,
+          227,
+          228,
+          229,
+          230
+        ],
+        "null": [
+          24,
+          25,
+          49,
+          50,
+          74,
+          75,
+          100,
+          125,
+          150,
+          175,
+          200,
+          225,
+          250
+        ]
+      },
+      "ordered_rows_sha256": "9f3a91000afe6311ba4e9eb37fd456726ca0c0ae5de6f493f6a0fae808fd3f19",
+      "row_type_sha256": "666de4a37c4f22a005e629b9c7a3a610c393b09804b1ea2ecf1106d40ad5d024",
+      "rows": 250
+    },
+    "pg.front": {
+      "positions": {
+        "lookup": [
+          102,
+          103,
+          104,
+          105,
+          106,
+          227,
+          228,
+          229,
+          230,
+          231
+        ],
+        "null": [
+          1,
+          2,
+          26,
+          27,
+          51,
+          52,
+          76,
+          101,
+          126,
+          151,
+          176,
+          201,
+          226
+        ]
+      },
+      "ordered_rows_sha256": "a574091e287a2b5fef544173e2fabacce708ed5e8eed887e0c4c4add61b525fc",
+      "row_type_sha256": "666de4a37c4f22a005e629b9c7a3a610c393b09804b1ea2ecf1106d40ad5d024",
+      "rows": 250
+    },
+    "pg.back": {
+      "positions": {
+        "lookup": [
+          101,
+          102,
+          103,
+          104,
+          105,
+          226,
+          227,
+          228,
+          229,
+          230
+        ],
+        "null": [
+          24,
+          25,
+          49,
+          50,
+          74,
+          75,
+          100,
+          125,
+          150,
+          175,
+          200,
+          225,
+          250
+        ]
+      },
+      "ordered_rows_sha256": "9f3a91000afe6311ba4e9eb37fd456726ca0c0ae5de6f493f6a0fae808fd3f19",
+      "row_type_sha256": "666de4a37c4f22a005e629b9c7a3a610c393b09804b1ea2ecf1106d40ad5d024",
+      "rows": 250
+    }
+  },
+  "nulls_sha256": {
+    "gsql": "5f2aad26618899deac391d5ba0a7bc90aafc880d1941bab90836f892a03adfd3",
+    "pg": "0cd4a3bc648b111c81a992c9f13db30d79a518cd3b5274e636bae24e0b3f28b7"
+  }
+}

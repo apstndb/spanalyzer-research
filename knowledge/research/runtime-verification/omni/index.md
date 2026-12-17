@@ -126,6 +126,7 @@ observation date. Same-day rows without exact times have no claimed order.
 | 2026-12-16 JST, r4 LTS.3 and r6.1, GoogleSQL | Follow-up | Isolating two updated keys raised the Scan count from one to nine. The empty-result query still scanned 33,792 rows until the next compaction, then scanned two. | [Split points and major compaction](../omni-split-compaction-20261216.md) |
 | 2026-12-17 JST, r4 LTS.3 and r6.1, GoogleSQL | Follow-up | With one Scan execution and zero matches, filling 1,024 gaps cost 1,024 live reads before compaction and 8,192 after. With 20 index matches, a direct load and two update histories gave 0, 4,980 and 9,980 deleted reads. | [First use, timestamps, index moves and histograms](../omni-optimizer-counterprobes-20261217.md) |
 | 2026-12-17 JST, r4 LTS.3 and r6.1, GoogleSQL | Follow-up | On one range the same 64 rows gave a late child with LIMIT 64 and none with LIMIT 65. Moving hash work to the final expression widened the gap. | [Node timestamps and cumulative latency](../omni-node-clocks-20261217.md) |
+| 2026-12-17 JST, r4 LTS.3 and r6.1, GoogleSQL and PostgreSQL | First coverage | The expression index and the indexed generated column each scanned five rows for the folded lookup and cost 7,000 mutations for 1,000 inserts. The time-first index read 123 rows and cost 5,000 mutations. Separate Omni controls tested implicit primary keys, stored email and NULL ordering. | [Index keys and generated-column rewrites](../managed-index-shapes-20261217.md) |
 
 ## Publication and source context
 
