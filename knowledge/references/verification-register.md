@@ -20,7 +20,7 @@ Use the [engine timelines](../research/runtime-verification/index.md) to find th
 
 **Trigger** — Changes to result conversion, generated readers or server result shapes.
 
-Preserve generator acceptance separately from runtime, result metadata and Go decoding. Replay the five remaining generated rejections on a matching managed fixture.
+The [matched physical replay](../research/runtime-verification/managed-generated-reads-20261215.md) confirmed that managed Spanner and four Omni images rejected the same five queries after generation succeeded. When a target changes, repeat both inputs and compare PLAN, result metadata and Go decoding separately. Keep the controls for zero rows and a non-NULL empty array.
 
 [December 15 control](../research/runtime-verification/evidence/reverification-20261215/differential/cases.tsv)
 

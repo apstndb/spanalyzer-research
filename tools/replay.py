@@ -21,6 +21,7 @@ LOCAL = [
     "join-matrix-20260916/verify.py",
     "json-cross-engine-20261010/verify.py",
     "major-compaction-20261216/verify.py",
+    "managed-generated-reads-20261215/verify.py",
     "managed-index-shapes-20261217/verify.py",
     "managed-index-shapes-20261217/verify_keys.py",
     "managed-recheck-20260929/verify.py",

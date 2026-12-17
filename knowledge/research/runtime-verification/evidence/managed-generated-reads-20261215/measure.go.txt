@@ -1,0 +1,264 @@
+package main
+
+import (
+	"context"
+	"crypto/sha256"
+	"encoding/json"
+	"fmt"
+	"os"
+	"regexp"
+	"strings"
+	"time"
+
+	"cloud.google.com/go/spanner"
+	database "cloud.google.com/go/spanner/admin/database/apiv1"
+	db "cloud.google.com/go/spanner/admin/database/apiv1/databasepb"
+	pb "cloud.google.com/go/spanner/apiv1/spannerpb"
+	b "github.com/apstndb/spanemuboost"
+	"google.golang.org/protobuf/encoding/protojson"
+	"google.golang.org/protobuf/proto"
+)
+
+type result map[string]any
+
+var stream = json.NewEncoder(os.Stdout)
+
+func must(err error) {
+	if err != nil {
+		panic(err)
+	}
+}
+func emit(o result) { must(stream.Encode(o)) }
+func load(file string) []byte {
+	data, err := os.ReadFile(file)
+	must(err)
+	return data
+}
+func wire(m proto.Message) json.RawMessage {
+	v, err := protojson.Marshal(m)
+	must(err)
+	return v
+}
+func observed(it *spanner.RowIterator, err error) result {
+	rec := result{"status": "OK", "rowType": nil}
+	if err != nil {
+		rec["status"] = spanner.ErrCode(err).String()
+		rec["error"] = strings.Join(strings.Fields(spanner.ErrDesc(err)), " ")
+	}
+	if rt := it.Metadata.GetRowType(); rt != nil {
+		rec["rowType"] = wire(rt)
+	}
+	return rec
+}
+func query(ctx context.Context, c *spanner.Client, sql string, mode pb.ExecuteSqlRequest_QueryMode) result {
+	tx := c.Single()
+	defer tx.Close()
+	it := tx.QueryWithOptions(ctx, spanner.NewStatement(sql), spanner.QueryOptions{Mode: &mode})
+	rows := [][]json.RawMessage{}
+	err := it.Do(func(r *spanner.Row) error {
+		fields := make([]json.RawMessage, r.Size())
+		for i := range fields {
+			var v spanner.GenericColumnValue
+			if e := r.Column(i, &v); e != nil {
+				return e
+			}
+			fields[i] = wire(v.Value)
+		}
+		rows = append(rows, fields)
+		return nil
+	})
+	rec := observed(it, err)
+	if mode == pb.ExecuteSqlRequest_PLAN {
+		rec["nodes"] = nil
+		if it.QueryPlan != nil {
+			names := []string{}
+			for _, n := range it.QueryPlan.PlanNodes {
+				if n.Kind == pb.PlanNode_RELATIONAL {
+					names = append(names, n.DisplayName)
+				}
+			}
+			rec["nodes"] = len(it.QueryPlan.PlanNodes)
+			rec["relational"] = names
+		}
+	} else if err == nil {
+		rec["values"] = rows
+	}
+	return rec
+}
+
+// Forward the generated statement untouched. Inspect metadata only after *All returns.
+type tap struct {
+	tx  *spanner.ReadOnlyTransaction
+	it  *spanner.RowIterator
+	sql string
+}
+
+func (t *tap) Query(ctx context.Context, stmt spanner.Statement) *spanner.RowIterator {
+	if t.it != nil || stmt.SQL != t.sql || len(stmt.Params) != 0 {
+		panic("unexpected reader statement")
+	}
+	t.it = t.tx.Query(ctx, stmt)
+	return t.it
+}
+func pair(ctx context.Context, c *spanner.Client, name, phase, sql string) result {
+	return result{"reader": name, "phase": phase, "sql": sql,
+		"plan":   query(ctx, c, sql, pb.ExecuteSqlRequest_PLAN),
+		"normal": query(ctx, c, sql, pb.ExecuteSqlRequest_NORMAL)}
+}
+func measure[T any](ctx context.Context, c *spanner.Client, name, phase, sql string, all func(context.Context, SpannerQueryTransaction) ([]*T, error)) {
+	rec := pair(ctx, c, name, phase, sql)
+	t := &tap{tx: c.Single(), sql: sql}
+	defer t.tx.Close()
+	rows, err := all(ctx, t)
+	if t.it == nil {
+		panic("reader skipped query")
+	}
+	decoded := observed(t.it, err)
+	if err == nil {
+		decoded["rows"] = len(rows)
+		decoded["values"] = rows
+	}
+	rec["go"] = decoded
+	emit(rec)
+}
+func read(ctx context.Context, c *spanner.Client, group, phase string) {
+	switch group {
+	case "rowtype":
+		measure(ctx, c, "Baseline", phase, BaselineSQL, BaselineAll)
+		measure(ctx, c, "WindowExpr", phase, WindowExprSQL, WindowExprAll)
+		measure(ctx, c, "DirectAgg", phase, DirectAggSQL, DirectAggAll)
+		measure(ctx, c, "GuardAgg", phase, GuardAggSQL, GuardAggAll)
+		measure(ctx, c, "GuardUnnamed", phase, GuardUnnamedSQL, GuardUnnamedAll)
+		measure(ctx, c, "ArraySub", phase, ArraySubSQL, ArraySubAll)
+		measure(ctx, c, "SearchScore", phase, SearchScoreSQL, SearchScoreAll)
+		emit(pair(ctx, c, "RowNumberOnly", phase, "SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn FROM T ORDER BY Id"))
+		emit(pair(ctx, c, "SumOnly", phase, "SELECT Id, SUM(F64) OVER () AS tot FROM T ORDER BY Id"))
+	case "funcs":
+		measure(ctx, c, "PendingTs", phase, PendingTsSQL, PendingTsAll)
+		measure(ctx, c, "ApproxVec", phase, ApproxVecSQL, ApproxVecAll)
+		measure(ctx, c, "SearchWhere", phase, SearchWhereSQL, SearchWhereAll)
+		emit(pair(ctx, c, "SearchRank", phase, "SELECT Id, SCORE(Tok, 'alpha') AS sc FROM D WHERE SEARCH(Tok, 'alpha')"))
+		emit(pair(ctx, c, "ExactDistance", phase, "SELECT COSINE_DISTANCE(Vec, [1.0, 2.0]) AS a FROM D"))
+	case "vector":
+		measure(ctx, c, "VectorOrder", phase, VectorOrderSQL, VectorOrderAll)
+	}
+}
+func seed(ctx context.Context, c *spanner.Client, group string) {
+	var ms []*spanner.Mutation
+	switch group {
+	case "rowtype":
+		for i, s := range []string{"alpha", "beta"} {
+			ms = append(ms, spanner.Insert("T", []string{"Id", "S", "F64"}, []any{int64(i + 1), s, float64(i + 1)}))
+		}
+	case "funcs":
+		ms = []*spanner.Mutation{spanner.Insert("D", []string{"Id", "S", "Vec"}, []any{int64(1), "alpha beta", []float64{1, 2}})}
+	case "vector":
+		ms = []*spanner.Mutation{spanner.Insert("Vectors", []string{"Id", "Vec"}, []any{int64(1), []float32{1, 0, 0}})}
+	}
+	_, err := c.Apply(ctx, ms)
+	must(err)
+}
+
+// Run only on a new, empty, dedicated database. Each fixture owns all its objects.
+func run(ctx context.Context, admin *database.DatabaseAdminClient, path string, c *spanner.Client) {
+	get := func() []string {
+		out, err := admin.GetDatabaseDdl(ctx, &db.GetDatabaseDdlRequest{Database: path})
+		must(err)
+		return out.Statements
+	}
+	update := func(ddl string) {
+		var statements []string
+		for _, part := range strings.Split(ddl, ";") {
+			if d := strings.TrimSpace(part); d != "" {
+				statements = append(statements, d)
+			}
+		}
+		op, err := admin.UpdateDatabaseDdl(ctx, &db.UpdateDatabaseDdlRequest{Database: path, Statements: statements})
+		must(err)
+		must(op.Wait(ctx))
+	}
+	for _, group := range []string{"rowtype", "funcs", "vector"} {
+		if len(get()) != 0 {
+			panic("fixture requires empty DDL")
+		}
+		text := load(group + ".sql")
+		update(string(text))
+		before := get()
+		emit(result{"schema": group, "ddl": before, "source": fmt.Sprintf("%x", sha256.Sum256(text))})
+		read(ctx, c, group, "empty")
+		seed(ctx, c, group)
+		read(ctx, c, group, "seeded")
+		if strings.Join(get(), "\n") != strings.Join(before, "\n") {
+			panic("schema changed between reads")
+		}
+		switch group {
+		case "rowtype":
+			// A distinct write control, after all T reads. Retain only the equality result.
+			var n int64
+			commit, err := c.ReadWriteTransaction(ctx, func(ctx context.Context, tx *spanner.ReadWriteTransaction) error {
+				var e error
+				n, e = tx.Update(ctx, spanner.NewStatement("UPDATE T SET Ts = PENDING_COMMIT_TIMESTAMP() WHERE Id = 1"))
+				return e
+			})
+			must(err)
+			tx := c.Single()
+			row, err := tx.ReadRow(ctx, "T", spanner.Key{int64(1)}, []string{"Ts"})
+			tx.Close()
+			must(err)
+			var value time.Time
+			must(row.Column(0, &value))
+			emit(result{"write": "PendingUpdate", "rows": n, "storedCommitTime": value.Equal(commit)})
+			update("DROP VIEW V1; DROP TABLE C; DROP TABLE T")
+		case "funcs":
+			update("DROP SEARCH INDEX DSearch; DROP TABLE D; DROP SEQUENCE Seq")
+		}
+	}
+}
+
+func main() {
+	if len(os.Args) != 2 {
+		panic("choose lts, r52, r6, r61 or managed")
+	}
+	ctx, stop := context.WithTimeout(context.Background(), 15*time.Minute)
+	defer stop()
+	label := os.Args[1]
+	emit(result{"target": label, "started": time.Now().UTC(), "generated": fmt.Sprintf("%x", sha256.Sum256(load("readers.go")))})
+	if label == "managed" {
+		path := os.Getenv("GENERATED_READS_EMPTY_DATABASE")
+		if !regexp.MustCompile(`^projects/[^/]+/instances/[^/]+/databases/readercheck-[0-9a-f]{12}$`).MatchString(path) || os.Getenv("SPANNER_EMULATOR_HOST") != "" {
+			panic("explicit disposable GoogleSQL database required")
+		}
+		a, err := database.NewDatabaseAdminClient(ctx)
+		must(err)
+		defer a.Close()
+		info, err := a.GetDatabase(ctx, &db.GetDatabaseRequest{Name: path})
+		must(err)
+		if info.Name != path || info.DatabaseDialect != db.DatabaseDialect_GOOGLE_STANDARD_SQL || info.State != db.Database_READY {
+			panic("wrong target")
+		}
+		c, err := spanner.NewClient(ctx, path)
+		must(err)
+		defer c.Close()
+		run(ctx, a, path, c)
+		return
+	}
+	var pins map[string]struct{ RequestedImage string }
+	must(json.Unmarshal(load("runtimes.json"), &pins))
+	image := pins[label].RequestedImage
+	if !strings.HasPrefix(image, "us-docker.pkg.dev/spanner-omni/images/spanner-omni@sha256:") {
+		panic("unknown image")
+	}
+	rt, err := b.Run(ctx, b.BackendOmni, b.WithContainerImage(image))
+	must(err)
+	defer func() { must(rt.Close()) }()
+	p, err := b.RuntimeImageProvenance(ctx, rt)
+	must(err)
+	if !p.ObservedByThisProcess || p.Source != "container_inspect" || p.RequestedImage != image {
+		panic("no inspection")
+	}
+	emit(result{"identity": p})
+	c, err := b.OpenClients(ctx, rt, b.WithRandomDatabaseID())
+	must(err)
+	defer func() { must(c.Close()) }()
+	run(ctx, c.DatabaseClient, c.DatabasePath(), c.Client)
+}
