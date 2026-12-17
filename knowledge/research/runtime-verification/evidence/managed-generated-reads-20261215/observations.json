@@ -1,0 +1,481 @@
+{
+  "generated_sha256": "b763cc1d94552c3a1609dbc497cf2d4aac3f62ebae20e40262fd7b02d01fda76",
+  "inferred_sha256": "c03ed462becf0dc690ef7a908d703cc08338eac86830946a200f6ca946f9e3cb",
+  "commit_timestamp_control": {"rows": 1, "storedCommitTime": true, "write": "PendingUpdate"},
+  "targets": {
+    "managed": {
+      "started": "2026-12-15T03:29:44.892703Z",
+      "observations_sha256": "76e7fc259a893dc65171c0323bfc2219d8c5dc47d918b3e16160887e7b763d11",
+      "vector_plan": "80"
+    },
+    "lts": {
+      "started": "2026-12-15T03:26:37.322657Z",
+      "platform": "linux/arm64",
+      "manifest": "sha256:e1ee15b1b1f9e2f32ce9b9935998ce96f584ef60d3abe550d67dbc2a5eca521b",
+      "inspected": "2026-12-15T03:26:45.53343Z",
+      "observations_sha256": "76e7fc259a893dc65171c0323bfc2219d8c5dc47d918b3e16160887e7b763d11",
+      "vector_plan": "80"
+    },
+    "r52": {
+      "started": "2026-12-15T03:28:45.675265Z",
+      "platform": "linux/arm64",
+      "manifest": "sha256:7b8bcc80c16693536016fb75ea5d9a344119f3709364e06161ecbdd6f255bf21",
+      "inspected": "2026-12-15T03:28:56.659597Z",
+      "observations_sha256": "76e7fc259a893dc65171c0323bfc2219d8c5dc47d918b3e16160887e7b763d11",
+      "vector_plan": "80"
+    },
+    "r6": {
+      "started": "2026-12-15T03:30:44.311915Z",
+      "platform": "linux/arm64",
+      "manifest": "sha256:cf741e2924ce078e58843b0f605fe18cb19d3038170e9736d124c9f7f0c4e18c",
+      "inspected": "2026-12-15T03:30:51.955002Z",
+      "observations_sha256": "6fc759fdc025ce0b0e961cd58b7c668d39068a99fb6c91c224e083ba9c9151dc",
+      "vector_plan": "87"
+    },
+    "r61": {
+      "started": "2026-12-15T03:32:24.526968Z",
+      "platform": "linux/arm64",
+      "manifest": "sha256:74127626211574f815c09b5cda709ad20edbf9806925ece768e3b7148e821f2c",
+      "inspected": "2026-12-15T03:32:34.092368Z",
+      "observations_sha256": "6fc759fdc025ce0b0e961cd58b7c668d39068a99fb6c91c224e083ba9c9151dc",
+      "vector_plan": "87"
+    }
+  },
+  "schemas": {
+    "rowtype": {
+      "source": "65cbd6906ad38b7aac3d1f8c02177a88e82e8bbf9d860fcf02bb4d07a53ce26f",
+      "ddl": [
+        "CREATE TABLE T (\n  Id INT64 NOT NULL,\n  S STRING(MAX),\n  B BYTES(MAX),\n  F64 FLOAT64,\n  F32 FLOAT32,\n  N NUMERIC,\n  J JSON,\n  D DATE,\n  Ts TIMESTAMP OPTIONS (\n    allow_commit_timestamp = true\n  ),\n  Arr ARRAY<INT64>,\n  SArr ARRAY<STRING(MAX)>,\n  Hid STRING(MAX) HIDDEN,\n  Gen INT64 AS (Id * 2) STORED,\n  Tok TOKENLIST AS (TOKENIZE_FULLTEXT(S)) HIDDEN,\n) PRIMARY KEY(Id)",
+        "CREATE TABLE C (\n  Id INT64 NOT NULL,\n  CId INT64 NOT NULL,\n  V STRING(MAX),\n) PRIMARY KEY(Id, CId),\n  INTERLEAVE IN PARENT T ON DELETE CASCADE",
+        "CREATE VIEW V1 SQL SECURITY INVOKER AS SELECT T.Id, T.S AS Name, T.Gen FROM T"
+      ]
+    },
+    "funcs": {
+      "source": "7f6ff245cf336c372b79486c1f133c86d28ad95679f7f08bc27dcce833b8fa80",
+      "ddl": [
+        "CREATE SEQUENCE Seq OPTIONS (\n  sequence_kind = 'bit_reversed_positive'\n)",
+        "CREATE TABLE D (\n  Id INT64 NOT NULL,\n  S STRING(MAX),\n  J JSON,\n  F32 FLOAT32,\n  Vec ARRAY<FLOAT64>,\n  Arr ARRAY<INT64>,\n  Tok TOKENLIST AS (TOKENIZE_FULLTEXT(S)) HIDDEN,\n  NTok TOKENLIST AS (TOKENIZE_NGRAMS(S)) HIDDEN,\n  STok TOKENLIST AS (TOKENIZE_SUBSTRING(S)) HIDDEN,\n) PRIMARY KEY(Id)",
+        "CREATE SEARCH INDEX DSearch ON D(Tok, NTok, STok)"
+      ]
+    },
+    "vector": {
+      "source": "1701711f5ace5e735d41658b01326a4669d44bc8980e169a1915ce3bdb83a6ba",
+      "ddl": [
+        "CREATE TABLE Vectors (\n  Id INT64 NOT NULL,\n  Vec ARRAY<FLOAT32>(vector_length=>3) NOT NULL,\n) PRIMARY KEY(Id)",
+        "CREATE VECTOR INDEX VecIndex ON Vectors(Vec) OPTIONS (\n  distance_type = 'COSINE'\n)"
+      ]
+    }
+  },
+  "queries": {
+    "Baseline": {
+      "sql": "SELECT Id, S FROM T ORDER BY Id",
+      "stages": ["plan", "normal", "go"],
+      "both_phases": {
+        "rowType": {"fields": [{"name": "Id", "type": {"code": "INT64"}}, {"name": "S", "type": {"code": "STRING"}}]},
+        "status": "OK"
+      },
+      "plan": {"nodes": 9, "relational": ["Distributed Union", "Distributed Union", "Serialize Result", "Scan"]},
+      "empty": {"normal": {"values": []}, "go": {"rows": 0, "values": null}},
+      "seeded": {
+        "normal": {"values": [["1", "alpha"], ["2", "beta"]]},
+        "go": {
+          "rows": 2,
+          "values": [
+            {"Id": {"Value": 1, "Valid": true}, "S": {"Value": "alpha", "Valid": true}},
+            {"Id": {"Value": 2, "Valid": true}, "S": {"Value": "beta", "Valid": true}}
+          ]
+        }
+      }
+    },
+    "WindowExpr": {
+      "sql": "SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn, SUM(F64) OVER () AS tot FROM T",
+      "inferred": {
+        "fields": [
+          {"name": "Id", "type": {"code": "INT64"}},
+          {"name": "rn", "type": {"code": "INT64"}},
+          {"name": "tot", "type": {"code": "FLOAT64"}}
+        ]
+      },
+      "stages": ["plan", "normal", "go"],
+      "both_phases": {
+        "error": "Unsupported analytic scan: multiple analytic functions aren't supported",
+        "rowType": null,
+        "status": "Unimplemented"
+      },
+      "plan": {"nodes": null}
+    },
+    "DirectAgg": {
+      "sql": "SELECT ARRAY_AGG(STRUCT(Id, S)) AS a FROM T",
+      "inferred": {
+        "fields": [
+          {
+            "name": "a",
+            "type": {
+              "code": "ARRAY",
+              "arrayElementType": {
+                "code": "STRUCT",
+                "structType": {
+                  "fields": [{"name": "Id", "type": {"code": "INT64"}}, {"name": "S", "type": {"code": "STRING"}}]
+                }
+              }
+            }
+          }
+        ]
+      },
+      "stages": ["plan", "normal", "go"],
+      "both_phases": {
+        "error": "Unsupported query shape: This query can return a null-valued array of struct, which is not supported by Spanner. ARRAY<STRUCT<Id INT64, S STRING>> is the type that might contain null values. Use IFNULL/COALESCE to convert potentially null values to non-null values.",
+        "rowType": null,
+        "status": "Unimplemented"
+      },
+      "plan": {"nodes": null}
+    },
+    "GuardAgg": {
+      "sql": "SELECT COALESCE(ARRAY_AGG(STRUCT(Id AS Id, S AS S) ORDER BY Id), ARRAY<STRUCT<Id INT64, S STRING>>[]) AS a FROM T",
+      "stages": ["plan", "normal", "go"],
+      "both_phases": {
+        "rowType": {
+          "fields": [
+            {
+              "name": "a",
+              "type": {
+                "code": "ARRAY",
+                "arrayElementType": {
+                  "code": "STRUCT",
+                  "structType": {
+                    "fields": [{"name": "Id", "type": {"code": "INT64"}}, {"name": "S", "type": {"code": "STRING"}}]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "status": "OK"
+      },
+      "plan": {
+        "nodes": 49,
+        "relational": [
+          "Serialize Result",
+          "Cross Apply",
+          "Aggregate",
+          "Distributed Union",
+          "Aggregate",
+          "Distributed Union",
+          "Compute Struct",
+          "Scan",
+          "Aggregate",
+          "Compute Struct",
+          "Sort",
+          "Compute",
+          "Array Unnest",
+          "Compute Struct",
+          "Empty Relation"
+        ]
+      },
+      "empty": {"normal": {"values": [[[]]]}, "go": {"rows": 1, "values": [{"A": []}]}},
+      "seeded": {
+        "normal": {"values": [[[["1", "alpha"], ["2", "beta"]]]]},
+        "go": {
+          "rows": 1,
+          "values": [
+            {
+              "A": [
+                {"Id": {"Value": 1, "Valid": true}, "S": {"Value": "alpha", "Valid": true}},
+                {"Id": {"Value": 2, "Valid": true}, "S": {"Value": "beta", "Valid": true}}
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "GuardUnnamed": {
+      "sql": "SELECT COALESCE(ARRAY_AGG(STRUCT(Id, S)), ARRAY<STRUCT<Id INT64, S STRING>>[]) AS a FROM T",
+      "stages": ["plan", "normal", "go"],
+      "both_phases": {
+        "rowType": {
+          "fields": [
+            {
+              "name": "a",
+              "type": {
+                "code": "ARRAY",
+                "arrayElementType": {
+                  "code": "STRUCT",
+                  "structType": {
+                    "fields": [{"name": "Id", "type": {"code": "INT64"}}, {"name": "S", "type": {"code": "STRING"}}]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "status": "OK"
+      },
+      "plan": {
+        "nodes": 25,
+        "relational": [
+          "Serialize Result",
+          "Aggregate",
+          "Distributed Union",
+          "Aggregate",
+          "Distributed Union",
+          "Compute Struct",
+          "Scan",
+          "Compute Struct",
+          "Empty Relation"
+        ]
+      },
+      "empty": {"normal": {"values": [[[]]]}, "go": {"rows": 1, "values": [{"A": []}]}},
+      "seeded": {
+        "normal": {"values": [[[["1", "alpha"], ["2", "beta"]]]]},
+        "go": {
+          "rows": 1,
+          "values": [
+            {
+              "A": [
+                {"Id": {"Value": 1, "Valid": true}, "S": {"Value": "alpha", "Valid": true}},
+                {"Id": {"Value": 2, "Valid": true}, "S": {"Value": "beta", "Valid": true}}
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "ArraySub": {
+      "sql": "SELECT ARRAY(SELECT AS STRUCT Id, S FROM T ORDER BY Id) AS a",
+      "stages": ["plan", "normal", "go"],
+      "both_phases": {
+        "rowType": {
+          "fields": [
+            {
+              "name": "a",
+              "type": {
+                "code": "ARRAY",
+                "arrayElementType": {
+                  "code": "STRUCT",
+                  "structType": {
+                    "fields": [{"name": "Id", "type": {"code": "INT64"}}, {"name": "S", "type": {"code": "STRING"}}]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "status": "OK"
+      },
+      "plan": {
+        "nodes": 14,
+        "relational": [
+          "Serialize Result",
+          "Unit Relation",
+          "Distributed Union",
+          "Distributed Union",
+          "Compute Struct",
+          "Scan"
+        ]
+      },
+      "empty": {"normal": {"values": [[[]]]}, "go": {"rows": 1, "values": [{"A": []}]}},
+      "seeded": {
+        "normal": {"values": [[[["1", "alpha"], ["2", "beta"]]]]},
+        "go": {
+          "rows": 1,
+          "values": [
+            {
+              "A": [
+                {"Id": {"Value": 1, "Valid": true}, "S": {"Value": "alpha", "Valid": true}},
+                {"Id": {"Value": 2, "Valid": true}, "S": {"Value": "beta", "Valid": true}}
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "SearchScore": {
+      "sql": "SELECT SEARCH(Tok, 'a') AS hit, SCORE(Tok, 'a') AS sc FROM T",
+      "inferred": {"fields": [{"name": "hit", "type": {"code": "BOOL"}}, {"name": "sc", "type": {"code": "FLOAT64"}}]},
+      "stages": ["plan", "normal", "go"],
+      "both_phases": {
+        "error": "The function SEARCH can only be used in a WHERE clause.",
+        "rowType": null,
+        "status": "InvalidArgument"
+      },
+      "plan": {"nodes": null}
+    },
+    "RowNumberOnly": {
+      "sql": "SELECT Id, ROW_NUMBER() OVER (ORDER BY Id) AS rn FROM T ORDER BY Id",
+      "stages": ["plan", "normal"],
+      "both_phases": {"error": "Unsupported built-in function: ROW_NUMBER.", "rowType": null, "status": "Unimplemented"},
+      "plan": {"nodes": null}
+    },
+    "SumOnly": {
+      "sql": "SELECT Id, SUM(F64) OVER () AS tot FROM T ORDER BY Id",
+      "stages": ["plan", "normal"],
+      "both_phases": {"error": "Unsupported built-in function: SUM.", "rowType": null, "status": "Unimplemented"},
+      "plan": {"nodes": null}
+    },
+    "PendingTs": {
+      "sql": "SELECT PENDING_COMMIT_TIMESTAMP() AS p",
+      "inferred": {"fields": [{"name": "p", "type": {"code": "TIMESTAMP"}}]},
+      "stages": ["plan", "normal", "go"],
+      "both_phases": {
+        "error": "The PENDING_COMMIT_TIMESTAMP() function may only be used as a value for INSERT or UPDATE of an appropriately typed column. It cannot be used in SELECT, or as the input to any other scalar expression.",
+        "rowType": null,
+        "status": "InvalidArgument"
+      },
+      "plan": {"nodes": null}
+    },
+    "ApproxVec": {
+      "sql": "SELECT APPROX_COSINE_DISTANCE(Vec, [1.0, 2.0], options => JSON '{\"num_leaves_to_search\": 1}') AS a FROM D",
+      "inferred": {"fields": [{"name": "a", "type": {"code": "FLOAT64"}}]},
+      "stages": ["plan", "normal", "go"],
+      "both_phases": {
+        "error": "The use of function APPROX_COSINE_DISTANCE is not supported in this query. This function can only be used to sort vectors in a table based solely on their approximate distances to another vector with an ORDER BY clause. The ORDER BY must be followed by a mandatory LIMIT clause. Please use COSINE_DISTANCE in all other cases.",
+        "rowType": null,
+        "status": "InvalidArgument"
+      },
+      "plan": {"nodes": null}
+    },
+    "SearchWhere": {
+      "sql": "SELECT Id FROM D WHERE SEARCH(Tok, 'alpha')",
+      "stages": ["plan", "normal", "go"],
+      "both_phases": {"rowType": {"fields": [{"name": "Id", "type": {"code": "INT64"}}]}, "status": "OK"},
+      "plan": {
+        "nodes": 17,
+        "relational": [
+          "Cross Apply",
+          "VerifyDeterminism",
+          "TVF",
+          "Unit Relation",
+          "Distributed Union",
+          "Distributed Union",
+          "Serialize Result",
+          "Scan"
+        ]
+      },
+      "empty": {"normal": {"values": []}, "go": {"rows": 0, "values": null}},
+      "seeded": {"normal": {"values": [["1"]]}, "go": {"rows": 1, "values": [{"Id": {"Value": 1, "Valid": true}}]}}
+    },
+    "SearchRank": {
+      "sql": "SELECT Id, SCORE(Tok, 'alpha') AS sc FROM D WHERE SEARCH(Tok, 'alpha')",
+      "stages": ["plan", "normal"],
+      "both_phases": {
+        "rowType": {
+          "fields": [{"name": "Id", "type": {"code": "INT64"}}, {"name": "sc", "type": {"code": "FLOAT64"}}]
+        },
+        "status": "OK"
+      },
+      "plan": {
+        "nodes": 18,
+        "relational": [
+          "Cross Apply",
+          "VerifyDeterminism",
+          "TVF",
+          "Unit Relation",
+          "Distributed Union",
+          "Distributed Union",
+          "Serialize Result",
+          "Scan"
+        ]
+      },
+      "empty": {"normal": {"values": []}},
+      "seeded": {"normal": {"values": [["1", 1.2588917016983032]]}}
+    },
+    "ExactDistance": {
+      "sql": "SELECT COSINE_DISTANCE(Vec, [1.0, 2.0]) AS a FROM D",
+      "stages": ["plan", "normal"],
+      "both_phases": {"rowType": {"fields": [{"name": "a", "type": {"code": "FLOAT64"}}]}, "status": "OK"},
+      "plan": {
+        "nodes": 13,
+        "relational": ["Distributed Union", "Distributed Union", "Serialize Result", "Compute", "Scan"]
+      },
+      "empty": {"normal": {"values": []}},
+      "seeded": {"normal": {"values": [[2.220446049250313e-16]]}}
+    },
+    "VectorOrder": {
+      "sql": "SELECT Id, APPROX_COSINE_DISTANCE(ARRAY<FLOAT32>[1.0,0.0,0.0], Vec, options => JSON '{\"num_leaves_to_search\":1}') AS distance FROM Vectors ORDER BY distance LIMIT 1",
+      "stages": ["plan", "normal", "go"],
+      "both_phases": {
+        "rowType": {
+          "fields": [{"name": "Id", "type": {"code": "INT64"}}, {"name": "distance", "type": {"code": "FLOAT64"}}]
+        },
+        "status": "OK"
+      },
+      "empty": {"normal": {"values": []}, "go": {"rows": 0, "values": null}},
+      "seeded": {
+        "normal": {"values": [["1", 0]]},
+        "go": {
+          "rows": 1,
+          "values": [{"Id": {"Value": 1, "Valid": true}, "Distance": {"Value": 0, "Valid": true}}]
+        }
+      }
+    }
+  },
+  "vector_plans": {
+    "80": {
+      "nodes": 80,
+      "relational": [
+        "Serialize Result",
+        "Limit",
+        "VerifyDeterminism",
+        "Distributed Cross Apply",
+        "Create Batch",
+        "Compute Struct",
+        "Limit",
+        "VerifyDeterminism",
+        "Distributed Union",
+        "VerifyDeterminism",
+        "DataBlockToRow",
+        "Sort Limit",
+        "Distributed Union",
+        "Compute",
+        "Scan",
+        "VerifyDeterminism",
+        "Sort Limit",
+        "Cross Apply",
+        "KeyRangeAccumulator",
+        "Scan",
+        "DataBlockToRow",
+        "Sort Limit",
+        "Distributed Union",
+        "Compute",
+        "Filter Scan",
+        "Scan"
+      ]
+    },
+    "87": {
+      "nodes": 87,
+      "relational": [
+        "Serialize Result",
+        "Limit",
+        "VerifyDeterminism",
+        "Distributed Cross Apply",
+        "Create Batch",
+        "Compute Struct",
+        "Limit",
+        "VerifyDeterminism",
+        "Distributed Union",
+        "Limit",
+        "VerifyDeterminism",
+        "Distributed Union",
+        "Sort Limit",
+        "Compute",
+        "Scan",
+        "VerifyDeterminism",
+        "Sort Limit",
+        "Cross Apply",
+        "KeyRangeAccumulator",
+        "Scan",
+        "Limit",
+        "Distributed Union",
+        "Sort Limit",
+        "Compute",
+        "Filter Scan",
+        "Scan"
+      ]
+    }
+  },
+  "managed_lifecycle": {
+    "finished": "2026-12-15T03:32:29Z",
+    "deleted": "2026-12-15T03:33:12Z",
+    "get_database_after_drop": "NotFound"
+  }
+}

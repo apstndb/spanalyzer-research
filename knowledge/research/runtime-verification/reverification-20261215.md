@@ -22,7 +22,7 @@ The [verification register](../../references/verification-register.md) groups st
 
 The Omni targets were 2026.r4-lts.3 (LTS), 2026.r5.2, 2026.r6 and 2026.r6.1 on linux/arm64. Emulator targets varied by test. See [pins](evidence/reverification-20261215/differential/runtimes.json) and the batch-specific records below. No issue status or latest release was inferred. Counts across batches overlap.
 
-**Next decision.** Preserve the measured query shapes as local regressions. For managed work, prioritize the physical schema and reader replay, then the lease controls, then the smaller seek matrix. Each needs a new disposable fixture. These are follow-up experiments.
+**Follow-up.** The [physical schema and generated reader replay](managed-generated-reads-20261215.md) ran later that day. The managed lease controls and smaller seek matrix still require dedicated fixtures.
 
 ## P1. Resolve differences that change advice to users
 
@@ -31,7 +31,7 @@ The Omni targets were 2026.r4-lts.3 (LTS), 2026.r5.2, 2026.r6 and 2026.r6.1 on l
   - *Next check* — Keep the unfiltered `LIMIT 1` probe and count decoded rows separately.
 - **[Generated code](evidence/reverification-20261215/differential/cases.tsv)**
   - Of `70` historical queries, the analyzer accepted `10` that `PLAN` rejected on each of four Omni images. The other 60 split into 57 exact metadata matches, two name-only changes for anonymous fields and one query rejected by both sides. Current `vet` and `generate` both accepted `5` of those `10` (down from `7` generated in the historical record), covering windows, arrays of structs, search scoring, pending timestamps, and approximate distance. A managed CTE control with `0` and `2` rows reproduced failures for window expressions and direct `ARRAY_AGG(STRUCT(...))`, while both a typed empty-array fallback and an array subquery worked for the aggregate on both inputs (covering only part of the physical fixture).
-  - *Next check* — Compare the same physical DDL, `PLAN` metadata, and generated Go reads on a disposable managed database before adding new diagnostics.
+  - *Follow-up* — [Managed Spanner and four Omni images](managed-generated-reads-20261215.md) rejected all five on the same physical schemas with and without seed data. The Go iterators exposed no result row type.
 - **[Foreign keys and DDL](evidence/reverification-20261215/emulator/comparison.tsv)**
   - `2` of `46` Emulator checks changed between `v1.5.60` and `v1.5.61` on `linux/amd64` (both for `#424`), where catalog and exported DDL now expose `score_version` as `1` in the tested case. Orphan rows from `#426` and `#427` still appeared, while matched negative controls rejected invalid rows. No conclusion about issue status follows from this replay.
   - *Next check* — Keep these integrity checks on image upgrades.
