@@ -236,6 +236,12 @@
       "document_kind": "concept"
     },
     {
+      "entry_id": "research/runtime-verification/managed-index-shapes-20261217",
+      "path": "knowledge/research/runtime-verification/managed-index-shapes-20261217.md",
+      "parent_entry_id": "research/runtime-verification/index",
+      "document_kind": "concept"
+    },
+    {
       "entry_id": "research/runtime-verification/managed-information-schema-is-inherited-rollout-20260916",
       "path": "knowledge/research/runtime-verification/managed-information-schema-is-inherited-rollout-20260916.md",
       "parent_entry_id": "research/runtime-verification/index",
