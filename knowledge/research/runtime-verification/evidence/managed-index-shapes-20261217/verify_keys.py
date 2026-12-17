@@ -1,10 +1,10 @@
-"""Offline comparison of the key and NULL placement controls on Omni."""
+"""Offline comparison of managed Spanner and Omni key and NULL placement controls."""
 import csv
 from fractions import Fraction
 import json
 from pathlib import Path
 
-from verify import check_profiles, digest
+from verify import check_profiles, digest, renamed_count
 import fixture
 import key_controls as k
 
@@ -87,13 +87,11 @@ def check_tradeoffs(samples, dialect, primary, ties):
     assert data["expr.forced.detail"][dialect + "_scan_totals"] == "5|-|5"
 
 
-def check_control_run(run, info, samples, ties):
-    # Re-expand the shared Omni rows for each build. Each digest comes from
-    # a separate set of raw responses, before grouping queries by kind.
-    dialect = run["run"].split("-")[1]
+def control_profiles(dialect, stage, info, samples, ties):
+    # Each run digest comes from raw responses before consolidation by kind.
     results = info["per_kind"]
     profiles = []
-    if run["stage"] == "keys":
+    if stage == "keys":
         for row in samples:
             tag = dialect + "." + row["case"]
             result = results[tag.split(".")[-1]]
@@ -110,7 +108,72 @@ def check_control_run(run, info, samples, ties):
             profiles.append([row["case"], row["plan_nodes_sha256"], "ix" + variant,
                              row["rows_scanned"], int(row["rows_scanned"]),
                              result["rows"], result["ordered_rows_sha256"], result["row_type_sha256"]])
-    check_profiles(run, profiles)
+    return profiles
+
+
+def check_managed(dialect, run, info, samples, ties):
+    """Reconstruct each managed digest from the shared cases and recorded exceptions."""
+    assert run["run"] == "managed-" + dialect
+    assert run["requested_and_returned_version"] == "9"
+    assert run["requested_and_returned_package"].startswith("analyze_")
+    assert run["allow_gc"] == ("NO" if dialect == "pg" else False)
+    assert run["get_after_drop"] == "NOT_FOUND"
+    variants = k.ties(dialect)
+    # Only r6.1 ran the separate NULL-order stage on Omni.
+    null_run, = [r for r in info["runs"] if r["stage"] == "nulls" and r["run"] == "r61-" + dialect]
+    assert null_run["insert_mutations"] == {v: 5000 for v in variants}
+    assert run["insert_mutations"] == {**info["mutations"], **null_run["insert_mutations"]}
+
+    # The readback projects only the supplied columns, in id order.
+    # Spanner encodes INT64 as a string. Keep SQL NULL distinct from text.
+    readback = []
+    for v in (*k.VARIANTS, *variants):
+        rows = [[str(x) if isinstance(x, int) else x for x in row] for row in k.inserts(v)[1]]
+        assert len(rows) == 1000
+        readback.append([v, len(rows), digest(rows)])
+    assert digest(readback) == run["seed_readback_sha256"]
+
+    # INDEX_COLUMNS reported ASC for the PostgreSQL default and explicit NULLS LAST.
+    null_columns = []
+    for v in variants:
+        for table, index, column, pos, order in info["columns"]:
+            if table == "peopletime":
+                if column == "email" and v == "front":
+                    order = "ASC NULLS FIRST"
+                null_columns.append(["people" + v, index.replace("ixtime", "ix" + v), column, pos, order])
+    assert digest(sorted(null_columns, key=lambda row: row[:3])) == null_run["columns_sha256"]
+    columns = info["columns"] + null_columns
+    assert digest(sorted(columns, key=lambda row: row[:3])) == run["columns_sha256"]
+
+    exceptions = run["differing_plan_nodes_sha256"]
+    assert set(exceptions) == ({"pg." + v + ".group" for v in variants} if dialect == "pg" else set())
+    if exceptions:
+        # Reuse the archived time-index GROUP BY plan. First verify the Omni
+        # digest with the right index name, then change the COUNT binding only.
+        time, = [r for r in samples if r["case"] == "time.forced.group"]
+        plans = json.loads((ROOT / "group-plans.json").read_text(encoding="utf-8"))
+        template = plans[time["pg_nodes_sha256"][:12]]
+        assert digest(template) == time["pg_nodes_sha256"]
+        for row in ties:
+            tag = row["case"]
+            if tag in exceptions:
+                name = "ix" + tag.split(".")[1]
+                nodes = json.loads(json.dumps(template).replace("ixtime", name))
+                assert digest(nodes) == row["plan_nodes_sha256"]
+                assert renamed_count(nodes) == exceptions[tag]
+
+    stages = run["stages"]
+    assert set(stages) == {"keys", "nulls", "reverse"}
+    controls = []
+    for stage in ("keys", "nulls"):
+        profiles = control_profiles(dialect, stage, info, samples, ties)
+        for profile in profiles:
+            if profile[0] in exceptions:
+                profile[1] = exceptions[profile[0]]
+        check_profiles({**run, **stages[stage]}, profiles)
+        controls.extend(profiles)
+    groups = [r for r in reversed(controls) if r[0].endswith(".group")]
+    check_profiles({**run, **stages["reverse"]}, groups)
 
 
 def check():
@@ -130,7 +193,7 @@ def check():
     for r in info["runs"]:
         assert r["requested_and_returned_package"].startswith("analyze_")
         assert r["requested_and_returned_version"] == "9"
-        check_control_run(r, info, samples, ties)
+        check_profiles(r, control_profiles(r["run"].split("-")[1], r["stage"], info, samples, ties))
     assert [info["mutations"][label] for label in k.VARIANTS] == [
         4000, 5000, 5000, 7000, 7000, 6000, 5000, 8000, 7000, 9000, 9000]
     assert set(info["null_orders"]) == {"gsql.def", "pg.def", "pg.front", "pg.back"}
@@ -159,7 +222,9 @@ def check():
             totals = row[d + "_scan_totals"].split("|")
             assert len(totals) == len(row["targets"].split("|"))
             assert sum(int(n) for n in totals if n != "-") == int(row[d + "_rows"])
-            if tag in primary and label != "time":
+            # Dropping the interior id changes the time-first pages, but all
+            # eleven original grouping queries still match their Omni plans.
+            if tag in primary and (label != "time" or kind == "group"):
                 ref = primary[tag]
                 assert row[d + "_nodes_sha256"] == plans[ref["plan"]]
                 assert row[d + "_scan_totals"] == ref["scan_totals"]
@@ -167,7 +232,12 @@ def check():
         for kind in ("desc", "detail"):
             assert digest(expected_page(kind)) == info["per_kind"][kind]["ordered_rows_sha256"]
     order_control(info["null_orders"], by_case)
-    print("Verified 536 primary-key controls and 28 NULL-order controls on Omni.")
+    managed = json.loads((ROOT / "managed-controls.json").read_text(encoding="utf-8"))
+    assert managed["python_spanner"] == "3.72.3"
+    assert managed["gsql"]["scope"] == "primary" and managed["pg"]["scope"] == "archived-reference"
+    for dialect in ("gsql", "pg"):
+        check_managed(dialect, managed[dialect], info, samples, ties)
+    print("Verified 564 Omni pairs and 296 managed pairs plus 50 repeats from saved responses.")
 
 
 if __name__ == "__main__":

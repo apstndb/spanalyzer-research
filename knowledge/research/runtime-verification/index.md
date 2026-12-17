@@ -45,7 +45,7 @@ the latest public release. Use the engine histories for a chronological view.
 
 | Runtime and observation scope | Research Note |
 | --- | --- |
-| Managed and Omni r4 LTS.3 and r6.1, both dialects, 2026-12-17 JST | [Index keys and generated-column rewrites](managed-index-shapes-20261217.md). Rewriting a null-preserving `CASE` reduced reads from 1,000 to five. The plain `LOWER` predicate already read five. |
+| Managed and Omni r4 LTS.3 and r6.1, both dialects, 2026-12-17 JST | [Index keys and generated-column rewrites](managed-index-shapes-20261217.md). Rewriting a null-preserving `CASE` reduced reads from 1,000 to five. The plain `LOWER` predicate already read five. The [GoogleSQL follow-up](managed-index-shapes-20261217.md#managed-and-omni-follow-up-on-implicit-primary-keys) tests implicit primary keys, `STORING` and NULL ordering. |
 | Managed and Omni r4 LTS.3 GoogleSQL, 2026-12-14 JST | [Four index layouts with pinned statistics](managed-profile-199-20261214.md). Both engines scanned 11 or 251 rows with the new time index. Retiring the original index reduced mutations per insert from 7 to 6. |
 | Omni r6.1 GoogleSQL and earlier managed captures, 2026-12-14 JST | [Testing Spanner index advice](query-advice-index-replacement-20261214.md). Two fresh Omni databases compared existing indexes with suggested DDL, then measured mutations and bytes before, during and after index replacement. |
 | Managed, Omni r6.1 and Emulator v1.5.61 GoogleSQL, 2026-12-14 JST | [GoogleSQL hints by optimizer history entry](optimizer-hints-20261214.md). Managed and Omni PLAN and PROFILE comparisons for 378 cases on stored data, plus table-free, parser and Emulator controls. |

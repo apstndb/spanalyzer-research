@@ -23,6 +23,9 @@ sources:
   - id: nulls
     resource: evidence/managed-index-shapes-20261217/null-order.csv
     title: Explicit and default NULL ordering on Omni r6.1
+  - id: managed-controls
+    resource: evidence/managed-index-shapes-20261217/managed-controls.json
+    title: Managed key and NULL-order controls, insert counts and reverse-order repeats
   - id: index-keys
     resource: https://docs.cloud.google.com/spanner/docs/secondary-indexes
     title: Secondary indexes and stored columns
@@ -30,11 +33,13 @@ sources:
 
 # Index keys and generated-column rewrites
 
+GoogleSQL is the target for index recommendations and future reruns. The saved PostgreSQL results serve as historical reference only.
+
 On the table with an indexed generated column, replacing a null-preserving `CASE` filter with `email_lower` cut the scan from 1,000 rows to five. The simpler `LOWER(email)` filter already read five rows through that index.
 
 ## Compare equivalent queries first
 
-On December 17, 2026 (JST), we tested GoogleSQL and PostgreSQL on managed Spanner and Spanner Omni `2026.r4-lts.3` and `2026.r6.1`. Each database had five tables with the same 1,000 rows, a primary key on `id` and at most one secondary index. The table with `email_lower` stores `LOWER(email)`. Four tenants have 250 rows each. For tenant 1, ten addresses match after lowercasing, five match the exact spelling and some addresses are NULL. Dates repeat, so `id` breaks ties.
+On December 17, 2026 (JST), we tested GoogleSQL and PostgreSQL on managed Spanner and Spanner Omni `2026.r4-lts.3` and `2026.r6.1`. In the original comparison, each database had five tables with the same 1,000 rows, a primary key on `id` and at most one secondary index. The table with `email_lower` stores `LOWER(email)`. Four tenants have 250 rows each. For tenant 1, ten addresses match after lowercasing, five match the exact spelling and some addresses are NULL. Dates repeat, so `id` breaks ties.
 
 ```sql
 SELECT id, created_at FROM peoplegen
@@ -76,9 +81,9 @@ The negative control `COALESCE(LOWER(email), 'alice@example.test')` turned NULL 
 
 ## What matched in the plans
 
-Each of the six runs included 44 main cases and 12 expression controls. The four main queries ran unhinted on five layouts plus the direct rewrite. For each indexed variant we also forced its index. Each control tested one of four expressions in equality, `IS NULL` and full projection queries. Across all 336 pairs, each PROFILE returned version 9 and its requested statistics package. After removing only `executionStats`, the decoded `planNodes` arrays matched within every PLAN and PROFILE pair. Corresponding runs agreed on scan targets, rows scanned per scan and per query, ordered rows, column metadata and all five insert counts.
+Each of the six original runs included 44 main cases and 12 expression controls. The four main queries ran unhinted on five layouts plus the direct rewrite. For each indexed variant we also forced its index. Each control tested one of four expressions in equality, `IS NULL` and full projection queries. Across all 336 pairs, each PROFILE returned version 9 and its requested statistics package. After removing only `executionStats`, the decoded `planNodes` arrays matched within every PLAN and PROFILE pair. Corresponding runs agreed on scan targets, rows scanned per scan and per query, ordered rows, column metadata and all five insert counts.
 
-Compared with either Omni build, all 56 managed GoogleSQL plans and 45 of 56 managed PostgreSQL plans matched node for node. In the remaining 11 PostgreSQL grouping plans, the only differences were a local `COUNT()` output name and its two references. Omni used `v3`, `COUNT_FINAL($v3)` and `$v3`, while managed PostgreSQL used `v1`, `COUNT_FINAL($v1)` and `$v1`. A second managed pass in fresh multiplexed sessions ran the 11 grouping cases per dialect in reverse order, and all 22 extra pairs reproduced their original plans and reads. Compare the definition and uses together. This is a control for [variable resolution](optimizer-open-questions.md#q11). Each plan contains its own definition, so the change in spelling leaves the question of missing definitions open.
+In the original six runs, all 56 managed GoogleSQL plans and 45 of 56 managed PostgreSQL plans matched both Omni builds node for node. In the remaining 11 PostgreSQL grouping plans, the only differences were a local `COUNT()` output name and its two references. Omni used `v3`, `COUNT_FINAL($v3)` and `$v3`, while managed PostgreSQL used `v1`, `COUNT_FINAL($v1)` and `$v1`. A second managed pass in fresh multiplexed sessions ran the 11 grouping cases per dialect in reverse order, and all 22 extra pairs reproduced their original plans and reads. The [follow-up](#archived-postgresql-reference-evidence) found a different binding on the same 11 grouping queries. Compare the definition and uses together. This is a control for [variable resolution](optimizer-open-questions.md#q11). Each plan contains its own definition, so the change in spelling leaves the question of missing definitions open.
 
 ## Reproduce the comparison
 
@@ -90,43 +95,61 @@ The [runs](evidence/managed-index-shapes-20261217/runs.csv) identify the package
 
 The `plan` and `profile` IDs are the first 12 hex digits of the SHA-256 digest of the corresponding node list without execution statistics. The result ID uses the ordered rows. The CSV files retain full digests. Hash input is compact UTF-8 JSON with sorted object keys and preserved array order. In `scan_totals`, values follow the order of the targets in the plan summary. A dash denotes an absent counter.
 
-We checked the effective optimizer settings on every `PROFILE`, while `runs.csv` and `key-runs.json` retain one settings record per run. Each `profiles_sha256` hashes the case labels and raw `PROFILE` measurements in execution order. The input is a compact UTF-8 JSON array. Each inner array contains, in order, the dialect-prefixed case name, effective version and statistics package as strings, plan-node digest without `executionStats`, pipe-joined ordered targets and scan totals as strings, rows scanned and returned as integers, ordered-result digest and row-type digest.
+We checked the effective optimizer settings on every `PROFILE`, with one settings record per run in `runs.csv` and `key-runs.json` or per database in `managed-controls.json`. Each `profiles_sha256` hashes the case labels and raw `PROFILE` measurements in execution order. The input is a compact UTF-8 JSON array. Each inner array contains, in order, the dialect-prefixed case name, effective version and statistics package as strings, plan-node digest without `executionStats`, pipe-joined ordered targets and scan totals as strings, rows scanned and returned as integers, ordered-result digest and row-type digest.
 
 The offline checks expand the consolidated per-kind results and shared Omni cases to verify each run separately without contacting a database. Managed session, catalog and cleanup fields are capture-time observations.
 
-## Omni follow-up on implicit primary keys
+## Managed and Omni follow-up on implicit primary keys
 
-Keep `id` in `ORDER BY`. With `PRIMARY KEY (id)`, the following index supplied `created_at DESC, id` without declaring `id` again in these Omni-only controls.
+All 141 GoogleSQL plans matched Omni r6.1 node for node. The 134 key controls also matched r4 LTS.3. The seven NULL-order controls ran on r6.1 and managed Spanner.
+
+Keep `id` in `ORDER BY`. With `PRIMARY KEY (id)`, the following GoogleSQL index supplied `created_at DESC, id` without declaring `id` again on managed Spanner and both Omni builds.
 
 ```sql
 CREATE INDEX ixexpr ON peopleexpr (tenant_id, (lower(email)), created_at DESC)
 ```
 
-The [secondary-index guide](https://docs.cloud.google.com/spanner/docs/secondary-indexes) includes missing base primary-key columns in the index key. On both Omni builds and both dialects, removing trailing `id` from the plain, expression and generated indexes left the original queries' plan nodes, reads and insert counts unchanged. The implicit suffix did not appear in the secondary index's `INFORMATION_SCHEMA.INDEX_COLUMNS` rows, so inspect the table's primary key as well.
+The [secondary-index guide](https://docs.cloud.google.com/spanner/docs/secondary-indexes) includes missing base primary-key columns in the index key. On managed Spanner and both Omni builds, removing trailing `id` from the plain, expression and generated indexes preserved the GoogleSQL plan nodes, scan counts and insert counts for the original queries. The implicit suffix did not appear in the secondary index's `INFORMATION_SCHEMA.INDEX_COLUMNS` rows, so inspect the table's primary key as well.
 
-Two controls show why column membership alone does not settle order. With `PRIMARY KEY (bucket, id)`, the folded page read six rows with Minor Sort Limit, while declaring `id` immediately after `created_at DESC` reduced reads to five with no sort. The seed has distinct IDs, yet that composite primary key alone does not guarantee globally unique IDs. With `PRIMARY KEY (id)`, putting `id DESC` in the index gave the five-row path to the descending query and left the ascending query at six. Preserve the logical tie-breaker. Compare the full order, including directions and remaining primary-key columns, before shortening a proposed index. This check applies to the ordinary non-unique indexes tested here.
+Two controls show why column membership alone does not settle order. With `PRIMARY KEY (bucket, id)`, the folded page read six rows with Minor Sort Limit, while declaring `id` immediately after `created_at DESC` reduced reads to five with no sort. The seed has distinct IDs, yet that composite primary key alone does not guarantee globally unique IDs. With `PRIMARY KEY (id)`, putting `id DESC` in the index gave the five-row path to the descending query and left the ascending query at six. For GoogleSQL index design, preserve the logical tie-breaker and compare the full order, including directions and remaining primary-key columns, before shortening a proposed index. These observations cover the ordinary non-unique indexes tested here.
 
 ### Key column or stored value?
 
-For `LOWER(email) = @p2 ORDER BY created_at DESC, id`, the time-first index originally placed `id` **before** `email`. Dropping that interior key put `email` between `created_at DESC` and the inferred `id` suffix. For the folded page, Minor Sort Limit appeared. For exact equality, the optimizer could seek on `email`. Moving `email` to `STORING` in GoogleSQL or `INCLUDE` in PostgreSQL restored the original `created_at DESC, id` page order.
+For `LOWER(email) = @p2 ORDER BY created_at DESC, id`, the time-first index originally placed `id` **before** `email`. Dropping that interior key put `email` between `created_at DESC` and the inferred `id` suffix. For the folded page, Minor Sort Limit appeared. For exact equality, the optimizer could seek on `email`. Moving `email` to `STORING` in GoogleSQL restored the original `created_at DESC, id` page order.
 
 | Keys after tenant, with implicit ID unless shown | Exact | Folded | Insert mutations per 1,000 |
 | --- | ---: | ---: | ---: |
 | `created_at DESC, id, email` (original) | 246 | 123 | 5,000 |
-| `created_at DESC, email` | 5 | 227 GoogleSQL, 226 PostgreSQL | 5,000 |
+| `created_at DESC, email` | 5 | 227 | 5,000 |
 | `created_at DESC` with stored email | 246 | 123 | 6,000 |
 | `(lower(email)), created_at DESC` with stored email | 250 | 5 | 8,000 |
 
-Adding these layouts changes the two-query scanned-row model above. On `PRIMARY KEY (id)`, the lowest mean moves from the date-then-email key to the expression key with stored email at `245/467` (52.46%) for GoogleSQL and `245/466` (52.58%) for PostgreSQL. The extra 3,000 insert mutations stay outside that read calculation.
+Adding these layouts changes the two-query scanned-row model above. On `PRIMARY KEY (id)`, the lowest mean moves from the date-then-email key to the expression key with stored email at a folded lookup share of `245/467` (52.46%) in GoogleSQL. The extra 3,000 insert mutations stay outside that read calculation.
 
 The detail query projects the original `email` and adds `created_at >= @p3` (January 2, 2025 UTC). Here `tenant_id` and `LOWER(email)` supply equality keys, `created_at` acts as both a range and an order key, and raw `email` is a separate projection. With only the expression index, the unhinted query scanned 1,000 table rows. Forcing the index read five entries and fetched five table rows. Storing `email` in the index gave a five-row index scan without a hint and cost 1,000 extra mutations for the 1,000 inserts. A column used inside an expression need not be stored when the expression alone answers the query.
 
-### Why 227 versus 226?
+### What stopped the scan?
 
-On r6.1, a separate ordered query read all 250 tenant rows through the date-then-email index with no sort. With the GoogleSQL default, folded matches five and six occupied positions 106 and 227. With the PostgreSQL default, they occupied 105 and 226. In each case, the sixth match fell in the next matching date group and its position coincided with the page's scanned-row count.
+On managed Spanner and Omni r6.1, a separate ordered query read all 250 tenant rows through the date-then-email index without a sort. With the default ascending order of `email` in GoogleSQL, NULLs came first within each date. The fifth and sixth folded matches were at positions 106 and 227. The fifth and sixth NULLs, at positions 51 and 52, shared a date. The **seventh** NULL was at position 76.
 
-The unhinted `time.auto.lookup` and `time.auto.null` plans had identical node arrays across dialects despite the different read counts. Varying [PostgreSQL index NULL ordering](https://docs.cloud.google.com/spanner/docs/reference/postgresql/data-definition-language) matched that split. With `email ASC NULLS FIRST`, the folded page and `IS NULL` page read 227 and 76 rows, matching GoogleSQL. With `email ASC NULLS LAST`, they read 226 and 100, matching PostgreSQL's default. For `IS NULL`, the fifth and sixth matches shared a date. The **seventh** was the first match on a different date, at position 76 or 100. Both tests fit a read into the next qualifying date group on this input. A fixed one-row lookahead would not explain both observations.
+For both five-row pages, `Minor Sort Limit` appeared and the scan count (227 or 76) coincided with the first qualifying row in the next matching date group. A fixed one-match lookahead would not explain both counts. This fixture alone cannot establish a general stopping rule.
 
 ### Reproduce the additional controls
 
-For these extra Omni tests, use the [key fixtures](evidence/managed-index-shapes-20261217/key_controls.py) with `gsql` or `pg` and `keys` or `nulls`, calling `inserts(variant)` for the seed columns and values. For `pair` and `first`, add `bucket = (id // 4) % 7` using integer division. The remaining inputs reuse the original seed. Both tests use fresh databases and the same per-database statistics procedure. The [key comparisons](evidence/managed-index-shapes-20261217/key-cases.csv) collapse identical observations on both builds per dialect (134 pairs each, 536 overall), and the [NULL-order test](evidence/managed-index-shapes-20261217/null-order.csv) adds 28 pairs on r6.1. The [receipts](evidence/managed-index-shapes-20261217/key-runs.json) retain package names, index columns, per-layout insert counts and match positions for the [offline checks](evidence/managed-index-shapes-20261217/verify_keys.py). None of these additional cases ran on managed Spanner.
+Run the [key fixtures](evidence/managed-index-shapes-20261217/key_controls.py) with `gsql keys` and `gsql nulls` to print DDL, queries and typed bindings. Call `inserts(variant)` for the seed columns and values. For `pair` and `first`, the fixture adds `bucket = (id // 4) % 7` using integer division. Keep the same 1,000 rows per table.
+
+On Omni each stage used a fresh database. On managed Spanner the two stages shared one disposable GoogleSQL database with 12 tables. Insert each table's rows in a single Mutation API commit and read the supplied columns back in `id` order. After all inserts, pin one new `ANALYZE` package for the database as above. Explicitly set that package and optimizer version 9 on each PLAN and PROFILE. Every PROFILE reported the requested settings. Every PLAN matched the paired PROFILE after stripping only `executionStats` from `planNodes`.
+
+The [key comparisons](evidence/managed-index-shapes-20261217/key-cases.csv) and [NULL-order test](evidence/managed-index-shapes-20261217/null-order.csv) store the shared measurements once. All GoogleSQL scan targets, per-Scan totals (including missing counters), query scan counts, ordered results, column types, catalog columns and 12 insert counts matched Omni. Eleven layouts ran on both Omni builds. The twelfth, the NULL-order control, ran on r6.1 and managed Spanner and cost 5,000 insert mutations on each. All 24 grouping cases repeated in reverse order on a fresh managed multiplexed session reproduced their plans and reads. Both managed databases returned `NOT_FOUND` after deletion.
+
+The [Omni receipts](evidence/managed-index-shapes-20261217/key-runs.json) and [managed receipts](evidence/managed-index-shapes-20261217/managed-controls.json) support the [offline checks](evidence/managed-index-shapes-20261217/verify_keys.py). The managed records contain one digest for each stage, including the repeat. Only node digests that differ from Omni need separate entries. The checks reconstruct the seed readback and index catalog from the fixture and recorded columns. Each Omni `nulls` run records its own insert counts and catalog digest. For `columns_sha256`, hash the rows from `key_controls.CATALOG` sorted by table, index and column name. Compare the NULL-order rows with the r6.1 digest and the combined catalog with the managed digest. Run `python3 -B verify_keys.py` in the evidence directory to check both archives offline.
+
+### Archived PostgreSQL reference evidence
+
+The accompanying PostgreSQL capture used 14 tables in one managed database. The same 134 key controls matched both Omni builds. The 21 NULL-order controls used r6.1 as the reference. Across all 155 pairs, scan counts, results, types and the 14 insert counts matched. The three NULL-order layouts each cost 5,000 mutations. `INCLUDE (email)` restored the same page order as GoogleSQL `STORING (email)`.
+
+The PostgreSQL default and explicit [`ASC NULLS LAST`](https://docs.cloud.google.com/spanner/docs/reference/postgresql/data-definition-language) read 226 rows for the folded page and 100 for the NULL page. The fifth and sixth folded matches were at positions 105 and 226. The seventh NULL was at position 100. Explicit `ASC NULLS FIRST` matched the GoogleSQL counts of 227 and 76. The unhinted `time.auto.lookup` and `time.auto.null` node arrays matched across dialects despite the different reads. With the PostgreSQL default, the illustrative read-cost crossover was `245/466` (52.58%).
+
+In the follow-up database, all 11 grouping queries from the original comparison used `v3` and matched Omni. The index definitions changed between experiments, so the comparison does not isolate a cause.
+
+Of the 155 plans, 152 matched r6.1 exactly. Only `pg.def.group`, `pg.front.group` and `pg.back.group` differed, each in the local count variable (`v1` on managed, `v3` on Omni) and its two references. In the same managed database and statistics package, `pg.time.forced.group` used `v3` on a layout equivalent to `pg.def.group`. All 26 grouping cases reproduced their respective plans in reverse order in a new session. The variable number is not a reliable way to identify the dialect.
