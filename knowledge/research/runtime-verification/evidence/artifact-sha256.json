@@ -844,7 +844,7 @@
     "managed-generated-reads-20261215/measure.go.txt": "e029be9e2406ef55b4ac4ad4b7e1e290a5eb13f97e3ecd4e5e718fda2c7397a6",
     "managed-generated-reads-20261215/observations.json": "9e338bea1e172608f823884938706627cd4070dcae13bcbf5e6a8eef1658f09b",
     "managed-generated-reads-20261215/prepare.py": "08da037766085c4a333c4d48e619637f22f1ed0254aa5d5360a64d39778dfe12",
-    "managed-generated-reads-20261215/verify.py": "58d5c5dffe881aedac6287cb2c0fe42a7a7887a543ce811ae5778b2e54f3b141",
+    "managed-generated-reads-20261215/verify.py": "0b19f9d1807ad89cb0ad03b75794314c3c55074b98365852d17bb572af8af397",
     "managed-hash-join-20261213/columns.yaml": "18e20fcef52cc7677576b368e6c6cf8228f5a369ed3b0aeedbe3f187a6446388",
     "managed-hash-join-20261213/comparison.csv": "d066bae5e1d716fff8837c4caf2a842eea8ee43a1d483e57a7ca06e1ad2f4b9c",
     "managed-hash-join-20261213/receipt.json": "4ca1e1bccae789c2e787db3ece9e92a708eecbfedb5d178f0e0032b6b52e9147",

@@ -128,6 +128,8 @@ def main():
         assert q["stages"] == stages
         same = q["both_phases"]
         if name in FAILURES or name in {"RowNumberOnly", "SumOnly"}:
+            # A failed read must never carry a successful zero-row result.
+            assert set(same) == {"status", "error", "rowType"}
             assert same["status"] == FAILURES.get(name, "Unimplemented")
             assert same["error"] and same["rowType"] is None and q["plan"] == {"nodes": None}
             assert "empty" not in q and "seeded" not in q
