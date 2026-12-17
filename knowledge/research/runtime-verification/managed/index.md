@@ -108,6 +108,7 @@ observation date.
 | 2026-12-15 JST, GoogleSQL | Recheck | Array columns in the system views failed with `LIMIT 0` and passed with unfiltered `LIMIT 1`. The single-row aggregate control returned `a`. | [December rechecks](../reverification-20261215.md) |
 | 2026-12-16 JST, GoogleSQL | First coverage | After a confirmed compaction, the index equality counted 0 instead of 4,980 deleted rows while a pre-update snapshot still read 5,000 matches. The payload-only timestamp test changed by 4,224 rows at a one-microsecond boundary. | [Major compaction](../major-compaction-20261216.md) |
 | 2026-12-17 JST, GoogleSQL and PostgreSQL | First coverage | With optimizer version 9 and explicit statistics packages, both dialects matched both Omni builds on 56 scan totals and five insert counts each. Only the PostgreSQL partial count variable differed across 11 grouping plans. | [Index keys and generated-column rewrites](../managed-index-shapes-20261217.md) |
+| 2026-12-17 JST, GoogleSQL | Follow-up | All 141 plans and scan counts matched Omni r6.1. Storing the original email alongside the expression key cut the detail scan from 1,000 rows to five and raised insert mutations from 7,000 to 8,000. | [Implicit primary keys and stored columns](../managed-index-shapes-20261217.md#managed-and-omni-follow-up-on-implicit-primary-keys) |
 
 ## Publication and source context
 

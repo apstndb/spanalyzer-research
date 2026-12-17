@@ -1,0 +1,99 @@
+{
+  "python_spanner": "3.72.3",
+  "gsql": {
+    "insert_mutations": {
+      "base": 4000,
+      "plain": 5000,
+      "time": 5000,
+      "expr": 7000,
+      "gen": 7000,
+      "store": 6000,
+      "short": 5000,
+      "cover": 8000,
+      "flip": 7000,
+      "pair": 9000,
+      "first": 9000,
+      "def": 5000
+    },
+    "columns_sha256": "209d56c81cff942a317a3d73990710ea320df238b70320b79338800bcb528ae9",
+    "allow_gc": false,
+    "get_after_drop": "NOT_FOUND",
+    "scope": "primary",
+    "requested_and_returned_version": "9",
+    "requested_and_returned_package": "analyze_20261217_08_46_10UTC",
+    "seed_readback_sha256": "752cf5638b7e59a3156584836044532e811aad8536e8b95ecc0086b31ae7f8a0",
+    "run": "managed-gsql",
+    "differing_plan_nodes_sha256": {},
+    "stages": {
+      "keys": {
+        "pairs": 134,
+        "first_plan_utc": "2026-12-17T08:47:48.535+00:00",
+        "last_profile_utc": "2026-12-17T08:48:26.959+00:00",
+        "profiles_sha256": "45ed53875cd4c6a167b5383a61d3f1076f04293feafa077bc37f459ca62a6f8f"
+      },
+      "nulls": {
+        "pairs": 7,
+        "first_plan_utc": "2026-12-17T08:48:26.980+00:00",
+        "last_profile_utc": "2026-12-17T08:48:28.280+00:00",
+        "profiles_sha256": "1efc6d3cd0324985e64b03cbdbe6ee4c14c44e906b5cacd6fc98e37ddbcac002"
+      },
+      "reverse": {
+        "pairs": 24,
+        "first_plan_utc": "2026-12-17T08:49:30.571+00:00",
+        "last_profile_utc": "2026-12-17T08:49:33.530+00:00",
+        "profiles_sha256": "f2a824bd1953ea47404338738f297c6516f5fb69e6b67169bfbd12abc753a0e3"
+      }
+    }
+  },
+  "pg": {
+    "insert_mutations": {
+      "base": 4000,
+      "plain": 5000,
+      "time": 5000,
+      "expr": 7000,
+      "gen": 7000,
+      "store": 6000,
+      "short": 5000,
+      "cover": 8000,
+      "flip": 7000,
+      "pair": 9000,
+      "first": 9000,
+      "def": 5000,
+      "front": 5000,
+      "back": 5000
+    },
+    "columns_sha256": "d5f9bbb403ec7b649963af11842dc71033b5d7929d729b8e5b08ea59e48ec48d",
+    "allow_gc": "NO",
+    "get_after_drop": "NOT_FOUND",
+    "scope": "archived-reference",
+    "requested_and_returned_version": "9",
+    "requested_and_returned_package": "analyze_20261217_08_46_42UTC",
+    "seed_readback_sha256": "4979d0d8b23f5da41f6aeec0ad2ba4352f17c78573939aa36d7210c4bdb7bbb0",
+    "run": "managed-pg",
+    "differing_plan_nodes_sha256": {
+      "pg.def.group": "6699c82948a2b185e5cd418d469094f8c378c3189c74a0f0acbf376ec790f5f5",
+      "pg.front.group": "dd7df831fe6e6c8374343be4b399ec42cb32f211f4134dacfb485b985722fb0f",
+      "pg.back.group": "4ae4432d21c93d7d469a8f2601a774d891ea576a6ed101c081df3a7ee4c075af"
+    },
+    "stages": {
+      "keys": {
+        "pairs": 134,
+        "first_plan_utc": "2026-12-17T08:47:46.496+00:00",
+        "last_profile_utc": "2026-12-17T08:48:37.142+00:00",
+        "profiles_sha256": "98a2799791a2ddc031357a41eba42a36f7b7946d21cf7ad6d8c79f0e02d86924"
+      },
+      "nulls": {
+        "pairs": 21,
+        "first_plan_utc": "2026-12-17T08:48:37.169+00:00",
+        "last_profile_utc": "2026-12-17T08:48:40.797+00:00",
+        "profiles_sha256": "0748dde66e4ba84270c5dc513cb12fb3a4d14c0a1a575e35e60bc42c8e37cd1f"
+      },
+      "reverse": {
+        "pairs": 26,
+        "first_plan_utc": "2026-12-17T08:49:25.385+00:00",
+        "last_profile_utc": "2026-12-17T08:49:29.741+00:00",
+        "profiles_sha256": "885ea884ec07f41e13f5d51c1a072853f9b439de76bfea921627df5d18017177"
+      }
+    }
+  }
+}

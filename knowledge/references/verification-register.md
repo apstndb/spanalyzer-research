@@ -155,7 +155,7 @@ Track version-history rows separately. Rerun unisolated costs only with an obser
 
 Keep direct CommitStats, modeled intervals, byte samples and lifecycle costs apart. Prioritize a new transaction class, filtered membership or a same-key interaction over repeating fixed seeds.
 
-- [Index keys and generated-column rewrites](../research/runtime-verification/managed-index-shapes-20261217.md). Recheck after changes to expression matching or key order. Vary the lookup mix and compare ordered results, scan targets and write counts before suggesting a rewrite. Repeat the implicit primary-key, stored-column and NULL-order controls on managed Spanner.
+- [Index keys and generated-column rewrites](../research/runtime-verification/managed-index-shapes-20261217.md). Recheck GoogleSQL after changes to expression matching, key order or NULL placement. Compare the full primary-key order and direction before omitting a trailing `id`. Vary the lookup mix and compare ordered results, scan targets and insert counts with and without `STORING`. PostgreSQL is an archived reference and needs no rerun.
 - [Managed replay of the optimizer-8 PROFILE schema matrix](../research/runtime-verification/managed-profile-168-20261207.md)
 - [Managed replay of the optimizer-9 PROFILE schema matrix and foreign-key scan](../research/runtime-verification/managed-profile-181-20261211.md)
 - [Managed replay of the PROFILE selectivity fixtures](../research/runtime-verification/managed-profile-184-20261212.md)

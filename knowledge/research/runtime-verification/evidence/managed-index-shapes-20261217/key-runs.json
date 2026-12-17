@@ -48,7 +48,11 @@
       "pairs": 7,
       "requested_and_returned_version": "9",
       "requested_and_returned_package": "analyze_20261217_08_03_34UTC",
-      "profiles_sha256": "cc4269585ca8c8e84a061daab2ae7361377eb0ee7dc6377c69276af601b03c56"
+      "profiles_sha256": "cc4269585ca8c8e84a061daab2ae7361377eb0ee7dc6377c69276af601b03c56",
+      "insert_mutations": {
+        "def": 5000
+      },
+      "columns_sha256": "4bfd1c16f8b9c10ed93c32471bf7eb886715bb285b10d1ac010aa2a1bf274d78"
     },
     {
       "stage": "nulls",
@@ -58,7 +62,13 @@
       "pairs": 21,
       "requested_and_returned_version": "9",
       "requested_and_returned_package": "analyze_20261217_08_06_03UTC",
-      "profiles_sha256": "86cb3244bfd08a3c0322c608e92363e417392e9c7b600ea9335569b5511638ec"
+      "profiles_sha256": "86cb3244bfd08a3c0322c608e92363e417392e9c7b600ea9335569b5511638ec",
+      "insert_mutations": {
+        "def": 5000,
+        "front": 5000,
+        "back": 5000
+      },
+      "columns_sha256": "d830e0bdd82eced466a345305f8fd07933d4ed1bfd80d105390866bd5e256076"
     }
   ],
   "per_kind": {

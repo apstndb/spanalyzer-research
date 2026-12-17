@@ -1,4 +1,4 @@
-"""Secondary-key controls for the same seed on local Omni. No connections."""
+"""Secondary-key controls for managed Spanner and Omni. No connections."""
 import json
 import sys
 
@@ -76,7 +76,7 @@ CATALOG = ("SELECT table_name, index_name, column_name, ordinal_position, column
 
 
 def ties(dialect):
-    """The r6.1-only control changes the index's NULL order."""
+    """The NULL-order controls ran on managed Spanner and Omni r6.1."""
     variants = {"def": ""}
     if dialect == "pg":
         variants.update(front=" ASC NULLS FIRST", back=" ASC NULLS LAST")
