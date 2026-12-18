@@ -26,3 +26,17 @@ jobs:
         run: make check
       - name: Verify pinned publication links
         run: make publication
+      - name: Install Pandoc for offline link checks
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl --fail --silent --show-error --location --retry 3 --proto '=https' \
+            --output pandoc.tar.gz \
+            https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-linux-amd64.tar.gz
+          echo 'c5f4720cdefb3f7bdc5d07202ef579feef0d1370773c873804dd8fdaa8c4f1b8  pandoc.tar.gz' > pandoc.sha256
+          sha256sum -c pandoc.sha256
+          tar -xzf pandoc.tar.gz pandoc-3.14/bin/pandoc
+          echo "$RUNNER_TEMP/pandoc-3.14/bin" >> "$GITHUB_PATH"
+      - name: Check local links, headings and reachability
+        env:
+          GOPROXY: "off"
+        run: make links
