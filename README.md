@@ -16,7 +16,7 @@ The check uses Git, Go 1.26.12 and Python 3.10 or later. It reads local evidence
 
 ## Follow a reference
 
-After `make check` loads the pinned Go modules, run `make links` for an optional offline check with Python, Go and Pandoc (tested with Pandoc 3.14). It checks local paths and Markdown headings in tracked files, including OKF `resource` entries. It also checks that a reader can reach every Markdown page from this README. A directory link can lead to its `README.md`. Metadata and embedded images do not count as navigation.
+CI runs `make links` after `make check` using Pandoc 3.14, pinned by digest. Locally, `make links` stays a separate offline command that runs with Python, Go, and Pandoc (tested with Pandoc 3.14) after `make check` loads the pinned Go modules. It checks local paths and Markdown headings in tracked files, including OKF `resource` entries, and checks that a reader can reach every Markdown page from this README. A directory link can lead to its `README.md`, and metadata and embedded images do not count as navigation.
 
 ```sh
 python3 -B tools/check_links.py --to 'knowledge/research/runtime-verification/optimizer-open-questions.md#q9'
