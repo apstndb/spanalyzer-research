@@ -210,7 +210,7 @@ INFORMATION_SCHEMA projection selects a new 310-column capture. SYS's analyzer
 common projection remains explicitly pinned to its matching historical
 managed/Omni inputs; recognizing the live superset does not fabricate newer
 cross-engine evidence. The catalog branch
-[fix/managed-catalog-20261105](https://github.com/apstndb/spanalyzer/tree/fix/managed-catalog-20261105)
+[fix/managed-catalog-20261105](https://github.com/apstndb/spanalyzer/commit/99ab0125949f842fcb98c816850140e1117746a4)
 is pushed at `99ab0125949f842fcb98c816850140e1117746a4`; the local and remote heads match.
 All five module tests (survey with -short), generation checks, OKF/Markdown
 checks and the mandatory pre-push gate pass. The gate required Go 1.26.10,
