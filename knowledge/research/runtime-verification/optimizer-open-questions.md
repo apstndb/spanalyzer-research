@@ -133,6 +133,8 @@ Even without a CTE, adding a fifth `MIN(K)` arm under an outer `MIN` switched an
 
 In 1,558 distinct node arrays, no child-link name had two definitions in one plan, yet 379 `$` reference occurrences lacked an exact match.
 
+The [paired stored-digest plans](omni-predicate-options-20261219.md#two-ways-to-carry-the-digest) give two paths for the same six pairs. H13 exposes `v5.Batch.PartDigest` on Create Batch. H14 exposes `v2.Batch` pointing to `$v1` and `v1.PartDigest` on Compute Struct. The second pattern alone cannot cover both. Both plans use Create Batch, but their BatchScan nodes report different scan methods (`Batch` for H13 and `Row` for H14).
+
 **Next test** — Trace [outer references](seek-boundary-controls-20261211.md) through typed links across sibling branches and repeat after a join rewrite.
 
 ### Q12

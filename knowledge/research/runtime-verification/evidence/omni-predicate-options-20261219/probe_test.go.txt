@@ -1,0 +1,259 @@
+//go:build integration && omni
+
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"google.golang.org/grpc/codes"
+	"net"
+	"os"
+	"path/filepath"
+	"regexp"
+	"strconv"
+	"strings"
+	"testing"
+
+	"cloud.google.com/go/spanner"
+	db "cloud.google.com/go/spanner/admin/database/apiv1/databasepb"
+	pb "cloud.google.com/go/spanner/apiv1/spannerpb"
+	boost "github.com/apstndb/spanemuboost"
+	"google.golang.org/protobuf/encoding/protojson"
+)
+
+type optionCase struct {
+	ID      string
+	SQL     string
+	Params  map[string]any
+	Options map[string]string `json:"request_options"`
+}
+
+func (c optionCase) stmt() spanner.Statement {
+	asInt := func(v any) spanner.NullInt64 {
+		if v == nil {
+			return spanner.NullInt64{}
+		}
+		return spanner.NullInt64{Valid: true, Int64: int64(v.(float64))}
+	}
+	stmt := spanner.NewStatement(c.SQL)
+	for k, v := range c.Params {
+		switch k {
+		case "metric", "needle":
+			stmt.Params[k] = asInt(v)
+		case "enabled":
+			flag, valid := v.(bool)
+			stmt.Params[k] = spanner.NullBool{Valid: valid, Bool: flag}
+		case "haystack":
+			a := v.([]any)
+			p := make([]spanner.NullInt64, len(a))
+			for i, x := range a {
+				p[i] = asInt(x)
+			}
+			stmt.Params[k] = p
+		default:
+			panic("unknown parameter")
+		}
+	}
+	return stmt
+}
+
+func TestPredicateOptionsReplay(t *testing.T) {
+	if os.Getenv("SPANNER_EMULATOR_HOST") != "" || boost.EndpointConfiguredForBackend(boost.BackendOmni) ||
+		boost.EndpointConfiguredForBackend(boost.BackendEmulator) || os.Getenv("DOCKER_CONTEXT") != "" ||
+		os.Getenv("TESTCONTAINERS_HOST_OVERRIDE") != "" || !strings.HasPrefix(os.Getenv("DOCKER_HOST"), "unix:///") {
+		t.Fatal("use a local Docker socket with no endpoint overrides")
+	}
+	check := func(err error) {
+		t.Helper()
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	buf, err := os.ReadFile(os.Getenv("INPUT_CASES"))
+	check(err)
+	var cases []optionCase
+	check(json.Unmarshal(buf, &cases))
+	if len(cases) != 85 {
+		t.Fatal(len(cases))
+	}
+	for _, run := range []struct {
+		engine, group string
+		count         int
+	}{
+		{"omni", "N", 48}, {"emulator", "N", 48}, {"omni", "V", 15}, {"omni", "HK", 22},
+	} {
+		t.Run(run.engine+"-"+run.group, func(t *testing.T) {
+			ctx := t.Context()
+			check := func(err error) {
+				t.Helper()
+				if err != nil {
+					t.Fatal(err)
+				}
+			}
+			kind := boost.BackendOmni
+			if run.engine == "emulator" {
+				kind = boost.BackendEmulator
+			}
+			image, err := repositoryPinnedImage(run.engine)
+			check(err)
+			var ddls []string
+			switch run.group {
+			case "V":
+				ddls = []string{"CREATE TABLE T (Id INT64 NOT NULL, S STRING(MAX)) PRIMARY KEY (Id)", "CREATE INDEX TByS ON T (S)"}
+			case "HK":
+				ddls, err = parseBuiltInDDLs("predicate-seek-controls.sql", predicateSeekControlsDDL)
+				check(err)
+				ddls = append(ddls, "CREATE TABLE MetricPK (Metric INT64, RecId INT64 NOT NULL) PRIMARY KEY (Metric, RecId)")
+			}
+			e, err := boost.RunWithClients(ctx, kind, boost.WithContainerImage(image), boost.WithSetupDDLs(ddls), boost.ForceSchemaTeardown())
+			check(err)
+			defer func() { check(e.Close()) }()
+			h, _, err := net.SplitHostPort(e.Runtime().URI())
+			check(err)
+			if h != "localhost" && !net.ParseIP(h).IsLoopback() {
+				t.Fatal("nonlocal endpoint")
+			}
+			img, err := boost.RuntimeImageProvenance(ctx, e.Runtime())
+			check(err)
+			if !img.ObservedByThisProcess || img.RequestedImage != image {
+				t.Fatalf("unexpected image identity %v", img)
+			}
+			switch run.group {
+			case "V":
+				var ms []*spanner.Mutation
+				for i := int64(1); i <= 1000; i++ {
+					ms = append(ms, spanner.Insert("T", []string{"Id", "S"}, []any{i, fmt.Sprintf("term%04d", i)}))
+				}
+				_, err = e.Client.Apply(ctx, ms)
+				check(err)
+			case "HK":
+				seedPredicateSeekControls(t, e.Client)
+				var ms []*spanner.Mutation
+				check(e.Client.Single().Query(ctx, spanner.NewStatement("SELECT Metric, RecId FROM OptionalRecords")).Do(func(r *spanner.Row) error {
+					var metric spanner.NullInt64
+					var id int64
+					if err := r.Columns(&metric, &id); err != nil {
+						return err
+					}
+					ms = append(ms, spanner.Insert("MetricPK", []string{"Metric", "RecId"}, []any{metric, id}))
+					return nil
+				}))
+				if len(ms) != 7 {
+					t.Fatalf("copied %d rows", len(ms))
+				}
+				_, err = e.Client.Apply(ctx, ms)
+				check(err)
+			}
+			pkg := ""
+			profile := func(c optionCase, v string) *spanner.RowIterator {
+				mode := pb.ExecuteSqlRequest_PROFILE
+				return e.Client.Single().QueryWithOptions(ctx, c.stmt(), spanner.QueryOptions{
+					Mode: &mode, Options: &pb.ExecuteSqlRequest_QueryOptions{OptimizerVersion: v, OptimizerStatisticsPackage: pkg},
+				})
+			}
+			var rejected []string
+
+			if run.group != "N" {
+				ddl, err := e.DatabaseClient.UpdateDatabaseDdl(ctx, &db.UpdateDatabaseDdlRequest{Database: e.DatabasePath(), Statements: []string{"ANALYZE"}})
+				check(err)
+				check(ddl.Wait(ctx))
+				check(e.Client.Single().Query(ctx, spanner.NewStatement("SELECT PACKAGE_NAME FROM INFORMATION_SCHEMA.SPANNER_STATISTICS")).Do(func(r *spanner.Row) error {
+					var name string
+					if err := r.Column(0, &name); err != nil {
+						return err
+					}
+					if strings.HasPrefix(name, "analyze_") {
+						if pkg != "" {
+							return fmt.Errorf("multiple manual packages")
+						}
+						pkg = name
+					}
+					return nil
+				}))
+				if !regexp.MustCompile("^analyze_[0-9A-Za-z_]+$").MatchString(pkg) {
+					t.Fatal("missing or unexpected manual package")
+				}
+				// Hold the database, rows and package fixed for both passes.
+				if run.group == "V" {
+					for _, c := range cases {
+						if !strings.HasPrefix(c.ID, "V") {
+							continue
+						}
+						it := profile(c, c.Options["optimizer_version"])
+						err := it.Do(func(*spanner.Row) error { return nil })
+						if spanner.ErrCode(err) != codes.InvalidArgument || !strings.Contains(spanner.ErrDesc(err), "not frozen or pinned") {
+							t.Fatalf("%s: unexpected result before freezing the package: %v", c.ID, err)
+						}
+						rejected = append(rejected, c.ID)
+					}
+				}
+				freeze, err := e.DatabaseClient.UpdateDatabaseDdl(ctx, &db.UpdateDatabaseDdlRequest{
+					Database: e.DatabasePath(), Statements: []string{"ALTER STATISTICS " + pkg + " SET OPTIONS (allow_gc=false)"},
+				})
+				check(err)
+				check(freeze.Wait(ctx))
+			}
+			results := []map[string]any{}
+			for _, c := range cases {
+				if !strings.Contains(run.group, c.ID[:1]) {
+					continue
+				}
+				out := map[string]any{"id": c.ID, "engine": run.engine, "sql": c.SQL, "params": c.Params, "request_options": c.Options}
+				var it *spanner.RowIterator
+				if run.group == "N" {
+					it = e.Client.Single().Query(ctx, c.stmt())
+				} else {
+					v := c.Options["optimizer_version"]
+					if run.group == "HK" {
+						v = "9"
+					}
+					it = profile(c, v)
+					out["package_requested"] = pkg
+					out["version_requested"] = v
+				}
+				rows := [][]any{}
+				check(it.Do(func(r *spanner.Row) error {
+					row := make([]any, r.Size())
+					for j := range row {
+						var cell spanner.GenericColumnValue
+						if err := r.Column(j, &cell); err != nil {
+							return err
+						}
+						row[j] = cell.Value.AsInterface()
+						if cell.Type.Code == pb.TypeCode_INT64 && row[j] != nil {
+							number, err := strconv.ParseInt(row[j].(string), 10, 64)
+							if err != nil {
+								return err
+							}
+							row[j] = number
+						}
+					}
+					rows = append(rows, row)
+					return nil
+				}))
+				out["rows"] = rows
+				if run.group != "N" {
+					if it.QueryPlan == nil || it.QueryStats["optimizer_statistics_package"] != pkg {
+						t.Fatalf("incomplete PROFILE %s %v", c.ID, it.QueryStats)
+					}
+					plan, err := protojson.MarshalOptions{UseProtoNames: true}.Marshal(it.QueryPlan)
+					check(err)
+					out["plan"] = json.RawMessage(plan)
+					out["query_stats"] = it.QueryStats
+				}
+				results = append(results, out)
+			}
+			if len(results) != run.count {
+				t.Fatal("case count", len(results))
+			}
+			data, err := json.Marshal(map[string]any{"observations": results, "image": img, "rejected_before_freeze": rejected})
+			check(err)
+			name := filepath.Join(os.Getenv("OUTPUT_DIR"), run.engine+"-"+run.group+".json")
+			f, err := os.OpenFile(name, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)
+			check(err)
+			_, err = f.Write(data)
+			check(err)
+			check(f.Close())
+		})
+	}
+}

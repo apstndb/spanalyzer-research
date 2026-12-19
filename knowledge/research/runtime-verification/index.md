@@ -30,6 +30,8 @@ preserve the baseline.
 
 ## Selected investigations
 
+- [Nullable predicates and optimizer requests](omni-predicate-options-20261219.md) compares 85 Omni cases across two platforms, including 48 membership inputs repeated on Emulator.
+
 - [Resource limits and PROFILE on Omni](omni-profile-resources-20261219.md) compares scan work, client and server timing, and hash-join counters across CPU, memory and concurrency settings.
 
 - [When a child ends after its parent](omni-node-clocks-20261217.md) compares early stops, downstream work, overlapping executions and the counters on each side of a Distributed Union.
