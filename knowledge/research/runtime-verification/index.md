@@ -30,6 +30,8 @@ preserve the baseline.
 
 ## Selected investigations
 
+- [Resource limits and PROFILE on Omni](omni-profile-resources-20261219.md) compares scan work, client and server timing, and hash-join counters across CPU, memory and concurrency settings.
+
 - [When a child ends after its parent](omni-node-clocks-20261217.md) compares early stops, downstream work, overlapping executions and the counters on each side of a Distributed Union.
 
 - [When the same query reads differently on Omni](omni-optimizer-counterprobes-20261217.md) tests first use of a statistics package, partial scans, repeated index moves and histograms at a fixed read timestamp.

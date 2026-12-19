@@ -1,5 +1,5 @@
 {
-  "recorded_on": "2026-12-17",
+  "recorded_on": "2026-12-19",
   "scope": "All regular retained evidence files below this directory, excluding this manifest; hashes are integrity checks, not execution attestations.",
   "files": {
     "auto-parameter-types-20261207/array-before-after.sql": "afb7e0ff623507daff61cc4463846a992db0695053e0a5f7193ef213f200c440",
@@ -1954,6 +1954,15 @@
     "omni-order-limit-replay-20261206/locks.go.txt": "9ad2a8b6aa2a893185a2a6e1b06a7585014769e5f844d57237d02ab0526efb10",
     "omni-order-limit-replay-20261206/observations.json": "a5776e54cd1caeeee7a2ac306b024519ca714fd4cce566a25e0573f14ead4304",
     "omni-order-limit-replay-20261206/profiles.go.txt": "d359f8fcee0f7831ac6f4b4e60a702a95d40406ccd7057e9424be0f49634e2e5",
+    "omni-profile-resources-20261219/cells.csv": "69a322d6dbcea7fddd4794d898330d6ad5209d42888cc338d26e23b8d2cdc45e",
+    "omni-profile-resources-20261219/joins.go.txt": "b6bb1c00f40d4a0feeb9851d786f82da25ea2bc4b8934736bca26f60c9807c4c",
+    "omni-profile-resources-20261219/joins.jsonl.gz": "52e0728c723df9b86b9d635f00b9620cd2dd06d378941afcc81affcff9585d1e",
+    "omni-profile-resources-20261219/point.go.txt": "6281dd365404faa48505a1fbfe056f045c94c69f95fe4d0de91bb04a4411b7fb",
+    "omni-profile-resources-20261219/point.jsonl.gz": "4ee9a47d3f585e7e18a2a529a26f511f89fd228a86b5e6d7e4b341df2b09285c",
+    "omni-profile-resources-20261219/small.go.txt": "200af69574a245d4e646cbca44d1c8c0f371314fce0005ef2e2c0adef9fca266",
+    "omni-profile-resources-20261219/small.jsonl.gz": "bad29fcb5ebc28876ea41a6bd48ad27340e9f501b4a63c925bbf2c1d6e6ea790",
+    "omni-profile-resources-20261219/verify.py": "6e3d07e39a2ab802fced68d09b88f0b07c27a7e1bc402e6b285efc6e072f8af7",
+    "omni-profile-resources-20261219/windows.csv": "6ab600aa0a8f2469d0f2bb73bfa381738d2f6d35b6a86e30e918e7bee62b5c74",
     "omni-r3-20260926/catalog-comparison.json": "b7c579697a185a1295da95d405d5597b9871217b9f9416c551c7f2c7c486eb85",
     "omni-r3-20260926/commands.json": "2078cbd64b72eedfc284d4f638c07ceaf8cd3c1ee1a4bc906fa796bb46fa55da",
     "omni-r3-20260926/containers-after.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",

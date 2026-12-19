@@ -1,0 +1,211 @@
+package main
+
+import (
+	"cloud.google.com/go/spanner"
+	admin "cloud.google.com/go/spanner/admin/database/apiv1"
+	pb "cloud.google.com/go/spanner/admin/database/apiv1/databasepb"
+	"context"
+	"crypto/sha256"
+	"encoding/json"
+	"fmt"
+	b "github.com/apstndb/spanemuboost"
+	tc "github.com/testcontainers/testcontainers-go"
+	"google.golang.org/protobuf/proto"
+	"os"
+	"os/exec"
+	"strings"
+	"sync"
+	"time"
+)
+
+const image = "us-docker.pkg.dev/spanner-omni/images/spanner-omni:2026.r4-lts.3@sha256:d067a88c1ffa8dc5271d02fcf8e2ef7e2508804f32be6c0db8c0027d3401beab"
+
+var queries = []string{
+	"SELECT Id FROM Items WHERE Id=3",
+	"SELECT Id FROM Items@{FORCE_INDEX=ByK} WHERE K=@k ORDER BY Id",
+	"SELECT Id FROM Items@{FORCE_INDEX=_BASE_TABLE} ORDER BY V, Id DESC LIMIT 50",
+	"SELECT SUM(a.Id) FROM Items a JOIN@{JOIN_METHOD=HASH_JOIN,FORCE_JOIN_ORDER=TRUE} Items b ON b.Id=a.Id+1",
+	"SELECT SUM(b.Id) FROM Items a JOIN@{JOIN_METHOD=APPLY_JOIN,FORCE_JOIN_ORDER=TRUE} Items b ON b.Id=a.Id+1 WHERE a.K=3",
+	"SELECT Id FROM Items@{FORCE_INDEX=_BASE_TABLE} WHERE K=@k ORDER BY Id",
+}
+var fields = strings.Fields("optimizer_version optimizer_statistics_package rows_scanned elapsed_time cpu_time time_to_first_row server_queue_delay locking_delay client_wait_time filesystem_delay_seconds query_plan_cached runtime_cached runtime_creation_time query_plan_creation_time data_bytes_read bytes_returned remote_server_calls total_memory_peak_usage_byte memory_peak_usage_bytes")
+
+func must(e error) {
+	if e != nil {
+		panic(e)
+	}
+}
+func check(ok bool) {
+	if !ok {
+		panic("guard")
+	}
+}
+func docker(s ...string) string {
+	x, e := exec.Command("docker", s...).Output()
+	must(e)
+	return strings.TrimSpace(string(x))
+}
+func file(p string) string { x, e := os.ReadFile(p); must(e); return strings.TrimSpace(string(x)) }
+func hash(x []byte) string { return fmt.Sprintf("%x", sha256.Sum256(x)) }
+
+var out = json.NewEncoder(os.Stdout)
+
+func send(x ...any) { must(out.Encode(x)) }
+
+var cg string
+
+func snap() []string {
+	if cg == "" {
+		return nil
+	}
+	v := []string{}
+	for _, k := range strings.Fields("cpu.max memory.max memory.swap.max cpu.stat memory.current memory.swap.current memory.events cpu.pressure memory.pressure") {
+		v = append(v, file(cg+"/"+k))
+	}
+	return v
+}
+func sample(ctx context.Context, c *spanner.Client, k int) ([]any, error) {
+	ctx, cancel := context.WithTimeout(ctx, 25*time.Second)
+	defer cancel()
+	q := spanner.NewStatement("@{OPTIMIZER_VERSION=9} " + queries[k])
+	if k == 1 || k == 5 {
+		q.Params["k"] = int64(3)
+	}
+	first, n := int64(-1), 0
+	start := time.Now()
+	it := c.Single().QueryWithStats(ctx, q)
+	defer it.Stop()
+	e := it.Do(func(r *spanner.Row) error {
+		if n == 0 {
+			first = time.Since(start).Microseconds()
+		}
+		var id int64
+		if err := r.Columns(&id); err != nil {
+			return err
+		}
+		if id != []int64{3, int64(10*n + 3), int64(999 - n), 498501, 49900, int64(10*n + 3)}[k] {
+			return fmt.Errorf("unexpected value %d %d %d", k, n, id)
+		}
+		n++
+		return nil
+	})
+	us := time.Since(start).Microseconds()
+	if e != nil {
+		return nil, e
+	}
+	if n != []int{1, 100, 50, 1, 1, 100}[k] || it.QueryPlan == nil {
+		return nil, fmt.Errorf("bad result %d", k)
+	}
+	var stats, nodes []any
+	for _, key := range fields {
+		stats = append(stats, it.QueryStats[key])
+	}
+	for _, p := range it.QueryPlan.PlanNodes {
+		f := p.ExecutionStats.GetFields()
+		a := []any{p.Index, p.DisplayName, p.Metadata.GetFields()["scan_target"].GetStringValue()}
+		for _, key := range []string{"scanned_rows", "Seek Count", "Number of Batches", "HashJoin Extra Build Passes", "Disk Usage (KBytes)", "num_executions"} {
+			v := f[key].GetStructValue().GetFields()["total"]
+			if v != nil {
+				a = append(a, key, v.AsInterface())
+			}
+		}
+		if len(a) > 3 {
+			nodes = append(nodes, a)
+		}
+		p.ExecutionStats = nil
+	}
+	raw, e := (proto.MarshalOptions{Deterministic: true}).Marshal(it.QueryPlan)
+	return []any{start.UnixMicro(), first, us, n, hash(raw), stats, nodes}, e
+}
+func main() {
+	smoke := len(os.Args) == 2 && os.Args[1] == "smoke"
+	check((smoke || len(os.Args) == 1 && os.Getenv("DOCKER_HOST") == "unix:///var/run/docker.sock" && docker("ps", "-q") == "") && strings.HasPrefix(os.Getenv("DOCKER_HOST"), "unix:///") && os.Getenv("SPANNER_EMULATOR_HOST") == "" && !b.EndpointConfiguredForBackend(b.BackendOmni))
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Minute)
+	defer cancel()
+	label := fmt.Sprint(time.Now().UnixNano())
+	rt, e := b.Run(ctx, b.BackendOmni, b.WithContainerImage(image), b.DisableAutoConfig(), b.WithStrictTeardown(), b.WithContainerCustomizers(tc.WithLabels(map[string]string{"experiment": label})))
+	must(e)
+	defer func() { must(rt.Close()); send("closed") }()
+	prov, e := b.RuntimeImageProvenance(ctx, rt)
+	must(e)
+	check(prov.ObservedByThisProcess && prov.RequestedImage == image)
+	cid := docker("ps", "--no-trunc", "-q", "--filter", "label=experiment="+label)
+	check(len(cid) == 64 && docker("inspect", "-f", "{{.Image}}", cid) == prov.ImageID)
+	if !smoke {
+		path := file("/proc/" + docker("inspect", "-f", "{{.State.Pid}}", cid) + "/cgroup")
+		check(strings.HasPrefix(path, "0::/") && strings.Contains(path, cid))
+		cg = "/sys/fs/cgroup" + path[3:]
+	}
+	send("v1", prov.Platform, prov.ImageID, fields, queries, snap())
+	a, e := admin.NewDatabaseAdminClient(ctx, rt.ClientOptions()...)
+	must(e)
+	defer a.Close()
+	var seed []*spanner.Mutation
+	for i := int64(0); i < 1000; i++ {
+		seed = append(seed, spanner.Insert("Items", []string{"Id", "K", "V"}, []any{i, i % 10, strings.Repeat("x", 100)}))
+	}
+	var c *spanner.Client
+	dbs := 0
+	cells := [][4]int{{4, 12, 1, 1}, {2, 12, 1, 1}, {4, 12, 1, 1}, {4, 8, 1, 1}, {4, 4, 1, 1}, {4, 8, 1, 1}, {4, 12, 1, 1}, {4, 12, 2, 1}, {4, 12, 4, 1}, {4, 12, 8, 1}, {2, 12, 8, 1}, {2, 12, 4, 1}, {2, 12, 2, 1}, {2, 12, 1, 1}, {4, 12, 1, 1}, {4, 12, 1, 16}, {4, 12, 1, 128}, {4, 12, 4, 128}, {4, 12, 1, 128}}
+	reps := 24
+	if smoke {
+		cells = [][4]int{{0, 0, 1, 1}, {0, 0, 2, 2}}
+		reps = 2
+	}
+	for id, x := range cells {
+		cpu, mem, j, d := x[0], x[1], x[2], x[3]
+		if !smoke {
+			check(file(cg+"/memory.swap.current") == "0")
+			var used int
+			_, e = fmt.Sscan(file(cg+"/memory.current"), &used)
+			must(e)
+			check(used < (mem-1)<<30)
+			m := fmt.Sprint(mem, "g")
+			docker("update", "--cpus", fmt.Sprint(cpu), "--memory", m, "--memory-swap", m, cid)
+			check(file(cg+"/cpu.max") == fmt.Sprint(cpu*100000, " 100000") && file(cg+"/memory.max") == fmt.Sprint(mem<<30) && file(cg+"/memory.swap.max") == "0")
+		}
+		for dbs < d {
+			t := time.Now()
+			dbs++
+			name := fmt.Sprintf("res%03d", dbs)
+			op, e := a.CreateDatabase(ctx, &pb.CreateDatabaseRequest{Parent: rt.InstancePath(), CreateStatement: "CREATE DATABASE " + name, ExtraStatements: []string{"CREATE TABLE Items (Id INT64 NOT NULL, K INT64 NOT NULL, V STRING(128)) PRIMARY KEY (Id)", "CREATE INDEX ByK ON Items(K)"}})
+			must(e)
+			_, e = op.Wait(ctx)
+			must(e)
+			v, e := spanner.NewClientWithConfig(ctx, rt.InstancePath()+"/databases/"+name, b.RecommendedOmniClientConfig(), rt.ClientOptions()...)
+			must(e)
+			_, e = v.Apply(ctx, seed)
+			must(e)
+			if dbs == 1 {
+				c = v
+				defer c.Close()
+			} else {
+				v.Close()
+			}
+			send("db", dbs, time.Since(t).Microseconds())
+		}
+		time.Sleep(time.Second)
+		send("begin", id, x, snap())
+		for round := -2; round < reps/j; round++ {
+			for i := range queries {
+				k := (i + round + 2) % len(queries)
+				var wg, ready sync.WaitGroup
+				gate := make(chan struct{})
+				rows := make([][]any, j)
+				errs := make([]error, j)
+				ready.Add(j)
+				for lane := range j {
+					wg.Go(func() { ready.Done(); <-gate; rows[lane], errs[lane] = sample(ctx, c, k) })
+				}
+				ready.Wait()
+				close(gate)
+				wg.Wait()
+				for lane, e := range errs {
+					must(e)
+					send("q", id, k, round, lane, rows[lane])
+				}
+			}
+		}
+		send("end", id, snap())
+	}
+}
