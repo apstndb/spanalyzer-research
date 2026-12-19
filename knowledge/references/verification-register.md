@@ -88,6 +88,7 @@ Pin known working and rejected controls. Recheck the delimiter regression on the
 
 [December 15 control](../research/runtime-verification/evidence/reverification-20261215/focus/cases.tsv)
 
+- [Nullable membership](../research/runtime-verification/omni-predicate-options-20261219.md#membership). On an image or binding change, compare all 48 nullable booleans per engine, including typed empty arrays.
 - [GoogleSQL 2026.12.1 feature probes](../research/runtime-verification/googlesql-release-20261202.md)
 - [GoogleSQL frontend releases and managed Spanner behavior](../research/runtime-verification/googlesql-release-deltas-20261125.md)
 - [Parser and analyzer impact of the October 10 JSON verification](../research/runtime-verification/json-parser-analyzer-impact-20261010.md)
@@ -105,6 +106,7 @@ Repeat the expanded nullable and correlated fixture on managed. Separate emitted
 
 [December 15 control](../research/runtime-verification/evidence/reverification-20261215/seek/summary.json)
 
+- [Apply Join](../research/runtime-verification/omni-predicate-options-20261219.md#correlated-lookups) and [nullable keys](../research/runtime-verification/omni-predicate-options-20261219.md#nullable-key-equality). Repeat the 16 guard and six nullable key cases on managed Spanner. Compare query reads with node-level counter presence.
 - [Managed Spanner query limits, graph casts and array-partitioned search indexes](../research/runtime-verification/managed-revalidation-20261127.md)
 - [Spanner seek boundary controls for outer guards, expressions, nullability, and BETWEEN](../research/runtime-verification/seek-boundary-controls-20261211.md)
 - [Seek expressions](../research/runtime-verification/seek-expression-controls-20261215.md). Controlled expression, guard, inequality, `BETWEEN`, and nullable-index probes across 228 Omni `PLAN`/`PROFILE` pairs on `2026.r4-lts.3` and `2026.r5.2` matched across both images, with a next test rerunning the existing `span2` and `span3` pair at `@x=30` across independent `Lo` distributions and separate split layouts at optimizer version 9 with pinned statistics.
@@ -123,6 +125,7 @@ Track version-history rows separately. Rerun unisolated costs only with an obser
 
 [December 15 control](../research/runtime-verification/evidence/reverification-20261215/options/profiles.tsv)
 
+- [API version requests](../research/runtime-verification/omni-predicate-options-20261219.md#optimizer-version-and-statistics-packages). After a rollout, compare each alias with the numbered controls under one frozen package.
 - [Open questions about Spanner query plans and execution](../research/runtime-verification/optimizer-open-questions.md) — update each question and its next test here.
 - [PROFILE fields](../research/runtime-verification/profile-statistics.md) and [node timing controls](../research/runtime-verification/omni-node-clocks-20261217.md). Recheck the child end gap when a consumer stops early. Vary concurrency at fixed execution count to test which intervals contribute to latency.
 - [Omni tests of Q7, Q9, Q16 and Q17](../research/runtime-verification/omni-optimizer-counterprobes-20261217.md). When the plan stays fixed, compare first use of the statistics package, columns touched and projected, distinct obsolete index entries and exact snapshots across compactions.
