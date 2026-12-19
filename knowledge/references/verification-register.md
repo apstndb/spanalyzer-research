@@ -55,6 +55,8 @@ Keep the `score_version` change separate from the orphan checks. Repeat orphan, 
 
 Compare the ordered catalog projection, direct selection, zero-row results, nonempty decode and generator coverage separately. Record engine and image per column.
 
+[Catalog projections](../research/runtime-verification/catalog-projections-20261219.md) compares 957 fields with direct reads. On the next image, repeat both literal and bound zero and keep plan metadata separate from decoded rows.
+
 [December 15 control](../research/runtime-verification/evidence/reverification-20261215/catalog/summary.json)
 
 - [Managed INFORMATION_SCHEMA IS_INHERITED rollout, 2026-09-16](../research/runtime-verification/managed-information-schema-is-inherited-rollout-20260916.md)

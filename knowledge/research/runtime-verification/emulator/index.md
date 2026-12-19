@@ -58,6 +58,7 @@ without exact times have no claimed internal order.
 | 2026-12-14 08:06–08:47 JST, 1.5.61 linux/amd64 | Hint validation | The PLAN smoke query returned one placeholder node. The Emulator rejected an invalid parameter sensitivity string that Omni and managed Spanner accepted. | [Hint controls](../optimizer-hints-20261214.md) and [placement cases](../evidence/optimizer-hints-20261214/positions.csv) |
 | 2026-12-15 JST, 1.5.60 and 1.5.61, linux/amd64 | Change and recheck | Two of 46 cases changed. The score version appeared in both the catalog and DDL. Both orphan-row cases still reproduced. | [December rechecks](../reverification-20261215.md) |
 | 2026-12-19 UTC, 1.5.59, linux/amd64 and linux/arm64 | Follow-up | The 48 `NOT IN UNNEST` inputs agreed with Omni on both platforms. Each run returned 14 true, 6 false and 28 null results. | [Literal and typed membership inputs](../omni-predicate-options-20261219.md#membership) |
+| 2026-12-19 UTC, 1.5.62, linux/amd64 and linux/arm64 | Follow-up | `SUPPORTED_OPTIMIZER_VERSIONS` returned three fields (`IS_DEFAULT`, `RELEASE_DATE`, `VERSION` in `NORMAL` `SELECT *`, the reverse of Omni) even though `COLUMNS` listed none, and completed `PLAN` checks returned metadata without plan nodes. | [Catalog projections](../catalog-projections-20261219.md#emulator-and-independent-checks) |
 
 ## Publication and source context
 

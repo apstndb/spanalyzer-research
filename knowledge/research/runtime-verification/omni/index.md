@@ -133,6 +133,7 @@ observation date. Same-day rows without exact times have no claimed order.
 | 2026-12-19 UTC, r4 LTS.3, GoogleSQL | Follow-up | Eight concurrent reads still scanned `100` rows each at both CPU quotas. The `20,000`-row hash join kept its build-pass and disk-use pattern as server elapsed times changed. | [Resource limits and PROFILE](../omni-profile-resources-20261219.md) |
 | 2026-12-19 UTC, r4 LTS.3, linux/amd64 and linux/arm64 | Follow-up | All 37 PROFILE pairs matched on plan nodes and retained counters. The two nullable key paths each read two null entries and returned no rows for equality with a null bind. | [Membership, versions and correlated lookups](../omni-predicate-options-20261219.md) |
 | 2026-12-19 UTC, r4 LTS.3 and r6.1, GoogleSQL | Follow-up | Both builds matched managed Spanner on 525 additional writes. Integer arrays and packed signed integers differed at the same inputs. | [Transaction bytes and array sizes](../managed-transaction-bytes-20261219.md) |
+| 2026-12-19 UTC, r4 LTS.3, r6.1 and r6.2, linux/arm64 | Follow-up | Every unsuffixed `SELECT *` passed in `PLAN`. Literal `LIMIT 0` returned `Unimplemented` on 16 `SPANNER_SYS` views on LTS and 19 on each r6 build, while a bound zero passed. | [Catalog projections](../catalog-projections-20261219.md#zero-row-shapes) |
 
 ## Publication and source context
 

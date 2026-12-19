@@ -1,0 +1,169 @@
+// Compare explicit version selection and nullable array expressions on a local Omni.
+package main
+
+import (
+	"context"
+	"crypto/sha256"
+	"encoding/json"
+	"fmt"
+	"net"
+	"os"
+	"regexp"
+	"strings"
+	"time"
+
+	"cloud.google.com/go/spanner"
+	pb "cloud.google.com/go/spanner/apiv1/spannerpb"
+	boost "github.com/apstndb/spanemuboost"
+	"google.golang.org/grpc/status"
+)
+
+type obj map[string]any
+type item struct{ Id int64 }
+
+func check(e error) {
+	if e != nil {
+		panic(e)
+	}
+}
+func emit(m obj) { check(json.NewEncoder(os.Stdout).Encode(m)) }
+
+func main() {
+	if len(os.Args) != 2 || os.Getenv("SPANNER_EMULATOR_HOST") != "" || boost.EndpointConfiguredForBackend(boost.BackendOmni) || os.Getenv("DOCKER_CONTEXT") != "" || os.Getenv("TESTCONTAINERS_HOST_OVERRIDE") != "" || !strings.HasPrefix(os.Getenv("DOCKER_HOST"), "unix:///") {
+		panic("local disposable only")
+	}
+	id := os.Args[1]
+	digest := map[string]string{
+		"lts": "e1ee15b1b1f9e2f32ce9b9935998ce96f584ef60d3abe550d67dbc2a5eca521b",
+		"r61": "74127626211574f815c09b5cda709ad20edbf9806925ece768e3b7148e821f2c",
+		"r62": "3e0a92fe76faa8171a1fd0c73c4306bda40281ae1fb2ec672115014c7273edcb",
+	}[id]
+	if digest == "" {
+		panic("unknown runtime")
+	}
+	img := "us-docker.pkg.dev/spanner-omni/images/spanner-omni@sha256:" + digest
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
+	defer cancel()
+	src, err := os.ReadFile("controls.go")
+	check(err)
+	ddl := "CREATE TABLE P (Id INT64 NOT NULL) PRIMARY KEY(Id)"
+	emit(obj{"start": time.Now().UTC(), "engine": id, "image": img, "ddl": ddl, "source": fmt.Sprintf("%x", sha256.Sum256(src))})
+	env, err := boost.RunWithClients(ctx, boost.BackendOmni, boost.WithContainerImage(img), boost.WithSetupDDLs([]string{ddl}), boost.ForceSchemaTeardown())
+	check(err)
+	defer func() { check(env.Close()); emit(obj{"closed": true, "endUTC": time.Now().UTC()}) }()
+	host, _, err := net.SplitHostPort(env.Runtime().URI())
+	check(err)
+	if host != "localhost" && !net.ParseIP(host).IsLoopback() {
+		panic("not loopback")
+	}
+	image, err := boost.RuntimeImageProvenance(ctx, env.Runtime())
+	check(err)
+	if !image.ObservedByThisProcess || image.RequestedImage != img || image.ImageID != "sha256:"+digest {
+		panic("runtime mismatch")
+	}
+	emit(obj{"platform": image.Platform, "imageID": image.ImageID})
+	c := env.Client
+	run := func(tag, sql, version string, params map[string]any) {
+		sub, stop := context.WithTimeout(ctx, 15*time.Second)
+		defer stop()
+		m := pb.ExecuteSqlRequest_PROFILE
+		opts := spanner.QueryOptions{Mode: &m}
+		if version != "" {
+			opts.Options = &pb.ExecuteSqlRequest_QueryOptions{OptimizerVersion: version}
+		}
+		it := c.Single().QueryWithOptions(sub, spanner.Statement{SQL: sql, Params: params}, opts)
+		r := obj{"case": tag, "sql": sql, "api": version, "bind": params}
+		n := 0
+		err := it.Do(func(row *spanner.Row) error {
+			n++
+			if tag == "input" {
+				var isNull bool
+				var length spanner.NullInt64
+				check(row.Columns(&isNull, &length))
+				r["isNull"] = isNull
+				if length.Valid {
+					r["length"] = length.Int64
+				}
+			} else if tag != "version" {
+				var values []*item
+				if tag == "flagged" {
+					var wasNull bool
+					check(row.Columns(&wasNull, &values))
+					r["isNull"] = wasNull
+				} else {
+					check(row.Column(0, &values))
+				}
+				r["result"] = values
+			}
+			return nil
+		})
+		if n > 1 {
+			panic("unexpected row count")
+		}
+		r["code"] = status.Code(err).String()
+		r["rows"] = n
+		r["fields"] = len(it.Metadata.GetRowType().GetFields())
+		r["nodes"] = len(it.QueryPlan.GetPlanNodes())
+		if err != nil {
+			if r["code"] != "Unimplemented" && r["code"] != "InvalidArgument" {
+				panic(err)
+			}
+			r["message"] = status.Convert(err).Message()
+		} else {
+			r["version"] = it.QueryStats["optimizer_version"]
+			r["package"] = it.QueryStats["optimizer_statistics_package"]
+		}
+		emit(r)
+	}
+	var targets []string
+	ident := regexp.MustCompile("^[A-Z][A-Z0-9_]+$")
+	query := "SELECT TABLE_SCHEMA, TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA IN ('INFORMATION_SCHEMA','SPANNER_SYS') ORDER BY 1,2"
+	check(c.Single().Query(ctx, spanner.NewStatement(query)).Do(func(r *spanner.Row) error {
+		var s, t string
+		check(r.Columns(&s, &t))
+		if !ident.MatchString(s) || !ident.MatchString(t) {
+			panic("unexpected identifier")
+		}
+		targets = append(targets, s+"."+t)
+		return nil
+	}))
+	for _, t := range append(targets, "P") {
+		ref := string(rune(96)) + strings.ReplaceAll(t, ".", string(rune(96))+"."+string(rune(96))) + string(rune(96))
+		for _, suffix := range []string{" LIMIT @n", " LIMIT 1"} {
+			if suffix == " LIMIT 1" && t != "P" && t != "INFORMATION_SCHEMA.COLUMNS" && t != "INFORMATION_SCHEMA.SCHEMATA" && t != "SPANNER_SYS.TASKS" && t != "SPANNER_SYS.ROW_DELETION_POLICIES" && t != "SPANNER_SYS.SUPPORTED_OPTIMIZER_VERSIONS" && t != "SPANNER_SYS.TXN_STATS_TOP_MINUTE" {
+				continue
+			}
+			params := map[string]any{}
+			if suffix == " LIMIT @n" {
+				params["n"] = int64(0)
+			}
+			base := "SELECT * FROM " + ref + " AS a" + suffix
+			for _, v := range []string{"", "1", "2", "3", "4", "5", "6", "7", "8", "9"} {
+				run("version", base, v, params)
+			}
+			for _, v := range []string{"1", "2", "3", "4", "5", "6", "7", "8", "9"} {
+				run("version", "@{OPTIMIZER_VERSION="+v+"} "+base, "", params)
+			}
+		}
+	}
+	for _, xs := range [][]item{nil, {}, {{9}, {3}, {9}}} {
+		args := map[string]any{"xs": xs}
+		run("input", "SELECT @xs IS NULL AS missing, ARRAY_LENGTH(@xs) AS n", "", args)
+		for _, setting := range []string{"", "OFF", "AUTO", "ON"} {
+			prefix := ""
+			if setting != "" {
+				prefix = "@{AUTO_PARAMETER='" + setting + "'} "
+			}
+			ordered := "ARRAY(SELECT AS STRUCT v.Id FROM UNNEST(@xs) AS v WITH OFFSET AS pos ORDER BY pos)"
+			run("flagged", prefix+"SELECT @xs IS NULL AS was_null, "+ordered+" AS xs", "", args)
+			for _, expr := range []struct{ name, sql string }{
+				{"direct", "@xs"},
+				{"fallback", "IFNULL(@xs, ARRAY<STRUCT<Id INT64>>[])"},
+				{"ordered", ordered},
+				{"guard", "IFNULL(@xs, ARRAY(SELECT AS STRUCT p.Id FROM P AS p WHERE FALSE))"},
+			} {
+				run(expr.name, prefix+"SELECT "+expr.sql+" AS xs", "", args)
+			}
+		}
+	}
+}
