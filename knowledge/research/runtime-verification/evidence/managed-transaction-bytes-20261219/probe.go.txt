@@ -1,0 +1,1280 @@
+// GoogleSQL probes for a disposable local Spanner Omni database.
+package main
+
+import (
+	"bytes"
+	"context"
+	"crypto/sha256"
+	"encoding/base64"
+	"encoding/json"
+	"fmt"
+	"math"
+	"net"
+	"os"
+	"regexp"
+	"sort"
+	"strconv"
+	"strings"
+	"time"
+
+	"cloud.google.com/go/spanner"
+	dbpb "cloud.google.com/go/spanner/admin/database/apiv1/databasepb"
+	rpc "cloud.google.com/go/spanner/apiv1"
+	pb "cloud.google.com/go/spanner/apiv1/spannerpb"
+	boost "github.com/apstndb/spanemuboost"
+	"google.golang.org/api/option"
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/credentials/insecure"
+	"google.golang.org/grpc/status"
+	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/reflect/protodesc"
+	"google.golang.org/protobuf/reflect/protoreflect"
+	dp "google.golang.org/protobuf/types/descriptorpb"
+	"google.golang.org/protobuf/types/dynamicpb"
+	val "google.golang.org/protobuf/types/known/structpb"
+)
+
+var fixtureDDL = []string{
+	"CREATE TABLE Probe (Id INT64 NOT NULL, K INT64 NOT NULL, V STRING(1024)) PRIMARY KEY(Id)",
+	"CREATE INDEX ProbeByK ON Probe(K) STORING(V)",
+	"CREATE TABLE Bare (Id INT64 NOT NULL, K INT64 NOT NULL, V STRING(1024)) PRIMARY KEY(Id)",
+	"CREATE TABLE VarKeys (Id STRING(256) NOT NULL, K STRING(256) NOT NULL, V STRING(1024)) PRIMARY KEY(Id)",
+	"CREATE INDEX VarKeysByK ON VarKeys(K) STORING(V)",
+	"CREATE TABLE Dup (Id INT64 NOT NULL, K INT64 NOT NULL, V STRING(1024)) PRIMARY KEY(Id)",
+	"CREATE INDEX PKDeclared ON Dup(K,Id) STORING(V)",
+	"CREATE INDEX PKImplied ON Dup(K) STORING(V)",
+	"CREATE TABLE Cells (Id INT64 NOT NULL, N INT64, S STRING(MAX), B BYTES(MAX), Flag BOOL, Ts TIMESTAMP, F FLOAT64, Nums ARRAY<INT64>, Txt ARRAY<STRING(1024)>) PRIMARY KEY(Id)",
+	"CREATE TABLE Parents (Id INT64 NOT NULL) PRIMARY KEY(Id)",
+	"CREATE TABLE Child (Id INT64 NOT NULL, ParentId INT64, V STRING(1024), CONSTRAINT ChildParent FOREIGN KEY(ParentId) REFERENCES Parents(Id)) PRIMARY KEY(Id)",
+	"CREATE NULL_FILTERED INDEX ChildByParent ON Child(ParentId) STORING(V)",
+}
+var limitDDL = []string{
+	"CREATE TABLE Bounded (Id INT64 NOT NULL, A STRING(1024), B STRING(1024), Payload BYTES(MAX)) PRIMARY KEY(Id)",
+	"CREATE INDEX BoundedAB ON Bounded(A,B) STORING(Payload)",
+	"CREATE TABLE ExplicitKey (Id INT64 NOT NULL, K BYTES(MAX) NOT NULL) PRIMARY KEY(Id)",
+	"CREATE INDEX ExplicitKI ON ExplicitKey(K,Id)",
+	"CREATE TABLE ImplicitKey (Id INT64 NOT NULL, K BYTES(MAX) NOT NULL) PRIMARY KEY(Id)",
+	"CREATE INDEX ImplicitK ON ImplicitKey(K)",
+	"CREATE TABLE OptionalKey (Id INT64 NOT NULL, K BYTES(MAX), L BYTES(MAX) NOT NULL) PRIMARY KEY(Id)",
+	"CREATE INDEX OptionalKL ON OptionalKey(K,L)",
+	"CREATE TABLE BackfillKey (Id INT64 NOT NULL, K BYTES(MAX) NOT NULL) PRIMARY KEY(Id)",
+}
+var firstCostDDL = []string{
+	"CREATE TABLE CostI(Id INT64 NOT NULL, K INT64 NOT NULL, V INT64 NOT NULL) PRIMARY KEY(Id)",
+	"CREATE INDEX CostIOld ON CostI(K)",
+	"CREATE TABLE CostS(Id INT64 NOT NULL, K INT64 NOT NULL, V STRING(1024) NOT NULL) PRIMARY KEY(Id)",
+	"CREATE INDEX CostSOld ON CostS(K)",
+}
+
+type M = map[string]any
+
+func check(e error) {
+	if e != nil {
+		panic(e)
+	}
+}
+func out(x any) { check(json.NewEncoder(output).Encode(x)) }
+func capture(row *spanner.Row) M {
+	m := M{}
+	for i, name := range row.ColumnNames() {
+		var v spanner.GenericColumnValue
+		check(row.Column(i, &v))
+		m[name] = v.Value.AsInterface()
+	}
+	return m
+}
+func scan(ctx context.Context, c *spanner.Client, sql string) []M {
+	var data []M
+	check(c.Single().Query(ctx, spanner.NewStatement(sql)).Do(func(r *spanner.Row) error { data = append(data, capture(r)); return nil }))
+	return data
+}
+
+const rdSQL = "SELECT INTERVAL_END,REQUEST_TAG,READ_TYPE,READ_COLUMNS,EXECUTION_COUNT,AVG_ROWS,AVG_BYTES FROM SPANNER_SYS.READ_STATS_TOP_MINUTE WHERE REQUEST_TAG LIKE 'szr%' ORDER BY REQUEST_TAG,INTERVAL_END"
+const wrSQL = "SELECT INTERVAL_END,TRANSACTION_TAG,COMMIT_ATTEMPT_COUNT,COMMIT_ABORT_COUNT,COMMIT_RETRY_COUNT,COMMIT_FAILED_PRECONDITION_COUNT,AVG_BYTES,WRITE_CONSTRUCTIVE_COLUMNS,WRITE_DELETE_TABLES,OPERATIONS_BY_TABLE,OPERATIONS_BY_TABLE_JSON_STRING FROM SPANNER_SYS.TXN_STATS_TOP_MINUTE WHERE TRANSACTION_TAG LIKE 'szw%' ORDER BY TRANSACTION_TAG,INTERVAL_END"
+const coSQL = "SELECT INTERVAL_END,TABLE_NAME,COLUMN_NAME,READ_COUNT,QUERY_COUNT,WRITE_COUNT FROM SPANNER_SYS.COLUMN_OPERATIONS_STATS_MINUTE WHERE TABLE_NAME IN ('Probe','ProbeByK','Bare','VarKeys','VarKeysByK','Parents','Cells','Child','ChildByParent','Dup','PKDeclared','PKImplied') OR STARTS_WITH(TABLE_NAME,'IDX_Child') ORDER BY TABLE_NAME,COLUMN_NAME,INTERVAL_END"
+
+func stats(ctx context.Context, c *spanner.Client) {
+	rd, tx, co := scan(ctx, c, rdSQL), scan(ctx, c, wrSQL), scan(ctx, c, coSQL)
+	out(M{"readStatsRows": rd, "txnStatsRows": tx, "columnStatsRows": co})
+	out(M{"read_stats": len(rd), "txn_stats": len(tx), "column_stats": len(co), "sampled": time.Now().UTC()})
+}
+func fixture(ctx context.Context, c *spanner.Client, kind, round string, focus []string) map[string]int {
+	counts := map[string]int{}
+	out(M{"run": kind, "round": round, "focus": focus, "start": time.Now().UTC()})
+	selected := func(key string) bool {
+		if len(focus) == 0 {
+			return true
+		}
+		for _, k := range focus {
+			if k == key {
+				return true
+			}
+		}
+		return false
+	}
+	// Reset data only in the disposable fixture. Preserve the original point read.
+	for _, table := range []string{"Probe", "Bare", "VarKeys", "Dup", "Child", "Parents", "Cells"} {
+		_, err := c.Apply(ctx, []*spanner.Mutation{spanner.Delete(table, spanner.AllKeys())}, spanner.TransactionTag("setup"))
+		check(err)
+	}
+	_, err := c.Apply(ctx, []*spanner.Mutation{spanner.Insert("Bare", []string{"Id", "K"}, []any{int64(999), int64(999)})}, spanner.TransactionTag("setup"))
+	check(err)
+	out(M{"schema": scan(ctx, c, "SELECT TABLE_NAME,INDEX_NAME,COLUMN_NAME,ORDINAL_POSITION,COLUMN_ORDERING FROM INFORMATION_SCHEMA.INDEX_COLUMNS WHERE TABLE_NAME IN ('Probe','Bare','VarKeys','Child','Parents','Cells','Dup') ORDER BY TABLE_NAME,INDEX_NAME,ORDINAL_POSITION")})
+	writes, reads := 0, 0
+	write := func(name string, mut ...*spanner.Mutation) {
+		tag := "szw" + round + name
+		if !selected("szw" + name) {
+			tag = "background"
+		}
+		n := 0
+		resp, err := c.ReadWriteTransactionWithOptions(ctx, func(ctx context.Context, txn *spanner.ReadWriteTransaction) error {
+			n++
+			if _, err := txn.ReadRow(ctx, "Bare", spanner.Key{int64(999)}, []string{"Id"}); err != nil {
+				return err
+			}
+			return txn.BufferWrite(mut)
+		}, spanner.TransactionOptions{TransactionTag: tag, CommitOptions: spanner.CommitOptions{ReturnCommitStats: true}})
+		check(err)
+		if resp.CommitStats == nil {
+			panic("no stats")
+		}
+		out(M{"write": "szw" + name, "tag": tag, "mutations": resp.CommitStats.GetMutationCount(), "attempts": n, "at": resp.CommitTs.UTC()})
+		if tag != "background" {
+			counts[tag]++
+		}
+		writes++
+	}
+	read := func(name, table, index string, keys spanner.KeySet, cols []string, expected int) {
+		tag := "szr" + round + name
+		if !selected("szr" + name) {
+			tag = "background"
+		}
+		var previous string
+		count := 3
+		if name == "chfk" {
+			count = 1
+		}
+		for j := 0; j < count; j++ {
+			var vals []M
+			err := c.Single().ReadWithOptions(ctx, table, keys, cols, &spanner.ReadOptions{Index: index, RequestTag: tag}).Do(func(r *spanner.Row) error { vals = append(vals, capture(r)); return nil })
+			if err != nil && name == "chfk" {
+				out(M{"fk_read_code": status.Code(err).String()})
+				return
+			}
+			check(err)
+			if len(vals) != expected {
+				panic("row count")
+			}
+			b, err := json.Marshal(vals)
+			check(err)
+			if j != 0 && previous != string(b) {
+				panic("read mismatch")
+			}
+			previous = string(b)
+			if j == 0 {
+				out(M{"read": "szr" + name, "tag": tag, "table": table, "index": index, "cols": cols, "rows": vals, "repetitions": count})
+			}
+		}
+		if tag != "background" {
+			counts[tag] += count
+		}
+		reads++
+	}
+
+	if kind == "basic" {
+		all := []string{"Id", "K", "V"}
+		var keys []spanner.KeySet
+		for i, v := range []any{"abcdefgh", strings.Repeat("a", 512), "猫猫", "", nil} {
+			id := int64(i + 1)
+			k := int64(10 + i)
+			for _, tab := range []string{"Bare", "Probe"} {
+				write(fmt.Sprintf("%s%dins", tab, i), spanner.Insert(tab, all, []any{id, k, v}))
+			}
+			keys = append(keys, spanner.Key{id})
+			for _, idx := range []string{"", "ProbeByK"} {
+				key := spanner.Key{id}
+				prefix := "table"
+				if idx != "" {
+					key = spanner.Key{k}
+					prefix = "index"
+				}
+				for z, cols := range [][]string{{"Id"}, {"Id", "V"}, {"V"}, all} {
+					read(fmt.Sprintf("%s%d%d", prefix, i, z), "Probe", idx, key, cols, 1)
+				}
+			}
+		}
+		read("allbase", "Probe", "", spanner.KeySets(keys...), all, 5)
+		read("allindex", "Probe", "ProbeByK", spanner.AllKeys(), all, 5)
+		for i := 0; i < 5; i++ {
+			id := int64(i + 1)
+			k := int64(10 + i)
+			for _, tab := range []string{"Bare", "Probe"} {
+				tag := fmt.Sprintf("%s%d", tab, i)
+				write(tag+"key", spanner.Update(tab, []string{"Id", "K"}, []any{id, k + 100}))
+				write(tag+"del", spanner.Delete(tab, spanner.Key{id}))
+			}
+		}
+		for i, pk := range []string{"x", "猫猫", strings.Repeat("z", 32)} {
+			tag := fmt.Sprintf("var%d", i)
+			write(tag+"ins", spanner.Insert("VarKeys", all, []any{pk, "x", "12345678"}))
+			read(tag+"base", "VarKeys", "", spanner.Key{pk}, all, 1)
+			read(tag+"index", "VarKeys", "VarKeysByK", spanner.Key{"x"}, all, 1)
+			write(tag+"same", spanner.Update("VarKeys", []string{"Id", "V"}, []any{pk, "12345678"}))
+			write(tag+"same", spanner.Update("VarKeys", []string{"Id", "V"}, []any{pk, "12345678"}))
+			write(tag+"key", spanner.Update("VarKeys", []string{"Id", "K"}, []any{pk, "新しい"}))
+			write(tag+"del", spanner.Delete("VarKeys", spanner.Key{pk}))
+		}
+		// One row and one key throughout the length sweep.
+		id, k := int64(1), int64(10)
+		write("lenstart", spanner.Insert("Probe", all, []any{id, k, "start"}))
+		read("keyonlyb", "Probe", "", spanner.Key{id}, []string{"K"}, 1)
+		read("keyonlyi", "Probe", "ProbeByK", spanner.Key{k}, []string{"K"}, 1)
+		for _, size := range []int{0, 1, 8, 100, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 512} {
+			tag := fmt.Sprintf("len%03d", size)
+			write(tag, spanner.Update("Probe", []string{"Id", "V"}, []any{id, strings.Repeat("b", size)}))
+			read(tag+"b", "Probe", "", spanner.Key{id}, []string{"V"}, 1)
+			read(tag+"i", "Probe", "ProbeByK", spanner.Key{k}, []string{"V"}, 1)
+		}
+		write("lenunchangedk", spanner.Update("Probe", []string{"Id", "K"}, []any{id, k}))
+		write("lenchangedk", spanner.Update("Probe", []string{"Id", "K"}, []any{id, k + 1}))
+		write("lenremoved", spanner.Delete("Probe", spanner.Key{id}))
+	} else if kind == "types" {
+		all := []string{"Id", "K", "V"}
+		write("pstart", spanner.Insert("Probe", all, []any{int64(1), int64(10), "12345678"}))
+		vu := func(v string) *spanner.Mutation {
+			return spanner.Update("Probe", []string{"Id", "V"}, []any{int64(1), v})
+		}
+		ku := func(k int64) *spanner.Mutation {
+			return spanner.Update("Probe", []string{"Id", "K"}, []any{int64(1), k})
+		}
+		write("p1", vu("abcdefgh"))
+		write("p2", vu("12345678"), vu("abcdefgh"))
+		write("p3", vu(strings.Repeat("w", 512)), vu("abcdefgh"))
+		write("p4", ku(11), ku(12))
+		write("p5", ku(11), ku(12))
+		write("p6", ku(12))
+		write("p7", vu("abcdefgh"), ku(13))
+		write("pdel", spanner.Delete("Probe", spanner.Key{int64(1)}))
+		write("pmissing", spanner.Delete("Probe", spanner.Key{int64(1)}))
+		write("cstart", spanner.Insert("Cells", []string{"Id"}, []any{int64(1)}))
+		for i, q := range []struct {
+			col string
+			v   any
+		}{
+			{"N", int64(1)}, {"N", int64(1234567890123456789)}, {"N", int64(-1)}, {"N", nil},
+			{"S", "a"}, {"S", "猫"}, {"S", ""}, {"S", nil},
+			{"B", []byte{1}}, {"B", []byte{1, 2, 3}}, {"B", []byte{1, 2, 3, 4}}, {"B", []byte{}}, {"B", nil},
+			{"Flag", true}, {"Flag", false}, {"Flag", nil},
+			{"Ts", time.Date(2026, 12, 1, 1, 2, 3, 0, time.UTC)}, {"Ts", time.Date(2026, 12, 1, 1, 2, 3, 123456000, time.UTC)}, {"Ts", nil},
+			{"F", float64(1)}, {"F", float64(1.23456)}, {"F", nil},
+			{"Nums", []int64{}}, {"Nums", []int64{1}}, {"Nums", []int64{1, 2, 3}}, {"Nums", nil},
+		} {
+			tag := fmt.Sprintf("cell%02d%s", i, q.col)
+			write(tag, spanner.Update("Cells", []string{"Id", q.col}, []any{int64(1), q.v}))
+			read(tag, "Cells", "", spanner.Key{int64(1)}, []string{q.col}, 1)
+		}
+		childcols := []string{"Id", "ParentId", "V"}
+		id := int64(7)
+		for _, k := range []int64{10, 20} {
+			write(fmt.Sprintf("parent%d", k), spanner.Insert("Parents", []string{"Id"}, []any{k}))
+		}
+		write("chEmpty", spanner.Insert("Child", childcols, []any{id, nil, "abcdefgh"}))
+		write("chValueNullKey", spanner.Update("Child", []string{"Id", "V"}, []any{id, "12345678"}))
+		write("chIn", spanner.Update("Child", []string{"Id", "ParentId"}, []any{id, int64(10)}))
+		write("chValue", spanner.Update("Child", []string{"Id", "V"}, []any{id, "abcdefgh"}))
+		meta := scan(ctx, c, "SELECT INDEX_NAME,SPANNER_IS_MANAGED,IS_NULL_FILTERED FROM INFORMATION_SCHEMA.INDEXES WHERE TABLE_NAME='Child' ORDER BY INDEX_NAME")
+		out(M{"childIndexes": meta})
+		read("chbase", "Child", "", spanner.Key{id}, []string{"Id", "ParentId"}, 1)
+		read("chuser", "Child", "ChildByParent", spanner.Key{int64(10)}, []string{"Id", "ParentId"}, 1)
+		for _, v := range meta {
+			if v["SPANNER_IS_MANAGED"] == true {
+				name := v["INDEX_NAME"].(string)
+				cols := []string{"Id", "ParentId"}
+				read("chfk", "Child", name, spanner.Key{int64(10)}, cols, 1)
+			}
+		}
+		write("chShift", spanner.Update("Child", []string{"Id", "ParentId"}, []any{id, int64(20)}))
+		write("chOut", spanner.Update("Child", []string{"Id", "ParentId"}, []any{id, nil}))
+		write("chDelNoIdx", spanner.Delete("Child", spanner.Key{id}))
+		write("chInsert", spanner.Insert("Child", childcols, []any{id, int64(10), "abcdefgh"}))
+		write("chDel", spanner.Delete("Child", spanner.Key{id}))
+		// Vary the element's magnitude, sign, array length, and text widths independently.
+		for i, v := range []any{[]int64{0}, []int64{1}, []int64{63}, []int64{64}, []int64{127}, []int64{128}, []int64{16384}, []int64{1234567890123456789}, []int64{-1}, []int64{-128}, []int64{-1000000000}, []int64{0, 0, 0}, []int64{-1, 1234567890123456789, 1234567890123456789}, make([]int64, 100), []spanner.NullInt64{{}, {Int64: 1, Valid: true}}} {
+			tag := fmt.Sprintf("arr%02d", i)
+			write(tag, spanner.Update("Cells", []string{"Id", "Nums"}, []any{int64(1), v}))
+			read(tag, "Cells", "", spanner.Key{int64(1)}, []string{"Nums"}, 1)
+		}
+		for i, v := range []any{[]string{}, []string{""}, []string{"a"}, []string{"abcdefgh"}, []string{"猫猫"}, []string{"a", "b"}, []string{"abcdefg", "a"}, []string{strings.Repeat("a", 512)}, []spanner.NullString{{}, {StringVal: "a", Valid: true}}} {
+			tag := fmt.Sprintf("txt%02d", i)
+			write(tag, spanner.Update("Cells", []string{"Id", "Txt"}, []any{int64(1), v}))
+			read(tag, "Cells", "", spanner.Key{int64(1)}, []string{"Txt"}, 1)
+		}
+		write("explicitIn", spanner.Insert("Dup", all, []any{int64(1), int64(10), "abcdefgh"}))
+		write("explicitKey", spanner.Update("Dup", []string{"Id", "K"}, []any{int64(1), int64(20)}))
+		read("explicit", "Dup", "PKDeclared", spanner.Key{int64(20), int64(1)}, all, 1)
+		read("implicit", "Dup", "PKImplied", spanner.Key{int64(20)}, all, 1)
+		write("explicitDel", spanner.Delete("Dup", spanner.Key{int64(1)}))
+	} else {
+		panic("unknown fixture")
+	}
+	out(M{"writes": writes, "reads": reads, "end": time.Now().UTC()})
+	return counts
+}
+
+// Top-minute tables can omit tags even after successful commits.
+// Replay the same sequence and tag only the missing logical operations.
+// Keep interval rows separate so a partial initial sample stays visible.
+func replayFixture(ctx context.Context, c *spanner.Client, part string, offset int, next func()) {
+	var missing []string
+	for pass := 0; pass < 4; pass++ {
+		counts := fixture(ctx, c, part, string(rune('a'+offset+pass*2)), missing)
+		next()
+		actual := map[string]int{}
+		for _, q := range []struct{ sql, tag, n string }{{wrSQL, "TRANSACTION_TAG", "COMMIT_ATTEMPT_COUNT"}, {rdSQL, "REQUEST_TAG", "EXECUTION_COUNT"}} {
+			for _, r := range scan(ctx, c, q.sql) {
+				v, err := strconv.Atoi(r[q.n].(string))
+				check(err)
+				actual[r[q.tag].(string)] += v
+			}
+		}
+		missing = nil
+		for tag, n := range counts {
+			if actual[tag] != n {
+				missing = append(missing, tag[:3]+tag[4:])
+			}
+		}
+		if len(missing) == 0 {
+			return
+		}
+		sort.Strings(missing)
+		out(M{"missing": missing, "pass": pass})
+	}
+	panic("incomplete fixture statistics")
+}
+
+var edgeDDL = []string{
+	"CREATE TABLE Edge (Id INT64 NOT NULL, N ARRAY<INT64>, S ARRAY<STRING(MAX)>, B ARRAY<BYTES(MAX)>, X INT64) PRIMARY KEY(Id)",
+	"CREATE TABLE Shape (Id INT64 NOT NULL, F ARRAY<FLOAT64>, G ARRAY<FLOAT32>, T ARRAY<TIMESTAMP>, U ARRAY<BOOL>, I ARRAY<INT64>) PRIMARY KEY(Id)",
+}
+
+type sample struct {
+	id, table, col string
+	val            any
+}
+
+var commonInts = []int64{-9223372036854775808, -2147483649, -2147483648, -16384, -129, -65, -64, -2, -1, 0, 1, 63, 64, 127, 128, 239, 240, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 511, 1023, 1024, 8191, 8192, 16383, 16384, 65535, 65536, 2147483647, 2147483648, 4294967295, 4294967296, 9223372036854775807}
+var commonLens = []int{0, 1, 63, 64, 127, 128, 239, 240, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 511, 512, 4096}
+
+func matrix() []sample {
+	var cases []sample
+	seen := map[string]bool{}
+	add := func(id, table, col string, v any) {
+		if seen[id] {
+			panic("duplicate control")
+		}
+		seen[id] = true
+		cases = append(cases, sample{id, table, col, v})
+	}
+	one := func(id, col string, v any) { add(id, "Edge", col, v) }
+	one("Nempty", "N", []int64{})
+	one("Nnull", "N", []spanner.NullInt64{{}})
+	one("Nmixed", "N", []int64{0, -1})
+	one("Ntriple", "N", []int64{1, 1, 1})
+	all := map[int64]bool{}
+	intval := func(n int64) {
+		if all[n] {
+			return
+		}
+		all[n] = true
+		one(fmt.Sprintf("i%d", n), "N", []int64{n})
+	}
+	for _, n := range commonInts {
+		intval(n)
+	}
+	for _, col := range []string{"S", "B"} {
+		if col == "S" {
+			one("Sempty", col, []string{})
+			one("Snull", col, []spanner.NullString{{}})
+		} else {
+			one("Bempty", col, [][]byte{})
+			one("Bnull", col, [][]byte{nil})
+		}
+		for _, n := range commonLens {
+			id := fmt.Sprintf("%s%d", col, n)
+			if col == "S" {
+				one(id, col, []string{strings.Repeat("x", n)})
+			} else {
+				one(id, col, [][]byte{bytes.Repeat([]byte("x"), n)})
+			}
+		}
+	}
+	if len(cases) != 100 {
+		panic(len(cases))
+	}
+	for _, n := range []int64{2, 3, 4, 7, 8, 15, 16, 31, 32, 62, 65, 126, 129, 190, 191, 192, 193, 222, 223, 224, 225, 230, 231, 232, 233, 234, 235, 236, 237, 238, 241, 242, 243, 244, 258, 259, 260, 300, 383, 384, 480, 510, 512, 999, 1000, 1001, 1234, 2000, 2047, 2048, 4095, 4096, 4097, 8190, 8193, 9999, 10000, 10001, 32767, 32768, 65534, 65537} {
+		intval(n)
+	}
+	for _, k := range []uint{16, 20, 21, 23, 24, 27, 28, 29, 30, 31, 32, 34, 35, 39, 40, 41, 42, 47, 48, 49, 53, 55, 56, 62} {
+		m := int64(1) << k
+		intval(m - 1)
+		intval(m)
+		intval(-m)
+	}
+	for _, n := range []int64{math.MinInt64, math.MinInt32, -129, -128, -3, -2, -1, 0, 1, 63, 64, 127, 128, 239, 240, 245, 246, 250, 255, 256, 4096, 16384, math.MaxInt32, 1 << 32, math.MaxInt64} {
+		intval(n)
+		one(fmt.Sprintf("x%d", n), "X", n)
+	}
+	for _, n := range []int{2, 3, 4, 5, 7, 8, 9, 15, 16, 17, 31, 32, 33, 62, 65, 126, 129, 191, 192, 223, 224, 231, 232, 234, 235, 236, 237, 238, 241, 242, 243, 244, 258, 1023, 1024, 2047, 2048, 4095, 8191, 8192, 16383, 16384, 65535, 65536} {
+		one(fmt.Sprintf("S%d", n), "S", []string{strings.Repeat("x", n)})
+	}
+	one("Sutf", "S", []string{"猫猫"})
+	one("Snul", "S", []string{"\x00\x00"})
+	one("Bbinary", "B", [][]byte{{0, 0xff}})
+	one("Ssplit", "S", []string{"a", "bc"})
+	one("Sboth", "S", []string{strings.Repeat("x", 128), strings.Repeat("x", 512)})
+	for _, n := range []int{1, 2, 3, 4, 7, 8, 9, 15, 16, 31, 32, 63, 64, 100, 127, 128, 239, 240, 255, 256, 257, 512, 1024, 4096, 16384} {
+		one(fmt.Sprintf("zeros%d", n), "N", make([]int64, n))
+	}
+	for _, n := range []int64{-1, 0, 1, 63, 64, 127, 128, 240, 250, 255, 256, 1000, 16384, 65536, 1 << 32, math.MaxInt64} {
+		a := make([]int64, 9)
+		for j := range a {
+			a[j] = n
+		}
+		one(fmt.Sprintf("nine%d", n), "N", a)
+	}
+	for _, n := range []int{2, 8, 9, 63, 64, 127, 128, 256} {
+		one(fmt.Sprintf("nulls%d", n), "N", make([]spanner.NullInt64, n))
+	}
+	one("Nnil", "N", []int64(nil))
+	one("Snil", "S", []string(nil))
+	one("Bnil", "B", [][]byte(nil))
+	for _, n := range []int{0, 1, 2, 3, 8, 9, 64, 128} {
+		f := make([]float64, n)
+		g := make([]float32, n)
+		u := make([]bool, n)
+		t := make([]time.Time, n)
+		for i := range t {
+			u[i] = i%2 == 0
+			f[i] = 1.5
+			g[i] = 1.5
+			t[i] = time.Unix(1700000000, 123000).UTC()
+		}
+		for _, p := range []struct {
+			k string
+			v any
+		}{{"U", u}, {"F", f}, {"G", g}, {"T", t}, {"I", make([]int64, n)}} {
+			add(fmt.Sprintf("shape%s%d", p.k, n), "Shape", p.k, p.v)
+		}
+	}
+	return cases
+}
+func edgeSeed(ctx context.Context, c *spanner.Client) {
+	for _, t := range []string{"Edge", "Shape"} {
+		for _, id := range []int64{1, 999} {
+			_, err := c.Apply(ctx, []*spanner.Mutation{spanner.Insert(t, []string{"Id"}, []any{id})})
+			check(err)
+		}
+	}
+}
+func edgeRun(ctx context.Context, c *spanner.Client, batch string, cases []sample) {
+	out(M{"start": time.Now().UTC(), "id": batch, "cases": len(cases)})
+	for _, p := range cases {
+		id := strings.ReplaceAll(p.id, "-", "m")
+		wtag := "ew" + batch + id
+		rtag := "er" + batch + id
+		m := spanner.Update(p.table, []string{"Id", p.col}, []any{int64(1), p.val})
+		tries := 0
+		resp, err := c.ReadWriteTransactionWithOptions(ctx, func(ctx context.Context, tx *spanner.ReadWriteTransaction) error {
+			tries++
+			if _, e := tx.ReadRow(ctx, p.table, spanner.Key{int64(999)}, []string{"Id"}); e != nil {
+				return e
+			}
+			return tx.BufferWrite([]*spanner.Mutation{m})
+		}, spanner.TransactionOptions{TransactionTag: wtag, CommitOptions: spanner.CommitOptions{ReturnCommitStats: true}})
+		check(err)
+		if resp.CommitStats == nil {
+			panic("missing count")
+		}
+		var want, got []byte
+		var actual any
+		check(c.Single().ReadWithOptions(ctx, p.table, spanner.Key{int64(1)}, []string{p.col}, &spanner.ReadOptions{RequestTag: rtag}).Do(func(r *spanner.Row) error {
+			if got != nil {
+				panic("excess rows")
+			}
+			var v spanner.GenericColumnValue
+			check(r.Column(0, &v))
+			actual = v.Value.AsInterface()
+			got, err = json.Marshal(actual)
+			check(err)
+			return nil
+		}))
+		if got == nil {
+			panic("missing row")
+		}
+		// Compare canonical wire values for integer, text and byte probes.
+		switch v := p.val.(type) {
+		case int64:
+			want, err = json.Marshal(fmt.Sprint(v))
+		case []int64:
+			if v == nil {
+				want = []byte("null")
+			} else {
+				ss := make([]string, len(v))
+				for i, x := range v {
+					ss[i] = fmt.Sprint(x)
+				}
+				want, err = json.Marshal(ss)
+			}
+		case []spanner.NullInt64:
+			want, err = json.Marshal(make([]any, len(v)))
+		case []spanner.NullString:
+			want, err = json.Marshal(make([]any, len(v)))
+		case []time.Time: // The fraction in a returned timestamp may have more trailing zeros.
+			seq, ok := actual.([]any)
+			if !ok || len(seq) != len(v) {
+				panic("timestamp count")
+			}
+			for i, q := range seq {
+				t, e := time.Parse(time.RFC3339Nano, q.(string))
+				check(e)
+				if !t.Equal(v[i]) {
+					panic("timestamp value")
+				}
+			}
+		default:
+			want, err = json.Marshal(p.val)
+		}
+		check(err)
+		if want != nil && !bytes.Equal(want, got) {
+			panic(fmt.Sprintf("readback %s %.32s vs %.32s", p.id, got, want))
+		}
+		row := M{"id": p.id, "col": p.col, "table": p.table, "tag": wtag, "read": rtag, "at": resp.CommitTs.UTC(), "mutations": resp.CommitStats.MutationCount, "value_sha256": fmt.Sprintf("%x", sha256.Sum256(got))}
+		if len(got) < 90 {
+			row["value"] = actual
+		}
+		row["attempts"] = tries
+		out(row)
+	}
+	out(M{"end": time.Now().UTC(), "id": batch})
+}
+
+var packetDDL = []string{
+	"CREATE PROTO BUNDLE (`sizes.ZigBag`,`sizes.IntBag`)",
+	"CREATE TABLE Packet (Id INT64 NOT NULL, N ARRAY<INT64>, Z `sizes.ZigBag`, I `sizes.IntBag`, RawValue BYTES(MAX)) PRIMARY KEY(Id)",
+	"CREATE TABLE Copies (Id INT64 NOT NULL, K INT64 NOT NULL, N ARRAY<INT64>, S ARRAY<STRING(MAX)>, B ARRAY<BYTES(MAX)>) PRIMARY KEY(Id)",
+	"CREATE INDEX CopiesK ON Copies(K) STORING(N)",
+}
+
+func descriptors() *dp.FileDescriptorSet {
+	f := &dp.FileDescriptorProto{Name: proto.String("sizes.proto"), Package: proto.String("sizes"), Syntax: proto.String("proto3")}
+	for i, name := range []string{"ZigBag", "IntBag"} {
+		kind := []dp.FieldDescriptorProto_Type{dp.FieldDescriptorProto_TYPE_SINT64, dp.FieldDescriptorProto_TYPE_INT64}[i]
+		f.MessageType = append(f.MessageType, &dp.DescriptorProto{Name: proto.String(name), Field: []*dp.FieldDescriptorProto{
+			{Name: proto.String("values"), Number: proto.Int32(1), Type: kind.Enum(), Label: dp.FieldDescriptorProto_LABEL_REPEATED.Enum(), Options: &dp.FieldOptions{Packed: proto.Bool(true)}},
+		}})
+	}
+	return &dp.FileDescriptorSet{File: []*dp.FileDescriptorProto{f}}
+}
+func descriptorBytes() []byte { b, err := proto.Marshal(descriptors()); check(err); return b }
+func packetInputs() [][]int64 {
+	a := [][]int64{{}, {-1}, {0}, {1}, {63}, {64}, {127}, {128}, {246}, {247}, {16384}, {1<<32 - 1}, {1 << 32}, {math.MinInt64}, {math.MaxInt64},
+		{-65, -64, -1, 0, 1, 63, 64, 127, 128, 246, 247, 255, 256, 1 << 31, 1<<32 - 1, 1 << 32, math.MinInt64, math.MaxInt64}}
+	for _, item := range [][3]int{{0, 1, 247}, {246, -1, 247}, {247, 1, 266}, {-1, -1, 256}, {0, 1, 513}} {
+		v := make([]int64, item[2])
+		for j := range v {
+			v[j] = int64(item[0] + j*item[1])
+		}
+		a = append(a, v)
+	}
+	return a
+}
+func packetValue(col string, vs []int64) (proto.Message, []byte) {
+	name := map[string]string{"Z": "ZigBag", "I": "IntBag"}[col]
+	pool, err := protodesc.NewFiles(descriptors())
+	check(err)
+	def, err := pool.FindDescriptorByName(protoreflect.FullName("sizes." + name))
+	check(err)
+	msg := dynamicpb.NewMessage(def.(protoreflect.MessageDescriptor))
+	list := msg.Mutable(msg.Descriptor().Fields().ByNumber(1)).List()
+	for _, x := range vs {
+		list.Append(protoreflect.ValueOfInt64(x))
+	}
+	wire, err := proto.Marshal(msg)
+	check(err)
+	return msg, append([]byte{}, wire...)
+}
+func intsWire(v []int64) any {
+	if v == nil {
+		return nil
+	}
+	a := make([]string, len(v))
+	for i, x := range v {
+		a[i] = fmt.Sprint(x)
+	}
+	return a
+}
+func packetSetup(ctx context.Context, c *spanner.Client) {
+	_, err := c.Apply(ctx, []*spanner.Mutation{
+		spanner.Insert("Packet", []string{"Id"}, []any{int64(1)}),
+		spanner.Insert("Packet", []string{"Id"}, []any{int64(999)}),
+		spanner.Insert("Copies", []string{"Id", "K"}, []any{int64(1), int64(10)}),
+	})
+	check(err)
+	out(M{"packetSetup": true, "descriptor_sha256": fmt.Sprintf("%x", sha256.Sum256(descriptorBytes()))})
+}
+func packets(ctx context.Context, c *spanner.Client, round, part string, focus []string) {
+	write := func(id, tbl, col string, want any, wire []byte, values ...any) {
+		if len(focus) > 0 {
+			chosen := false
+			for _, v := range focus {
+				if id == v {
+					chosen = true
+				}
+			}
+			if !chosen {
+				return
+			}
+		}
+		var ms []*spanner.Mutation
+		for _, v := range values {
+			ms = append(ms, spanner.Update(tbl, []string{"Id", col}, []any{int64(1), v}))
+		}
+		tr := "pw" + round + id
+		rd := "pr" + round + id
+		tries := 0
+		resp, err := c.ReadWriteTransactionWithOptions(ctx, func(ctx context.Context, tx *spanner.ReadWriteTransaction) error {
+			tries++
+			if _, err := tx.ReadRow(ctx, "Packet", spanner.Key{int64(999)}, []string{"Id"}); err != nil {
+				return err
+			}
+			return tx.BufferWrite(ms)
+		}, spanner.TransactionOptions{TransactionTag: tr, CommitOptions: spanner.CommitOptions{ReturnCommitStats: true}})
+		check(err)
+		if resp.CommitStats == nil {
+			panic("no commit stats")
+		}
+		var got []byte
+		check(c.Single().ReadWithOptions(ctx, tbl, spanner.Key{int64(1)}, []string{col}, &spanner.ReadOptions{RequestTag: rd}).Do(func(r *spanner.Row) error {
+			if got != nil {
+				panic("multiple rows")
+			}
+			got, err = json.Marshal(capture(r)[col])
+			check(err)
+			return nil
+		}))
+		expected, err := json.Marshal(want)
+		check(err)
+		if !bytes.Equal(expected, got) {
+			panic(fmt.Sprintf("readback %s %.34s vs %.34s", id, got, expected))
+		}
+		m := M{"id": id, "table": tbl, "col": col, "tag": tr, "read": rd, "mutations": resp.CommitStats.MutationCount, "attempts": tries, "at": resp.CommitTs.UTC(), "value_sha256": fmt.Sprintf("%x", sha256.Sum256(got))}
+		if wire != nil {
+			m["wire_bytes"] = len(wire)
+			m["wire_sha256"] = fmt.Sprintf("%x", sha256.Sum256(wire))
+			if len(wire) <= 12 {
+				m["hex"] = fmt.Sprintf("%x", wire)
+			}
+		}
+		out(m)
+	}
+	out(M{"part": part, "round": round, "start": time.Now().UTC()})
+	for j, vs := range packetInputs() {
+		if part == "proto" {
+			write(fmt.Sprintf("N%02d", j), "Packet", "N", intsWire(vs), nil, vs)
+			for _, col := range []string{"Z", "I"} {
+				msg, b := packetValue(col, vs)
+				write(fmt.Sprintf("%s%02d", col, j), "Packet", col, base64.StdEncoding.EncodeToString(b), b, msg)
+			}
+		} else if part == "copy" {
+			write(fmt.Sprintf("C%02d", j), "Copies", "N", intsWire(vs), nil, vs)
+			_, b := packetValue("Z", vs)
+			write(fmt.Sprintf("W%02d", j), "Packet", "RawValue", base64.StdEncoding.EncodeToString(b), b, b)
+		} else {
+			panic("part")
+		}
+	}
+	if part == "copy" {
+		write("Cnil", "Copies", "N", nil, nil, []int64(nil))
+		write("Cmix", "Copies", "N", []any{nil, "0", "246", "247", nil, "4294967296", "-1"}, nil, []spanner.NullInt64{{}, {Int64: 0, Valid: true}, {Int64: 246, Valid: true}, {Int64: 247, Valid: true}, {}, {Int64: 1 << 32, Valid: true}, {Int64: -1, Valid: true}})
+		write("Cdouble", "Copies", "N", intsWire([]int64{1}), nil, []int64{-1, 247, 0}, []int64{1})
+		write("Cswap", "Copies", "N", intsWire([]int64{-1, 247, 0}), nil, []int64{1}, []int64{-1, 247, 0})
+		write("Csame", "Copies", "N", intsWire([]int64{-1, 247, 0}), nil, []int64{-1, 247, 0})
+		for j, v := range [][]string{{strings.Repeat("猫", 82)}, {strings.Repeat("猫", 82) + "x"}, {strings.Repeat("a", 123), strings.Repeat("b", 124)}, {strings.Repeat("x", 246), strings.Repeat("y", 247), "", "猫猫"}, {strings.Repeat("a", 128), strings.Repeat("b", 128)}} {
+			write(fmt.Sprintf("UTF%d", j), "Copies", "S", v, nil, v)
+		}
+		for j, v := range [][][]byte{{make([]byte, 246)}, {make([]byte, 247)}, {bytes.Repeat([]byte{0xff, 0}, 123), nil, {}, bytes.Repeat([]byte{0, 0xff}, 124)}} {
+			write(fmt.Sprintf("BIN%d", j), "Copies", "B", v, nil, v)
+		}
+	}
+	out(M{"part": part, "round": round, "end": time.Now().UTC()})
+}
+func packetStats(ctx context.Context, c *spanner.Client) {
+	out(M{"sampled": time.Now().UTC(), "tx": scan(ctx, c, strings.Replace(wrSQL, "szw%", "pw%", 1)), "rd": scan(ctx, c, strings.Replace(rdSQL, "szr%", "pr%", 1))})
+}
+
+var sizeRx = regexp.MustCompile("is ([0-9]+) which exceeds the maximum of ([0-9]+)")
+
+func limitCheck(ctx context.Context, c *spanner.Client, ddl func([]string) error) {
+	out(M{"limitStart": time.Now().UTC()})
+	reported := func(tbl, kind string, id int64, calculated int, stored int, err error) M {
+		m := M{"table": tbl, "event": kind, "id": id, "logical": calculated, "stored": stored, "code": status.Code(err).String()}
+		if err != nil {
+			msg := status.Convert(err).Message()
+			if g := sizeRx.FindStringSubmatch(msg); len(g) > 0 {
+				m["reported"] = g[1]
+				m["maximum"] = g[2]
+			} else {
+				// No paths, row data or SQL text in the public measurements.
+				m["unparsed"] = true
+			}
+		}
+		return m
+	}
+	chunk := func(n int) []byte { return bytes.Repeat([]byte{'a'}, n) }
+	apply := func(tbl, kind string, id int64, size, stored int, cols []string, values ...any) {
+		row := append([]any{id}, values...)
+		all := append([]string{"Id"}, cols...)
+		f := spanner.Insert
+		if kind == "update" {
+			f = spanner.Update
+		}
+		_, err := c.Apply(ctx, []*spanner.Mutation{f(tbl, all, row)})
+		metric := reported(tbl, kind, id, size, stored, err)
+		expr := map[string]string{
+			"ImplicitKey": "BYTE_LENGTH(K)+8", "ExplicitKey": "BYTE_LENGTH(K)+8",
+			"Bounded":     "BYTE_LENGTH(A)+BYTE_LENGTH(B)+10",
+			"OptionalKey": "IF(K IS NULL,2,BYTE_LENGTH(K)+1)+BYTE_LENGTH(L)+8",
+			"BackfillKey": "BYTE_LENGTH(K)+8",
+		}[tbl]
+		if expr == "" {
+			panic("unknown table")
+		}
+		payload := "0"
+		if tbl == "Bounded" {
+			payload = "BYTE_LENGTH(Payload)"
+		}
+		rows := scan(ctx, c, fmt.Sprintf("SELECT %s AS KeySize,%s AS PayloadSize FROM %s WHERE Id=%d", expr, payload, tbl, id))
+		if len(rows) == 1 {
+			metric["row_bytes"] = rows[0]["KeySize"]
+			metric["payload_bytes"] = rows[0]["PayloadSize"]
+		}
+		if err == nil && (len(rows) != 1 || rows[0]["KeySize"] != fmt.Sprint(size) || rows[0]["PayloadSize"] != fmt.Sprint(stored)) {
+			panic("write mismatch")
+		}
+		if err != nil && kind == "insert" && len(rows) > 0 {
+			panic("rejected insert created row")
+		}
+		out(M{"keyCheck": metric})
+	}
+	for _, t := range []string{"ImplicitKey", "ExplicitKey"} {
+		for i, n := range []int{8191, 8192, 8193} {
+			apply(t, "insert", int64(i+1), n, 0, []string{"K"}, chunk(n-8))
+		}
+		apply(t, "update", 2, 8193, 0, []string{"K"}, chunk(8185))
+	}
+	for j, k := range [][]byte{nil, {}, chunk(1)} {
+		delta := 1 + len(k)
+		if k == nil {
+			delta = 2
+		}
+		for i, n := range []int{8191, 8192, 8193} {
+			apply("OptionalKey", "insert", int64(j*3+i+1), n, 0, []string{"K", "L"}, k, chunk(n-8-delta))
+		}
+	}
+	text := func(w int) string { return strings.Repeat("\U00010000", w/4) + strings.Repeat("x", w%4) }
+	for k, p := range []int{0, 16384} {
+		for i, n := range []int{8191, 8192, 8193, 8202} {
+			apply("Bounded", "insert", int64(k*4+i+1), n, p, []string{"A", "B", "Payload"}, text(4096), text(n-4096-10), chunk(p))
+		}
+	}
+	apply("Bounded", "update", 2, 8202, 16384, []string{"A", "B", "Payload"}, text(4096), text(4096), chunk(16384))
+	const create = "CREATE INDEX BackfillK ON BackfillKey(K)"
+	for i, n := range []int{8193, 8192} {
+		op := "insert"
+		if i == 1 {
+			op = "update"
+		}
+		apply("BackfillKey", op, 1, n, 0, []string{"K"}, chunk(n-8))
+		err := ddl([]string{create})
+		m := reported("BackfillKey", "backfill", 1, n, 0, err)
+		ix := scan(ctx, c, "SELECT INDEX_STATE FROM INFORMATION_SCHEMA.INDEXES WHERE TABLE_NAME='BackfillKey' AND INDEX_NAME='BackfillK'")
+		m["index_rows"] = len(ix)
+		if len(ix) > 0 {
+			m["state"] = ix[0]["INDEX_STATE"]
+		}
+		out(M{"keyCheck": m})
+		if len(ix) != 0 || err == nil {
+			break
+		}
+	}
+	out(M{"limitEnd": time.Now().UTC()})
+}
+
+func keyed(ctx context.Context, c *spanner.Client) {
+	out(M{"key_start": time.Now().UTC()})
+	_, err := c.Apply(ctx, []*spanner.Mutation{spanner.Insert("ImplicitKey", []string{"Id", "K"}, []any{int64(999), []byte{1, 2, 3}})})
+	check(err)
+	tagN := 0
+	one := func(table, index string, logical, payload int64, cols []string, vs []any, parts int) {
+		tagN++
+		id := int64(100 + tagN)
+		tag := fmt.Sprintf("%02d", tagN)
+		cols = append([]string{"Id"}, cols...)
+		m := spanner.Insert(table, cols, append([]any{id}, vs...))
+		tries := 0
+		resp, err := c.ReadWriteTransactionWithOptions(ctx, func(ctx context.Context, tx *spanner.ReadWriteTransaction) error {
+			tries++
+			if _, err := tx.ReadRow(ctx, "ImplicitKey", spanner.Key{int64(999)}, []string{"Id"}); err != nil {
+				return err
+			}
+			return tx.BufferWrite([]*spanner.Mutation{m})
+		}, spanner.TransactionOptions{TransactionTag: "kw" + tag, CommitOptions: spanner.CommitOptions{ReturnCommitStats: true}})
+		check(err)
+		if resp.CommitStats == nil {
+			panic("missing commit stats")
+		}
+		rec := M{"id": id, "tag": "kw" + tag, "table": table, "index": index, "logical": logical, "stored": payload, "mutations": resp.CommitStats.MutationCount, "attempts": tries, "at": resp.CommitTs.UTC()}
+		key := spanner.Key(vs[:parts:parts])
+		if table == "ExplicitKey" {
+			key = append(key, id)
+		}
+		read := func(idx, request string, k spanner.Key) ([]byte, error) {
+			var result []byte
+			err := c.Single().ReadWithOptions(ctx, table, k, cols, &spanner.ReadOptions{Index: idx, RequestTag: request}).Do(func(row *spanner.Row) error {
+				if result != nil {
+					panic("multiple key matches")
+				}
+				vals := capture(row)
+				if vals["Id"] != fmt.Sprint(id) {
+					panic("wrong primary key")
+				}
+				var e error
+				result, e = json.Marshal(vals)
+				return e
+			})
+			return result, err
+		}
+		direct, e := read("", "krb"+tag, spanner.Key{id})
+		check(e)
+		if direct == nil {
+			panic("row missing")
+		}
+		ix, e := read(index, "kri"+tag, key)
+		rec["index_read"] = status.Code(e).String()
+		if e == nil && !bytes.Equal(direct, ix) {
+			panic("index row mismatch")
+		}
+		rec["value_sha256"] = fmt.Sprintf("%x", sha256.Sum256(direct))
+		if table == "ImplicitKey" && logical == 9 {
+			_, e = read(index, "negative", append(key, id))
+			rec["extra_pk_part"] = status.Code(e).String()
+		}
+		out(rec)
+	}
+	fill := func(n int) []byte { return bytes.Repeat([]byte{'b'}, n) }
+	for _, n := range []int{1, 8184} {
+		one("ImplicitKey", "ImplicitK", 8+int64(n), 0, []string{"K"}, []any{fill(n)}, 1)
+		one("ExplicitKey", "ExplicitKI", 8+int64(n), 0, []string{"K"}, []any{fill(n)}, 1)
+	}
+	for _, size := range []int{12, 8192} {
+		for _, k := range [][]byte{nil, {}, fill(1)} {
+			w := 1 + len(k)
+			if k == nil {
+				w = 2
+			}
+			one("OptionalKey", "OptionalKL", int64(size), 0, []string{"K", "L"}, []any{k, fill(size - 8 - w)}, 2)
+		}
+	}
+	for j, n := range []int{0, 16384} {
+		a := strings.Repeat(string(rune(0x10001+j)), 1024)
+		b := strings.Repeat("\U00010001", 1021) + "xy"
+		one("Bounded", "BoundedAB", 8192, int64(n), []string{"A", "B", "Payload"}, []any{a, b, fill(n)}, 2)
+	}
+	out(M{"key_end": time.Now().UTC()})
+}
+func keyedStats(ctx context.Context, c *spanner.Client) {
+	out(M{"sampled": time.Now().UTC(), "tx": scan(ctx, c, strings.Replace(wrSQL, "szw%", "kw%", 1)), "rd": scan(ctx, c, strings.Replace(rdSQL, "szr%", "kr%", 1))})
+}
+
+var swapDDL = [][]string{
+	nil,
+	{"CREATE INDEX CostIAsc ON CostI(K) STORING(V)", "CREATE INDEX CostSAsc ON CostS(K) STORING(V)"},
+	{"DROP INDEX CostIOld", "DROP INDEX CostSOld"},
+	{"CREATE INDEX CostIDesc ON CostI(K DESC) STORING(V)", "CREATE INDEX CostSDesc ON CostS(K DESC) STORING(V)"},
+	{"DROP INDEX CostIAsc", "DROP INDEX CostSAsc"},
+}
+
+func doCost(ctx context.Context, c *spanner.Client, ddl func([]string) error, db, uri string, args []string) {
+	stage, err := strconv.Atoi(args[0])
+	check(err)
+	if stage < 0 || stage > 4 {
+		panic("stage")
+	}
+	x, err := rpc.NewClient(ctx, option.WithEndpoint(uri), option.WithoutAuthentication(), option.WithGRPCDialOption(grpc.WithTransportCredentials(insecure.NewCredentials())))
+	check(err)
+	defer x.Close()
+	sess, err := x.CreateSession(ctx, &pb.CreateSessionRequest{Database: db, Session: &pb.Session{Multiplexed: true}})
+	check(err)
+	if !sess.GetMultiplexed() {
+		panic("expected a multiplexed session")
+	}
+	if stage > 0 && len(args) == 1 {
+		check(ddl(swapDDL[stage]))
+	}
+	idx := scan(ctx, c, "SELECT INDEX_NAME FROM INFORMATION_SCHEMA.INDEXES WHERE TABLE_NAME IN ('CostI','CostS') AND INDEX_TYPE='INDEX' ORDER BY INDEX_NAME")
+	var actual, expected []string
+	for _, v := range idx {
+		actual = append(actual, v["INDEX_NAME"].(string))
+	}
+	for _, t := range []string{"CostI", "CostS"} {
+		for _, suffix := range [][]string{{"Old"}, {"Asc", "Old"}, {"Asc"}, {"Asc", "Desc"}, {"Desc"}}[stage] {
+			expected = append(expected, t+suffix)
+		}
+	}
+	if strings.Join(actual, ",") != strings.Join(expected, ",") {
+		panic("unexpected stage")
+	}
+	out(M{"stage": stage, "indexes": actual})
+	send := func(w int, op, tag string, restore bool) {
+		tbl := "CostI"
+		before, after := "0", "1"
+		off := 0
+		if w > 0 {
+			tbl = "CostS"
+			before = strings.Repeat("a", w)
+			after = strings.Repeat("b", w)
+		}
+		if w == 512 {
+			off = 30000
+		}
+		vals := []string{}
+		cols := []string{"Id"}
+		key := "1001"
+		if restore {
+			key = "1"
+			after = before
+		}
+		if op == "ins" || op == "seed" {
+			key = "1"
+			after = before
+		}
+		if op == "same" {
+			after = before
+		}
+		if op == "k" || op == "kv" || op == "ins" || op == "seed" {
+			cols = append(cols, "K")
+			vals = append(vals, key)
+		}
+		if op != "k" && op != "del" {
+			cols = append(cols, "V")
+			vals = append(vals, after)
+		}
+		var keys, rows []*val.ListValue
+		for j := 0; j < 12; j++ {
+			id := off + 1 + 1000*j
+			if op == "ins" || op == "del" {
+				id += 12000
+			}
+			src := []*val.Value{val.NewStringValue(strconv.Itoa(id))}
+			keys = append(keys, &val.ListValue{Values: src})
+			for _, s := range vals {
+				src = append(src, val.NewStringValue(s))
+			}
+			rows = append(rows, &val.ListValue{Values: src})
+		}
+		wr := &pb.Mutation_Write{Table: tbl, Columns: cols, Values: rows}
+		m := &pb.Mutation{Operation: &pb.Mutation_Update{Update: wr}}
+		if op == "ins" || op == "seed" {
+			m.Operation = &pb.Mutation_Insert{Insert: wr}
+		}
+		if op == "del" {
+			m.Operation = &pb.Mutation_Delete_{Delete: &pb.Mutation_Delete{Table: tbl, KeySet: &pb.KeySet{Keys: keys}}}
+		}
+		ro := &pb.RequestOptions{TransactionTag: tag}
+		opt := &pb.TransactionOptions{Mode: &pb.TransactionOptions_ReadWrite_{ReadWrite: &pb.TransactionOptions_ReadWrite{}}}
+		req := &pb.CommitRequest{Session: sess.Name, Mutations: []*pb.Mutation{m}, ReturnCommitStats: true, RequestOptions: ro}
+		if strings.HasPrefix(tag, "qread") {
+			tx, err := x.BeginTransaction(ctx, &pb.BeginTransactionRequest{Session: sess.Name, Options: opt, RequestOptions: ro})
+			check(err)
+			r, err := x.ExecuteSql(ctx, &pb.ExecuteSqlRequest{Session: sess.Name, Transaction: &pb.TransactionSelector{Selector: &pb.TransactionSelector_Id{Id: tx.Id}}, Sql: fmt.Sprintf("SELECT Id FROM %s WHERE Id=%d", tbl, off+1), RequestOptions: ro})
+			check(err)
+			if len(r.Rows) != 1 || r.Rows[0].Values[0].GetStringValue() != strconv.Itoa(off+1) {
+				panic("point read mismatch")
+			}
+			req.Transaction = &pb.CommitRequest_TransactionId{TransactionId: tx.Id}
+			req.PrecommitToken = r.GetPrecommitToken()
+		} else {
+			req.Transaction = &pb.CommitRequest_SingleUseTransaction{SingleUseTransaction: opt}
+		}
+		for j := 0; j < 4; j++ {
+			res, err := x.Commit(ctx, req)
+			check(err)
+			if res.CommitTimestamp != nil {
+				if res.CommitStats == nil {
+					panic("missing commit stats")
+				}
+				if tag != "" {
+					out(M{"tag": tag, "at": res.CommitTimestamp.AsTime(), "count": res.CommitStats.MutationCount})
+				}
+				return
+			}
+			if res.GetPrecommitToken() == nil {
+				panic("no token")
+			}
+			req.PrecommitToken = res.GetPrecommitToken()
+		}
+		panic("too many tokens")
+	}
+	verify := func() {
+		for _, table := range []string{"CostI", "CostS"} {
+			rows := scan(ctx, c, "SELECT Id,K,V FROM "+table+" ORDER BY Id")
+			if (table == "CostI" && len(rows) != 12) || (table == "CostS" && len(rows) != 24) {
+				panic("seed count")
+			}
+			for j, r := range rows {
+				id := 1 + 1000*(j%12)
+				v := "0"
+				if table == "CostS" {
+					v = strings.Repeat("a", 8)
+					if j >= 12 {
+						id += 30000
+						v = strings.Repeat("a", 512)
+					}
+				}
+				if r["Id"] != strconv.Itoa(id) || r["V"] != v || r["K"] != "1" {
+					panic("not restored")
+				}
+			}
+		}
+	}
+	if stage == 0 && len(args) == 1 {
+		for _, w := range []int{0, 8, 512} {
+			send(w, "seed", "", false)
+		}
+	}
+	verify()
+	for _, prefix := range []string{"qread14s", "qadv14s"} {
+		for rep, widths := range [][]int{{0, 8, 512}, {512, 0, 8}, {8, 512, 0}} {
+			for _, w := range widths {
+				for _, op := range []string{"v", "k", "kv", "same", "ins", "del"} {
+					tag := fmt.Sprintf("%s%dw%dx%s", prefix, stage, w, op)
+					send(w, op, tag, false)
+					if op == "v" || op == "k" || op == "kv" {
+						send(w, op, "", true)
+					}
+				}
+			}
+			verify()
+			out(M{"arm": prefix, "stage": stage, "repetition": rep, "restored": true})
+		}
+	}
+}
+func costStats(ctx context.Context, c *spanner.Client) {
+	rows := scan(ctx, c, strings.Replace(wrSQL, "TRANSACTION_TAG LIKE 'szw%'", "(STARTS_WITH(TRANSACTION_TAG,'qadv14s') OR STARTS_WITH(TRANSACTION_TAG,'qread14s'))", 1))
+	for _, row := range rows {
+		out(row)
+	}
+	out(M{"stat_count": len(rows)})
+}
+
+// The adapter below only accepts newly started local Omni instances.
+// The original managed collector used the same operations on a dedicated
+// GoogleSQL database. Provisioning and credentials are intentionally omitted.
+const imageBase = "us-docker.pkg.dev/spanner-omni/images/spanner-omni:"
+
+var pins = map[string]string{
+	"r6":  imageBase + "2026.r6.1@sha256:74127626211574f815c09b5cda709ad20edbf9806925ece768e3b7148e821f2c",
+	"lts": imageBase + "2026.r4-lts.3@sha256:e1ee15b1b1f9e2f32ce9b9935998ce96f584ef60d3abe550d67dbc2a5eca521b",
+}
+var output = os.Stdout
+
+// Measure the encoded ListValue sizes at the client independently of READ_STATS.
+// This is a fit to one response shape. It does not assume a server wire type.
+func readBoundaries(ctx context.Context, c *spanner.Client) {
+	type test struct {
+		tag  string
+		cols []string
+		ids  []int64
+	}
+	var requests []test
+	var ms []*spanner.Mutation
+	add := func(tag, col string, v any) {
+		id := int64(len(ms) + 1)
+		ms = append(ms, spanner.Insert("Edge", []string{"Id", col}, []any{id, v}))
+		requests = append(requests, test{tag, []string{col}, []int64{id}})
+	}
+	for _, start := range []int{101, 16355} {
+		for n := start; n < start+32; n++ {
+			add(fmt.Sprintf("s%d", n), "S", []string{strings.Repeat("x", n)})
+		}
+	}
+	for _, start := range []int{17, 3268} {
+		for n := start; n < start+12; n++ {
+			add(fmt.Sprintf("n%d", n), "N", make([]int64, n))
+		}
+	}
+	add("mixed", "N", []int64{-1, 1, 63, 64, 127, 128, 246, 247, 1 << 32})
+	add("null", "N", []spanner.NullInt64{{}})
+	for _, n := range []int{1, 2, 3, 5, 12, 24} {
+		var ids []int64
+		for j := 1; j <= n; j++ {
+			ids = append(ids, int64(j))
+		}
+		requests = append(requests, test{fmt.Sprintf("m%d", n), []string{"Id", "S"}, ids})
+	}
+	_, err := c.Apply(ctx, ms)
+	check(err)
+	for _, q := range requests {
+		var keys []spanner.KeySet
+		for _, id := range q.ids {
+			keys = append(keys, spanner.Key{id})
+		}
+		tag := "br" + q.tag
+		var lengths []int
+		var values []M
+		check(c.Single().ReadWithOptions(ctx, "Edge", spanner.KeySets(keys...), q.cols,
+			&spanner.ReadOptions{RequestTag: tag}).Do(func(r *spanner.Row) error {
+			row := &val.ListValue{}
+			for i := range q.cols {
+				var v spanner.GenericColumnValue
+				check(r.Column(i, &v))
+				row.Values = append(row.Values, v.Value)
+			}
+			lengths = append(lengths, proto.Size(row))
+			values = append(values, capture(r))
+			return nil
+		}))
+		if len(lengths) != len(keys) {
+			panic("read count")
+		}
+		j, err := json.Marshal(values)
+		check(err)
+		out(M{"tag": tag, "list_bytes": lengths, "values_sha256": fmt.Sprintf("%x", sha256.Sum256(j))})
+	}
+}
+
+func main() {
+	if len(os.Args) != 3 || pins[os.Args[1]] == "" {
+		fmt.Fprintln(os.Stderr, "usage: probe (r6|lts) (fixture|edge|packet|key|index|framing)")
+		os.Exit(2)
+	}
+	if os.Getenv("SPANNER_EMULATOR_HOST") != "" || boost.EndpointConfiguredForBackend(boost.BackendOmni) ||
+		boost.EndpointConfiguredForBackend(boost.BackendEmulator) || os.Getenv("DOCKER_CONTEXT") != "" ||
+		os.Getenv("TESTCONTAINERS_HOST_OVERRIDE") != "" || !strings.HasPrefix(os.Getenv("DOCKER_HOST"), "unix:///") {
+		panic("expected a local Unix socket and no existing endpoints")
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Minute)
+	defer cancel()
+	img, arm := pins[os.Args[1]], os.Args[2]
+	var ddls []string
+	switch arm {
+	case "framing":
+		ddls = edgeDDL[:1]
+	case "fixture":
+		ddls = fixtureDDL
+	case "edge":
+		ddls = append(append([]string{}, edgeDDL...), limitDDL...)
+	case "key":
+		ddls = limitDDL
+	case "index":
+		ddls = firstCostDDL
+	case "packet": // Install the descriptors after creating the database.
+	default:
+		panic("unknown family")
+	}
+	e, err := boost.RunWithClients(ctx, boost.BackendOmni, boost.WithContainerImage(img), boost.WithSetupDDLs(ddls), boost.ForceSchemaTeardown())
+	check(err)
+	defer func() { check(e.Close()); out(M{"closed": true, "at": time.Now().UTC()}) }()
+	uri := e.Runtime().URI()
+	host, _, err := net.SplitHostPort(uri)
+	check(err)
+	if host != "localhost" && !net.ParseIP(host).IsLoopback() {
+		panic("expected loopback")
+	}
+	prov, err := boost.RuntimeImageProvenance(ctx, e.Runtime())
+	check(err)
+	if !prov.ObservedByThisProcess || prov.RequestedImage != img {
+		panic("image mismatch")
+	}
+	out(M{"image": img, "id": prov.ImageID, "platform": prov.Platform, "start": time.Now().UTC()})
+	ddl := func(ss []string) error {
+		req := &dbpb.UpdateDatabaseDdlRequest{Database: e.DatabasePath(), Statements: ss}
+		if arm == "packet" {
+			req.ProtoDescriptors = descriptorBytes()
+		}
+		op, err := e.DatabaseClient.UpdateDatabaseDdl(ctx, req)
+		if err != nil {
+			return err
+		}
+		return op.Wait(ctx)
+	}
+	c := e.Client
+	next := func() { time.Sleep(time.Until(time.Now().UTC().Truncate(time.Minute).Add(69 * time.Second))) }
+	switch arm {
+	case "framing":
+		readBoundaries(ctx, c)
+		next()
+		out(M{"rd": scan(ctx, c, strings.Replace(rdSQL, "szr%", "br%", 1))})
+	case "key":
+		keyed(ctx, c)
+		next()
+		keyedStats(ctx, c)
+	case "packet":
+		check(ddl(packetDDL))
+		packetSetup(ctx, c)
+		for i, part := range []string{"proto", "copy"} {
+			packets(ctx, c, string(rune('a'+i)), part, nil)
+			next()
+		}
+		packetStats(ctx, c)
+	case "fixture":
+		for i, part := range []string{"basic", "types"} {
+			replayFixture(ctx, c, part, i, next)
+		}
+		stats(ctx, c)
+	case "edge":
+		limitCheck(ctx, c, ddl)
+		edgeSeed(ctx, c)
+		all := matrix()
+		need := all
+		for i := 0; i < 14; i++ {
+			if i > 0 && len(need) > 60 {
+				need = need[:60]
+			}
+			edgeRun(ctx, c, string(rune('a'+i)), need)
+			next()
+			tx := scan(ctx, c, strings.Replace(wrSQL, "szw%", "ew%", 1))
+			rd := scan(ctx, c, strings.Replace(rdSQL, "szr%", "er%", 1))
+			got := map[string]bool{}
+			for _, v := range rd {
+				got[v["REQUEST_TAG"].(string)[2:]] = true
+			}
+			paired := map[string]bool{}
+			for _, v := range tx {
+				tag := v["TRANSACTION_TAG"].(string)
+				if got[tag[2:]] {
+					paired[tag[3:]] = true
+				}
+			}
+			need = nil
+			for _, p := range all {
+				if !paired[strings.ReplaceAll(p.id, "-", "m")] {
+					need = append(need, p)
+				}
+			}
+			if len(need) == 0 || i == 13 {
+				out(M{"tx": tx, "rd": rd, "sampled": time.Now().UTC()})
+			}
+			if len(need) == 0 {
+				return
+			}
+		}
+		panic("incomplete top statistics")
+	case "index":
+		for stage := range swapDDL {
+			doCost(ctx, c, ddl, e.DatabasePath(), uri, []string{strconv.Itoa(stage)})
+			next()
+		}
+		costStats(ctx, c)
+	}
+}

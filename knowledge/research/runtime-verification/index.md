@@ -30,6 +30,8 @@ preserve the baseline.
 
 ## Selected investigations
 
+- [What Spanner counts for a write](managed-transaction-bytes-20261219.md) compares per-table bytes, foreign key indexes and repeated writes, and tests array sizes against packed protocol buffers.
+
 - [Nullable predicates and optimizer requests](omni-predicate-options-20261219.md) compares 85 Omni cases across two platforms, including 48 membership inputs repeated on Emulator.
 
 - [Resource limits and PROFILE on Omni](omni-profile-resources-20261219.md) compares scan work, client and server timing, and hash-join counters across CPU, memory and concurrency settings.

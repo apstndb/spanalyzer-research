@@ -107,7 +107,7 @@ In smaller companion tables we changed only `K` and varied the length of the sto
 
 For the wider rows, keeping only the new index still wrote about 6.4 times as many bytes as the original. These statistics do not measure billing or physical I/O.
 
-Single-use commits exposed 69 of 90 tags in `SPANNER_SYS.TXN_STATS_TOP_MINUTE`, while adding one point read before each commit in the other database exposed all 90 tags across 270 commits. All 69 common byte averages matched, and missing tags give no measurement.
+Single-use commits exposed 69 of 90 tags in `SPANNER_SYS.TXN_STATS_TOP_MINUTE`, while adding one point read before each commit in the other database exposed all 90 tags across 270 commits. All 69 common byte averages matched, and missing tags give no measurement. The [December 19 replay](managed-transaction-bytes-20261219.md#index-replacement) captured all 180 tags on managed Spanner. A fresh Omni run omitted the same 21 single-use tags.
 
 **Interpretation.** Index counts, `AVG_BYTES`, and `mutation_count` cannot determine distributed commit participants or write latency. A new global index can touch additional splits, and `STORING` columns can increase stored bytes and write work even on an existing index. Because there is no fixed mapping between these schema counters and distributed coordination, a single-server test is insufficient to price multi-node write coordination.
 
