@@ -18,7 +18,7 @@ sources:
 
 # Resource limits, scan work and client time on Spanner Omni
 
-On December 19, 2026 (UTC), we ran two GoogleSQL experiments in a four-vCPU Linux `amd64` environment on Spanner Omni `2026.r4-lts.3`. In both runs we changed the server container's CPU and memory ceilings after startup. Neither establishes a dedicated VM, a hard database limit, or a prediction about managed Spanner. Client and server shared a VM in each run, and container `cgroup v2` counters include warmups and any other container work during each cell.
+On December 19, 2026 (UTC), we ran two GoogleSQL experiments in a four-vCPU Linux `amd64` environment on Spanner Omni `2026.r4-lts.3`. In both runs we changed the server container's CPU and memory ceilings after startup. Neither establishes a dedicated VM, a hard database limit, or a prediction about managed Spanner. Client and server shared a VM in each `amd64` run, and container `cgroup v2` counters include warmups and any other container work during each cell.
 
 ## Same work, different timings
 
@@ -79,12 +79,14 @@ The [verifier](evidence/omni-profile-resources-20261219/verify.py) checks comple
 
 ## Reproduce on disposable runtimes
 
-Use the [spanalyzer tools module](https://github.com/apstndb/spanalyzer/tree/1ba256f14a33953083e12e3de3e843d56eadbdc2/tools) at the linked revision. The first two runs need an idle disposable Linux amd64 Docker host with cgroup v2, at least four logical CPUs, 16 GiB of RAM and enough disk for spooling. Clear attached Spanner endpoints. Use a new output directory. These commands start their own pinned container, change only its limits and create synthetic databases inside it. The database count is a treatment, not a capacity recommendation.
+Set `SPANALYZER_SOURCE` to the absolute path of a clean [spanalyzer checkout](https://github.com/apstndb/spanalyzer/tree/1ba256f14a33953083e12e3de3e843d56eadbdc2) at `1ba256f14a33953083e12e3de3e843d56eadbdc2`. The two `amd64` experiments specified Go `1.26.12` and need an idle disposable Linux amd64 Docker host with cgroup v2, at least four logical CPUs, 16 GiB of RAM and enough disk for spooling. Clear attached Spanner endpoints. Use a new output directory. These commands start their own pinned container, change only its limits and create synthetic databases inside it. The database count is a treatment, not a capacity recommendation.
 
 ```sh
 set -eu
+: "${SPANALYZER_SOURCE:?Set SPANALYZER_SOURCE to the pinned spanalyzer checkout}"
 d="$PWD/knowledge/research/runtime-verification/evidence/omni-profile-resources-20261219"
 out=$(mktemp -d)
+export GOTOOLCHAIN=go1.26.12
 export DOCKER_HOST=unix:///var/run/docker.sock
 for kind in small joins
 do
