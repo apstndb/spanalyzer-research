@@ -410,6 +410,12 @@
       "document_kind": "concept"
     },
     {
+      "entry_id": "research/runtime-verification/managed-transaction-bytes-20261219",
+      "path": "knowledge/research/runtime-verification/managed-transaction-bytes-20261219.md",
+      "parent_entry_id": "research/runtime-verification/index",
+      "document_kind": "concept"
+    },
+    {
       "entry_id": "research/runtime-verification/managed-trial-revalidation-20261023",
       "path": "knowledge/research/runtime-verification/managed-trial-revalidation-20261023.md",
       "parent_entry_id": "research/runtime-verification/index",
