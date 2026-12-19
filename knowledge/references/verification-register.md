@@ -128,6 +128,7 @@ Track version-history rows separately. Rerun unisolated costs only with an obser
 - [Omni tests of Q7, Q9, Q16 and Q17](../research/runtime-verification/omni-optimizer-counterprobes-20261217.md). When the plan stays fixed, compare first use of the statistics package, columns touched and projected, distinct obsolete index entries and exact snapshots across compactions.
 - [What does a public Spanner plan leave open?](../research/runtime-verification/optimizer-open-questions-20261215.md)
 - [Join type and method matrix](../research/runtime-verification/join-type-method-matrix.md)
+- [Omni resource limits and PROFILE](../research/runtime-verification/omni-profile-resources-20261219.md). Vary placement at fixed build bytes and measure memory pressure during overlapping joins. Check client and server timings separately before attributing a change to the CPU quota.
 - [When does a hash join read Probe again?](../research/runtime-verification/managed-hash-join-20261213.md)
 - [Which optimizer changes carried over to managed Spanner?](../research/runtime-verification/managed-optimizer-replay-20261213.md)
 - [How column distributions change index choice in a self-join](../research/runtime-verification/ndv-index-choice-20261212.md)

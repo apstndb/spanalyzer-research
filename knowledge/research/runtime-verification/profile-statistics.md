@@ -20,6 +20,9 @@ sources:
   - id: fields
     resource: evidence/omni-node-clocks-20261217/fields.csv
     title: Field coverage for the three sets of records
+  - id: resources
+    resource: omni-profile-resources-20261219.md
+    title: PROFILE under CPU and memory limits
   - id: spill
     resource: managed-hash-join-20261213.md
     title: Separate Hash Join tests with disk and pass counters
@@ -34,6 +37,8 @@ This is a working reference. **Observed** means a specific comparison or value a
 Start with [query statistics](#query-statistics), [timing](#timing), [dispatch](#dispatch), [scan accounting](#scan-accounting), [buffering and spill](#buffering-and-spill) or [distributions](#distributions).
 
 ## Choosing a source
+
+**Observed.** [A fixed plan digest](omni-profile-resources-20261219.md) or scan count does not guarantee similar execution costs. With eight concurrent `ByK` reads, median client completion time rose from `77.5745` to `123.382 ms` while both cells scanned `100` rows per query. Compare client completion, server elapsed time, queue delay, memory, and spill separately.
 
 The [PROFILE comparison in spanalyzer](https://github.com/apstndb/spanalyzer/blob/877f4501b9f7e30972cb2fdfc0a8b6ce9b64f03e/cmd/spanner-query-gen/profile_compare.go#L944-L983) extracts selected fields for comparisons, including scan totals, execution counts on scans and Hash Join spill counters. If the comparison omits a field, inspect `queryStats` and the relevant node's `executionStats` in the original PROFILE before concluding that the server omitted it. Keep the node ID and the plan with the value. The same ID can refer to a different operator in another plan.
 

@@ -205,7 +205,9 @@ The [single-execution tests](omni-optimizer-counterprobes-20261217.md#q9) produc
 
 Two extra build passes meant three executions of the direct Probe input, and its underlying Scan ran three times with one range and twelve with four.
 
-**Next test** — Hold build bytes fixed and vary concurrent joins and worker placement independently.
+[On one Omni runtime](omni-profile-resources-20261219.md#when-fewer-reads-took-longer), varying CPU and memory limits with up to four concurrent joins preserved pass and disk-use counters at each width, with no memory limit hits or OOM kills recorded. The test did not vary worker placement independently.
+
+**Next test** — Vary worker placement independently, holding build bytes and concurrent requests fixed. Check actual memory pressure and overlapping build intervals.
 
 ## Indexes and write costs
 
