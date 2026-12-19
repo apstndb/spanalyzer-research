@@ -1,0 +1,109 @@
+// Alternate API v4/v5 over the managed transaction view with and without
+// the two extra columns. Retain only digests and the differing node labels, positions and child links.
+package main
+
+import (
+	"context"
+	"crypto/sha256"
+	"encoding/json"
+	"fmt"
+	"os"
+	"regexp"
+	"strings"
+	"time"
+
+	"cloud.google.com/go/spanner"
+	pb "cloud.google.com/go/spanner/apiv1/spannerpb"
+	"google.golang.org/protobuf/proto"
+)
+
+type record map[string]any
+
+func check(e error) {
+	if e != nil {
+		panic(e)
+	}
+}
+func emit(r record) { check(json.NewEncoder(os.Stdout).Encode(r)) }
+
+func measure(ctx context.Context, c *spanner.Client, sql, v, stats string) (*pb.QueryPlan, record) {
+	sub, stop := context.WithTimeout(ctx, 30*time.Second)
+	defer stop()
+	m := pb.ExecuteSqlRequest_PROFILE
+	opts := spanner.QueryOptions{Mode: &m, Options: &pb.ExecuteSqlRequest_QueryOptions{OptimizerVersion: v, OptimizerStatisticsPackage: stats}}
+	args := map[string]any{"n": int64(0)}
+	it := c.Single().QueryWithOptions(sub, spanner.Statement{SQL: sql, Params: args}, opts)
+	check(it.Do(func(*spanner.Row) error { panic("unexpected row") }))
+	if it.QueryStats["optimizer_statistics_package"] != stats {
+		panic("different package")
+	}
+	p := &pb.QueryPlan{PlanNodes: it.QueryPlan.GetPlanNodes()}
+	if len(p.PlanNodes) == 0 {
+		panic("missing plan")
+	}
+	for _, n := range p.PlanNodes {
+		n.ExecutionStats = nil
+	}
+	b, e := (proto.MarshalOptions{Deterministic: true}).Marshal(p)
+	check(e)
+	return p, record{"sql": sql, "bind": args, "api": v, "version": it.QueryStats["optimizer_version"], "package": it.QueryStats["optimizer_statistics_package"], "nodes": len(p.PlanNodes), "plan": fmt.Sprintf("%x", sha256.Sum256(b))}
+}
+
+func changes(base, other *pb.QueryPlan) []record {
+	var delta []record
+	for i := 0; i < min(len(base.PlanNodes), len(other.PlanNodes)); i++ {
+		x, y := base.PlanNodes[i], other.PlanNodes[i]
+		if proto.Equal(x, y) {
+			continue
+		}
+		d := record{"index": i, "from": x.DisplayName, "to": y.DisplayName}
+		if x.Kind != y.Kind || x.Index != y.Index {
+			d["identity"] = true
+		}
+		if !proto.Equal(x.Metadata, y.Metadata) {
+			d["metadata"] = true
+		}
+		if !proto.Equal(x.ShortRepresentation, y.ShortRepresentation) {
+			d["expression"] = true
+		}
+		if !proto.Equal(&pb.PlanNode{ChildLinks: x.ChildLinks}, &pb.PlanNode{ChildLinks: y.ChildLinks}) {
+			d["oldChildren"], d["newChildren"] = x.ChildLinks, y.ChildLinks
+		}
+		delta = append(delta, d)
+	}
+	return delta
+}
+
+func main() {
+	db, pkg := os.Getenv("SPANNER_CATALOG_DB"), os.Getenv("CATALOG_STATS_PACKAGE")
+	if !regexp.MustCompile("^projects/[^/]+/instances/[^/]+/databases/[^/]+$").MatchString(db) ||
+		pkg == "" || os.Getenv("SPANNER_EMULATOR_HOST") != "" || os.Getenv("SPANNER_OPTIMIZER_VERSION") != "" || os.Getenv("SPANNER_OPTIMIZER_STATISTICS_PACKAGE") != "" {
+		panic("expected managed fixture and named package")
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
+	defer cancel()
+	c, e := spanner.NewClient(ctx, db)
+	check(e)
+	defer c.Close()
+	src, err := os.ReadFile("txn.go")
+	check(err)
+	emit(record{"engine": "managed", "start": time.Now().UTC(), "source": fmt.Sprintf("%x", sha256.Sum256(src)), "requestedPackage": pkg})
+	const a = "`LOCK_LATENCY_DISTRIBUTION`"
+	const b = "`LOCK_LATENCY_DISTRIBUTION_JSON_STRING`"
+	for _, win := range []string{"MINUTE", "10MINUTE", "HOUR"} {
+		for _, expr := range []string{"*", "* EXCEPT (" + a + ")", "* EXCEPT (" + b + ")", "* EXCEPT (" + a + ", " + b + ")", "a." + a, "a." + b, "a.`OPERATIONS_BY_TABLE`"} {
+			sql := "SELECT " + expr + " FROM `SPANNER_SYS`.`TXN_STATS_TOP_" + win + "` AS a LIMIT @n"
+			var base *pb.QueryPlan
+			for i, v := range strings.Split("4554", "") {
+				p, r := measure(ctx, c, sql, v, pkg)
+				if i == 0 {
+					base = p
+				}
+				r["position"] = i
+				r["againstFirst"] = changes(base, p)
+				emit(r)
+			}
+		}
+	}
+	emit(record{"endUTC": time.Now().UTC()})
+}
