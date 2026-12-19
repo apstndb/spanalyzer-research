@@ -7,7 +7,7 @@ status: draft
 sources:
   - id: catalog-views
     resource: catalog-projections-20261219.md
-    title: Effective versions on system views and an empty table
+    title: Effective versions, automatic parameters and visible nodes on managed and Omni system views
   - id: profile-fields
     resource: profile-statistics.md
     title: How to read Spanner PROFILE statistics
@@ -128,7 +128,7 @@ On both builds, an early count with a filter on G led to 13,600 child reads even
 
 Even without a CTE, adding a fifth `MIN(K)` arm under an outer `MIN` switched an API v5 request to v4. A v5 statement hint kept both `UNION ALL` queries at v5.
 
-[System views on three Omni builds](catalog-projections-20261219.md#effective-optimizer-version) reproduced the split without an explicit CTE. The same 51 views reported v4 both by default and with API v5. API requests for v6 through v9 matched, and a v5 statement hint kept all 51 at v5. Internal view definitions remain unknown.
+[Managed Spanner and three Omni builds](catalog-projections-20261219.md#requested-and-reported-v5) reproduced the split without an explicit CTE on the same 51 views. The default and API v5 reported v4. A v5 statement hint reported v5, including when the API also requested v5. With a bound zero, each view had identical visible nodes after removing execution statistics across all six requests, even API v9. On managed Spanner, `LIMIT 1` and all four automatic parameter settings preserved the split in their respective controls. Internal view definitions and the decision point remain unknown.
 
 **Next test** — Compare equivalent rewrites with the same reference counts to test whether the optimizer decides before or after simplification.
 
@@ -148,7 +148,9 @@ The [paired stored-digest plans](omni-predicate-options-20261219.md#two-ways-to-
 
 Switching statistics packages preserved recorded SQL and rows scanned across 64 comparisons. PLAN hashes differed in 48 pairs, with the observed changes confined to variable names and their descriptions. The [prefix match](seek-type-function-atlas-20261202.md) `S LIKE 'p000%'` scanned 100 rows under `AUTO` and 10,000 under `ON`.
 
-**Next test** — Vary prefix length and escaping one at a time, and compare recorded SQL, split bounds, and reads separately.
+In [the catalog controls](catalog-projections-20261219.md#automatic-parameters-on-managed-spanner), `AUTO` preserved the 19 literal-zero failures on managed Spanner. Under `ON` those wildcard queries passed, but a typed empty array failed even with `LIMIT 1`. Acceptance alone does not identify which literal was parameterized.
+
+**Next test** — Check whether the two queries appear in query statistics under `AUTO` and `ON` and compare the recorded SQL where available. For the prefix test, vary length and escaping one at a time and compare recorded SQL, split bounds, and reads separately.
 
 ### Q16
 

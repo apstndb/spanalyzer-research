@@ -55,7 +55,7 @@ Keep the `score_version` change separate from the orphan checks. Repeat orphan, 
 
 Compare the ordered catalog projection, direct selection, zero-row results, nonempty decode and generator coverage separately. Record engine and image per column.
 
-[Catalog projections](../research/runtime-verification/catalog-projections-20261219.md) compares 957 fields with direct reads. On the next image, repeat both literal and bound zero and keep plan metadata separate from decoded rows.
+[Catalog projections](../research/runtime-verification/catalog-projections-20261219.md) covers 957 direct field reads per local image. On a catalog change, repeat the [managed and Omni comparison](../research/runtime-verification/catalog-projections-20261219.md#managed-spanner-comparison) by view name. Compare unsuffixed PLAN, literal and bound zero, then check both a nested column and a typed empty array across automatic parameter settings. Record the reported optimizer version and statistics package separately from the visible nodes.
 
 [December 15 control](../research/runtime-verification/evidence/reverification-20261215/catalog/summary.json)
 

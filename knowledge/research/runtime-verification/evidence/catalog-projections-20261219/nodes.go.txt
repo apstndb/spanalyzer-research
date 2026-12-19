@@ -1,0 +1,148 @@
+// Compare the same bound-zero PROFILE under multiple version requests.
+// Retain no row contents or raw metadata values.
+package main
+
+import (
+	"context"
+	"crypto/sha256"
+	"encoding/json"
+	"fmt"
+	"net"
+	"os"
+	"regexp"
+	"strings"
+	"time"
+
+	"cloud.google.com/go/spanner"
+	pb "cloud.google.com/go/spanner/apiv1/spannerpb"
+	boost "github.com/apstndb/spanemuboost"
+	"google.golang.org/protobuf/proto"
+)
+
+type record map[string]any
+
+func check(e error) {
+	if e != nil {
+		panic(e)
+	}
+}
+func emit(r record) { check(json.NewEncoder(os.Stdout).Encode(r)) }
+
+func digest(p *pb.QueryPlan) string {
+	b, e := (proto.MarshalOptions{Deterministic: true}).Marshal(p)
+	check(e)
+	return fmt.Sprintf("%x", sha256.Sum256(b))
+}
+func compare(ctx context.Context, c *spanner.Client, stats string) {
+	// Use the live names, not a text search for "v4" in the plan.
+	var refs []string
+	ident := regexp.MustCompile("^[A-Z][A-Z0-9_]+$")
+	inv := "SELECT TABLE_SCHEMA, TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA='INFORMATION_SCHEMA' OR (TABLE_SCHEMA='SPANNER_SYS' AND TABLE_NAME IN ('ROW_DELETION_POLICIES','SUPPORTED_OPTIMIZER_VERSIONS','TASKS','TXN_STATS_TOP_MINUTE')) ORDER BY 1,2"
+	check(c.Single().Query(ctx, spanner.NewStatement(inv)).Do(func(row *spanner.Row) error {
+		var s, t string
+		check(row.Columns(&s, &t))
+		if !ident.MatchString(s) || !ident.MatchString(t) {
+			panic("unexpected identifier")
+		}
+		refs = append(refs, fmt.Sprintf("`%s`.`%s`", s, t))
+		return nil
+	}))
+	if len(refs) == 0 {
+		panic("no catalog views")
+	}
+	for _, ref := range append(refs, "`P`") {
+		base := "SELECT * FROM " + ref + " AS a LIMIT @n"
+		for _, req := range []struct {
+			name, api string
+			hint      bool
+		}{
+			{"api4", "4", false}, {"api5", "5", false}, {"hint5", "", true}, {"both5", "5", true},
+			{"api9", "9", false}, {"repeat5", "5", false},
+		} {
+			sql := base
+			if req.hint {
+				sql = "@{OPTIMIZER_VERSION=5} " + sql
+			}
+			m := pb.ExecuteSqlRequest_PROFILE
+			args := map[string]any{"n": int64(0)}
+			opts := spanner.QueryOptions{Mode: &m, Options: &pb.ExecuteSqlRequest_QueryOptions{OptimizerVersion: req.api, OptimizerStatisticsPackage: stats}}
+			sub, stop := context.WithTimeout(ctx, 30*time.Second)
+			it := c.Single().QueryWithOptions(sub, spanner.Statement{SQL: sql, Params: args}, opts)
+			err := it.Do(func(*spanner.Row) error { panic("unexpected result row") })
+			stop()
+			check(err)
+			if it.QueryStats["optimizer_statistics_package"] != stats {
+				panic("unexpected package")
+			}
+			p := &pb.QueryPlan{PlanNodes: it.QueryPlan.GetPlanNodes()}
+			n := len(p.PlanNodes)
+			if n == 0 {
+				panic("missing PlanNodes")
+			}
+			for _, node := range p.PlanNodes {
+				node.ExecutionStats = nil
+			}
+			full := digest(p)
+			for i, node := range p.PlanNodes {
+				p.PlanNodes[i] = &pb.PlanNode{Index: node.Index, Kind: node.Kind, DisplayName: node.DisplayName, ChildLinks: node.ChildLinks}
+			}
+			emit(record{"request": req.name, "sql": sql, "api": req.api, "bind": args, "nodes": n, "version": it.QueryStats["optimizer_version"], "package": it.QueryStats["optimizer_statistics_package"], "plan": full, "links": digest(p)})
+		}
+	}
+}
+
+func main() {
+	if len(os.Args) != 2 || os.Getenv("SPANNER_EMULATOR_HOST") != "" || os.Getenv("SPANNER_OPTIMIZER_VERSION") != "" || os.Getenv("SPANNER_OPTIMIZER_STATISTICS_PACKAGE") != "" {
+		panic("specify managed, lts, r61 or r62 without side overrides")
+	}
+	id := os.Args[1]
+	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Minute)
+	defer cancel()
+	src, err := os.ReadFile("nodes.go")
+	check(err)
+	ddl := "CREATE TABLE P (Id INT64 NOT NULL) PRIMARY KEY(Id)"
+	start := record{"start": time.Now().UTC(), "engine": id, "ddl": ddl, "source": fmt.Sprintf("%x", sha256.Sum256(src))}
+	if id == "managed" {
+		db, stats := os.Getenv("SPANNER_CATALOG_DB"), os.Getenv("CATALOG_STATS_PACKAGE")
+		if stats == "" || !regexp.MustCompile("^projects/[^/]+/instances/[^/]+/databases/[^/]+$").MatchString(db) {
+			panic("missing managed fixture details")
+		}
+		start["requestedPackage"] = stats
+		emit(start)
+		c, err := spanner.NewClient(ctx, db)
+		check(err)
+		defer c.Close()
+		compare(ctx, c, stats)
+		emit(record{"endUTC": time.Now().UTC()})
+		return
+	}
+	if boost.EndpointConfiguredForBackend(boost.BackendOmni) || os.Getenv("DOCKER_CONTEXT") != "" || os.Getenv("TESTCONTAINERS_HOST_OVERRIDE") != "" || !strings.HasPrefix(os.Getenv("DOCKER_HOST"), "unix:///") {
+		panic("local Docker only")
+	}
+	digest := map[string]string{
+		"lts": "e1ee15b1b1f9e2f32ce9b9935998ce96f584ef60d3abe550d67dbc2a5eca521b",
+		"r61": "74127626211574f815c09b5cda709ad20edbf9806925ece768e3b7148e821f2c",
+		"r62": "3e0a92fe76faa8171a1fd0c73c4306bda40281ae1fb2ec672115014c7273edcb",
+	}[id]
+	if digest == "" {
+		panic("unknown runtime")
+	}
+	img := "us-docker.pkg.dev/spanner-omni/images/spanner-omni@sha256:" + digest
+	start["image"] = img
+	emit(start)
+	e, err := boost.RunWithClients(ctx, boost.BackendOmni, boost.WithContainerImage(img), boost.WithSetupDDLs([]string{ddl}), boost.ForceSchemaTeardown())
+	check(err)
+	defer func() { check(e.Close()); emit(record{"closed": true, "endUTC": time.Now().UTC()}) }()
+	host, _, err := net.SplitHostPort(e.Runtime().URI())
+	check(err)
+	if host != "localhost" && !net.ParseIP(host).IsLoopback() {
+		panic("not loopback")
+	}
+	image, err := boost.RuntimeImageProvenance(ctx, e.Runtime())
+	check(err)
+	if !image.ObservedByThisProcess || image.RequestedImage != img || image.ImageID != "sha256:"+digest {
+		panic("runtime mismatch")
+	}
+	emit(record{"platform": image.Platform, "imageID": image.ImageID})
+	compare(ctx, e.Client, "")
+}

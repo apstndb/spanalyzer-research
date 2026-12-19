@@ -15,6 +15,7 @@ BASE = Path("knowledge/research/runtime-verification/evidence")
 # Only run the offline checks enumerated here.
 LOCAL = [
     "catalog-projections-20261219/verify.py",
+    "catalog-projections-20261219/verify_managed.py",
     "docs-diff-20261010/verify.py",
     "emulator-1.5.60-20261208/verify.py",
     "fk-index-resolution-20261118/verify.py",

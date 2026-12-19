@@ -1,0 +1,124 @@
+// Cross both v5 request paths with the literal and bound limits in PROFILE.
+// Use only an explicitly selected, disposable managed GoogleSQL database.
+package main
+
+import (
+	"context"
+	"crypto/sha256"
+	"encoding/json"
+	"fmt"
+	"os"
+	"regexp"
+	"sync"
+	"time"
+
+	"cloud.google.com/go/spanner"
+	pb "cloud.google.com/go/spanner/apiv1/spannerpb"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+	"google.golang.org/protobuf/encoding/protojson"
+)
+
+type record map[string]any
+
+func must(err error) {
+	if err != nil {
+		panic(err)
+	}
+}
+
+func emit(row record) { must(json.NewEncoder(os.Stdout).Encode(row)) }
+
+func main() {
+	db := os.Getenv("SPANNER_CATALOG_DB")
+	if !regexp.MustCompile("^projects/[^/]+/instances/[^/]+/databases/[^/]+$").MatchString(db) ||
+		os.Getenv("SPANNER_EMULATOR_HOST") != "" || os.Getenv("SPANNER_OPTIMIZER_VERSION") != "" ||
+		os.Getenv("SPANNER_OPTIMIZER_STATISTICS_PACKAGE") != "" {
+		panic("expected an explicit managed fixture without overrides")
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Minute)
+	defer cancel()
+	c, e := spanner.NewClient(ctx, db)
+	must(e)
+	defer c.Close()
+	src, e := os.ReadFile("cross.go")
+	must(e)
+	emit(record{"start": time.Now().UTC(), "engine": "managed", "source": fmt.Sprintf("%x", sha256.Sum256(src))})
+	ident := regexp.MustCompile("^[A-Z][A-Z0-9_]+$")
+	var targets []string
+	q := "SELECT TABLE_SCHEMA, TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA IN ('INFORMATION_SCHEMA','SPANNER_SYS') ORDER BY 1,2"
+	must(c.Single().Query(ctx, spanner.NewStatement(q)).Do(func(row *spanner.Row) error {
+		var s, t string
+		must(row.Columns(&s, &t))
+		if !ident.MatchString(s) || !ident.MatchString(t) {
+			panic("unexpected view name")
+		}
+		targets = append(targets, fmt.Sprintf("`%s`.`%s`", s, t))
+		return nil
+	}))
+	jobs := make(chan func(), 8)
+	var wg sync.WaitGroup
+	for range 4 {
+		wg.Go(func() {
+			for fn := range jobs {
+				fn()
+			}
+		})
+	}
+	run := func(sql, version string, params map[string]any, metadata bool) {
+		jobs <- func() {
+			sub, stop := context.WithTimeout(ctx, 30*time.Second)
+			defer stop()
+			m := pb.ExecuteSqlRequest_PROFILE
+			opts := spanner.QueryOptions{Mode: &m}
+			if version != "" {
+				opts.Options = &pb.ExecuteSqlRequest_QueryOptions{OptimizerVersion: version}
+			}
+			it := c.Single().QueryWithOptions(sub, spanner.Statement{SQL: sql, Params: params}, opts)
+			err := it.Do(func(*spanner.Row) error { panic("unexpected row with zero limit") })
+			code := status.Code(err)
+			if code != codes.OK && code != codes.Unimplemented && code != codes.InvalidArgument {
+				panic(code.String())
+			}
+			r := record{"sql": sql, "api": version, "bind": params, "code": code.String(), "nodes": len(it.QueryPlan.GetPlanNodes()), "fields": len(it.Metadata.GetRowType().GetFields()), "rows": 0}
+			if err == nil {
+				r["version"] = it.QueryStats["optimizer_version"]
+				r["package"] = it.QueryStats["optimizer_statistics_package"]
+				if metadata {
+					body, e := protojson.Marshal(it.Metadata.GetRowType())
+					must(e)
+					r["type"] = json.RawMessage(body)
+				}
+			} else {
+				r["message"] = regexp.MustCompile("projects/[^ ]+").ReplaceAllString(status.Convert(err).Message(), "[resource]")
+			}
+			emit(r)
+		}
+	}
+	for _, end := range []string{" LIMIT 0", " LIMIT @n"} {
+		params := map[string]any{}
+		if end == " LIMIT @n" {
+			params["n"] = int64(0)
+		}
+		for _, target := range targets {
+			base := "SELECT * FROM " + target + " AS a" + end
+			for _, auto := range []string{"", "OFF", "AUTO", "ON"} {
+				a, h := "", "@{OPTIMIZER_VERSION=5} "
+				if auto != "" {
+					a = "@{AUTO_PARAMETER='" + auto + "'} "
+					h = "@{AUTO_PARAMETER='" + auto + "', OPTIMIZER_VERSION=5} "
+				}
+				run(a+base, "5", params, false)
+				run(h+base, "", params, false)
+			}
+		}
+		for _, window := range []string{"MINUTE", "10MINUTE", "HOUR"} {
+			for _, expr := range []string{"a.`LOCK_LATENCY_DISTRIBUTION`", "a.`LOCK_LATENCY_DISTRIBUTION_JSON_STRING`", "* EXCEPT (`LOCK_LATENCY_DISTRIBUTION`, `LOCK_LATENCY_DISTRIBUTION_JSON_STRING`)"} {
+				run("SELECT "+expr+" FROM `SPANNER_SYS`.`TXN_STATS_TOP_"+window+"` AS a"+end, "", params, true)
+			}
+		}
+	}
+	close(jobs)
+	wg.Wait()
+	emit(record{"endUTC": time.Now().UTC()})
+}
