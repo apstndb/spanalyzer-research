@@ -14,6 +14,7 @@ BASE = Path("knowledge/research/runtime-verification/evidence")
 # An evidence folder may also contain producers that contact a database.
 # Only run the offline checks enumerated here.
 LOCAL = [
+    "catalog-projections-20261219/verify.py",
     "docs-diff-20261010/verify.py",
     "emulator-1.5.60-20261208/verify.py",
     "fk-index-resolution-20261118/verify.py",

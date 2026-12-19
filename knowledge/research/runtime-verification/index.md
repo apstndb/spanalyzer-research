@@ -30,6 +30,7 @@ preserve the baseline.
 
 ## Selected investigations
 
+- [Querying system catalogs](catalog-projections-20261219.md) compares 957 fields across Omni and Emulator and shows when a literal zero-row probe breaks a valid query.
 - [What Spanner counts for a write](managed-transaction-bytes-20261219.md) compares per-table bytes, foreign key indexes and repeated writes, and tests array sizes against packed protocol buffers.
 
 - [Nullable predicates and optimizer requests](omni-predicate-options-20261219.md) compares 85 Omni cases across two platforms, including 48 membership inputs repeated on Emulator.

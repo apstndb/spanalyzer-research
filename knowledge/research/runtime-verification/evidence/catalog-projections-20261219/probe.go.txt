@@ -1,0 +1,347 @@
+// Collect only metadata and query outcomes from disposable GoogleSQL services.
+package main
+
+import (
+	"context"
+	"crypto/sha256"
+	"encoding/json"
+	"fmt"
+	"net"
+	"os"
+	"regexp"
+	"slices"
+	"strings"
+	"time"
+
+	"cloud.google.com/go/spanner"
+	pb "cloud.google.com/go/spanner/apiv1/spannerpb"
+	boost "github.com/apstndb/spanemuboost"
+	"google.golang.org/grpc/status"
+	"google.golang.org/protobuf/types/known/structpb"
+)
+
+type record map[string]any
+type mode = pb.ExecuteSqlRequest_QueryMode
+
+const (
+	normal  = pb.ExecuteSqlRequest_NORMAL
+	plan    = pb.ExecuteSqlRequest_PLAN
+	profile = pb.ExecuteSqlRequest_PROFILE
+)
+
+var all = []mode{normal, plan, profile}
+var name = regexp.MustCompile("^[A-Za-z_][A-Za-z_0-9]*$")
+var scrub = regexp.MustCompile("projects/[^ ]+")
+
+func check(e error) {
+	if e != nil {
+		panic(e)
+	}
+}
+func emit(m record) { check(json.NewEncoder(os.Stdout).Encode(m)) }
+func typ(t *pb.Type) string {
+	if t == nil {
+		panic("missing type")
+	}
+	switch t.Code {
+	case pb.TypeCode_PROTO, pb.TypeCode_ENUM:
+		return t.Code.String() + "<" + t.ProtoTypeFqn + ">"
+	case pb.TypeCode_ARRAY:
+		return "ARRAY<" + typ(t.ArrayElementType) + ">"
+	case pb.TypeCode_STRUCT:
+		return "STRUCT<" + strings.Join(fields(t.GetStructType()), ", ") + ">"
+	}
+	return t.Code.String()
+}
+func fields(t *pb.StructType) []string {
+	result := []string{}
+	for _, f := range t.GetFields() {
+		result = append(result, strings.TrimSpace(f.Name+" "+typ(f.Type)))
+	}
+	return result
+}
+func quote(s string) string {
+	if !name.MatchString(s) {
+		panic("bad name")
+	}
+	return string(rune(96)) + s + string(rune(96))
+}
+
+type probe struct {
+	ctx  context.Context
+	c    *spanner.Client
+	id   string
+	seen map[string]bool
+}
+type ending struct {
+	id, sql string
+	params  map[string]any
+}
+
+var cases = []ending{
+	{"l1", " LIMIT 1", nil}, {"false", " WHERE FALSE", nil}, {"l0", " LIMIT 0", nil},
+	{"p0", " LIMIT @n", map[string]any{"n": int64(0)}}, {"bf", " WHERE @b", map[string]any{"b": false}},
+	{"fl1", " WHERE FALSE LIMIT 1", nil}, {"p1", " LIMIT @n", map[string]any{"n": int64(1)}},
+	{"bare", "", nil},
+}
+
+func (p probe) run(base string, ends []ending, modes []mode) {
+	for _, e := range ends {
+		for _, m := range modes {
+			if e.id == "bare" && m != plan {
+				panic("bare query requires PLAN")
+			}
+			key := m.String() + "|" + e.id + "|" + base
+			if p.seen[key] {
+				continue
+			}
+			p.seen[key] = true
+			sub, cancel := context.WithTimeout(p.ctx, 12*time.Second)
+			it := p.c.Single().QueryWithOptions(sub, spanner.Statement{SQL: base + e.sql, Params: e.params}, spanner.QueryOptions{Mode: &m})
+			rows := 0
+			state := "empty"
+			err := it.Do(func(r *spanner.Row) error {
+				rows++
+				state = "row"
+				if r.Size() == 1 {
+					var v spanner.GenericColumnValue
+					if err := r.Column(0, &v); err != nil {
+						return err
+					}
+					if v.Value == nil {
+						panic("no value")
+					}
+					if _, ok := v.Value.Kind.(*structpb.Value_NullValue); ok {
+						state = "null"
+					}
+				}
+				return nil
+			})
+			cancel()
+			if rows > 1 || (rows > 0 && (m == plan || e.id != "l1" && e.id != "p1")) {
+				panic("unexpected row count")
+			}
+			if err != nil {
+				state = "error"
+			} else if m == plan {
+				state = "metadata"
+			}
+			out := record{"q": base, "state": state, "end": e.id, "mode": m.String(), "rows": rows, "fields": fields(it.Metadata.GetRowType()), "nodes": len(it.QueryPlan.GetPlanNodes()), "code": status.Code(err).String()}
+			if err != nil {
+				msg := scrub.ReplaceAllString(status.Convert(err).Message(), "[resource]")
+				if len(msg) > 480 {
+					msg = msg[:480]
+				}
+				out["message"] = msg
+			}
+			for _, k := range []string{"optimizer_version", "optimizer_statistics_package"} {
+				if v, ok := it.QueryStats[k]; ok {
+					out[k] = v
+				}
+			}
+			emit(out)
+			if err != nil && status.Code(err).String() != "Unimplemented" && status.Code(err).String() != "InvalidArgument" {
+				ctx, stop := context.WithTimeout(p.ctx, 3*time.Second)
+				n := 0
+				ping := p.c.Single().Query(ctx, spanner.NewStatement("SELECT 1")).Do(func(*spanner.Row) error { n++; return nil })
+				stop()
+				check(ping)
+				if n != 1 {
+					panic("failed liveness control")
+				}
+			}
+		}
+	}
+}
+func selectFrom(expr, s, t string) string {
+	return "SELECT " + expr + " FROM " + quote(s) + "." + quote(t) + " AS a"
+}
+
+// Read the full manifest, including fields outside the default projection.
+func (p probe) manifest(schema, file, digest string) {
+	raw, err := os.ReadFile(file)
+	check(err)
+	if fmt.Sprintf("%x", sha256.Sum256(raw)) != digest {
+		panic("unexpected input manifest")
+	}
+	var spec struct {
+		Tables []struct {
+			Name    string
+			Columns []struct{ Name string }
+		}
+	}
+	check(json.Unmarshal(raw, &spec))
+	for _, t := range spec.Tables {
+		for _, f := range t.Columns {
+			p.run(selectFrom("a."+quote(f.Name), schema, t.Name), cases[:1], []mode{normal})
+		}
+	}
+}
+func (p probe) collect() {
+	for _, e := range cases {
+		emit(record{"ending": e.id, "sql": e.sql, "binds": e.params})
+	}
+	const is = "INFORMATION_SCHEMA"
+	const sys = "SPANNER_SYS"
+	tables := map[string][]string{}
+	nested := map[string][]string{}
+	for _, s := range []string{is, sys} {
+		q := "SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA='" + s + "' ORDER BY TABLE_NAME"
+		check(p.c.Single().Query(p.ctx, spanner.NewStatement(q)).Do(func(r *spanner.Row) error {
+			var t string
+			check(r.Columns(&t))
+			tables[s] = append(tables[s], t)
+			return nil
+		}))
+		emit(record{"tables": tables[s], "schema": s, "sql": q})
+		q = "SELECT TABLE_NAME, COLUMN_NAME, SPANNER_TYPE, ORDINAL_POSITION FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA='" + s + "' ORDER BY TABLE_NAME, ORDINAL_POSITION"
+		check(p.c.Single().Query(p.ctx, spanner.NewStatement(q)).Do(func(r *spanner.Row) error {
+			var t, k string
+			var typ spanner.NullString
+			var pos int64
+			check(r.Columns(&t, &k, &typ, &pos))
+			emit(record{"schema": s, "table": t, "col": k, "type": typ.StringVal, "position": pos})
+			if s == sys && strings.Contains(typ.StringVal, "ARRAY<STRUCT<") {
+				nested[t] = append(nested[t], k)
+			}
+			return nil
+		}))
+	}
+	p.manifest(is, "information_schema_manifest.json", "fe19a31991fc923a7223e8bffbdb1b2f2f1150f51bd1eb4be357aa20432c0052")
+	p.manifest(sys, "spanner_sys_manifest.json", "9112d3b2483ea0163e1dd07797e0ab0a49b6cf01f0ec3e77dcdac3335b5e5da5")
+	if p.id != "emu" {
+		for _, col := range []string{"*", "a.SCHEMA_NAME", "a.PROTO_BUNDLE"} {
+			p.run(selectFrom(col, is, "SCHEMATA"), cases[:2], []mode{normal, plan})
+		}
+	}
+	for _, col := range []string{"*", "a.VERSION", "a.IS_DEFAULT", "a.RELEASE_DATE"} {
+		p.run(selectFrom(col, sys, "SUPPORTED_OPTIMIZER_VERSIONS"), cases[:5], []mode{normal, plan})
+	}
+	for _, col := range []string{"a.SYNONYM_NAME", "a.SYNONYM_TABLE_NAME"} {
+		p.run(selectFrom(col, is, "TABLE_SYNONYMS"), cases[:1], []mode{normal, plan})
+	}
+	if p.id == "emu" {
+		return
+	}
+	for _, s := range []string{is, sys} {
+		for _, t := range tables[s] {
+			star := selectFrom("*", s, t)
+			p.run(star, cases[:6], all)
+			p.run(star, cases[7:], []mode{plan})
+			if s == is {
+				continue
+			}
+			// Keep the view and filter unchanged while dropping only its nested fields.
+			if len(nested[t]) > 0 {
+				var omit []string
+				for _, k := range nested[t] {
+					omit = append(omit, quote(k))
+				}
+				expr := "* EXCEPT (" + strings.Join(omit, ", ") + ")"
+				p.run(selectFrom(expr, s, t), cases[1:3], all)
+				p.run(selectFrom(expr, s, t), cases[5:6], all)
+			}
+			for _, k := range nested[t] {
+				f := "a." + quote(k)
+				p.run(selectFrom(f, s, t), cases[:6], []mode{normal})
+				p.run(selectFrom("ARRAY_LENGTH("+f+") AS n", s, t), cases[1:3], []mode{normal})
+			}
+		}
+	}
+	focus := map[string][]string{
+		"LOCK_STATS_TOP_MINUTE":        {"INTERVAL_END", "SAMPLE_LOCK_REQUESTS", "LOCK_WAIT_DISTRIBUTION"},
+		"QUERY_STATS_TOP_MINUTE":       {"QUERY_OPTIMIZER_VERSIONS", "LATENCY_DISTRIBUTION"},
+		"TXN_STATS_TOP_MINUTE":         {"OPERATIONS_BY_TABLE"},
+		"VECTOR_INDEX_METRICS_HISTORY": {"CLUSTER_SIZE_PERCENTILES"},
+	}
+	names := []string{}
+	for t := range focus {
+		names = append(names, t)
+	}
+	slices.Sort(names)
+	for _, t := range names {
+		p.run(selectFrom("*", sys, t), cases[:7], all)
+		for _, k := range focus[t] {
+			f := "a." + quote(k)
+			p.run(selectFrom(f, sys, t), cases[:7], all)
+			if k == "INTERVAL_END" {
+				continue
+			}
+			p.run(selectFrom("ARRAY_LENGTH("+f+") AS n", sys, t), cases[1:3], []mode{normal})
+
+		}
+	}
+	for _, t := range []string{"QUERY_RECOMMENDATIONS", "SCHEMA_RECOMMENDATIONS"} {
+		table := quote(sys) + "." + quote(t)
+		for _, q := range []string{quote(t) + " FROM " + table, quote(t) + " AS rec FROM " + table, quote(t) + " FROM " + table + " AS a", "a." + quote(t) + " FROM " + table + " AS a", quote(t) + "." + quote(t) + " FROM " + table} {
+			p.run("SELECT "+q, cases[:3], all)
+		}
+	}
+	for _, expr := range []string{
+		"ARRAY(SELECT AS STRUCT b.Id FROM P AS b)",
+		"ARRAY<STRUCT<Id INT64>>[]",
+		"ARRAY(SELECT AS STRUCT b.Id, [1,2] AS ns FROM P AS b)",
+		"ARRAY(SELECT b.Id FROM P AS b)",
+		"ARRAY(SELECT AS STRUCT v FROM UNNEST([1,2]) AS v)",
+	} {
+		p.run("SELECT "+expr+" AS xs FROM P AS a", cases[:7], all)
+		p.run("SELECT "+expr+" AS xs FROM UNNEST([1]) AS a", cases[:7], all)
+	}
+	p.run("SELECT xs FROM (SELECT IFNULL(ARRAY_AGG(STRUCT(a.Id)), ARRAY<STRUCT<Id INT64>>[]) AS xs FROM P AS a)", cases[:7], all)
+	for _, expr := range []string{
+		selectFrom("a.SAMPLE_LOCK_REQUESTS", sys, "LOCK_STATS_TOP_MINUTE"),
+		selectFrom("a.OPERATIONS_BY_TABLE", sys, "TXN_STATS_TOP_MINUTE"),
+		"SELECT ARRAY(SELECT AS STRUCT b.Id FROM P AS b) AS xs FROM P AS a",
+		"SELECT ARRAY<STRUCT<Id INT64>>[] AS xs FROM P AS a",
+	} {
+		for _, hint := range []string{"", "ON", "OFF", "AUTO"} {
+			q := expr
+			if hint != "" {
+				q = "@{AUTO_PARAMETER='" + hint + "'} " + expr
+			}
+			p.run(q, cases[:6], all)
+		}
+	}
+}
+func main() {
+	if len(os.Args) != 2 || os.Getenv("SPANNER_EMULATOR_HOST") != "" || boost.EndpointConfiguredForBackend(boost.BackendOmni) || boost.EndpointConfiguredForBackend(boost.BackendEmulator) || os.Getenv("DOCKER_CONTEXT") != "" || os.Getenv("TESTCONTAINERS_HOST_OVERRIDE") != "" || !strings.HasPrefix(os.Getenv("DOCKER_HOST"), "unix:///") {
+		panic("local disposable only")
+	}
+	id := os.Args[1]
+	digest := map[string]string{
+		"lts": "e1ee15b1b1f9e2f32ce9b9935998ce96f584ef60d3abe550d67dbc2a5eca521b",
+		"r61": "74127626211574f815c09b5cda709ad20edbf9806925ece768e3b7148e821f2c",
+		"r62": "3e0a92fe76faa8171a1fd0c73c4306bda40281ae1fb2ec672115014c7273edcb",
+		"emu": "8d5a3e450393a55bdeac8eebcaf47ca5f7216c832474988eaa6a3d636a098c12",
+	}[id]
+	if digest == "" {
+		panic("unknown runtime")
+	}
+	backend, img := boost.BackendOmni, "us-docker.pkg.dev/spanner-omni/images/spanner-omni"
+	if id == "emu" {
+		backend, img = boost.BackendEmulator, "gcr.io/cloud-spanner-emulator/emulator"
+	}
+	img += "@sha256:" + digest
+	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Minute)
+	defer cancel()
+	src, err := os.ReadFile("probe.go")
+	check(err)
+	ddl := "CREATE TABLE P (Id INT64 NOT NULL) PRIMARY KEY(Id)"
+	emit(record{"start": time.Now().UTC(), "engine": id, "image": img, "ddl": ddl, "source": fmt.Sprintf("%x", sha256.Sum256(src))})
+	e, err := boost.RunWithClients(ctx, backend, boost.WithContainerImage(img), boost.WithSetupDDLs([]string{ddl}), boost.ForceSchemaTeardown())
+	check(err)
+	defer func() { check(e.Close()); emit(record{"closed": true, "endUTC": time.Now().UTC()}) }()
+	host, _, err := net.SplitHostPort(e.Runtime().URI())
+	check(err)
+	if host != "localhost" && !net.ParseIP(host).IsLoopback() {
+		panic("not loopback")
+	}
+	image, err := boost.RuntimeImageProvenance(ctx, e.Runtime())
+	check(err)
+	if !image.ObservedByThisProcess || image.RequestedImage != img || image.ImageID != "sha256:"+digest {
+		panic("runtime mismatch")
+	}
+	emit(record{"platform": image.Platform, "imageID": image.ImageID})
+	p := probe{ctx, e.Client, id, map[string]bool{}}
+	p.collect()
+}

@@ -5,6 +5,9 @@ description: What the current evidence leaves unresolved about Spanner optimizer
 tags: [spanner-omni, managed-spanner, query-plan, profile, optimizer, research-questions]
 status: draft
 sources:
+  - id: catalog-views
+    resource: catalog-projections-20261219.md
+    title: Effective versions on system views and an empty table
   - id: profile-fields
     resource: profile-statistics.md
     title: How to read Spanner PROFILE statistics
@@ -124,6 +127,8 @@ On both builds, an early count with a filter on G led to 13,600 child reads even
 **What triggers a [v5 request to run as v4](omni-optimizer-controls-20261212.md)?**
 
 Even without a CTE, adding a fifth `MIN(K)` arm under an outer `MIN` switched an API v5 request to v4. A v5 statement hint kept both `UNION ALL` queries at v5.
+
+[System views on three Omni builds](catalog-projections-20261219.md#effective-optimizer-version) reproduced the split without an explicit CTE. The same 51 views reported v4 both by default and with API v5. API requests for v6 through v9 matched, and a v5 statement hint kept all 51 at v5. Internal view definitions remain unknown.
 
 **Next test** — Compare equivalent rewrites with the same reference counts to test whether the optimizer decides before or after simplification.
 
