@@ -1,0 +1,186 @@
+// Replay the frozen Q14 input on a fresh dedicated GoogleSQL database.
+// The caller manages resource creation and cleanup separately.
+package main
+
+import (
+	"bytes"
+	"context"
+	"crypto/sha256"
+	"encoding/json"
+	"fmt"
+	"os"
+	"strings"
+	"time"
+
+	sp "cloud.google.com/go/spanner/apiv1"
+	pb "cloud.google.com/go/spanner/apiv1/spannerpb"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+	"google.golang.org/protobuf/encoding/protojson"
+)
+
+type request struct {
+	Label     string
+	SQL       []string
+	Mutations []json.RawMessage
+	Read      string
+	Profile   bool
+}
+
+func must(err error) {
+	if err != nil {
+		panic(err)
+	}
+}
+
+func read(ctx context.Context, c *sp.Client, session string, r request) (map[string]any, error) {
+	q := &pb.ExecuteSqlRequest{
+		Session: session, Sql: r.Read,
+		QueryOptions: &pb.ExecuteSqlRequest_QueryOptions{OptimizerVersion: "9"},
+		Transaction:  &pb.TransactionSelector{Selector: &pb.TransactionSelector_SingleUse{SingleUse: &pb.TransactionOptions{Mode: &pb.TransactionOptions_ReadOnly_{ReadOnly: &pb.TransactionOptions_ReadOnly{TimestampBound: &pb.TransactionOptions_ReadOnly_Strong{Strong: true}}}}}},
+	}
+	if r.Profile {
+		q.QueryMode = pb.ExecuteSqlRequest_PROFILE
+	}
+	resp, e := c.ExecuteSql(ctx, q)
+	if e != nil {
+		return nil, e
+	}
+	rows := make([]any, 0, len(resp.Rows))
+	for _, row := range resp.Rows {
+		rows = append(rows, row.AsSlice())
+	}
+	out := map[string]any{"label": r.Label, "rows": rows}
+	if r.Profile {
+		stats := resp.GetStats()
+		out["version"] = stats.GetQueryStats().GetFields()["optimizer_version"].GetStringValue()
+		var targets []string
+		for _, node := range stats.GetQueryPlan().GetPlanNodes() {
+			if node.DisplayName == "Scan" {
+				targets = append(targets, node.GetMetadata().GetFields()["scan_target"].GetStringValue())
+			}
+		}
+		out["targets"] = targets
+	}
+	return out, nil
+}
+
+func write(ctx context.Context, c *sp.Client, session string, r request) (map[string]any, error) {
+	rw := &pb.TransactionOptions{Mode: &pb.TransactionOptions_ReadWrite_{ReadWrite: &pb.TransactionOptions_ReadWrite{}}}
+	cm := &pb.CommitRequest{Session: session, ReturnCommitStats: true}
+	for _, raw := range r.Mutations {
+		var mut pb.Mutation
+		if e := protojson.Unmarshal(raw, &mut); e != nil {
+			return nil, e
+		}
+		cm.Mutations = append(cm.Mutations, &mut)
+	}
+	affected := make([]int64, 0, len(r.SQL))
+	if strings.HasPrefix(r.Label, "seed-") {
+		cm.Transaction = &pb.CommitRequest_SingleUseTransaction{SingleUseTransaction: rw}
+	} else {
+		tx, e := c.BeginTransaction(ctx, &pb.BeginTransactionRequest{Session: session, Options: rw})
+		if e != nil {
+			return nil, e
+		}
+		cm.Transaction = &pb.CommitRequest_TransactionId{TransactionId: tx.Id}
+		for i, stmt := range r.SQL {
+			resp, e := c.ExecuteSql(ctx, &pb.ExecuteSqlRequest{
+				Session: session, Sql: stmt, Seqno: int64(i + 1),
+				QueryOptions: &pb.ExecuteSqlRequest_QueryOptions{OptimizerVersion: "9"},
+				Transaction:  &pb.TransactionSelector{Selector: &pb.TransactionSelector_Id{Id: tx.Id}},
+			})
+			if e != nil {
+				return nil, e
+			}
+			if resp.GetStats().GetRowCountExact() != 1 {
+				return nil, fmt.Errorf("expected one affected row at step %d", i+1)
+			}
+			affected = append(affected, resp.Stats.GetRowCountExact())
+			if resp.PrecommitToken != nil {
+				cm.PrecommitToken = resp.PrecommitToken
+			}
+		}
+	}
+	for round := 1; round <= 4; round++ {
+		v, e := c.Commit(ctx, cm)
+		if e != nil {
+			return nil, e
+		}
+		if v.GetCommitTimestamp() != nil {
+			if v.GetCommitStats() == nil {
+				return nil, fmt.Errorf("missing commit stats")
+			}
+			return map[string]any{"label": r.Label, "affected": affected, "mutations": len(cm.Mutations), "mc": v.CommitStats.MutationCount, "ts": v.CommitTimestamp.AsTime().UTC().Format(time.RFC3339Nano), "commit_round": round}, nil
+		}
+		if v.GetPrecommitToken() == nil {
+			return nil, fmt.Errorf("missing commit timestamp")
+		}
+		cm.PrecommitToken = v.GetPrecommitToken()
+	}
+	return nil, fmt.Errorf("too many commit rounds")
+}
+
+func main() {
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Minute)
+	defer cancel()
+	raw, e := os.ReadFile("requests.jsonl")
+	must(e)
+	if fmt.Sprintf("%x", sha256.Sum256(raw)) != "a8fc35655614582f28d49cd8451312d56ce1199e5c79081637126365e4a1bc47" {
+		panic("wrong input digest")
+	}
+	var reqs []request
+	for _, line := range bytes.Split(bytes.TrimSpace(raw), []byte{'\n'}) {
+		var r request
+		must(json.Unmarshal(line, &r))
+		for _, raw := range r.Mutations {
+			must(protojson.Unmarshal(raw, &pb.Mutation{}))
+		}
+		reqs = append(reqs, r)
+	}
+	if len(os.Args) == 2 && os.Args[1] == "validate" {
+		fmt.Println(len(reqs), "valid requests")
+		return
+	}
+	db := os.Getenv("SPANNER_Q14_DB")
+	if len(os.Args) != 1 || !strings.HasPrefix(db, "projects/") || !strings.Contains(db, "/instances/") || !strings.Contains(db, "/databases/mq14") || os.Getenv("SPANNER_EMULATOR_HOST") != "" {
+		panic("dedicated database required")
+	}
+	c, e := sp.NewClient(ctx)
+	must(e)
+	defer c.Close()
+	sess, e := c.CreateSession(ctx, &pb.CreateSessionRequest{Database: db, Session: &pb.Session{Multiplexed: true}})
+	must(e)
+	if !sess.Multiplexed || !strings.HasPrefix(sess.Name, db+"/sessions/") {
+		panic("unexpected session")
+	}
+	defer func() { _ = c.DeleteSession(ctx, &pb.DeleteSessionRequest{Name: sess.Name}) }()
+	out, e := os.OpenFile("managed.jsonl", os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)
+	must(e)
+	defer out.Close()
+	enc := json.NewEncoder(out)
+	for i, r := range reqs {
+		var result map[string]any
+		for attempt := 1; attempt <= 5; attempt++ {
+			if r.Read != "" {
+				result, e = read(ctx, c, sess.Name, r)
+			} else {
+				result, e = write(ctx, c, sess.Name, r)
+			}
+			if e == nil {
+				result["attempts"] = attempt
+				break
+			}
+			if status.Code(e) != codes.Aborted || attempt == 5 {
+				panic(fmt.Errorf("step %d %s: %w", i, r.Label, e))
+			}
+			time.Sleep(time.Duration(attempt) * 100 * time.Millisecond)
+		}
+		must(enc.Encode(result))
+		if i%50 == 0 || r.Read != "" || strings.HasPrefix(r.Label, "seed-") {
+			fmt.Println(i, r.Label, "OK")
+		}
+	}
+	must(out.Sync())
+	fmt.Println("complete", len(reqs))
+}

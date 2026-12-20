@@ -1,0 +1,11 @@
+case	initial_K	new_V	baseline_effective	managed	lts	r62
+Double-0	a	y	6	8	8	8
+Double-2	a	x	6	4	4	4
+Double-58	NULL	y	6	8	8	8
+Double-60	NULL	x	6	4	4	4
+Partial-0	a	y	6	8	8	8
+Partial-2	a	x	6	4	4	4
+Single-0	a	y	6	7	7	7
+Single-2	a	x	6	4	4	4
+Single-58	NULL	y	6	7	7	7
+Single-60	NULL	x	6	4	4	4

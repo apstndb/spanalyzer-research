@@ -30,6 +30,7 @@ preserve the baseline.
 
 ## Selected investigations
 
+- [When an UPDATE rewrites a stored index entry](update-index-mutation-counts-20261220.md) compares 1,024 commits across three runtimes and checks intermediate reads and signed zero on Omni.
 - [Querying system catalogs](catalog-projections-20261219.md) checks 957 fields on Omni and Emulator. The [managed comparison](catalog-projections-20261219.md#managed-spanner-comparison) separates 19 literal-zero failures from 51 views that reported v4 on API v5.
 - [What Spanner counts for a write](managed-transaction-bytes-20261219.md) compares per-table bytes, foreign key indexes and repeated writes, and tests array sizes against packed protocol buffers.
 
