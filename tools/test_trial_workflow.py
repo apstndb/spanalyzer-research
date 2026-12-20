@@ -142,6 +142,25 @@ class Assessment(unittest.TestCase):
         with self.assertRaises(ValueError):
             trial_checks.validate(policy)
 
+    def test_where_requires_each_path_for_every_case(self):
+        policy = experiment()
+        spec = policy["experiments"]["trial.json"]
+        spec["dimensions"] = ["path"]
+        spec["groups"] = [dict(spec["groups"][0], where={"path": path})
+                          for path in ("table", "index")]
+        trial_checks.validate(policy)
+        record = measurement()
+        record["observations"] = [dict(row, path=path)
+                                  for row in record["observations"][:2]
+                                  for path in ("table", "index")]
+        self.assertTrue(trial_checks.evaluate(record, spec)["accepted"])
+        # The total and the names are unchanged, but one path was substituted.
+        record["observations"][-1].update(case_id="lower", path="other")
+        result = trial_checks.evaluate(record, spec)
+        self.assertFalse(result["accepted"])
+        self.assertIn("unmatched", result["issues"])
+        self.assertIn("group[1].cases", result["issues"])
+
     def test_actual_port_binding_is_separate_from_client_address(self):
         spec = experiment()["experiments"]["trial.json"]
         spec["expect"].update({"binding_check.host_ip": "127.0.0.1",

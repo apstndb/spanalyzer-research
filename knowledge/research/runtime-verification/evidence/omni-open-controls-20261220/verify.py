@@ -1,10 +1,12 @@
 """Replay only the retained fields, with no imports from either live harness."""
+import calendar
 import csv
 import datetime as dt
 import hashlib
 from itertools import product
 import json
 from pathlib import Path
+import re
 
 BASE = Path(__file__).resolve().parent
 ARCHES = ("arm64", "amd64")
@@ -39,9 +41,14 @@ def q8():
         assert int(row["unit_relations"]) == int(arms == "5dead")
 
 
-def stamp(value):
-    assert value.endswith("Z")
-    return dt.datetime.fromisoformat(value[:-1])
+def stamp_ns(value):
+    # Python 3.10 rejects nine fractional digits. Later releases can silently
+    # discard the last three, hiding a different snapshot or cutoff.
+    parts = re.fullmatch(r"([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2})(?:[.]([0-9]{1,9}))?Z", value)
+    assert parts, value
+    seconds = dt.datetime.fromisoformat(parts[1])
+    nanos = int((parts[2] or "").ljust(9, "0"))
+    return calendar.timegm(seconds.timetuple()) * 1_000_000_000 + nanos
 
 
 def q9():
@@ -51,15 +58,15 @@ def q9():
     fixed = {}
     for (arch, key), row in rows.items():
         db, stage, bound, _, hint = key.split("-")
-        t1, t2 = stamp(row["t1"]), stamp(row["t2"])
-        assert t2 - t1 > dt.timedelta(seconds=1)
+        t1, t2 = stamp_ns(row["t1"]), stamp_ns(row["t2"])
+        assert t2 - t1 > 1_000_000_000
         control = (t1, t2, row["package"])
         assert row["package"].startswith("analyze_") and row["version"] == "9"
         assert fixed.setdefault((arch, db), control) == control
         cutoff = t1 if bound.startswith("t1") else t2
         if bound.endswith("m"):
-            cutoff -= dt.timedelta(microseconds=1)
-        assert stamp(row["cutoff"]) == cutoff
+            cutoff -= 1_000  # One microsecond.
+        assert stamp_ns(row["cutoff"]) == cutoff
         matches = dict(t1m=8192, t1=1024, t2m=1024, t2=0)[bound]
         assert int(row["matches"]) == matches
         pruned = hint == "on" and (bound == "t2" or (db, stage) == ("early", "pre"))
@@ -103,7 +110,7 @@ def q17():
         assert packages.setdefault(arch, row["package"]) == row["package"]
         old = read == "old"
         if old:
-            point = stamp(row["snapshot"])
+            point = stamp_ns(row["snapshot"])
             assert snapshots.setdefault(arch, point) == point
         else:
             assert row["snapshot"] == "strong"
@@ -121,6 +128,7 @@ def q17():
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with assertions enabled.")
+    assert stamp_ns("2026-12-20T14:52:58.511253621Z") - stamp_ns("2026-12-20T14:52:58.511253620Z") == 1
     q8()
     q9()
     q11()
