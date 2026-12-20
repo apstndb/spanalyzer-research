@@ -1,0 +1,552 @@
+{
+  "images": {
+    "lts": {
+      "tag": "2026.r4-lts.3",
+      "ImageID": "sha256:952455576a4c52aeafbb3136d43de8778dc35e3e38fa86b58297d3f4a8e2468a",
+      "arch": "arm64"
+    },
+    "r62": {
+      "tag": "2026.r6.2",
+      "ImageID": "sha256:3e0a92fe76faa8171a1fd0c73c4306bda40281ae1fb2ec672115014c7273edcb",
+      "arch": "arm64"
+    }
+  },
+  "runs": [
+    {
+      "trial": "asof",
+      "engine": "lts",
+      "settings": [
+        {
+          "retention": "7d",
+          "version": "9",
+          "package": "analyze_20261220_12_26_14UTC",
+          "matching_package": 150,
+          "profiles": 150
+        }
+      ]
+    },
+    {
+      "trial": "asof",
+      "engine": "r62",
+      "settings": [
+        {
+          "retention": "7d",
+          "version": "9",
+          "package": "analyze_20261220_12_29_39UTC",
+          "matching_package": 150,
+          "profiles": 150
+        }
+      ]
+    },
+    {
+      "trial": "clocks3",
+      "engine": "lts",
+      "settings": [
+        {
+          "retention": "7d",
+          "version": "9",
+          "package": "analyze_20261220_12_40_33UTC",
+          "matching_package": 558,
+          "profiles": 558
+        }
+      ]
+    },
+    {
+      "trial": "clocks3",
+      "engine": "r62",
+      "settings": [
+        {
+          "retention": "7d",
+          "version": "9",
+          "package": "analyze_20261220_12_39_33UTC",
+          "matching_package": 558,
+          "profiles": 558
+        }
+      ]
+    },
+    {
+      "trial": "cross",
+      "engine": "lts",
+      "settings": [
+        {
+          "retention": "1h",
+          "version": "9",
+          "package": "analyze_20261220_12_13_25UTC",
+          "matching_package": 120,
+          "profiles": 120,
+          "snapshots": [
+            {
+              "point": "before",
+              "time": "2026-12-20T12:13:25.653493Z",
+              "checks": 48,
+              "count_sum": [
+                [
+                  4096,
+                  8386560
+                ],
+                [
+                  4096,
+                  8386560
+                ],
+                [
+                  4096,
+                  8386560
+                ],
+                [
+                  4096,
+                  8386560
+                ],
+                [
+                  4096,
+                  8386560
+                ],
+                [
+                  4096,
+                  8386560
+                ]
+              ]
+            },
+            {
+              "point": "after",
+              "time": "2026-12-20T12:18:10.113976Z",
+              "checks": 48,
+              "count_sum": [
+                [
+                  2048,
+                  4194304
+                ],
+                [
+                  2048,
+                  4194304
+                ],
+                [
+                  2048,
+                  4194304
+                ],
+                [
+                  4096,
+                  8386560
+                ],
+                [
+                  2048,
+                  4193280
+                ],
+                [
+                  4096,
+                  8386560
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "retention": "30d",
+          "version": "9",
+          "package": "analyze_20261220_12_16_15UTC",
+          "matching_package": 120,
+          "profiles": 120,
+          "snapshots": [
+            {
+              "point": "before",
+              "time": "2026-12-20T12:16:15.587222Z",
+              "checks": 48,
+              "count_sum": [
+                [
+                  4096,
+                  8386560
+                ],
+                [
+                  4096,
+                  8386560
+                ],
+                [
+                  4096,
+                  8386560
+                ],
+                [
+                  4096,
+                  8386560
+                ],
+                [
+                  4096,
+                  8386560
+                ],
+                [
+                  4096,
+                  8386560
+                ]
+              ]
+            },
+            {
+              "point": "after",
+              "time": "2026-12-20T12:18:10.308122Z",
+              "checks": 48,
+              "count_sum": [
+                [
+                  2048,
+                  4194304
+                ],
+                [
+                  2048,
+                  4194304
+                ],
+                [
+                  2048,
+                  4194304
+                ],
+                [
+                  4096,
+                  8386560
+                ],
+                [
+                  2048,
+                  4193280
+                ],
+                [
+                  4096,
+                  8386560
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trial": "cross",
+      "engine": "r62",
+      "settings": [
+        {
+          "retention": "1h",
+          "version": "9",
+          "package": "analyze_20261220_12_19_04UTC",
+          "matching_package": 120,
+          "profiles": 120,
+          "snapshots": [
+            {
+              "point": "before",
+              "time": "2026-12-20T12:19:04.124099Z",
+              "checks": 48,
+              "count_sum": [
+                [
+                  4096,
+                  8386560
+                ],
+                [
+                  4096,
+                  8386560
+                ],
+                [
+                  4096,
+                  8386560
+                ],
+                [
+                  4096,
+                  8386560
+                ],
+                [
+                  4096,
+                  8386560
+                ],
+                [
+                  4096,
+                  8386560
+                ]
+              ]
+            },
+            {
+              "point": "after",
+              "time": "2026-12-20T12:23:38.325327Z",
+              "checks": 48,
+              "count_sum": [
+                [
+                  2048,
+                  4194304
+                ],
+                [
+                  2048,
+                  4194304
+                ],
+                [
+                  2048,
+                  4194304
+                ],
+                [
+                  4096,
+                  8386560
+                ],
+                [
+                  2048,
+                  4193280
+                ],
+                [
+                  4096,
+                  8386560
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "retention": "30d",
+          "version": "9",
+          "package": "analyze_20261220_12_21_56UTC",
+          "matching_package": 120,
+          "profiles": 120,
+          "snapshots": [
+            {
+              "point": "before",
+              "time": "2026-12-20T12:21:56.216304Z",
+              "checks": 48,
+              "count_sum": [
+                [
+                  4096,
+                  8386560
+                ],
+                [
+                  4096,
+                  8386560
+                ],
+                [
+                  4096,
+                  8386560
+                ],
+                [
+                  4096,
+                  8386560
+                ],
+                [
+                  4096,
+                  8386560
+                ],
+                [
+                  4096,
+                  8386560
+                ]
+              ]
+            },
+            {
+              "point": "after",
+              "time": "2026-12-20T12:23:38.459161Z",
+              "checks": 48,
+              "count_sum": [
+                [
+                  2048,
+                  4194304
+                ],
+                [
+                  2048,
+                  4194304
+                ],
+                [
+                  2048,
+                  4194304
+                ],
+                [
+                  4096,
+                  8386560
+                ],
+                [
+                  2048,
+                  4193280
+                ],
+                [
+                  4096,
+                  8386560
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trial": "family",
+      "engine": "lts",
+      "settings": [
+        {
+          "retention": "7d",
+          "version": "9",
+          "package": "analyze_20261220_12_58_22UTC",
+          "matching_package": 558,
+          "profiles": 558
+        }
+      ]
+    },
+    {
+      "trial": "family",
+      "engine": "r62",
+      "settings": [
+        {
+          "retention": "7d",
+          "version": "9",
+          "package": "analyze_20261220_12_58_52UTC",
+          "matching_package": 558,
+          "profiles": 558
+        }
+      ]
+    },
+    {
+      "trial": "groups",
+      "engine": "lts",
+      "settings": [
+        {
+          "retention": "7d",
+          "version": "9",
+          "package": "analyze_20261220_12_33_40UTC",
+          "matching_package": 840,
+          "profiles": 840
+        }
+      ]
+    },
+    {
+      "trial": "groups",
+      "engine": "r62",
+      "settings": [
+        {
+          "retention": "7d",
+          "version": "9",
+          "package": "analyze_20261220_12_33_40UTC",
+          "matching_package": 840,
+          "profiles": 840
+        }
+      ]
+    },
+    {
+      "trial": "later",
+      "engine": "lts",
+      "settings": [
+        {
+          "retention": "7d",
+          "version": "9",
+          "package": "analyze_20261220_12_50_40UTC",
+          "matching_package": 990,
+          "profiles": 990
+        }
+      ]
+    },
+    {
+      "trial": "later",
+      "engine": "r62",
+      "settings": [
+        {
+          "retention": "7d",
+          "version": "9",
+          "package": "analyze_20261220_12_46_41UTC",
+          "matching_package": 990,
+          "profiles": 990
+        }
+      ]
+    },
+    {
+      "trial": "paired",
+      "engine": "lts",
+      "settings": [
+        {
+          "retention": "7d",
+          "version": "9",
+          "package": "analyze_20261220_12_43_59UTC",
+          "matching_package": 930,
+          "profiles": 930
+        }
+      ]
+    },
+    {
+      "trial": "paired",
+      "engine": "r62",
+      "settings": [
+        {
+          "retention": "7d",
+          "version": "9",
+          "package": "analyze_20261220_12_44_01UTC",
+          "matching_package": 930,
+          "profiles": 930
+        }
+      ]
+    },
+    {
+      "trial": "tasks7",
+      "engine": "lts",
+      "settings": [
+        {
+          "retention": "7d",
+          "version": "9",
+          "package": "analyze_20261220_12_21_55UTC",
+          "matching_package": 36,
+          "profiles": 36,
+          "snapshots": [
+            {
+              "point": "before",
+              "time": "2026-12-20T12:21:55.855086Z",
+              "checks": 4,
+              "matches": 1000100,
+              "first_id": 0
+            },
+            {
+              "point": "after",
+              "time": "2026-12-20T12:24:12.869755Z",
+              "checks": 4,
+              "matches": 100,
+              "first_id": 1000000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trial": "tasks7",
+      "engine": "r62",
+      "settings": [
+        {
+          "retention": "7d",
+          "version": "9",
+          "package": "analyze_20261220_12_25_47UTC",
+          "matching_package": 36,
+          "profiles": 36,
+          "snapshots": [
+            {
+              "point": "before",
+              "time": "2026-12-20T12:25:47.624763Z",
+              "checks": 4,
+              "matches": 1000100,
+              "first_id": 0
+            },
+            {
+              "point": "after",
+              "time": "2026-12-20T12:28:04.290807Z",
+              "checks": 4,
+              "matches": 100,
+              "first_id": 1000000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trial": "wide",
+      "engine": "lts",
+      "settings": [
+        {
+          "retention": "1h",
+          "version": "9",
+          "package": "analyze_20261220_12_51_46UTC",
+          "matching_package": 456,
+          "profiles": 456
+        }
+      ]
+    },
+    {
+      "trial": "wide",
+      "engine": "r62",
+      "settings": [
+        {
+          "retention": "1h",
+          "version": "9",
+          "package": "analyze_20261220_12_42_11UTC",
+          "matching_package": 456,
+          "profiles": 456
+        }
+      ]
+    }
+  ]
+}

@@ -209,6 +209,7 @@ Require fresh versus aged data, physical layout controls and repeated sessions b
 - [Managed Spanner replay of ORDER BY LIMIT, commit waits, and request tags](../research/runtime-verification/managed-order-limit-20261206.md)
 - [ORDER BY LIMIT scans, commit contention, and request tags in Spanner Omni](../research/runtime-verification/omni-order-limit-replay-20261206.md)
 - [Major compaction, index history and timestamp boundaries](../research/runtime-verification/major-compaction-20261216.md). Vary the write size and time between an update and compaction. Record deleted entries separately for each projection and confirm historical reads by their returned timestamps.
+- [Deleted rows on Omni](../research/runtime-verification/omni-deleted-rows-20261220.md) records the Omni measurements. Repeat the two-compaction sequence at the same exact timestamp on managed Spanner and compare both access paths.
 - [Split points and major compaction on Omni](../research/runtime-verification/omni-split-compaction-20261216.md). Record the requested and listed keys. Check each boundary with adjacent rows and compare the same predicates before adding points, after adding them and after the next compaction.
 - [Timestamp Condition without tiered storage](../research/runtime-verification/timestamp-condition-20261207.md)
 
