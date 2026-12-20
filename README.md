@@ -14,6 +14,8 @@ make check
 
 The check uses Git, Go 1.26.12 and Python 3.10 or later. It reads local evidence and resolves pinned Go tools on the first run. It does not need an adjacent checkout, a database or cloud credentials. [Design and provenance](DESIGN.md) explains how to recover the original snapshot and verify it against an optional source clone. See [open checks](TODO.md) for outstanding experiments.
 
+For optional [Grok Build Project trials](DESIGN.md#prepare-and-verify-external-research-trials), replay captured responses locally or compare SDK and REST results on existing runs.
+
 ## Follow a reference
 
 CI runs `make links` after `make check` using Pandoc 3.14, pinned by digest. Locally, `make links` stays a separate offline command that runs with Python, Go, and Pandoc (tested with Pandoc 3.14) after `make check` loads the pinned Go modules. It checks local paths and Markdown headings in tracked files, including OKF `resource` entries, and checks that a reader can reach every Markdown page from this README. A directory link can lead to its `README.md`, and metadata and embedded images do not count as navigation.
