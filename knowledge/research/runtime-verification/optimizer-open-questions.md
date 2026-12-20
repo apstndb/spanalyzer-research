@@ -20,6 +20,9 @@ sources:
   - id: counterprobes-1217
     resource: omni-optimizer-counterprobes-20261217.md
     title: Omni follow-up on statistics, partial scans, index history and histograms
+  - id: deleted-history
+    resource: omni-deleted-rows-20261220.md
+    title: Historical scan counters across two compactions on Omni
   - id: compaction
     resource: major-compaction-20261216.md
     title: Managed and Omni compaction controls
@@ -167,7 +170,9 @@ On both Omni builds a [separate index test](omni-split-compaction-20261216.md) t
 
 The [independent loads](omni-optimizer-counterprobes-20261217.md#q16) matched the archived managed starting counters, plan prefixes and result prefixes for the single move. Across 13 Omni loads, counting distinct obsolete index entries since the last compaction or insert reproduced all four deleted counters. Repeating the same moves added no further entries. This prediction concerns the initial work and leaves the timing of its disappearance open.
 
-**Next test** — Repeat the moves on the same table object in disjoint key ranges. Leave one copy idle and sample another at fixed intervals without manual compaction. If the counts fall, check that the old snapshots still return their original rows.
+[Two Omni builds](omni-deleted-rows-20261220.md) reported 40,000, 0, 0, then 40,000 in `deleted_rows_scanned` at one fixed read timestamp while returning the same 100 visible rows and plan per path. The relevant writes varied by indexed columns and by ranges at compaction, and we have not repeated this sequence on managed Spanner.
+
+**Next test** — Repeat the moves on the same table object in disjoint key ranges. Leave one copy idle and sample another at fixed intervals without manual compaction. If the counts fall, check that the old snapshots still return their original rows. On managed Spanner, replay the fixed-time test across two compactions on both access paths.
 
 ## Seek and scan boundaries
 
