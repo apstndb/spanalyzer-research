@@ -45,6 +45,7 @@ LOCAL = [
     "queues-20260918/verify.py",
     "release-notes-20260922/verify.py",
     "seek-expression-controls-20261215/verify.py",
+    "update-index-mutation-counts-20261220/verify.py",
     "vector-rebuild-20260921/verify.py",
 ]
 HISTORY = ["fk-backing-index-20261112/verify.py", "research-retention-20261112/verify.py"]

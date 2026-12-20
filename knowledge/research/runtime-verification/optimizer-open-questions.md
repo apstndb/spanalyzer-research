@@ -5,6 +5,9 @@ description: What the current evidence leaves unresolved about Spanner optimizer
 tags: [spanner-omni, managed-spanner, query-plan, profile, optimizer, research-questions]
 status: draft
 sources:
+  - id: stored-updates
+    resource: update-index-mutation-counts-20261220.md
+    title: Update boundaries and index maintenance on managed Spanner and Omni
   - id: catalog-views
     resource: catalog-projections-20261219.md
     title: Effective versions, automatic parameters and visible nodes on managed and Omni system views
@@ -232,9 +235,9 @@ On r6.1 we forced the same index before and after adding a stored column. A 12-r
 
 **Which intermediate writes affect [mutation counts](mutation-count-managed-20261110.md)?**
 
-Changing an indexed key from `a` to `b` and back in one transaction cost six mutations through the Mutation API and ten through DML. Two commits cost ten either way.
+Changing an indexed key from `a` to `b` and back cost 6 mutations through the Mutation API and 10 through DML. Two separate commits cost 10 either way. [The mixed case](update-index-mutation-counts-20261220.md) also cost 10. Both Omni builds matched managed Spanner on 1,024 commits. In 112 further triples on Omni LTS, a primary key read, an index read, or no read before commit gave the same total. A separate [Omni compaction control](update-index-mutation-counts-20261220.md#compaction-control) retained all 12 differences between the table and index signs after compaction.
 
-**Next test** — Compare a DML change followed by a buffered reversal with each API alone, and check whether reading the DML change before commit affects the total.
+**Next test** — On managed Spanner, compare `UNIQUE` and ordinary indexes with the key supplied unchanged and only one of three stored values changed. Flip the sign of zero in a stored column, then compare table and covering index reciprocals at the same read timestamp.
 
 ### Q15
 

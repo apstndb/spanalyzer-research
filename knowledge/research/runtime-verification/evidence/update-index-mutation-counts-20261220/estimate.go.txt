@@ -1,0 +1,69 @@
+// Replay the public estimator without supplying any CommitStats observations.
+package main
+
+import (
+	"bufio"
+	"encoding/json"
+	"fmt"
+	"os"
+	"strings"
+
+	mc "github.com/apstndb/spanalyzer/mutationcount"
+)
+
+func must(err error) {
+	if err != nil {
+		panic(err)
+	}
+}
+
+type req struct {
+	Label     string
+	SQL       []string
+	Mutations json.RawMessage
+	Facts     []mc.RowFacts
+}
+
+func main() {
+	var schema []string
+	ddl, err := os.ReadFile("schema.json")
+	must(err)
+	must(json.Unmarshal(ddl, &schema))
+	a, err := mc.NewFromDDL(strings.Join(schema, ";\n") + ";\n")
+	must(err)
+	reader := bufio.NewScanner(os.Stdin)
+	output := json.NewEncoder(os.Stdout)
+	for reader.Scan() {
+		var q req
+		must(json.Unmarshal(reader.Bytes(), &q))
+		facts := mc.Options{Facts: q.Facts}
+		row := map[string]any{"label": q.Label}
+		var r mc.Report
+		n := len(q.SQL)
+		switch {
+		case n == 0:
+			r, err = a.AnalyzeMutationsJSON(q.Mutations, facts)
+		case n == len(q.Facts):
+			r, err = a.AnalyzeDML(q.SQL, facts)
+		default:
+			r, err = a.AnalyzeTransaction(mc.Transaction{Statements: q.SQL, Mutations: q.Mutations}, facts)
+			if err == nil {
+				d, e := a.AnalyzeDML(q.SQL, mc.Options{Facts: q.Facts[:n]})
+				must(e)
+				m, e := a.AnalyzeMutationsJSON(q.Mutations, mc.Options{Facts: q.Facts[n:]})
+				must(e)
+				row["dml"] = d.Effective
+				row["buffered"] = m.Effective
+			}
+		}
+		if err != nil {
+			panic(fmt.Errorf("%s: %w", q.Label, err))
+		}
+		row["effective"] = r.Effective
+		row["bounds"] = r.Bounds.Count
+		row["scope"] = r.Scope
+		row["disagreements"] = r.Disagreements
+		must(output.Encode(row))
+	}
+	must(reader.Err())
+}
