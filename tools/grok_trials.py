@@ -5,6 +5,7 @@ Keep all manifests, captures, and outputs outside the published evidence tree.
 """
 import argparse
 from contextlib import contextmanager, nullcontext
+import datetime as dt
 import hashlib
 import http.client
 import json
@@ -153,6 +154,9 @@ class Live:
         return {"id": info.id, "coordinator": info.coordinator_agent_id,
                 "status": info.status, "children": list(pages(fetch_page))}
 
+    def agent(self, agent):
+        return self.api(f"agents/{identifier(agent)}")
+
     def run(self, agent, run, *, snapshot=False):
         identifier(agent)
         identifier(run)
@@ -171,6 +175,17 @@ class Live:
         if getattr(detail, "updated_at", None) is not None:
             record["updatedAt"] = detail.updated_at
         return record
+
+    def usage(self, agent, run):
+        require(identifier(agent).startswith("bc-"), "expected cloud agent")
+        identifier(run)
+        try:
+            with self.client.agents.resume(agent, {"apiKey": self.key}) as handle:
+                return handle.get_usage(run_id=run).to_json()
+        except Exception:
+            # Usage can lag behind a finished run. Keep its cost unknown, and
+            # never copy provider diagnostics into an accounting report.
+            raise TrialError("usage unavailable") from None
 
     def artifact(self, agent, name):
         # resume() routes non-bc- identifiers to a local agent. Only reattach
@@ -199,6 +214,20 @@ class Captured:
 
     def project(self, project_id, *, lifecycle=True):
         return read_object(read_file(self.folder / "project.json"))
+
+    def agent(self, agent):
+        raw = read_object(read_file(self.folder / f"agent-{identifier(agent)}.json"))
+        if "lifecycle" in raw:
+            # A private client snapshot uses status for the most recent run.
+            # Never treat a running turn as idle even if lifecycle is stale.
+            idle_snapshot = raw.get("activeRunIds") == [] and raw.get("status") == "FINISHED"
+            status = raw["lifecycle"] if idle_snapshot else None
+            return {**raw, "status": status}
+        return raw
+
+    def usage(self, agent, run):
+        key = f"usage-{identifier(agent)}-{identifier(run)}.json"
+        return read_object(read_file(self.folder / key))
 
     def run(self, agent, run, *, snapshot=False):
         key = f"{identifier(agent)}-{identifier(run)}.json"
@@ -243,23 +272,61 @@ def assignments(project, jobs):
         yield job
 
 
-def prepare(project, manifest):
+def instant(value):
+    require(isinstance(value, str) and value, "missing timestamp")
+    # Support Python 3.10, including nanoseconds from the service.
+    parts = re.fullmatch(r"(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)(?:\.(\d{1,9}))?(Z|[+-]\d\d:\d\d)", value)
+    require(parts, "expected timestamp with offset")
+    base, fraction, offset = parts.groups()
+    micros = (fraction or "").ljust(6, "0")[:6]
+    return dt.datetime.fromisoformat(base + "." + micros + offset.replace("Z", "+00:00"))
+
+
+def idle_run(source, project, worker):
+    """Check the listing, current lifecycle and one raw run snapshot together."""
+    listed = project["workers"][worker]
+    if listed["status"] != "IDLE" or not listed["latest"]:
+        return None
+    agent = source.agent(worker)
+    run = identifier(listed["latest"])
+    if (agent.get("id") != worker or agent.get("status") != "IDLE"
+            or agent.get("latestRunId") != run or agent.get("activeRunIds", []) != []):
+        return None
+    detail = run_detail(source, {"agent": worker, "run": run}, snapshot=True)
+    if detail.get("status") != "FINISHED" or not detail.get("updatedAt"):
+        return None
+    instant(detail["updatedAt"])
+    return detail
+
+
+def prepare(project, manifest, *, source=None):
     require(project["status"] == "ACTIVE", "inactive project")
     request_id = identifier(manifest["request_id"])
     require(isinstance(manifest["common"], str) and manifest["common"].strip(), "missing common instructions")
     lines = [f"Research request {request_id}. Use only the named existing Project workers.",
              "Run synthetic tests on disposable local Spanner Omni only. Do not use credentials or "
              "managed services. Do not change a repository or publish anything.",
+             "When publishing an Omni port with Docker, bind only to 127.0.0.1. Inspect the single "
+             "published address before seeding. Report binding_check with host_ip, published_count "
+             "and confirmed_before_seed. Stop and clean up if you cannot confirm the binding.",
              "Record the exact source, runtime image and platform, inputs, actual measurements, "
              "rejections, missing fields, command exit codes and cleanup in each JSON object. "
              "Return a line with its lowercase SHA-256, two spaces and its filename.",
              manifest["common"]]
+    reserved = "queue_sha256" in manifest
+    if reserved:
+        require(source is not None and manifest["coordinator"] == project["coordinator"],
+                "coordinator changed")
     owners = set()
     for job in assignments(project, manifest["jobs"]):
         worker = job["agent"]
         require(worker not in owners and project["workers"][worker]["status"] == "IDLE",
                 "duplicate or busy worker")
         require(isinstance(job["task"], str) and job["task"].strip(), "missing worker task")
+        if reserved:
+            previous = identifier(job["previous_run"])
+            current = idle_run(source, project, worker)
+            require(current and current["id"] == previous, "stale reservation")
         owners.add(worker)
         lines.append(f"{worker} writes {job['artifact']}\n{job['task']}")
     return "\n\n".join(lines) + "\n"
@@ -334,9 +401,11 @@ def check_sdk(source, manifest):
 
 def receipt(source, job):
     """Extract one filename/digest pair from the specified completed run."""
-    detail = run_detail(source, job)
+    return receipt_digest(run_detail(source, job), job["artifact"])
+
+
+def receipt_digest(detail, name):
     require(detail["status"] == "FINISHED", "run is not finished")
-    name = job["artifact"]
     result = detail.get("result")
     require(isinstance(result, str), "missing final result")
 
@@ -373,18 +442,40 @@ def checked_record(job, raw):
             "sha256": expected, "bytes": len(raw)}
 
 
-def verify(manifest, directory):
+def verify(manifest, directory, *, policy=None):
     """Check an existing collection using separate, trusted pins. No API or transcripts."""
     require(directory.is_dir() and not directory.is_symlink(), "expected collection directory")
     index = read_object(read_file(directory / "receipts.json"))
     project = identifier(manifest["project"])
     require(index["project"] == project, "unexpected project")
-    records = [checked_record(job, read_file(directory / job["artifact"]))
-               for job in named_jobs(manifest["jobs"])]
+    jobs = list(named_jobs(manifest["jobs"]))
+    if policy is not None:
+        import trial_checks
+        trial_checks.validate(policy)
+        require(set(policy["experiments"]) == {j["artifact"] for j in jobs},
+                "policy does not cover this collection")
+    records, decisions = [], []
+    for job in jobs:
+        raw = read_file(directory / job["artifact"])
+        records.append(checked_record(job, raw))
+        if policy is not None:
+            name = job["artifact"]
+            verdict = trial_checks.evaluate(read_object(raw), policy["experiments"][name])
+            decisions.append({**records[-1], **verdict})
     require(index["receipts"] == records, "collection receipts differ from pins")
     expected = {"receipts.json"} | {r["artifact"] for r in records}
     require({p.name for p in directory.iterdir()} == expected, "unexpected collection contents")
-    return {"project": project, "verified": len(records), "bytes": sum(r["bytes"] for r in records)}
+    result = {"project": project, "verified": len(records), "bytes": sum(r["bytes"] for r in records)}
+    if policy is not None:
+        result.update(accepted=sum(row["accepted"] for row in decisions), decisions=decisions,
+                      checked_at=dt.datetime.now(dt.timezone.utc).isoformat(),
+                      policy_sha256=policy_digest(policy))
+    return result
+
+
+def policy_digest(policy):
+    raw = json.dumps(policy, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    return hashlib.sha256(raw.encode()).hexdigest()
 
 
 def collect(source, project, jobs, destination):
@@ -435,11 +526,32 @@ def main():
     audit = actions.add_parser("verify", help="recheck a saved collection offline using trusted pins")
     audit.add_argument("pins", type=Path)
     audit.add_argument("directory", type=Path)
+    assess = actions.add_parser("assess", help="verify the bytes, then test every experiment against a policy")
+    assess.add_argument("pins", type=Path)
+    assess.add_argument("directory", type=Path)
+    assess.add_argument("policy", type=Path)
     args = parser.parse_args()
-    if args.action == "verify":
+    if args.action in ("verify", "assess"):
         if args.live or args.captured:
-            parser.error("verify takes only the pins and the collection directory")
-        print(json.dumps(verify(read_object(read_file(args.pins)), args.directory), indent=2))
+            parser.error("offline checks take no remote or captured source")
+        policy = read_object(read_file(args.policy)) if args.action == "assess" else None
+        pins = read_object(read_file(args.pins))
+        if policy is not None and "queue_sha256" in policy:
+            jobs = list(named_jobs(policy["jobs"]))
+            pinned = list(named_jobs(pins["jobs"]))
+            require(policy["project"] == pins["project"] and
+                    [(j["agent"], j["artifact"]) for j in jobs] ==
+                    [(j["agent"], j["artifact"]) for j in pinned], "assignment mismatch")
+            # Reusing a worker must not let its pre-reservation run pass the new check.
+            for job, pin in zip(jobs, pinned):
+                require(identifier(job["previous_run"]) != pin["run"], "stale run")
+            policy = policy["policy"]
+            # None selects verify-only mode. Never silently skip checks in assess.
+            require(isinstance(policy, dict), "missing wave policy")
+        report = verify(pins, args.directory, policy=policy)
+        print(json.dumps(report, indent=2))
+        if policy is not None and report["accepted"] != report["verified"]:
+            sys.exit(2)
         return
     if args.action == "check-sdk" and not args.live:
         parser.error("check-sdk requires --live to compare both interfaces")
@@ -457,7 +569,7 @@ def main():
             manifest = read_object(read_file(args.manifest))
             project = inventory(source, manifest["project"], lifecycle=args.action == "prepare")
             if args.action == "prepare":
-                print(prepare(project, manifest), end="")
+                print(prepare(project, manifest, source=source), end="")
                 return
             if args.action == "status":
                 result = status(source, project, manifest["jobs"])

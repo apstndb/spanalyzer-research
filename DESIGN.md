@@ -34,19 +34,19 @@ The [JSON comparison](knowledge/research/runtime-verification/evidence/json-cros
 
 Use `tools/grok_trials.py` to render prompt text for synthetic Omni requests in an existing Grok Build Project and to verify individual JSON artifacts. Keep all inputs and outputs in a private work directory. No routine check contacts the service. The tool never creates Projects, submits prompts or retries submissions. Review the prompt, send it with the existing authenticated client and record the run ID of each worker. The coordinator has its own run ID.
 
-A request file names `project`, `request_id`, `common` instructions, and a `jobs` list. Give each job an idle `agent`, a distinct `artifact` basename ending in `.json`, and a `task`. For collection, supply `project` and `jobs` with the same `agent` and `artifact` plus the explicit `run` for each job. Each worker should report its lowercase SHA-256, two spaces, and the filename on a single line. Check each pinned run with `status`. A finished run can still lack its final message. Inspect the resolved hashes before collection. Refresh the inventory before dispatch because a saved copy can become stale. A matching hash checks which bytes arrived. It does not prove that the worker ran the requested experiment. The tool checks the finished run, filename, digest, and JSON object before saving the entire batch to a new local directory. Inspect measurements and cleanup separately before preparing any evidence for OKF.
+A request file names `project`, `request_id`, `common` instructions, and a `jobs` list. Give each job an idle `agent`, a distinct `artifact` basename ending in `.json`, and a `task`. For collection, supply `project` and `jobs` with the same `agent` and `artifact` plus the explicit `run` for each job. Each worker should report its lowercase SHA-256, two spaces, and the filename on a single line. Check each pinned run with `status`. A finished run can still lack its final message. Inspect the resolved hashes before collection. Refresh the inventory before dispatch because a saved copy can become stale. A matching hash checks which bytes arrived. It does not prove that the worker ran the requested experiment. The tool checks the finished run, filename, digest, and JSON object before saving the entire batch to a new local directory. Use the [measurement checks](#schedule-experiments-and-check-their-results) below to test the evidence against a separate policy before interpreting it.
 
 Use `--captured DIR` to replay exported responses offline (Python 3.10 or later, standard library only). The directory contains `project.json` (including `id`, `coordinator`, `status`, `children`, and `truncated`), `times-AGENT-RUN.json` (with `detail`), `result-AGENT-RUN.json` (with `result`), and `measurement-NAME.json` for each downloaded artifact. Neither `--captured` nor `verify` requires the SDK or an API key.
 
-For authorized live reads, install the unmodified [official Python SDK](https://docs.grok.com/build/agents-window/sdk/python) in an isolated environment with `python -m pip install cursor-sdk==1.6.1`. Replace `--captured DIR` with `--live` and supply `CURSOR_API_KEY` only to that process. The local SDK Bridge starts once per command. The SDK supplies project details, membership checks, pinned run results for `resolve` and `collect`, and artifact lists.
+For authorized live reads, install the unmodified [official Python SDK](https://docs.grok.com/build/agents-window/sdk/python) in an isolated environment with `python -m pip install cursor-sdk==1.6.1`. Replace `--captured DIR` with `--live` and supply `CURSOR_API_KEY` only to that process. The local SDK Bridge starts once per command. The SDK supplies project details, membership checks, pinned run results for `resolve` and `collect`, artifact lists, and per-run usage.
 
 These commands also use the [cloud REST API](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints).
 
-- `inventory` and `prepare` read worker lifecycle states (`IDLE` or `ACTIVE`) and the latest run IDs (`latestRunId`).
+- `inventory`, `reserve`, and `prepare` read worker lifecycle states (`IDLE` or `ACTIVE`) and the latest run IDs (`latestRunId`).
 - `status` reads the exact run state, `updatedAt`, and result availability in one snapshot per run.
 - `collect` requests a signed URL so it can check the download origin before connecting and enforce an 8,000,000-byte limit while reading.
 
-The [Python SDK report](https://forum.cursor.com/t/181080) covers live checks with `cursor-sdk` 1.6.1. It lacked the worker's lifecycle state and latest run ID, and the pinned run lacked `updatedAt`. The [TypeScript SDK report](https://forum.cursor.com/t/181081) used synthetic fixtures with `@cursor/sdk` 1.6.1. A simulated `EXPIRED` snapshot mapped to `error` and the stream omitted a simulated `WAITING_FOR_BACKGROUND_WORK` status. These fixtures establish neither what the service streams nor how Python handles those states. Keep the raw status and update time together in one REST read.
+The [Python SDK report](https://forum.cursor.com/t/181080) covers live checks with `cursor-sdk` 1.6.1. It lacked the worker's lifecycle state and latest run ID, and the pinned run lacked `updatedAt`. The [TypeScript SDK report](https://forum.cursor.com/t/181081) used synthetic fixtures with `@cursor/sdk` 1.6.1. A simulated `EXPIRED` snapshot mapped to `error` and the stream omitted a simulated `WAITING_FOR_BACKGROUND_WORK` status. These fixtures establish neither what the service streams nor how Python handles those states. The [Python response](https://forum.cursor.com/t/181080/7) confirms the missing cloud fields. The [TypeScript response](https://forum.cursor.com/t/181081/5) confirms both mappings and the stream omission with the supplied fixtures. Keep the raw status and update time together in one REST read.
 
 When upgrading the SDK, optionally run `python3 -B tools/grok_trials.py --live check-sdk "$work/runs.json"` on a small authorized manifest. The check reads the REST list before and after `Project.list_agents` and repeats this comparison for each pinned run. It prints only the SDK version, 1-based job numbers, and outcomes for `agent_status`, `latest_run_id`, `run_status` and `updated_at`.
 
@@ -56,7 +56,7 @@ When upgrading the SDK, optionally run `python3 -B tools/grok_trials.py --live c
 
 The check leaves ordinary routing unchanged and skips artifact downloads. Check download origin and size limits separately.
 
-An SDK error stops the command with no fallback so failures remain visible, and none of these commands submits work. Keep keys, signed URLs, project IDs, and raw reports out of the repository.
+No command submits work or retries failed SDK requests via REST. Errors stop collection. Missing usage leaves the affected totals unknown. Keep keys, signed URLs, project IDs, and raw reports out of the repository.
 
 An example `request.json` with placeholder identifiers follows. Set `work` and `captures` to separate private directories and `project` to the Project ID. The captures must come from an authorized client. For `runs.json`, keep `project` and the job's `agent` and `artifact`, and supply `run` in place of `task`.
 
@@ -82,6 +82,82 @@ python3 -B tools/grok_trials.py --captured "$captures" collect "$work/pins.json"
 # Keep the reviewed pins separately. Later checks require only these two inputs.
 python3 -B tools/grok_trials.py verify "$work/pins.json" "$work/verified"
 ```
+
+### Schedule experiments and check their results
+
+Use `tools/trial_batch.py` to reserve jobs for existing Project workers. Keep one private directory per queue.
+
+**1. Define the queue and independent checks**
+
+Prepare one queue per set of experiments with `project`, a unique `batch`, approved `workers`, a positive `parallelism` limit, `common` instructions, and `jobs`. Each job needs an `artifact`, a `task`, and a `check`. Define `check` independently of the worker before dispatch, and include the runtime, fixture, and cleanup in both the task and its record checks. The example below checks two successful controls and an expected rejection.
+
+```json
+{
+  "expect": {
+    "cleanup.removed": true,
+    "runtime": "2026.r4-lts.3",
+    "binding_check.host_ip": "127.0.0.1",
+    "binding_check.confirmed_before_seed": true,
+    "binding_check.published_count": 1
+  },
+  "groups": [
+    {"cases": ["before", "after"], "expect": {"rows": {"type": "count"}}},
+    {"cases": ["invalid"], "where": {"status": "rejected"},
+     "expect": {"error_code": "InvalidArgument"}}
+  ]
+}
+```
+
+For Docker trials, inspect the published host address before inserting data. A client connected to localhost cannot establish which interfaces the container exposes.
+
+Each worker artifact contains a `commands` array ending in an integer `exit` of zero and an `observations` array. Each observation needs a `case` or `case_id` and a `status`. For repeated cases, give the check a list of `dimensions` such as `["phase", "path"]` to form a unique identity with the case name. Each row must match exactly one group.
+
+- With `cases`, each named case must appear once by default. When case names repeat, define `dimensions` and set `count` to the total observations in the group. Every listed name must occur, and no combination of name and dimension values may repeat. A missing dimension differs from a supplied value, so require paths separately in `expect` when presence matters. Use `count` alone only to check cardinality. The total alone cannot guarantee every combination. To require both table and index measurements for every case, use two groups with the same `cases` and set `where` to `{"path": "table"}` in one and `{"path": "index"}` in the other.
+- Groups match `status` equal to `ok` by default. Accept other statuses only with a specific error or reason.
+- A missing path differs from an explicit `null`. Use dotted paths with zero-based array indexes. In `plan.0.displayName`, the PlanNode may use `displayName` or `display_name`. Supplying both fails the check.
+- Match a scalar exactly, or use a `type` of `count`, `text`, `sha256`, or `present`, a string `prefix`, or an array `length`.
+- To check the actual ordered values, use `{"json_sha256": "<digest>"}` on their path. Compute the expected SHA-256 from the UTF-8 bytes of Python's `json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False)`. A `sha256` type check alone only checks the format of a reported digest.
+
+**2. Refresh state, reserve a wave, and render the prompt**
+
+Refresh the Project, worker, and latest run records before reserving and preparing. For offline checks, add `agent-AGENT.json` with `id`, `status`, and `latestRunId` to the captures. Both the Project and worker records must report the worker idle, agree on the latest run, and link to a finished run with an update time.
+
+```sh
+python3 -B tools/trial_batch.py --captured "$captures" reserve "$work/queue.json" "$work/waves"
+python3 -B tools/grok_trials.py --captured "$captures" prepare "$work/waves/wave-1.json" > "$work/prompt.txt"
+```
+
+Keep only numbered wave files in the wave directory. A successful reservation writes a new numbered wave in the same private directory. A reserved worker holds one assignment at a time and stays unavailable until a new finished run supplies the expected receipt. Run `reserve` again as workers finish. With no free worker, the command writes no wave. A zero remaining count means every job has a reservation. Check completion and acceptance separately.
+
+**3. Submit separately**
+
+Review and submit the rendered prompt outside these tools. Investigate ambiguous delivery before retrying.
+
+**4. Pin, collect, assess, and measure**
+
+For each wave, pin and collect the worker results in the same order as the assignments above. Use a fresh destination named `download` for this example. Retain the first decision for each attempt. Record the actual submission time in `submitted_at` with its UTC offset, copy the wave's `policy` to the pins, and add `coordinators` as an array of agent and run pairs for every attributable coordinator turn.
+
+```sh
+python3 -B tools/grok_trials.py assess "$work/pins.json" "$work/download" "$work/waves/wave-1.json" > "$work/check.json"
+python3 -B tools/trial_batch.py --captured "$captures" measure "$work/pins.json" "$work/check.json"
+```
+
+When given a wave file, `assess` requires its policy and rejects the pre-reservation run ID. A different run ID alone does not prove attribution, so pin the actual run from dispatch.
+
+`assess` returns `0` if every artifact passes, `2` if any verified artifact fails its checks, and a separate error on invalid files. Inspect the JSON before interpreting an exit code of `2` because argument errors can also return it. An accepted artifact still needs scientific review.
+
+`measure` tracks elapsed time from submission through the saved check, and time to acceptance stays unknown until all checks pass. For a batch, combine the pins, checks and coordinator runs in one manifest. Supply the original assessments as separate arguments to `measure`, covering each artifact once. It uses the latest of those check times for the batch and preserves each worker’s own check time. The elapsed time to the last worker update comes from the latest pinned `updatedAt`. The remaining interval includes collection and verification. Summed run durations can overlap. Clocks must agree on event order. `measure` rejects a worker update after its saved assessment or a run created before `submitted_at`.
+
+Store `usage-AGENT-RUN.json` for each scoped SDK usage response. An absent amount stays unknown even if another run reports zero. The [usage endpoint](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints#get-agent-usage) reports model cost and charges separately in cents. Provider usage can arrive late. Only explicitly listed turns contribute to totals. Include each coordinator follow-up once. Keep rejected trials in the ledger when computing the cost of a retry. Recheck usage against the same saved assessment.
+
+### Control a disposable Omni database
+
+Use `tools/omni_probe.py` with a separately provisioned, seeded local GoogleSQL database. The caller owns the container and cleanup. The helper connects only to a loopback port and uses `google-cloud-spanner==3.72.3`.
+
+- Call `analyze()` to create and pin a fresh manual statistics package, then pass the returned name to `query()`. Check the effective optimizer version in the returned `PROFILE`.
+- For a table with a single `INT64` primary key, `split()` requires two consecutive full scans with the expected row count and `Scan` executions. Test specific boundaries separately.
+- `compact()` waits for the named operation to finish and checks its error and metadata.
+- Close the probe before removing the container. Confirm the container was removed independently.
 
 ## Publishing from a clean revision
 

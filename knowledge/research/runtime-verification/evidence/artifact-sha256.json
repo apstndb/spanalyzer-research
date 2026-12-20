@@ -1,5 +1,5 @@
 {
-  "recorded_on": "2026-12-20",
+  "recorded_on": "2026-12-21",
   "scope": "All regular retained evidence files below this directory, excluding this manifest; hashes are integrity checks, not execution attestations.",
   "files": {
     "auto-parameter-types-20261207/array-before-after.sql": "afb7e0ff623507daff61cc4463846a992db0695053e0a5f7193ef213f200c440",
@@ -1883,6 +1883,12 @@
     "omni-node-clocks-20261217/verify.py": "7034db458353ecc2da8aa11d11e9bb19ca7a881cfb684d12ecf99a30db391f7f",
     "omni-node-clocks-20261217/wide.csv": "b6c71210660aaa6974f1b07d5bc78d8c4daa9bd24466d404b1f259908821bfe5",
     "omni-node-clocks-20261217/work.csv": "ae3624fadd2cf4a671f524d101bed8b6853cd4c3f9e4e0159a2e1a5932176d63",
+    "omni-open-controls-20261220/q11.json": "cfc30c7c267b09877cc8cb73bf71f54545ae88cadc5b2a36bd98e8594ef86e9f",
+    "omni-open-controls-20261220/q17.csv": "b87fc765139533d4c9ae88c743b924f33a4ace79b7f5524f8bbb6f732e1b30d3",
+    "omni-open-controls-20261220/q8.csv": "5095546063ec728532dab9cf7dabdabeb4cddf8b0e2517af983ff4ee8e125f02",
+    "omni-open-controls-20261220/q9.csv": "184c4de82c540e7c26549cbf7f335e6d7da4420094db7effd8017dd724753f8c",
+    "omni-open-controls-20261220/recipes.sql": "dc8bd7db4ed6428c82ab5dbaf153a69b75bf40e8676b7a1033c91e3c1dde637e",
+    "omni-open-controls-20261220/verify.py": "c01c70e5b8886ecc6edf98a60d3e0ceaf5e0e1d420bb77619229ecfb66eb15ae",
     "omni-optimizer-access-20261213/boundaries.csv": "584b282150b9e4eaad921e9731c65c7181bbe7393ee4763039b8f159a4656389",
     "omni-optimizer-access-20261213/fixture.json": "1a07d3cb36ade4f0a51e35d21dbd5f4741f7b7227eaa0b1ca0ffe75304378c10",
     "omni-optimizer-access-20261213/grouping.csv": "0ac0e68401d715a1bf453c229629d0f92b862c8a5248f5b1e67d18d58c5995c9",

@@ -5,6 +5,9 @@ description: What the current evidence leaves unresolved about Spanner optimizer
 tags: [spanner-omni, managed-spanner, query-plan, profile, optimizer, research-questions]
 status: draft
 sources:
+  - id: omni-controls
+    resource: omni-open-controls-20261220.md
+    title: Effective version, timestamp pruning, array bindings and histogram buckets
   - id: stored-updates
     resource: update-index-mutation-counts-20261220.md
     title: Update boundaries and index maintenance on managed Spanner and Omni
@@ -94,7 +97,9 @@ Changing an unrelated column in one row per selected 1,001-row interval took the
 
 The [field audit](profile-statistics.md#distributions) also found that nonempty buckets can display 0%. Use the counts to follow small samples across these boundaries.
 
-**Next test** — Repeat the same one-row changes at fixed boundaries with 1,003, 1,004 and 1,005 rows per long interval. A model based on remainders after 1,000 rows predicts that the affected samples also shift across the bucket boundary at four.
+With [1,003, 1,004 and 1,005 rows per long interval](omni-open-controls-20261220.md#q17), the small samples moved to the next bucket at 1,004. At the saved timestamp the count fell from four to three to none as one and then four intervals changed. All 18 samples remained accounted for.
+
+**Next test** — Edit four keys in one long interval, then one key in each of four intervals on a fresh copy. Compare the same snapshot and bucket counts to distinguish edited intervals from edit count.
 
 ### Q18
 
@@ -136,7 +141,9 @@ Even without a CTE, adding a fifth `MIN(K)` arm under an outer `MIN` switched an
 
 [Managed Spanner and three Omni builds](catalog-projections-20261219.md#requested-and-reported-v5) reproduced the split without an explicit CTE on the same 51 views. The default and API v5 reported v4. A v5 statement hint reported v5, including when the API also requested v5. With a bound zero, each view had identical visible nodes after removing execution statistics across all six requests, even API v9. On managed Spanner, `LIMIT 1` and all four automatic parameter settings preserved the split in their respective controls. Internal view definitions and the decision point remain unknown.
 
-**Next test** — Compare equivalent rewrites with the same reference counts to test whether the optimizer decides before or after simplification.
+A [fifth arm with an empty input](omni-open-controls-20261220.md#q8) still changed API v5 to v4 while leaving four scans and 20 rows scanned. A Unit Relation survived in the plan.
+
+**Next test** — Replace the fifth aggregate with a typed NULL, then remove its arm entirely. Compare the reported version and surviving operators at equal scan counts.
 
 ### Q11
 
@@ -146,7 +153,9 @@ In 1,558 distinct node arrays, no child-link name had two definitions in one pla
 
 The [paired stored-digest plans](omni-predicate-options-20261219.md#two-ways-to-carry-the-digest) give two paths for the same six pairs. H13 exposes `v5.Batch.PartDigest` on Create Batch. H14 exposes `v2.Batch` pointing to `$v1` and `v1.PartDigest` on Compute Struct. The second pattern alone cannot cover both. Both plans use Create Batch, but their BatchScan nodes report different scan methods (`Batch` for H13 and `Row` for H14).
 
-**Next test** — Trace [outer references](seek-boundary-controls-20261211.md) through typed links across sibling branches and repeat after a join rewrite.
+In [two correlated arrays](omni-open-controls-20261220.md#q11), swapping projection order switched the tables under `struct.PartC` and `struct_1.PartC`. The predicate on the left table followed its scan across both positions.
+
+**Next test** — Replace one array with a scalar aggregate. Check which links still identify the outer bindings and whether the other array keeps its field names.
 
 ### Q12
 
@@ -214,7 +223,9 @@ In the [Omni split timing test](omni-split-compaction-20261216.md), two payload 
 
 The [single-execution tests](omni-optimizer-counterprobes-20261217.md#q9) produced a partial scan without a key predicate or manual split points. After filling gaps in 7,168 compacted rows, the same bound read 1,024 rows with zero or 1,024 matches. It read all 8,192 after compaction. Payload-only updates could raise the deleted counter even when there were no SQL deletes.
 
-**Next test** — Insert the same keys in two waves. Compact between the waves in one database and only after both waves in a second database. Vary the cutoff through both commit times and check the live and deleted counters with and without a payload projection.
+In [two interleaved writes](omni-open-controls-20261220.md#q9), 1,024 matches cost 1,024 reads only after compaction between commits and before final compaction, with pushdown on. Reading the payload left those counts unchanged. With a strict lower bound at the second commit, pushdown reduced the scan to zero in all four stages.
+
+**Next test** — Keep the two commit sizes and cutoffs fixed. Fill one contiguous gap, then compare it with evenly spaced gaps before and after the final compaction.
 
 ### Q10
 

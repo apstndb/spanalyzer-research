@@ -138,6 +138,7 @@ observation date. Same-day rows without exact times have no claimed order.
 | 2026-12-19 UTC, r4 LTS.3 and r6.2, linux/arm64 | Follow-up | Both builds agreed on 560 original and 464 additional updates, including 412 transactions combining DML and buffered writes. | [Stored index entries](../update-index-mutation-counts-20261220.md) |
 | 2026-12-20 UTC, r4 LTS.3 and r6.2, linux/amd64 | Follow-up | Both builds matched on 751 index controls. With an unchanged key supplied, changing the sign of stored zero gave different reciprocals through the table and covering index. | [Stored index entries](../update-index-mutation-counts-20261220.md#additional-controls-on-omni-only) |
 | 2026-12-20 UTC, r4 LTS.3 and r6.2, linux/arm64 | Follow-up | At a fixed timestamp on Omni, the same index and table reads reported 40,000, 0, and later 40,000 again in `deleted_rows_scanned`, while additional writes changed strong reads separately. | [Fixed read timestamps](../omni-deleted-rows-20261220.md) |
+| 2026-12-20 UTC, r4 LTS.3, linux/amd64 and linux/arm64 | Follow-up | Both runs agreed on 117 cases covering effective v5, timestamp cutoffs, array bindings and histogram buckets. | [Q8, Q9, Q11 and Q17](../omni-open-controls-20261220.md) |
 
 ## Publication and source context
 
