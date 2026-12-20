@@ -131,6 +131,7 @@ Track version-history rows separately. Rerun unisolated costs only with an obser
 - [Open questions about Spanner query plans and execution](../research/runtime-verification/optimizer-open-questions.md) — update each question and its next test here.
 - [PROFILE fields](../research/runtime-verification/profile-statistics.md) and [node timing controls](../research/runtime-verification/omni-node-clocks-20261217.md). Recheck the child end gap when a consumer stops early. Vary concurrency at fixed execution count to test which intervals contribute to latency.
 - [Omni tests of Q7, Q9, Q16 and Q17](../research/runtime-verification/omni-optimizer-counterprobes-20261217.md). When the plan stays fixed, compare first use of the statistics package, columns touched and projected, distinct obsolete index entries and exact snapshots across compactions.
+- [Q8, Q9, Q11 and Q17](../research/runtime-verification/omni-open-controls-20261220.md). Vary the fifth arm, gap placement, sibling subquery type and distribution of edits across fixed intervals.
 - [What does a public Spanner plan leave open?](../research/runtime-verification/optimizer-open-questions-20261215.md)
 - [Join type and method matrix](../research/runtime-verification/join-type-method-matrix.md)
 - [Omni resource limits and PROFILE](../research/runtime-verification/omni-profile-resources-20261219.md). Vary placement at fixed build bytes and measure memory pressure during overlapping joins. Check client and server timings separately before attributing a change to the CPU quota.

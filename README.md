@@ -14,7 +14,7 @@ make check
 
 The check uses Git, Go 1.26.12 and Python 3.10 or later. It reads local evidence and resolves pinned Go tools on the first run. It does not need an adjacent checkout, a database or cloud credentials. [Design and provenance](DESIGN.md) explains how to recover the original snapshot and verify it against an optional source clone. See [open checks](TODO.md) for outstanding experiments.
 
-For optional [Grok Build Project trials](DESIGN.md#prepare-and-verify-external-research-trials), replay captured responses locally or compare SDK and REST results on existing runs.
+For optional [Grok Build Project trials](DESIGN.md#prepare-and-verify-external-research-trials), use the [trial workflow](DESIGN.md#schedule-experiments-and-check-their-results) to assign jobs to idle workers, check measurements offline, and account for time and cost.
 
 ## Follow a reference
 

@@ -1,0 +1,58 @@
+[
+  {
+    "case": "orig",
+    "version": "9",
+    "values": [[1, [[115], [125]], [[215], [225]]], [3, [[115], [125]], [[215], [225]]], [4, [[115], [125]], [[215], [225]]]],
+    "digest": "35da661345f174aee37ed18d4169ce6583f971d12538aab489c697aca290d4dd",
+    "amd64": {"outer": ["ProbeId", "PartB", "Gate", "PartDigest"], "branches": [
+        {"array": "$sv_1", "ref": "$struct", "column": "struct.PartC", "source": "$PartC", "target": "LeftEntries", "seek": "(($PartDigest_1 = $PartDigest) AND ($PartB_1 = $PartB))"},
+        {"array": "$sv_2", "ref": "$struct_1", "column": "struct_1.PartC", "source": "$PartC_2", "target": "RightEntries", "seek": "(($PartDigest_2 = $PartDigest) AND ($PartB_2 = $PartB))"}
+    ]},
+    "arm64": {"outer": ["ProbeId", "PartB", "Gate", "PartDigest"], "branches": [
+        {"array": "$sv_1", "ref": "$struct", "column": "struct.PartC", "source": "$PartC", "target": "LeftEntries", "seek": "(($PartDigest_1 = $PartDigest) AND ($PartB_1 = $PartB))"},
+        {"array": "$sv_2", "ref": "$struct_1", "column": "struct_1.PartC", "source": "$PartC_2", "target": "RightEntries", "seek": "(($PartDigest_2 = $PartDigest) AND ($PartB_2 = $PartB))"}
+    ]}
+  },
+  {
+    "case": "swap",
+    "version": "9",
+    "values": [[1, [[215], [225]], [[115], [125]]], [3, [[215], [225]], [[115], [125]]], [4, [[215], [225]], [[115], [125]]]],
+    "digest": "69ca3019cae588b0b098ca5a8430293d6db86f7d8c0091fee0ba29694f0744d0",
+    "amd64": {"outer": ["ProbeId", "PartB", "Gate", "PartDigest"], "branches": [
+        {"array": "$sv_1", "ref": "$struct", "column": "struct.PartC", "source": "$PartC", "target": "RightEntries", "seek": "(($PartDigest_1 = $PartDigest) AND ($PartB_1 = $PartB))"},
+        {"array": "$sv_2", "ref": "$struct_1", "column": "struct_1.PartC", "source": "$PartC_2", "target": "LeftEntries", "seek": "(($PartDigest_2 = $PartDigest) AND ($PartB_2 = $PartB))"}
+    ]},
+    "arm64": {"outer": ["ProbeId", "PartB", "Gate", "PartDigest"], "branches": [
+        {"array": "$sv_1", "ref": "$struct", "column": "struct.PartC", "source": "$PartC", "target": "RightEntries", "seek": "(($PartDigest_1 = $PartDigest) AND ($PartB_1 = $PartB))"},
+        {"array": "$sv_2", "ref": "$struct_1", "column": "struct_1.PartC", "source": "$PartC_2", "target": "LeftEntries", "seek": "(($PartDigest_2 = $PartDigest) AND ($PartB_2 = $PartB))"}
+    ]}
+  },
+  {
+    "case": "orig-cut",
+    "version": "9",
+    "values": [[1, [[115]], [[215], [225]]], [3, [[115]], [[215], [225]]], [4, [[115]], [[215], [225]]]],
+    "digest": "a82d472daa448b99566ff2ff7e7b410ab829a08f8a325300e12de6d92d9a60e5",
+    "amd64": {"outer": ["ProbeId", "PartB", "Gate", "PartDigest"], "branches": [
+        {"array": "$sv_1", "ref": "$struct", "column": "struct.PartC", "source": "$PartC", "target": "LeftEntries", "seek": "(($PartDigest_1 = $PartDigest) AND ($PartB_1 = $PartB)) AND ($PartC < 120)"},
+        {"array": "$sv_2", "ref": "$struct_1", "column": "struct_1.PartC", "source": "$PartC_2", "target": "RightEntries", "seek": "(($PartDigest_2 = $PartDigest) AND ($PartB_2 = $PartB))"}
+    ]},
+    "arm64": {"outer": ["ProbeId", "PartB", "Gate", "PartDigest"], "branches": [
+        {"array": "$sv_1", "ref": "$struct", "column": "struct.PartC", "source": "$PartC", "target": "LeftEntries", "seek": "(($PartDigest_1 = $PartDigest) AND ($PartB_1 = $PartB)) AND ($PartC < 120)"},
+        {"array": "$sv_2", "ref": "$struct_1", "column": "struct_1.PartC", "source": "$PartC_2", "target": "RightEntries", "seek": "(($PartDigest_2 = $PartDigest) AND ($PartB_2 = $PartB))"}
+    ]}
+  },
+  {
+    "case": "swap-cut",
+    "version": "9",
+    "values": [[1, [[215], [225]], [[115]]], [3, [[215], [225]], [[115]]], [4, [[215], [225]], [[115]]]],
+    "digest": "57262ceef316bdf1e5f2652f13e63191a67e178192df4770227c3220238f8812",
+    "amd64": {"outer": ["ProbeId", "PartB", "Gate", "PartDigest"], "branches": [
+        {"array": "$sv_1", "ref": "$struct", "column": "struct.PartC", "source": "$PartC", "target": "RightEntries", "seek": "(($PartDigest_1 = $PartDigest) AND ($PartB_1 = $PartB))"},
+        {"array": "$sv_2", "ref": "$struct_1", "column": "struct_1.PartC", "source": "$PartC_2", "target": "LeftEntries", "seek": "(($PartDigest_2 = $PartDigest) AND ($PartB_2 = $PartB)) AND ($PartC_2 < 120)"}
+    ]},
+    "arm64": {"outer": ["ProbeId", "PartB", "Gate", "PartDigest"], "branches": [
+        {"array": "$sv_1", "ref": "$struct", "column": "struct.PartC", "source": "$PartC", "target": "RightEntries", "seek": "(($PartDigest_1 = $PartDigest) AND ($PartB_1 = $PartB))"},
+        {"array": "$sv_2", "ref": "$struct_1", "column": "struct_1.PartC", "source": "$PartC_2", "target": "LeftEntries", "seek": "(($PartDigest_2 = $PartDigest) AND ($PartB_2 = $PartB)) AND ($PartC_2 < 120)"}
+    ]}
+  }
+]

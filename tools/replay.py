@@ -34,6 +34,7 @@ LOCAL = [
     "managed-transaction-bytes-20261219/verify.py",
     "omni-deleted-rows-20261220/verify.py",
     "omni-node-clocks-20261217/verify.py",
+    "omni-open-controls-20261220/verify.py",
     "omni-optimizer-counterprobes-20261217/verify.py",
     "omni-predicate-options-20261219/verify.py",
     "omni-profile-resources-20261219/verify.py",
