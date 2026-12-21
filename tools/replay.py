@@ -18,6 +18,7 @@ LOCAL = [
     "catalog-projections-20261219/verify_managed.py",
     "docs-diff-20261010/verify.py",
     "emulator-1.5.60-20261208/verify.py",
+    "engine-controls-20261221/verify.py",
     "fk-index-resolution-20261118/verify.py",
     "fts-index-choice-20260915/verify.py",
     "join-matrix-20260916/verify.py",

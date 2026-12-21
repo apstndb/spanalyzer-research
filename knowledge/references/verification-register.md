@@ -38,6 +38,8 @@ Keep the `score_version` change separate from the orphan checks. Repeat orphan, 
 
 [December 15 control](../research/runtime-verification/evidence/reverification-20261215/emulator/comparison.tsv)
 
+[The archived 1.5.62 replay](../research/runtime-verification/engine-controls-20261221.md#rechecking-the-saved-emulator-results) still shows both orphan rows on amd64 and arm64. Repeat the accepted and rejected child keys together when the image or FK implementation changes.
+
 - [Cloud Spanner Emulator 1.5.57 source audit and unannounced changes](../research/runtime-verification/cloud-spanner-emulator-1.5.57-source-audit.md)
 - [Cloud Spanner Emulator 1.5.57 verification](../research/runtime-verification/cloud-spanner-emulator-1.5.57-verification.md)
 - [Cloud Spanner Emulator 1.5.60 verification](../research/runtime-verification/cloud-spanner-emulator-1.5.60-20261208.md)
@@ -86,7 +88,7 @@ Compare scalar and array renewal, expiry, invalid inputs and post-ACK delivery w
 
 **Trigger** — Parser or runtime dependency change, new upstream release or new function.
 
-Pin known working and rejected controls. Recheck the delimiter regression on the next runtime. Treat parser, catalog, resolver and runtime as separate observations.
+Pin known working and rejected controls. Repeat the [two-row delimiter controls](../research/runtime-verification/engine-controls-20261221.md#crossing-delimiters-and-sort-keys) after an engine change. On managed Spanner, check all four pairs before extending the earlier single-row observation. Treat parser, catalog, resolver and runtime as separate observations.
 
 [December 15 control](../research/runtime-verification/evidence/reverification-20261215/focus/cases.tsv)
 

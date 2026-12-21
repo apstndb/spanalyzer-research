@@ -1,0 +1,138 @@
+package main
+
+import (
+	"cloud.google.com/go/spanner"
+	"cloud.google.com/go/spanner/admin/database/apiv1/databasepb"
+	"context"
+	"encoding/json"
+	"fmt"
+	b "github.com/apstndb/spanemuboost"
+	"google.golang.org/protobuf/encoding/protojson"
+	"os"
+	"strings"
+	"time"
+)
+
+type obj = map[string]any
+type step struct {
+	SQL   string
+	RPC   string
+	Label string
+}
+type issue struct{ Steps []step }
+type fixture struct{ Issues map[string]issue }
+
+func check(e error) {
+	if e != nil {
+		panic(e)
+	}
+}
+func main() {
+	images := map[string]string{
+		"1.5.62":     "75b3e9927053afef83e082f8211cae17673cfc6a9447819b6d49c6a1dba40dbb",
+		"arm-1.5.62": "8d5a3e450393a55bdeac8eebcaf47ca5f7216c832474988eaa6a3d636a098c12",
+		"1.5.60":     "2d74efc8c481ea7d8144aca5e3bbd3f6651b82036c2a52e181da9acca9c5d275",
+		"1.5.61":     "70ec012f4c286ba2e7d5f38b81d1e2ddc6aef215553cbbad9239c194068a1b55",
+	}
+	a, ok := images[os.Args[1]]
+	if !ok {
+		panic("choose a known image")
+	}
+	blob, err := os.ReadFile(os.Args[2])
+	check(err)
+	var v fixture
+	check(json.Unmarshal(blob, &v))
+	ctx, cancel := context.WithTimeout(context.Background(), 7*time.Minute)
+	defer cancel()
+	rt, e := b.Run(ctx, b.BackendEmulator, b.WithContainerImage("gcr.io/cloud-spanner-emulator/emulator@sha256:"+a))
+	check(e)
+	defer func() { check(rt.Close()) }()
+	p, e := b.RuntimeImageProvenance(ctx, rt)
+	check(e)
+	expected := "linux/amd64"
+	if os.Args[1] == "arm-1.5.62" {
+		expected = "linux/arm64"
+	}
+	if !p.ObservedByThisProcess || p.Platform != expected {
+		panic("inspect")
+	}
+	out := json.NewEncoder(os.Stdout)
+	check(out.Encode(obj{"image": p, "version": os.Args[1]}))
+	for i := 419; i <= 428; i++ {
+		id := fmt.Sprint(i)
+		f, ok := v.Issues[id]
+		if !ok {
+			panic(id)
+		}
+		func() {
+			c, e := b.OpenClients(ctx, rt, b.WithRandomDatabaseID())
+			check(e)
+			defer func() { check(c.Close()) }()
+			redact := func(s string) string { return strings.ReplaceAll(s, c.DatabaseID, "<db>") }
+			for _, q := range f.Steps {
+				r := obj{"issue": id, "step": q.Label}
+				err := func() error {
+					call, stop := context.WithTimeout(ctx, 15*time.Second)
+					defer stop()
+					if q.Label == "export" {
+						got, err := c.DatabaseClient.GetDatabaseDdl(call, &databasepb.GetDatabaseDdlRequest{Database: c.DatabasePath()})
+						if err != nil {
+							return err
+						}
+						z := []string{}
+						for _, s := range got.Statements {
+							z = append(z, redact(s))
+						}
+						r["ddl"] = z
+						return nil
+					}
+					sql := strings.ReplaceAll(q.SQL, "PLACEHOLDER", string(rune(96))+c.DatabaseID+string(rune(96)))
+					switch strings.Fields(sql)[0] {
+					case "CREATE", "ALTER":
+						op, e := c.DatabaseClient.UpdateDatabaseDdl(call, &databasepb.UpdateDatabaseDdlRequest{Database: c.DatabasePath(), Statements: []string{sql}})
+						if e != nil {
+							return e
+						}
+						return op.Wait(call)
+					case "INSERT":
+						var count int64
+						_, err := c.Client.ReadWriteTransaction(call, func(ctx context.Context, tx *spanner.ReadWriteTransaction) error {
+							var e error
+							count, e = tx.Update(ctx, spanner.NewStatement(sql))
+							return e
+						})
+						if err == nil {
+							r["affected"] = count
+						}
+						return err
+					case "SELECT":
+						t := c.Client.Single()
+						defer t.Close()
+						rows := []obj{}
+						err := t.Query(call, spanner.NewStatement(sql)).Do(func(row *spanner.Row) error {
+							rr := obj{}
+							for k, col := range row.ColumnNames() {
+								var val spanner.GenericColumnValue
+								check(row.Column(k, &val))
+								data, e := protojson.Marshal(val.Value)
+								check(e)
+								rr[col] = json.RawMessage(data)
+							}
+							rows = append(rows, rr)
+							return nil
+						})
+						r["rows"] = rows
+						return err
+					default:
+						panic("statement")
+					}
+				}()
+				r["code"] = spanner.ErrCode(err).String()
+				if err != nil {
+					r["detail"] = redact(spanner.ErrDesc(err))
+				}
+				check(out.Encode(r))
+			}
+		}()
+	}
+}
