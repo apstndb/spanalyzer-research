@@ -140,6 +140,12 @@
       "document_kind": "navigation"
     },
     {
+      "entry_id": "research/runtime-verification/engine-controls-20261221",
+      "path": "knowledge/research/runtime-verification/engine-controls-20261221.md",
+      "parent_entry_id": "research/runtime-verification/index",
+      "document_kind": "concept"
+    },
+    {
       "entry_id": "research/runtime-verification/finite-sql-choices-20261109",
       "path": "knowledge/research/runtime-verification/finite-sql-choices-20261109.md",
       "parent_entry_id": "research/runtime-verification/index",

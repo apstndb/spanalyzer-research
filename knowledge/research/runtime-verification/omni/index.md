@@ -139,6 +139,8 @@ observation date. Same-day rows without exact times have no claimed order.
 | 2026-12-20 UTC, r4 LTS.3 and r6.2, linux/amd64 | Follow-up | Both builds matched on 751 index controls. With an unchanged key supplied, changing the sign of stored zero gave different reciprocals through the table and covering index. | [Stored index entries](../update-index-mutation-counts-20261220.md#additional-controls-on-omni-only) |
 | 2026-12-20 UTC, r4 LTS.3 and r6.2, linux/arm64 | Follow-up | At a fixed timestamp on Omni, the same index and table reads reported 40,000, 0, and later 40,000 again in `deleted_rows_scanned`, while additional writes changed strong reads separately. | [Fixed read timestamps](../omni-deleted-rows-20261220.md) |
 | 2026-12-20 UTC, r4 LTS.3, linux/amd64 and linux/arm64 | Follow-up | Both runs agreed on 117 cases covering effective v5, timestamp cutoffs, array bindings and histogram buckets. | [Q8, Q9, Q11 and Q17](../omni-open-controls-20261220.md) |
+| 2026-12-21 UTC, r4 LTS.3, r6.1 and r6.2, linux/arm64 | Recheck | The 29 original controls matched their previous outcomes on LTS and r6.1. The r6.2 rows matched r6.1. | [Prior cases](../evidence/reverification-20261215/focus/cases.tsv), [reads](../evidence/engine-controls-20261221/reads.jsonl) |
+| 2026-12-21 UTC, r4 LTS.3, r6.1 and r6.2, linux/arm64 | First coverage | Equal nonempty delimiters and constant keys failed under every tested automatic parameter setting. The opposite pairs returned ordered strings. | [Query](../engine-controls-20261221.md#crossing-delimiters-and-sort-keys), [reads](../evidence/engine-controls-20261221/reads.jsonl) |
 
 ## Publication and source context
 

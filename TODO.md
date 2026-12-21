@@ -6,6 +6,6 @@ The [matched physical reader checks](knowledge/research/runtime-verification/man
 
 1. Repeat the lease controls with a managed fixture. Separate delayed delivery from token renewal and caller-visible write accounting.
 2. Compare the 58 additional seek cases on managed Spanner with an explicit statistics package and effective optimizer version.
-3. On the next engine change, rerun the orphan-row and aggregate-ordering controls. Preserve each observed change in its engine history.
+3. Compare [the two-row delimiter controls](knowledge/research/runtime-verification/engine-controls-20261221.md) on managed Spanner. Repeat the paired foreign key cases on the next Emulator build.
 
 Obtain authorization for any new cloud fixture and its cleanup before running it.

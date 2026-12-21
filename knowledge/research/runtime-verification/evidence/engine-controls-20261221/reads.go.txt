@@ -1,0 +1,122 @@
+// Replay the pinned SELECTs against one owned local container. No endpoint attachment.
+package main
+
+import (
+	"context"
+	"crypto/sha256"
+	"encoding/json"
+	"fmt"
+	"net"
+	"os"
+	"slices"
+	"strings"
+	"time"
+
+	"cloud.google.com/go/spanner"
+	b "github.com/apstndb/spanemuboost"
+	"google.golang.org/api/iterator"
+	"google.golang.org/grpc/status"
+)
+
+type result struct {
+	Code  string
+	Rows  int
+	Value string
+}
+
+func check(err error) {
+	if err != nil {
+		panic(err)
+	}
+}
+
+func read(ctx context.Context, client *spanner.Client, sql string, aggregate bool) result {
+	it := client.Single().Query(ctx, spanner.Statement{SQL: sql})
+	defer it.Stop()
+	r := result{Code: "OK"}
+	for {
+		row, err := it.Next()
+		if err == iterator.Done {
+			return r
+		}
+		if err != nil {
+			r.Code = status.Code(err).String()
+			return r
+		}
+		r.Rows++
+		if !aggregate || r.Rows != 1 {
+			panic("unexpected row")
+		}
+		check(row.Column(0, &r.Value))
+	}
+}
+
+func main() {
+	if len(os.Args) != 3 || !strings.HasPrefix(os.Getenv("DOCKER_HOST"), "unix:///") || os.Getenv("DOCKER_CONTEXT") != "" || os.Getenv("TESTCONTAINERS_HOST_OVERRIDE") != "" || os.Getenv("SPANNER_EMULATOR_HOST") != "" || b.EndpointConfiguredForBackend(b.BackendOmni) || b.EndpointConfiguredForBackend(b.BackendEmulator) {
+		panic("expected a target and queries.json on local Docker without an attached endpoint")
+	}
+	key := os.Args[1]
+	digest := map[string]string{
+		"lts":    "e1ee15b1b1f9e2f32ce9b9935998ce96f584ef60d3abe550d67dbc2a5eca521b",
+		"r61":    "74127626211574f815c09b5cda709ad20edbf9806925ece768e3b7148e821f2c",
+		"r62":    "3e0a92fe76faa8171a1fd0c73c4306bda40281ae1fb2ec672115014c7273edcb",
+		"e61amd": "70ec012f4c286ba2e7d5f38b81d1e2ddc6aef215553cbbad9239c194068a1b55",
+		"e62amd": "75b3e9927053afef83e082f8211cae17673cfc6a9447819b6d49c6a1dba40dbb",
+		"e62arm": "8d5a3e450393a55bdeac8eebcaf47ca5f7216c832474988eaa6a3d636a098c12",
+	}[key]
+	if digest == "" {
+		panic("unknown target")
+	}
+	backend, prefix, platform := b.BackendOmni, "us-docker.pkg.dev/spanner-omni/images/spanner-omni", "linux/arm64"
+	if strings.HasPrefix(key, "e") {
+		backend, prefix = b.BackendEmulator, "gcr.io/cloud-spanner-emulator/emulator"
+		if strings.HasSuffix(key, "amd") {
+			platform = "linux/amd64"
+		}
+	}
+	image := prefix + "@sha256:" + digest
+	src, err := os.ReadFile(os.Args[2])
+	check(err)
+	if fmt.Sprintf("%x", sha256.Sum256(src)) != "eb9bbd22d54c14817e019d5ff865cf4fe49261d215157380f9221ab233d516a6" {
+		panic("unexpected fixture")
+	}
+	var q map[string]string
+	check(json.Unmarshal(src, &q))
+	// Cross the delimiter with the constant key on two rows. Only the diagonal matches.
+	for _, mode := range []string{"default", "OFF", "ON", "AUTO"} {
+		hint := ""
+		if mode != "default" {
+			hint = "@{AUTO_PARAMETER='" + mode + "'} "
+		}
+		for _, d := range []string{":", "|"} {
+			for _, k := range []string{":", "|"} {
+				q["pair/"+mode+"/"+d+k] = hint + fmt.Sprintf("SELECT STRING_AGG(CAST(x AS STRING), '%s' ORDER BY CAST('%s' AS STRING), x) AS v FROM UNNEST([2,1]) AS x", d, k)
+			}
+		}
+	}
+	var ids []string
+	for id := range q {
+		ids = append(ids, id)
+	}
+	slices.Sort(ids)
+	ctx, cancel := context.WithTimeout(context.Background(), 6*time.Minute)
+	defer cancel()
+	env, err := b.RunWithClients(ctx, backend, b.WithContainerImage(image), b.ForceSchemaTeardown())
+	check(err)
+	defer func() { check(env.Close()) }()
+	host, _, err := net.SplitHostPort(env.Runtime().URI())
+	check(err)
+	if host != "localhost" && !net.ParseIP(host).IsLoopback() {
+		panic("not loopback")
+	}
+	p, err := b.RuntimeImageProvenance(ctx, env.Runtime())
+	check(err)
+	if !p.ObservedByThisProcess || p.RequestedImage != image || p.ImageID != "sha256:"+digest || p.Platform != platform {
+		panic("unexpected image")
+	}
+	results := map[string]result{}
+	for _, id := range ids {
+		results[id] = read(ctx, env.Client, q[id], !strings.HasPrefix(id, "schema/"))
+	}
+	check(json.NewEncoder(os.Stdout).Encode(map[string]any{"target": key, "image": p, "results": results}))
+}

@@ -1,0 +1,407 @@
+{
+  "runner_sha256": "0e4ba0ad116f2bf2e6b11a775cb29dfdaa1ffed09158c788768fffd401504b9b",
+  "steps_sha256": "255075917c7d45db98d2b9d412a0ebeb152300daf24b7bc20c83609856fcda78",
+  "runs": {
+    "1.5.60": {
+      "header": {
+        "image": {
+          "RequestedImage": "gcr.io/cloud-spanner-emulator/emulator@sha256:2d74efc8c481ea7d8144aca5e3bbd3f6651b82036c2a52e181da9acca9c5d275",
+          "ImageID": "sha256:2d74efc8c481ea7d8144aca5e3bbd3f6651b82036c2a52e181da9acca9c5d275",
+          "IndexDigest": "",
+          "ManifestDigest": "sha256:2d74efc8c481ea7d8144aca5e3bbd3f6651b82036c2a52e181da9acca9c5d275",
+          "Platform": "linux/amd64",
+          "ObservedAt": "2026-12-17T12:11:58.278215Z",
+          "Source": "container_inspect",
+          "ObservedByThisProcess": true
+        },
+        "version": "1.5.60"
+      },
+      "jsonl_sha256": "7fdf11d4fffdbe164f067e973e8b1563d021b253058a439ee207bfe82b22ae3b"
+    },
+    "1.5.61": {
+      "header": {
+        "image": {
+          "RequestedImage": "gcr.io/cloud-spanner-emulator/emulator@sha256:70ec012f4c286ba2e7d5f38b81d1e2ddc6aef215553cbbad9239c194068a1b55",
+          "ImageID": "sha256:70ec012f4c286ba2e7d5f38b81d1e2ddc6aef215553cbbad9239c194068a1b55",
+          "IndexDigest": "",
+          "ManifestDigest": "sha256:70ec012f4c286ba2e7d5f38b81d1e2ddc6aef215553cbbad9239c194068a1b55",
+          "Platform": "linux/amd64",
+          "ObservedAt": "2026-12-17T11:29:47.704189Z",
+          "Source": "container_inspect",
+          "ObservedByThisProcess": true
+        },
+        "version": "1.5.61"
+      },
+      "jsonl_sha256": "1593eef2c3d21b8767d8e9eea66aeb08e0790333bcfd70be28e1dc57f038e59e"
+    },
+    "1.5.62": {
+      "header": {
+        "image": {
+          "RequestedImage": "gcr.io/cloud-spanner-emulator/emulator@sha256:75b3e9927053afef83e082f8211cae17673cfc6a9447819b6d49c6a1dba40dbb",
+          "ImageID": "sha256:75b3e9927053afef83e082f8211cae17673cfc6a9447819b6d49c6a1dba40dbb",
+          "IndexDigest": "",
+          "ManifestDigest": "sha256:75b3e9927053afef83e082f8211cae17673cfc6a9447819b6d49c6a1dba40dbb",
+          "Platform": "linux/amd64",
+          "ObservedAt": "2026-12-17T11:29:42.829891Z",
+          "Source": "container_inspect",
+          "ObservedByThisProcess": true
+        },
+        "version": "1.5.62"
+      },
+      "jsonl_sha256": "6638a8802a3da9ea8730d00d72de5f1cbc379d24e403652cac1bd13e6fb24743"
+    },
+    "arm-1.5.62": {
+      "header": {
+        "image": {
+          "RequestedImage": "gcr.io/cloud-spanner-emulator/emulator@sha256:8d5a3e450393a55bdeac8eebcaf47ca5f7216c832474988eaa6a3d636a098c12",
+          "ImageID": "sha256:8d5a3e450393a55bdeac8eebcaf47ca5f7216c832474988eaa6a3d636a098c12",
+          "IndexDigest": "",
+          "ManifestDigest": "sha256:8d5a3e450393a55bdeac8eebcaf47ca5f7216c832474988eaa6a3d636a098c12",
+          "Platform": "linux/arm64",
+          "ObservedAt": "2026-12-17T11:29:33.112803Z",
+          "Source": "container_inspect",
+          "ObservedByThisProcess": true
+        },
+        "version": "arm-1.5.62"
+      },
+      "jsonl_sha256": "82a59b5cee213a4b09f638496a80caf38607cdcf886e4f64c1db3116f664c859"
+    }
+  },
+  "issues_61_62": [
+    {
+      "code": "OK",
+      "issue": "419",
+      "step": "table-option"
+    },
+    {
+      "code": "InvalidArgument",
+      "detail": "Table not found: INFORMATION_SCHEMA.TABLE_OPTIONS [at 1:15]\nSELECT * FROM INFORMATION_SCHEMA.TABLE_OPTIONS WHERE TABLE_NAME='GapOption'\n              ^",
+      "issue": "419",
+      "rows": [],
+      "step": "table-option-catalog"
+    },
+    {
+      "code": "OK",
+      "ddl": [
+        "CREATE TABLE GapOption (\n  Id INT64 NOT NULL,\n) PRIMARY KEY(Id)"
+      ],
+      "issue": "419",
+      "step": "export"
+    },
+    {
+      "code": "InvalidArgument",
+      "detail": "Table not found: INFORMATION_SCHEMA.INDEX_OPTIONS [at 1:15]\nSELECT * FROM INFORMATION_SCHEMA.INDEX_OPTIONS LIMIT 1\n              ^",
+      "issue": "420",
+      "rows": [],
+      "step": "index-options"
+    },
+    {
+      "code": "InvalidArgument",
+      "detail": "Unrecognized name: IS_INHERITED [at 1:8]\nSELECT IS_INHERITED FROM INFORMATION_SCHEMA.COLUMN_OPTIONS LIMIT 1\n       ^",
+      "issue": "421",
+      "rows": [],
+      "step": "column-is-inherited"
+    },
+    {
+      "code": "OK",
+      "issue": "422",
+      "step": "base-table"
+    },
+    {
+      "code": "InvalidArgument",
+      "detail": "rpc error: code = InvalidArgument desc = OPTIONS clause is not supported for property definitions [at 1:83]\n...NODE TABLES (GapT PROPERTIES(Id OPTIONS(description='id')))\n                                          ^\nerror details: name = Unknown  desc = proto: not found",
+      "issue": "422",
+      "step": "property-only"
+    },
+    {
+      "code": "OK",
+      "issue": "423",
+      "step": "base-table"
+    },
+    {
+      "code": "InvalidArgument",
+      "detail": "rpc error: code = InvalidArgument desc = OPTIONS clause is not supported for labels [at 1:80]\n...NODE TABLES (GapT DEFAULT LABEL OPTIONS(description='thing') PROPERTIES(Id))\n                                          ^\nerror details: name = Unknown  desc = proto: not found",
+      "issue": "423",
+      "step": "label-only"
+    },
+    {
+      "code": "OK",
+      "issue": "424",
+      "step": "score-option"
+    },
+    {
+      "code": "OK",
+      "issue": "424",
+      "rows": [
+        {
+          "OPTION_NAME": "score_version",
+          "OPTION_VALUE": "1"
+        }
+      ],
+      "step": "score-catalog"
+    },
+    {
+      "code": "OK",
+      "ddl": [
+        "ALTER DATABASE <db> SET OPTIONS (score_version = 1)"
+      ],
+      "issue": "424",
+      "step": "export"
+    },
+    {
+      "code": "InvalidArgument",
+      "detail": "Table not found: INFORMATION_SCHEMA.CHANGE_STREAM_PRIVILEGES [at 1:15]\nSELECT * FROM INFORMATION_SCHEMA.CHANGE_STREAM_PRIVILEGES LIMIT 1\n              ^",
+      "issue": "425",
+      "rows": [],
+      "step": "change-stream-privileges"
+    },
+    {
+      "code": "InvalidArgument",
+      "detail": "Table not found: INFORMATION_SCHEMA.MODEL_PRIVILEGES [at 1:15]\nSELECT * FROM INFORMATION_SCHEMA.MODEL_PRIVILEGES LIMIT 1\n              ^",
+      "issue": "425",
+      "rows": [],
+      "step": "model-privileges"
+    },
+    {
+      "code": "InvalidArgument",
+      "detail": "Table not found: INFORMATION_SCHEMA.ROLE_CHANGE_STREAM_GRANTS [at 1:15]\nSELECT * FROM INFORMATION_SCHEMA.ROLE_CHANGE_STREAM_GRANTS LIMIT 1\n              ^",
+      "issue": "425",
+      "rows": [],
+      "step": "role-change-stream-grants"
+    },
+    {
+      "code": "InvalidArgument",
+      "detail": "Table not found: INFORMATION_SCHEMA.ROLE_COLUMN_GRANTS [at 1:15]\nSELECT * FROM INFORMATION_SCHEMA.ROLE_COLUMN_GRANTS LIMIT 1\n              ^",
+      "issue": "425",
+      "rows": [],
+      "step": "role-column-grants"
+    },
+    {
+      "code": "InvalidArgument",
+      "detail": "Table not found: INFORMATION_SCHEMA.ROLE_GRANTEES [at 1:15]\nSELECT * FROM INFORMATION_SCHEMA.ROLE_GRANTEES LIMIT 1\n              ^",
+      "issue": "425",
+      "rows": [],
+      "step": "role-grantees"
+    },
+    {
+      "code": "InvalidArgument",
+      "detail": "Table not found: INFORMATION_SCHEMA.ROLE_MODEL_GRANTS [at 1:15]\nSELECT * FROM INFORMATION_SCHEMA.ROLE_MODEL_GRANTS LIMIT 1\n              ^",
+      "issue": "425",
+      "rows": [],
+      "step": "role-model-grants"
+    },
+    {
+      "code": "InvalidArgument",
+      "detail": "Table not found: INFORMATION_SCHEMA.ROLE_ROUTINE_GRANTS [at 1:15]\nSELECT * FROM INFORMATION_SCHEMA.ROLE_ROUTINE_GRANTS LIMIT 1\n              ^",
+      "issue": "425",
+      "rows": [],
+      "step": "role-routine-grants"
+    },
+    {
+      "code": "InvalidArgument",
+      "detail": "Table not found: INFORMATION_SCHEMA.ROLE_TABLE_GRANTS [at 1:15]\nSELECT * FROM INFORMATION_SCHEMA.ROLE_TABLE_GRANTS LIMIT 1\n              ^",
+      "issue": "425",
+      "rows": [],
+      "step": "role-table-grants"
+    },
+    {
+      "code": "InvalidArgument",
+      "detail": "Table not found: INFORMATION_SCHEMA.ROUTINE_PRIVILEGES [at 1:15]\nSELECT * FROM INFORMATION_SCHEMA.ROUTINE_PRIVILEGES LIMIT 1\n              ^",
+      "issue": "425",
+      "rows": [],
+      "step": "routine-privileges"
+    },
+    {
+      "code": "InvalidArgument",
+      "detail": "Table not found: INFORMATION_SCHEMA.TABLE_PRIVILEGES [at 1:15]\nSELECT * FROM INFORMATION_SCHEMA.TABLE_PRIVILEGES LIMIT 1\n              ^",
+      "issue": "425",
+      "rows": [],
+      "step": "table-privileges"
+    },
+    {
+      "code": "OK",
+      "issue": "426",
+      "step": "parent"
+    },
+    {
+      "affected": 1,
+      "code": "OK",
+      "issue": "426",
+      "step": "seed"
+    },
+    {
+      "code": "OK",
+      "issue": "426",
+      "step": "inverse"
+    },
+    {
+      "code": "OK",
+      "issue": "426",
+      "step": "covered"
+    },
+    {
+      "code": "FailedPrecondition",
+      "detail": "Foreign key `CycleInverseFk` constraint violation on table `CycleInverse`. Cannot find referenced key `{Int64(3), Int64(1), Int64(2)}` in table `ParentTriple`.",
+      "issue": "426",
+      "step": "inverse-2-3-1"
+    },
+    {
+      "affected": 1,
+      "code": "OK",
+      "issue": "426",
+      "step": "inverse-3-1-2"
+    },
+    {
+      "affected": 1,
+      "code": "OK",
+      "issue": "426",
+      "step": "covered-valid"
+    },
+    {
+      "code": "FailedPrecondition",
+      "detail": "Foreign key `CycleCoveredFk` constraint violation on table `CycleCovered`. Cannot find referenced key `{Int64(2), Int64(3), Int64(1)}` in table `ParentTriple`.",
+      "issue": "426",
+      "step": "covered-invalid"
+    },
+    {
+      "code": "OK",
+      "issue": "426",
+      "rows": [
+        {
+          "CA": "3",
+          "CB": "1",
+          "CC": "2"
+        }
+      ],
+      "step": "inverse-rows"
+    },
+    {
+      "code": "OK",
+      "issue": "426",
+      "rows": [
+        {
+          "CA": "3",
+          "CB": "1",
+          "CC": "2"
+        }
+      ],
+      "step": "inverse-orphans"
+    },
+    {
+      "code": "OK",
+      "issue": "427",
+      "step": "parent"
+    },
+    {
+      "code": "OK",
+      "issue": "427",
+      "step": "first"
+    },
+    {
+      "code": "OK",
+      "issue": "427",
+      "step": "second"
+    },
+    {
+      "code": "FailedPrecondition",
+      "detail": "Foreign key `FK_sales_order_shipping_address_AD07316E89CBA1FD_1` constraint violation on table `sales_order_shipping`. Cannot find referenced key `{Int64(999)}` in table `address`.",
+      "issue": "427",
+      "step": "first-invalid"
+    },
+    {
+      "affected": 1,
+      "code": "OK",
+      "issue": "427",
+      "step": "second-invalid"
+    },
+    {
+      "code": "OK",
+      "issue": "427",
+      "rows": [
+        {
+          "order_id": "100",
+          "shipping_address_id": "999"
+        }
+      ],
+      "step": "orphans"
+    },
+    {
+      "code": "OK",
+      "issue": "427",
+      "step": "noncolliding"
+    },
+    {
+      "code": "FailedPrecondition",
+      "detail": "Foreign key `FK_sales_order_control_address_9F71F3C0B7C30028_1` constraint violation on table `sales_order_control`. Cannot find referenced key `{Int64(999)}` in table `address`.",
+      "issue": "427",
+      "step": "control-invalid"
+    },
+    {
+      "code": "OK",
+      "issue": "427",
+      "rows": [
+        {
+          "INDEX_NAME": "IDX_sales_order_control_shipping_address_id_36D365449B6D2A52",
+          "TABLE_NAME": "sales_order_control"
+        },
+        {
+          "INDEX_NAME": "IDX_sales_order_shipping_address_id_BF3CF24FB4130FD9",
+          "TABLE_NAME": "sales_order_shipping"
+        }
+      ],
+      "step": "index-owner"
+    },
+    {
+      "code": "OK",
+      "issue": "428",
+      "step": "base"
+    },
+    {
+      "affected": 2,
+      "code": "OK",
+      "issue": "428",
+      "step": "seed"
+    },
+    {
+      "code": "OK",
+      "issue": "428",
+      "step": "graph-unique"
+    },
+    {
+      "code": "OK",
+      "issue": "428",
+      "rows": [
+        {
+          "PROPERTY_GRAPH_METADATA_JSON": "{\"catalog\":\"\",\"labels\":[{\"name\":\"GapT\",\"propertyDeclarationNames\":[\"Id\"]}],\"name\":\"GapGraphKeyTrue\",\"nodeTables\":[{\"baseCatalogName\":\"\",\"baseSchemaName\":\"\",\"baseTableName\":\"GapT\",\"keyColumns\":[\"Name\"],\"kind\":\"NODE\",\"labelNames\":[\"GapT\"],\"name\":\"GapT\",\"propertyDefinitions\":[{\"propertyDeclarationName\":\"Id\",\"valueExpressionSql\":\"Id\"}]}],\"propertyDeclarations\":[{\"name\":\"Id\",\"type\":\"INT64\"}],\"schema\":\"\"}",
+          "PROPERTY_GRAPH_NAME": "GapGraphKeyTrue"
+        }
+      ],
+      "step": "graph-catalog"
+    },
+    {
+      "code": "OK",
+      "ddl": [
+        "CREATE TABLE GapT (\n  Id INT64 NOT NULL,\n  Name STRING(MAX),\n  J JSON,\n) PRIMARY KEY(Id)",
+        "CREATE PROPERTY GRAPH GapGraphKeyTrue\nNODE TABLES(\n  GapT KEY(Name) LABEL GapT PROPERTIES(\nId)\n)"
+      ],
+      "issue": "428",
+      "step": "export"
+    }
+  ],
+  "exceptions_60": [
+    {
+      "code": "OK",
+      "issue": "424",
+      "rows": [],
+      "step": "score-catalog"
+    },
+    {
+      "code": "OK",
+      "ddl": [
+        "ALTER DATABASE <db> SET OPTIONS (score_version = '')"
+      ],
+      "issue": "424",
+      "step": "export"
+    }
+  ]
+}
