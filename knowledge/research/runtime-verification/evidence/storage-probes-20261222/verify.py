@@ -30,6 +30,15 @@ def indexed(rows, count):
     return cases
 
 
+def check_projections(sql, trees, *, statements, shapes):
+    assert len(sql) == statements and len(trees) == shapes
+    assert all(sha(stmt)[:16] == key for key, stmt in sql.items())
+    for key, nodes in trees.items():
+        numbers = {n[0] for n in nodes}
+        assert nodes and sha(nodes)[:16] == key and len(numbers) == len(nodes)
+        assert all(c in numbers for n in nodes for c in n[-1])
+
+
 def check_inputs():
     batches = list(fixture.batches())
     seed = load("seed")
@@ -38,12 +47,7 @@ def check_inputs():
         assert record["table"] == batch["table"] and record["offset"] == batch["offset"]
         assert record["rows"] == len(batch["values"])
         assert all(len(r) == len(batch["columns"]) for r in batch["values"])
-    for key, statement in load("queries").items():
-        assert sha(statement)[:16] == key
-    for key, nodes in load("relations").items():
-        numbers = {n[0] for n in nodes}
-        assert sha(nodes)[:16] == key and len(numbers) == len(nodes)
-        assert all(c in numbers for n in nodes for c in n[-1])
+    check_projections(load("queries"), load("relations"), statements=75, shapes=29)
 
     meta = load("runtime")
     schema = hashlib.sha256((ROOT / "schema.sql").read_bytes()).hexdigest()
@@ -269,8 +273,7 @@ def check_orders(meta):
     """Validate results and actual work on identical order and filter scopes."""
     inputs, rows = load("ordered-inputs"), load("ordered-reads")
     trees, sql, runs = inputs["relations"], inputs["queries"], inputs["runs"]
-    assert len(sql) == 16 and all(sha(stmt)[:16] == k for k, stmt in sql.items())
-    assert all(sha(nodes)[:16] == k for k, nodes in trees.items())
+    check_projections(sql, trees, statements=16, shapes=12)
     assert runs.keys() == meta.keys()
     for key, run in runs.items():
         check_run(meta[key], run, rows)

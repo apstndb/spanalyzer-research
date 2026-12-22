@@ -2479,7 +2479,7 @@
     "storage-probes-20261222/schema.sql": "57cdc11c10f34f8fd66fcd40bc85003e6228b2e0c3d1f149c299c9ac104a960c",
     "storage-probes-20261222/seed.json": "2edf1a0bcd85d2e53717160f35bfd429494bcb1c20ba183e48a3d20cf641d4e3",
     "storage-probes-20261222/updates.json": "89b0548d000f2803a35e6940070b62d07f5e3dece796de074033b3000824e9e9",
-    "storage-probes-20261222/verify.py": "ca59fae6c27e19f7a4bb854c8ab0c8e1d10801071c1f1751d759783d82eb472e",
+    "storage-probes-20261222/verify.py": "cb72d7fb0cdf23db65bd46eedca2e3b26fd1e9fe20898e6d677260a4630021a0",
     "timestamp-condition-20261207/observations.json": "194b5ec0c9256a74dc7071386f023db5d89b1ea1b1d75ed6109bc2717c083cc0",
     "timestamp-condition-20261207/probe.go.txt": "b0476a54a58fe5416301a526dc54555ca8fe79c99c3af2fba779b23c84451f2b",
     "unnamed-generated-reads-20261203/nested-result-shapes.json": "3d32cf3b64a080795df4518cbafd3bc74d0e703819125abd2c2e16c0fd48ab59",
