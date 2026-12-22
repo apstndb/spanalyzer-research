@@ -30,6 +30,7 @@ preserve the baseline.
 
 ## Selected investigations
 
+- [Grouping, scans and DML plans on Spanner Omni](group-plan-20261222.md) compares 540 `PLAN` and `PROFILE` grouping and scan pairs plus 372 statement controls and 108 Go `AnalyzeQuery` calls across two Omni builds.
 - [When an index saves work on Spanner Omni](storage-probes-20261222.md) compares 1,250 PLAN and PROFILE pairs, index membership changes and concurrent writes across two builds.
 - [STRING_AGG ordering and Emulator foreign keys](engine-controls-20261221.md) crosses nonempty delimiters and sort keys on six targets and checks the December 17 integrity results.
 - [When an UPDATE rewrites a stored index entry](update-index-mutation-counts-20261220.md) compares 1,024 commits across three runtimes and checks intermediate reads and signed zero on Omni.

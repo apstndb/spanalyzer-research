@@ -1,0 +1,1423 @@
+{
+  "g01": [
+    {
+      "index": 0,
+      "inputs": [
+        1
+      ],
+      "metadata": {
+        "execution_method": "Row"
+      },
+      "operator": "Serialize Result"
+    },
+    {
+      "index": 1,
+      "inputs": [
+        2
+      ],
+      "metadata": {
+        "call_type": "Global",
+        "execution_method": "Row",
+        "iterator_type": "Stream"
+      },
+      "operator": "Aggregate"
+    },
+    {
+      "index": 2,
+      "inputs": [
+        3
+      ],
+      "metadata": {
+        "distribution_table": "Ledger",
+        "execution_method": "Row",
+        "split_ranges_aligned": "false",
+        "subquery_cluster_node": "3"
+      },
+      "operator": "Distributed Union"
+    },
+    {
+      "index": 3,
+      "inputs": [
+        4
+      ],
+      "metadata": {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "iterator_type": "Stream"
+      },
+      "operator": "Aggregate"
+    },
+    {
+      "index": 4,
+      "inputs": [
+        5
+      ],
+      "metadata": {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "subquery_cluster_node": "5"
+      },
+      "operator": "Distributed Union"
+    },
+    {
+      "index": 5,
+      "inputs": [],
+      "metadata": {
+        "Full scan": "true",
+        "execution_method": "Row",
+        "scan_method": "Automatic",
+        "scan_target": "Ledger",
+        "scan_type": "TableScan"
+      },
+      "operator": "Scan"
+    }
+  ],
+  "g02": [
+    {
+      "index": 0,
+      "inputs": [
+        1
+      ],
+      "metadata": {
+        "execution_method": "Row"
+      },
+      "operator": "Serialize Result"
+    },
+    {
+      "index": 1,
+      "inputs": [
+        2
+      ],
+      "metadata": {
+        "call_type": "Global",
+        "execution_method": "Row",
+        "iterator_type": "Hash"
+      },
+      "operator": "Aggregate"
+    },
+    {
+      "index": 2,
+      "inputs": [
+        3
+      ],
+      "metadata": {
+        "distribution_table": "Ledger",
+        "execution_method": "Row",
+        "split_ranges_aligned": "false",
+        "subquery_cluster_node": "3"
+      },
+      "operator": "Distributed Union"
+    },
+    {
+      "index": 3,
+      "inputs": [
+        4
+      ],
+      "metadata": {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "iterator_type": "Hash"
+      },
+      "operator": "Aggregate"
+    },
+    {
+      "index": 4,
+      "inputs": [
+        5
+      ],
+      "metadata": {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "subquery_cluster_node": "5"
+      },
+      "operator": "Distributed Union"
+    },
+    {
+      "index": 5,
+      "inputs": [],
+      "metadata": {
+        "Full scan": "true",
+        "execution_method": "Row",
+        "scan_method": "Automatic",
+        "scan_target": "Ledger",
+        "scan_type": "TableScan"
+      },
+      "operator": "Scan"
+    }
+  ],
+  "g03": [
+    {
+      "index": 0,
+      "inputs": [
+        1
+      ],
+      "metadata": {
+        "execution_method": "Row"
+      },
+      "operator": "Serialize Result"
+    },
+    {
+      "index": 1,
+      "inputs": [
+        2
+      ],
+      "metadata": {
+        "call_type": "Global",
+        "execution_method": "Row",
+        "iterator_type": "Stream"
+      },
+      "operator": "Aggregate"
+    },
+    {
+      "index": 2,
+      "inputs": [
+        3
+      ],
+      "metadata": {
+        "execution_method": "Row"
+      },
+      "operator": "Minor Sort"
+    },
+    {
+      "index": 3,
+      "inputs": [
+        4
+      ],
+      "metadata": {
+        "distribution_table": "Ledger",
+        "execution_method": "Row",
+        "split_ranges_aligned": "false",
+        "subquery_cluster_node": "4"
+      },
+      "operator": "Distributed Union"
+    },
+    {
+      "index": 4,
+      "inputs": [
+        5
+      ],
+      "metadata": {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "iterator_type": "Stream"
+      },
+      "operator": "Aggregate"
+    },
+    {
+      "index": 5,
+      "inputs": [
+        6
+      ],
+      "metadata": {
+        "execution_method": "Row"
+      },
+      "operator": "Minor Sort"
+    },
+    {
+      "index": 6,
+      "inputs": [
+        7
+      ],
+      "metadata": {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "subquery_cluster_node": "7"
+      },
+      "operator": "Distributed Union"
+    },
+    {
+      "index": 7,
+      "inputs": [],
+      "metadata": {
+        "Full scan": "true",
+        "execution_method": "Row",
+        "scan_method": "Automatic",
+        "scan_target": "Ledger",
+        "scan_type": "TableScan"
+      },
+      "operator": "Scan"
+    }
+  ],
+  "g04": [
+    {
+      "index": 0,
+      "inputs": [
+        1
+      ],
+      "metadata": {
+        "distribution_table": "Ledger",
+        "execution_method": "Row",
+        "split_ranges_aligned": "false",
+        "subquery_cluster_node": "1"
+      },
+      "operator": "Distributed Union"
+    },
+    {
+      "index": 1,
+      "inputs": [
+        2
+      ],
+      "metadata": {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "subquery_cluster_node": "2"
+      },
+      "operator": "Distributed Union"
+    },
+    {
+      "index": 2,
+      "inputs": [
+        3
+      ],
+      "metadata": {
+        "execution_method": "Row"
+      },
+      "operator": "Serialize Result"
+    },
+    {
+      "index": 3,
+      "inputs": [
+        4
+      ],
+      "metadata": {
+        "execution_method": "Row",
+        "seekable_key_size": "0"
+      },
+      "operator": "Filter Scan"
+    },
+    {
+      "index": 4,
+      "inputs": [],
+      "metadata": {
+        "Full scan": "true",
+        "execution_method": "Row",
+        "scan_method": "Row",
+        "scan_target": "Ledger",
+        "scan_type": "TableScan"
+      },
+      "operator": "Scan"
+    }
+  ],
+  "g05": [
+    {
+      "index": 0,
+      "inputs": [
+        1
+      ],
+      "metadata": {
+        "distribution_table": "Ledger",
+        "execution_method": "Row",
+        "split_ranges_aligned": "false",
+        "subquery_cluster_node": "1"
+      },
+      "operator": "Distributed Union"
+    },
+    {
+      "index": 1,
+      "inputs": [
+        2
+      ],
+      "metadata": {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "subquery_cluster_node": "2"
+      },
+      "operator": "Distributed Union"
+    },
+    {
+      "index": 2,
+      "inputs": [
+        3
+      ],
+      "metadata": {
+        "execution_method": "Row"
+      },
+      "operator": "Serialize Result"
+    },
+    {
+      "index": 3,
+      "inputs": [
+        4
+      ],
+      "metadata": {
+        "execution_method": "Row",
+        "seekable_key_size": "2"
+      },
+      "operator": "Filter Scan"
+    },
+    {
+      "index": 4,
+      "inputs": [],
+      "metadata": {
+        "execution_method": "Row",
+        "scan_method": "Row",
+        "scan_target": "Ledger",
+        "scan_type": "TableScan"
+      },
+      "operator": "Scan"
+    }
+  ],
+  "g06": [
+    {
+      "index": 0,
+      "inputs": [
+        1
+      ],
+      "metadata": {
+        "execution_method": "Row"
+      },
+      "operator": "Serialize Result"
+    },
+    {
+      "index": 1,
+      "inputs": [
+        2
+      ],
+      "metadata": {
+        "call_type": "Global",
+        "execution_method": "Row",
+        "iterator_type": "Stream"
+      },
+      "operator": "Aggregate"
+    },
+    {
+      "index": 2,
+      "inputs": [
+        3
+      ],
+      "metadata": {
+        "execution_method": "Row"
+      },
+      "operator": "Sort"
+    },
+    {
+      "index": 3,
+      "inputs": [
+        4
+      ],
+      "metadata": {
+        "distribution_table": "Ledger",
+        "execution_method": "Row",
+        "split_ranges_aligned": "false",
+        "subquery_cluster_node": "4"
+      },
+      "operator": "Distributed Union"
+    },
+    {
+      "index": 4,
+      "inputs": [
+        5
+      ],
+      "metadata": {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "iterator_type": "Hash"
+      },
+      "operator": "Aggregate"
+    },
+    {
+      "index": 5,
+      "inputs": [
+        6
+      ],
+      "metadata": {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "subquery_cluster_node": "6"
+      },
+      "operator": "Distributed Union"
+    },
+    {
+      "index": 6,
+      "inputs": [],
+      "metadata": {
+        "Full scan": "true",
+        "execution_method": "Row",
+        "scan_method": "Automatic",
+        "scan_target": "Ledger",
+        "scan_type": "TableScan"
+      },
+      "operator": "Scan"
+    }
+  ],
+  "g07": [
+    {
+      "index": 0,
+      "inputs": [
+        1
+      ],
+      "metadata": {
+        "execution_method": "Row"
+      },
+      "operator": "Serialize Result"
+    },
+    {
+      "index": 1,
+      "inputs": [
+        2
+      ],
+      "metadata": {
+        "call_type": "Global",
+        "execution_method": "Row",
+        "iterator_type": "Stream"
+      },
+      "operator": "Aggregate"
+    },
+    {
+      "index": 2,
+      "inputs": [
+        3
+      ],
+      "metadata": {
+        "execution_method": "Row"
+      },
+      "operator": "Sort"
+    },
+    {
+      "index": 3,
+      "inputs": [
+        4
+      ],
+      "metadata": {
+        "distribution_table": "Ledger",
+        "execution_method": "Row",
+        "split_ranges_aligned": "false",
+        "subquery_cluster_node": "4"
+      },
+      "operator": "Distributed Union"
+    },
+    {
+      "index": 4,
+      "inputs": [
+        5
+      ],
+      "metadata": {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "iterator_type": "Stream"
+      },
+      "operator": "Aggregate"
+    },
+    {
+      "index": 5,
+      "inputs": [
+        6
+      ],
+      "metadata": {
+        "execution_method": "Row"
+      },
+      "operator": "Sort"
+    },
+    {
+      "index": 6,
+      "inputs": [
+        7
+      ],
+      "metadata": {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "subquery_cluster_node": "7"
+      },
+      "operator": "Distributed Union"
+    },
+    {
+      "index": 7,
+      "inputs": [],
+      "metadata": {
+        "Full scan": "true",
+        "execution_method": "Row",
+        "scan_method": "Automatic",
+        "scan_target": "Ledger",
+        "scan_type": "TableScan"
+      },
+      "operator": "Scan"
+    }
+  ],
+  "g08": [
+    {
+      "index": 0,
+      "inputs": [
+        1
+      ],
+      "metadata": {
+        "execution_method": "Row"
+      },
+      "operator": "Serialize Result"
+    },
+    {
+      "index": 1,
+      "inputs": [
+        2
+      ],
+      "metadata": {
+        "call_type": "Global",
+        "execution_method": "Row",
+        "iterator_type": "Stream"
+      },
+      "operator": "Aggregate"
+    },
+    {
+      "index": 2,
+      "inputs": [
+        3
+      ],
+      "metadata": {
+        "distribution_table": "Ledger",
+        "execution_method": "Row",
+        "split_ranges_aligned": "false",
+        "subquery_cluster_node": "3"
+      },
+      "operator": "Distributed Union"
+    },
+    {
+      "index": 3,
+      "inputs": [
+        4
+      ],
+      "metadata": {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "iterator_type": "Stream"
+      },
+      "operator": "Aggregate"
+    },
+    {
+      "index": 4,
+      "inputs": [
+        5
+      ],
+      "metadata": {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "subquery_cluster_node": "5"
+      },
+      "operator": "Distributed Union"
+    },
+    {
+      "index": 5,
+      "inputs": [
+        6
+      ],
+      "metadata": {
+        "execution_method": "Row",
+        "seekable_key_size": "0"
+      },
+      "operator": "Filter Scan"
+    },
+    {
+      "index": 6,
+      "inputs": [],
+      "metadata": {
+        "execution_method": "Row",
+        "scan_method": "Automatic",
+        "scan_target": "Ledger",
+        "scan_type": "TableScan"
+      },
+      "operator": "Scan"
+    }
+  ],
+  "g09": [
+    {
+      "index": 0,
+      "inputs": [
+        1
+      ],
+      "metadata": {
+        "execution_method": "Row"
+      },
+      "operator": "Serialize Result"
+    },
+    {
+      "index": 1,
+      "inputs": [
+        2
+      ],
+      "metadata": {
+        "call_type": "Global",
+        "execution_method": "Row",
+        "iterator_type": "Hash"
+      },
+      "operator": "Aggregate"
+    },
+    {
+      "index": 2,
+      "inputs": [
+        3
+      ],
+      "metadata": {
+        "distribution_table": "Ledger",
+        "execution_method": "Row",
+        "split_ranges_aligned": "false",
+        "subquery_cluster_node": "3"
+      },
+      "operator": "Distributed Union"
+    },
+    {
+      "index": 3,
+      "inputs": [
+        4
+      ],
+      "metadata": {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "iterator_type": "Hash"
+      },
+      "operator": "Aggregate"
+    },
+    {
+      "index": 4,
+      "inputs": [
+        5
+      ],
+      "metadata": {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "subquery_cluster_node": "5"
+      },
+      "operator": "Distributed Union"
+    },
+    {
+      "index": 5,
+      "inputs": [
+        6
+      ],
+      "metadata": {
+        "execution_method": "Row",
+        "seekable_key_size": "0"
+      },
+      "operator": "Filter Scan"
+    },
+    {
+      "index": 6,
+      "inputs": [],
+      "metadata": {
+        "execution_method": "Row",
+        "scan_method": "Automatic",
+        "scan_target": "Ledger",
+        "scan_type": "TableScan"
+      },
+      "operator": "Scan"
+    }
+  ],
+  "g10": [
+    {
+      "index": 0,
+      "inputs": [
+        1
+      ],
+      "metadata": {
+        "execution_method": "Row"
+      },
+      "operator": "Serialize Result"
+    },
+    {
+      "index": 1,
+      "inputs": [
+        2
+      ],
+      "metadata": {
+        "execution_method": "Row",
+        "iterator_type": "Stream"
+      },
+      "operator": "Aggregate"
+    },
+    {
+      "index": 2,
+      "inputs": [
+        3
+      ],
+      "metadata": {
+        "execution_method": "Row"
+      },
+      "operator": "Minor Sort"
+    },
+    {
+      "index": 3,
+      "inputs": [
+        4
+      ],
+      "metadata": {
+        "distribution_table": "Ledger",
+        "execution_method": "Row",
+        "split_ranges_aligned": "false",
+        "subquery_cluster_node": "4"
+      },
+      "operator": "Distributed Union"
+    },
+    {
+      "index": 4,
+      "inputs": [
+        5
+      ],
+      "metadata": {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "subquery_cluster_node": "5"
+      },
+      "operator": "Distributed Union"
+    },
+    {
+      "index": 5,
+      "inputs": [
+        6
+      ],
+      "metadata": {
+        "execution_method": "Row",
+        "seekable_key_size": "0"
+      },
+      "operator": "Filter Scan"
+    },
+    {
+      "index": 6,
+      "inputs": [],
+      "metadata": {
+        "execution_method": "Row",
+        "scan_method": "Automatic",
+        "scan_target": "Ledger",
+        "scan_type": "TableScan"
+      },
+      "operator": "Scan"
+    }
+  ],
+  "g11": [
+    {
+      "index": 0,
+      "inputs": [
+        1
+      ],
+      "metadata": {
+        "execution_method": "Row"
+      },
+      "operator": "Serialize Result"
+    },
+    {
+      "index": 1,
+      "inputs": [
+        2
+      ],
+      "metadata": {
+        "call_type": "Global",
+        "execution_method": "Row",
+        "iterator_type": "Stream"
+      },
+      "operator": "Aggregate"
+    },
+    {
+      "index": 2,
+      "inputs": [
+        3
+      ],
+      "metadata": {
+        "execution_method": "Row"
+      },
+      "operator": "Minor Sort"
+    },
+    {
+      "index": 3,
+      "inputs": [
+        4
+      ],
+      "metadata": {
+        "distribution_table": "Ledger",
+        "execution_method": "Row",
+        "split_ranges_aligned": "false",
+        "subquery_cluster_node": "4"
+      },
+      "operator": "Distributed Union"
+    },
+    {
+      "index": 4,
+      "inputs": [
+        5
+      ],
+      "metadata": {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "iterator_type": "Stream"
+      },
+      "operator": "Aggregate"
+    },
+    {
+      "index": 5,
+      "inputs": [
+        6
+      ],
+      "metadata": {
+        "execution_method": "Row"
+      },
+      "operator": "Minor Sort"
+    },
+    {
+      "index": 6,
+      "inputs": [
+        7
+      ],
+      "metadata": {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "subquery_cluster_node": "7"
+      },
+      "operator": "Distributed Union"
+    },
+    {
+      "index": 7,
+      "inputs": [
+        8
+      ],
+      "metadata": {
+        "execution_method": "Row",
+        "seekable_key_size": "0"
+      },
+      "operator": "Filter Scan"
+    },
+    {
+      "index": 8,
+      "inputs": [],
+      "metadata": {
+        "execution_method": "Row",
+        "scan_method": "Automatic",
+        "scan_target": "Ledger",
+        "scan_type": "TableScan"
+      },
+      "operator": "Scan"
+    }
+  ],
+  "g12": [
+    {
+      "index": 0,
+      "inputs": [
+        1
+      ],
+      "metadata": {
+        "execution_method": "Row"
+      },
+      "operator": "Serialize Result"
+    },
+    {
+      "index": 1,
+      "inputs": [
+        2
+      ],
+      "metadata": {
+        "execution_method": "Row",
+        "iterator_type": "Stream"
+      },
+      "operator": "Aggregate"
+    },
+    {
+      "index": 2,
+      "inputs": [
+        3
+      ],
+      "metadata": {
+        "execution_method": "Row"
+      },
+      "operator": "Sort"
+    },
+    {
+      "index": 3,
+      "inputs": [
+        4
+      ],
+      "metadata": {
+        "distribution_table": "Ledger",
+        "execution_method": "Row",
+        "split_ranges_aligned": "false",
+        "subquery_cluster_node": "4"
+      },
+      "operator": "Distributed Union"
+    },
+    {
+      "index": 4,
+      "inputs": [
+        5
+      ],
+      "metadata": {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "subquery_cluster_node": "5"
+      },
+      "operator": "Distributed Union"
+    },
+    {
+      "index": 5,
+      "inputs": [
+        6
+      ],
+      "metadata": {
+        "execution_method": "Row",
+        "seekable_key_size": "0"
+      },
+      "operator": "Filter Scan"
+    },
+    {
+      "index": 6,
+      "inputs": [],
+      "metadata": {
+        "execution_method": "Row",
+        "scan_method": "Automatic",
+        "scan_target": "Ledger",
+        "scan_type": "TableScan"
+      },
+      "operator": "Scan"
+    }
+  ],
+  "g13": [
+    {
+      "index": 0,
+      "inputs": [
+        1
+      ],
+      "metadata": {
+        "execution_method": "Row"
+      },
+      "operator": "Serialize Result"
+    },
+    {
+      "index": 1,
+      "inputs": [
+        2
+      ],
+      "metadata": {
+        "call_type": "Global",
+        "execution_method": "Row",
+        "iterator_type": "Stream"
+      },
+      "operator": "Aggregate"
+    },
+    {
+      "index": 2,
+      "inputs": [
+        3
+      ],
+      "metadata": {
+        "distribution_table": "LedgerByBucket",
+        "execution_method": "Row",
+        "split_ranges_aligned": "false",
+        "subquery_cluster_node": "3"
+      },
+      "operator": "Distributed Union"
+    },
+    {
+      "index": 3,
+      "inputs": [
+        4
+      ],
+      "metadata": {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "iterator_type": "Stream"
+      },
+      "operator": "Aggregate"
+    },
+    {
+      "index": 4,
+      "inputs": [
+        5
+      ],
+      "metadata": {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "subquery_cluster_node": "5"
+      },
+      "operator": "Distributed Union"
+    },
+    {
+      "index": 5,
+      "inputs": [],
+      "metadata": {
+        "Full scan": "true",
+        "execution_method": "Row",
+        "scan_method": "Automatic",
+        "scan_target": "LedgerByBucket",
+        "scan_type": "IndexScan"
+      },
+      "operator": "Scan"
+    }
+  ],
+  "g14": [
+    {
+      "index": 0,
+      "inputs": [
+        1
+      ],
+      "metadata": {
+        "execution_method": "Row"
+      },
+      "operator": "Serialize Result"
+    },
+    {
+      "index": 1,
+      "inputs": [
+        2
+      ],
+      "metadata": {
+        "call_type": "Global",
+        "execution_method": "Row",
+        "iterator_type": "Hash"
+      },
+      "operator": "Aggregate"
+    },
+    {
+      "index": 2,
+      "inputs": [
+        3
+      ],
+      "metadata": {
+        "distribution_table": "LedgerByBucket",
+        "execution_method": "Row",
+        "split_ranges_aligned": "false",
+        "subquery_cluster_node": "3"
+      },
+      "operator": "Distributed Union"
+    },
+    {
+      "index": 3,
+      "inputs": [
+        4
+      ],
+      "metadata": {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "iterator_type": "Hash"
+      },
+      "operator": "Aggregate"
+    },
+    {
+      "index": 4,
+      "inputs": [
+        5
+      ],
+      "metadata": {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "subquery_cluster_node": "5"
+      },
+      "operator": "Distributed Union"
+    },
+    {
+      "index": 5,
+      "inputs": [],
+      "metadata": {
+        "Full scan": "true",
+        "execution_method": "Row",
+        "scan_method": "Automatic",
+        "scan_target": "LedgerByBucket",
+        "scan_type": "IndexScan"
+      },
+      "operator": "Scan"
+    }
+  ],
+  "g15": [
+    {
+      "index": 0,
+      "inputs": [
+        1
+      ],
+      "metadata": {
+        "execution_method": "Row"
+      },
+      "operator": "Serialize Result"
+    },
+    {
+      "index": 1,
+      "inputs": [
+        2
+      ],
+      "metadata": {
+        "call_type": "Global",
+        "execution_method": "Row",
+        "iterator_type": "Stream"
+      },
+      "operator": "Aggregate"
+    },
+    {
+      "index": 2,
+      "inputs": [
+        3
+      ],
+      "metadata": {
+        "distribution_table": "LedgerByBucket",
+        "execution_method": "Row",
+        "split_ranges_aligned": "false",
+        "subquery_cluster_node": "3"
+      },
+      "operator": "Distributed Union"
+    },
+    {
+      "index": 3,
+      "inputs": [
+        4
+      ],
+      "metadata": {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "iterator_type": "Stream"
+      },
+      "operator": "Aggregate"
+    },
+    {
+      "index": 4,
+      "inputs": [
+        5
+      ],
+      "metadata": {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "subquery_cluster_node": "5"
+      },
+      "operator": "Distributed Union"
+    },
+    {
+      "index": 5,
+      "inputs": [
+        6
+      ],
+      "metadata": {
+        "execution_method": "Row",
+        "seekable_key_size": "0"
+      },
+      "operator": "Filter Scan"
+    },
+    {
+      "index": 6,
+      "inputs": [],
+      "metadata": {
+        "execution_method": "Row",
+        "scan_method": "Automatic",
+        "scan_target": "LedgerByBucket",
+        "scan_type": "IndexScan"
+      },
+      "operator": "Scan"
+    }
+  ],
+  "g16": [
+    {
+      "index": 0,
+      "inputs": [
+        1
+      ],
+      "metadata": {
+        "execution_method": "Row"
+      },
+      "operator": "Serialize Result"
+    },
+    {
+      "index": 1,
+      "inputs": [
+        2
+      ],
+      "metadata": {
+        "call_type": "Global",
+        "execution_method": "Row",
+        "iterator_type": "Hash"
+      },
+      "operator": "Aggregate"
+    },
+    {
+      "index": 2,
+      "inputs": [
+        3
+      ],
+      "metadata": {
+        "distribution_table": "LedgerByBucket",
+        "execution_method": "Row",
+        "split_ranges_aligned": "false",
+        "subquery_cluster_node": "3"
+      },
+      "operator": "Distributed Union"
+    },
+    {
+      "index": 3,
+      "inputs": [
+        4
+      ],
+      "metadata": {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "iterator_type": "Hash"
+      },
+      "operator": "Aggregate"
+    },
+    {
+      "index": 4,
+      "inputs": [
+        5
+      ],
+      "metadata": {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "subquery_cluster_node": "5"
+      },
+      "operator": "Distributed Union"
+    },
+    {
+      "index": 5,
+      "inputs": [
+        6
+      ],
+      "metadata": {
+        "execution_method": "Row",
+        "seekable_key_size": "0"
+      },
+      "operator": "Filter Scan"
+    },
+    {
+      "index": 6,
+      "inputs": [],
+      "metadata": {
+        "execution_method": "Row",
+        "scan_method": "Automatic",
+        "scan_target": "LedgerByBucket",
+        "scan_type": "IndexScan"
+      },
+      "operator": "Scan"
+    }
+  ],
+  "g17": [
+    {
+      "index": 0,
+      "inputs": [
+        1
+      ],
+      "metadata": {
+        "execution_method": "Row"
+      },
+      "operator": "Serialize Result"
+    },
+    {
+      "index": 1,
+      "inputs": [
+        2
+      ],
+      "metadata": {
+        "call_type": "Global",
+        "execution_method": "Row",
+        "iterator_type": "Stream"
+      },
+      "operator": "Aggregate"
+    },
+    {
+      "index": 2,
+      "inputs": [
+        3
+      ],
+      "metadata": {
+        "distribution_table": "Ledger",
+        "execution_method": "Row",
+        "split_ranges_aligned": "false",
+        "subquery_cluster_node": "3"
+      },
+      "operator": "Distributed Union"
+    },
+    {
+      "index": 3,
+      "inputs": [
+        4
+      ],
+      "metadata": {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "iterator_type": "Stream"
+      },
+      "operator": "Aggregate"
+    },
+    {
+      "index": 4,
+      "inputs": [
+        5
+      ],
+      "metadata": {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "subquery_cluster_node": "5"
+      },
+      "operator": "Distributed Union"
+    },
+    {
+      "index": 5,
+      "inputs": [],
+      "metadata": {
+        "Full scan": "true",
+        "execution_method": "Row",
+        "scan_method": "Row",
+        "scan_target": "Ledger",
+        "scan_type": "TableScan"
+      },
+      "operator": "Scan"
+    }
+  ],
+  "g18": [
+    {
+      "index": 0,
+      "inputs": [
+        1
+      ],
+      "metadata": {
+        "execution_method": "Row"
+      },
+      "operator": "Serialize Result"
+    },
+    {
+      "index": 1,
+      "inputs": [
+        2
+      ],
+      "metadata": {
+        "call_type": "Global",
+        "execution_method": "Row",
+        "iterator_type": "Hash"
+      },
+      "operator": "Aggregate"
+    },
+    {
+      "index": 2,
+      "inputs": [
+        3
+      ],
+      "metadata": {
+        "distribution_table": "Ledger",
+        "execution_method": "Row",
+        "split_ranges_aligned": "false",
+        "subquery_cluster_node": "3"
+      },
+      "operator": "Distributed Union"
+    },
+    {
+      "index": 3,
+      "inputs": [
+        4
+      ],
+      "metadata": {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "iterator_type": "Hash"
+      },
+      "operator": "Aggregate"
+    },
+    {
+      "index": 4,
+      "inputs": [
+        5
+      ],
+      "metadata": {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "subquery_cluster_node": "5"
+      },
+      "operator": "Distributed Union"
+    },
+    {
+      "index": 5,
+      "inputs": [],
+      "metadata": {
+        "Full scan": "true",
+        "execution_method": "Row",
+        "scan_method": "Row",
+        "scan_target": "Ledger",
+        "scan_type": "TableScan"
+      },
+      "operator": "Scan"
+    }
+  ]
+}

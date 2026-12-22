@@ -1,0 +1,16 @@
+{
+  "LedgerDeleteKey": "SELECT (TenantId, ShardId, Seq), DELETE",
+  "LedgerDeleteOnly": "DELETE",
+  "LedgerEditor": "SELECT, UPDATE",
+  "LedgerInsertOnly": "INSERT",
+  "LedgerInserter": "SELECT, INSERT",
+  "LedgerNobody": "",
+  "LedgerRemover": "SELECT, DELETE",
+  "LedgerUpdateKey": "SELECT (TenantId, ShardId, Seq), UPDATE (Amount)",
+  "LedgerUpdateOnly": "UPDATE",
+  "LedgerUpdatePart": "SELECT (TenantId, ShardId), UPDATE (Amount)",
+  "LedgerUpdateValue": "SELECT (TenantId, ShardId, Seq, Amount), UPDATE (Amount)",
+  "LedgerViewer": "SELECT",
+  "LedgerWriteOnly": "INSERT, UPDATE, DELETE",
+  "LedgerWriter": "SELECT, INSERT, UPDATE, DELETE"
+}

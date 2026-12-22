@@ -129,6 +129,7 @@ Track version-history rows separately. Rerun unisolated costs only with an obser
 
 [December 15 control](../research/runtime-verification/evidence/reverification-20261215/options/profiles.tsv)
 
+- [Grouping, scans and DML plans on Spanner Omni](../research/runtime-verification/group-plan-20261222.md). Retest on a disposable database after database role, optimizer version, or index layout changes, and check custom managed IAM roles without `write` separately if managed DML `PLAN` is adopted.
 - [API version requests](../research/runtime-verification/omni-predicate-options-20261219.md#optimizer-version-and-statistics-packages). After a rollout, compare each alias with the numbered controls under one frozen package.
 - [Open questions about Spanner query plans and execution](../research/runtime-verification/optimizer-open-questions.md) — update each question and its next test here.
 - [PROFILE fields](../research/runtime-verification/profile-statistics.md) and [node timing controls](../research/runtime-verification/omni-node-clocks-20261217.md). Recheck the child end gap when a consumer stops early. Vary concurrency at fixed execution count to test which intervals contribute to latency.
