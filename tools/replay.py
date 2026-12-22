@@ -48,6 +48,7 @@ LOCAL = [
     "queues-20260918/verify.py",
     "release-notes-20260922/verify.py",
     "seek-expression-controls-20261215/verify.py",
+    "storage-probes-20261222/verify.py",
     "update-index-mutation-counts-20261220/verify.py",
     "vector-rebuild-20260921/verify.py",
 ]

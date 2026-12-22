@@ -30,6 +30,7 @@ preserve the baseline.
 
 ## Selected investigations
 
+- [When an index saves work on Spanner Omni](storage-probes-20261222.md) compares 1,058 PLAN and PROFILE pairs, index membership changes and concurrent writes across two builds.
 - [STRING_AGG ordering and Emulator foreign keys](engine-controls-20261221.md) crosses nonempty delimiters and sort keys on six targets and checks the December 17 integrity results.
 - [When an UPDATE rewrites a stored index entry](update-index-mutation-counts-20261220.md) compares 1,024 commits across three runtimes and checks intermediate reads and signed zero on Omni.
 - [Querying system catalogs](catalog-projections-20261219.md) checks 957 fields on Omni and Emulator. The [managed comparison](catalog-projections-20261219.md#managed-spanner-comparison) separates 19 literal-zero failures from 51 views that reported v4 on API v5.

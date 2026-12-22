@@ -1,0 +1,24 @@
+{
+  "sql": "SELECT GroupId, Seq FROM AscSeries@{SEEKABLE_KEY_SIZE=0} WHERE GroupId=1 OR Seq >= @first ORDER BY GroupId, Seq DESC LIMIT 1 OFFSET 0",
+  "params": {
+    "first": 1
+  },
+  "codes": {
+    "lts": {
+      "4": "INVALID_ARGUMENT",
+      "5": "INVALID_ARGUMENT",
+      "6": "INVALID_ARGUMENT",
+      "7": "INVALID_ARGUMENT",
+      "8": "INVALID_ARGUMENT",
+      "9": "INVALID_ARGUMENT"
+    },
+    "r6": {
+      "4": "INVALID_ARGUMENT",
+      "5": "INVALID_ARGUMENT",
+      "6": "INVALID_ARGUMENT",
+      "7": "INVALID_ARGUMENT",
+      "8": "INVALID_ARGUMENT",
+      "9": "INVALID_ARGUMENT"
+    }
+  }
+}

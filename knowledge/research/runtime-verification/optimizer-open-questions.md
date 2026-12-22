@@ -5,6 +5,9 @@ description: What the current evidence leaves unresolved about Spanner optimizer
 tags: [spanner-omni, managed-spanner, query-plan, profile, optimizer, research-questions]
 status: draft
 sources:
+  - id: storage-probes
+    resource: storage-probes-20261222.md
+    title: Index access, scan boundaries and writes on two Omni builds
   - id: omni-controls
     resource: omni-open-controls-20261220.md
     title: Effective version, timestamp pruning, array bindings and histogram buckets
@@ -76,6 +79,8 @@ With `LIMIT 10 OFFSET 5`, distributed merge disabled and extra parallelism enabl
 **Where do local candidates first meet, and when can a range stop early?**
 
 All 2,016 ordinary `Local Sort Limit` profiles matched the sum of `min(eligible rows, LIMIT + OFFSET)` across ranges. In 260 of 1,008 `Minor Sort Limit` profiles the local output fell short of that sum. For one page, local output varied from 35 to 52 rows across 72 profiles. The [union count](#q5) adjusted for local output stayed at 21. This estimate does not locate the physical merge.
+
+In [ordered reads](storage-probes-20261222.md#ordered-reads), `Minor Sort Limit` read 501 or 1,001 rows on two Omni builds. With `Flag` it read 513 or 1,013. Moving the next visited group across gaps left the first page at 513. This fits looking for one eligible row in the following group. The [access path](#q2) can also skip ineligible keys. Neither observation locates a physical merge.
 
 **Next test** — Move the last required group across a split, then vary server placement independently. Check whether local output changes for the same demand at the receiver.
 
@@ -181,6 +186,8 @@ The [independent loads](omni-optimizer-counterprobes-20261217.md#q16) matched th
 
 [Two Omni builds](omni-deleted-rows-20261220.md) reported 40,000, 0, 0, then 40,000 in `deleted_rows_scanned` at one fixed read timestamp while returning the same 100 visible rows and plan per path. The relevant writes varied by indexed columns and by ranges at compaction, and we have not repeated this sequence on managed Spanner.
 
+In the [logical delete controls](storage-probes-20261222.md#logical-deletes), both Omni builds counted 9,000 deleted rows on the null equality and `NULL_FILTERED` token paths before compaction and zero afterward. Restricting the time range to survivors avoided all deleted rows on the first path only. The two leading predicates differ, and the managed comparison remains open.
+
 **Next test** — Repeat the moves on the same table object in disjoint key ranges. Leave one copy idle and sample another at fixed intervals without manual compaction. If the counts fall, check that the old snapshots still return their original rows. On managed Spanner, replay the fixed-time test across two compactions on both access paths.
 
 ## Seek and scan boundaries
@@ -198,6 +205,8 @@ Requesting eight existing keys and one missing key (35) gave 9, 10 and 9 seeks w
 **What sets the hint ceiling, and what work remains at width zero?**
 
 On a three-column key, the highest accepted `SEEKABLE_KEY_SIZE` was 1, 1 and 3 for one, two and three scalar equalities. Correlated inputs allowed 3 throughout, even when the displayed width was zero.
+
+On both Omni builds the [ordered disjunction](storage-probes-20261222.md#ordered-reads) read 1,103 rows at width 0 and 899 at width 2 for `@first=103` and `OFFSET 500`. Width 1 read 1,103 rows on both sides of v7 even though the condition moved from `Scan` to `Filter Scan`. At width 0 the plan retained a `Split Range` and omitted `Seek Count`.
 
 **Next test** — Move the same calculation across the join boundary and compare the accepted hint with the displayed width. Establishing physical positioning would require storage-level evidence.
 
@@ -253,6 +262,8 @@ On r6.1 we forced the same index before and after adding a stored column. A 12-r
 
 Changing an indexed key from `a` to `b` and back cost 6 mutations through the Mutation API and 10 through DML. Two separate commits cost 10 either way. [The mixed case](update-index-mutation-counts-20261220.md) also cost 10. Both Omni builds matched managed Spanner on 1,024 commits. In 112 further triples on Omni LTS, a primary key read, an index read, or no read before commit gave the same total. A separate [Omni compaction control](update-index-mutation-counts-20261220.md#compaction-control) retained all 12 differences between the table and index signs after compaction.
 
+Across 24 [nullable primary key writes](storage-probes-20261222.md#nullable-primary-keys) per Omni build, omitting `Bucket` cost 2 mutations and supplying explicit `NULL` cost 3 for the paired inserts and buffered writes. DML `INSERT` with `DEFAULT` and DML `UPDATE` with `Bucket IS NULL` also cost 3. Both ordinary and `HIDDEN` layouts agreed.
+
 **Next test** — On managed Spanner, compare `UNIQUE` and ordinary indexes with the key supplied unchanged and only one of three stored values changed. Flip the sign of zero in a stored column, then compare table and covering index reciprocals at the same read timestamp.
 
 ### Q15
@@ -260,5 +271,7 @@ Changing an indexed key from `a` to `b` and back cost 6 mutations through the Mu
 **Which [foreign key index names](fk-backing-index-resolution-20261118.md) can a tool rely on?**
 
 Reversing constraint creation order preserved the shared index name in GoogleSQL and PostgreSQL. Hint resolution followed the live constraints.
+
+On both Omni builds [forced reads of the backing index](storage-probes-20261222.md#descending-keys) read one row when the requested order matched the base primary key and ten in the opposite direction. The catalog listed only `TypeCode ASC`. This fits inherited suffix direction without proving the physical layout. Unhinted v5 and v9 plans differed by build and independently generated statistics.
 
 **Next test** — Compare a restored schema with a fresh one and check the catalog before assuming the name is portable.
