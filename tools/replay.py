@@ -21,6 +21,7 @@ LOCAL = [
     "engine-controls-20261221/verify.py",
     "fk-index-resolution-20261118/verify.py",
     "fts-index-choice-20260915/verify.py",
+    "group-plan-20261222/verify.py",
     "join-matrix-20260916/verify.py",
     "json-cross-engine-20261010/verify.py",
     "major-compaction-20261216/verify.py",

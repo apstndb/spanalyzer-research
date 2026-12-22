@@ -1,0 +1,56 @@
+{
+  "lts": {
+    "at": "2026-12-22T10:19:22.869889+00:00",
+    "first_control": "2026-12-22T10:20:40.778062+00:00",
+    "go": "1.26.12",
+    "go_client": "cloud.google.com/go/spanner v1.96.2",
+    "go_roles": {
+      "LedgerMonitor": [
+        "SELECT ON TABLE Ledger",
+        "ROLE spanner_sys_reader"
+      ],
+      "LedgerViewer": [
+        "SELECT ON TABLE Ledger"
+      ]
+    },
+    "group_begin": "2026-12-22T10:19:24.811199+00:00",
+    "group_end": "2026-12-22T10:19:39.138592+00:00",
+    "image": "us-docker.pkg.dev/spanner-omni/images/spanner-omni@sha256:952455576a4c52aeafbb3136d43de8778dc35e3e38fa86b58297d3f4a8e2468a",
+    "last_python_control": "2026-12-22T10:42:09.322844+00:00",
+    "pkg": "analyze_20261222_10_17_10UTC",
+    "platform": "linux/arm64",
+    "python": "3.13.7",
+    "python_client": "google-cloud-spanner",
+    "sdk": "3.72.3",
+    "seed_batches": 10,
+    "seed_mutations_per_batch": 7000,
+    "tag": "2026.r4-lts.3"
+  },
+  "r6": {
+    "at": "2026-12-22T10:28:03.031953+00:00",
+    "first_control": "2026-12-22T10:28:16.771843+00:00",
+    "go": "1.26.12",
+    "go_client": "cloud.google.com/go/spanner v1.96.2",
+    "go_roles": {
+      "LedgerMonitor": [
+        "SELECT ON TABLE Ledger",
+        "ROLE spanner_sys_reader"
+      ],
+      "LedgerViewer": [
+        "SELECT ON TABLE Ledger"
+      ]
+    },
+    "group_begin": "2026-12-22T10:28:04.337046+00:00",
+    "group_end": "2026-12-22T10:28:16.342798+00:00",
+    "image": "us-docker.pkg.dev/spanner-omni/images/spanner-omni@sha256:3e0a92fe76faa8171a1fd0c73c4306bda40281ae1fb2ec672115014c7273edcb",
+    "last_python_control": "2026-12-22T10:42:40.509794+00:00",
+    "pkg": "analyze_20261222_10_26_06UTC",
+    "platform": "linux/arm64",
+    "python": "3.13.7",
+    "python_client": "google-cloud-spanner",
+    "sdk": "3.72.3",
+    "seed_batches": 10,
+    "seed_mutations_per_batch": 7000,
+    "tag": "2026.r6.2"
+  }
+}

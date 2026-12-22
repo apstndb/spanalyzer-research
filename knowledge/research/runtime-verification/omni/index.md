@@ -142,6 +142,7 @@ observation date. Same-day rows without exact times have no claimed order.
 | 2026-12-21 UTC, r4 LTS.3, r6.1 and r6.2, linux/arm64 | Recheck | The 29 original controls matched their previous outcomes on LTS and r6.1. The r6.2 rows matched r6.1. | [Prior cases](../evidence/reverification-20261215/focus/cases.tsv), [reads](../evidence/engine-controls-20261221/reads.jsonl) |
 | 2026-12-21 UTC, r4 LTS.3, r6.1 and r6.2, linux/arm64 | First coverage | Equal nonempty delimiters and constant keys failed under every tested automatic parameter setting. The opposite pairs returned ordered strings. | [Query](../engine-controls-20261221.md#crossing-delimiters-and-sort-keys), [reads](../evidence/engine-controls-20261221/reads.jsonl) |
 | 2026-12-22 UTC, r4 LTS.3 and r6.2, linux/arm64 | Follow-up | 1,250 PLAN and PROFILE pairs and 12 rejected hints. All 265 common results matched. Eight paths and six scan totals changed. Both builds switched from width 2 to 0 at v7 for the ordered disjunction. | [Storage and index controls](../storage-probes-20261222.md), [measurements](../evidence/storage-probes-20261222/lts-measurements.json) |
+| 2026-12-22 UTC, r4 LTS.3 and r6.2, linux/arm64 | Follow-up | 540 `PLAN` and `PROFILE` pairs, 372 statement controls and 108 Go `AnalyzeQuery` calls agreed across both builds, comparing `partial` versus `covered` sorts, `MAX` pruning, and read-write DML `PLAN` boundaries. | [Grouping, scans and DML plans](../group-plan-20261222.md) |
 
 ## Publication and source context
 
