@@ -1,0 +1,4 @@
+[
+{"sql":"UPDATE Jobs SET DeletedAt = @ts WHERE JobId <= @cutoff","params":{"cutoff":9000,"ts":"2026-04-15 04:15:00+00:00"},"n":9000,"count":36000},
+{"sql":"UPDATE Jobs SET ActiveToken = NULL WHERE JobId <= @cutoff","params":{"cutoff":9000},"n":9000,"count":27000}
+]

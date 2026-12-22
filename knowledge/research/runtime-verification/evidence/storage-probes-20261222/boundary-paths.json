@@ -1,0 +1,6 @@
+{
+"27200fa7cc0a4587":{"width":"2","conditions":[["Distributed Union","Split Range","(($GroupId = 1) OR ($Seq >= @first))"],["Scan","Seek Condition","(($GroupId = 1) OR ($Seq >= @first))"]],"minor":2,"full":null,"method":"Row","target":"AscSeries"},
+"c578d52eb38b297a":{"width":"0","conditions":[["Distributed Union","Split Range","(($GroupId = 1) OR ($Seq >= @first))"],["Filter Scan","Residual Condition","(($GroupId = 1) OR ($Seq >= @first))"]],"minor":2,"full":"true","method":"Row","target":"AscSeries"},
+"a705d8d2f6572f2e":{"width":"1","conditions":[["Distributed Union","Split Range","(($GroupId = 1) OR ($Seq >= @first))"],["Scan","Seek Condition","(($GroupId = 1) OR ($Seq >= @first))"]],"minor":2,"full":null,"method":"Row","target":"AscSeries"},
+"3d8d66df00659931":{"width":"1","conditions":[["Distributed Union","Split Range","(($GroupId = 1) OR ($Seq >= @first))"],["Filter Scan","Residual Condition","(($GroupId = 1) OR ($Seq >= @first))"]],"minor":2,"full":"true","method":"Row","target":"AscSeries"}
+}
