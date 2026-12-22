@@ -3,6 +3,7 @@ import csv
 import hashlib
 import json
 from collections import Counter
+from datetime import datetime
 from pathlib import Path
 
 from cases import STATEMENTS, cases, seed
@@ -22,12 +23,18 @@ def load(name):
 
 def paired(name, keys, expected):
     # Never compare via zip or before checking for omissions and duplicate keys.
+    runtime = load("runtime.json")
     runs = {build: {} for build in BUILDS}
     with (ROOT / name).open(encoding="utf-8", newline="") as stream:
         for row in csv.DictReader(stream):
-            run = runs[row.pop("runtime")]
+            build = row.pop("runtime")
+            run = runs[build]
+            if name == "groups.csv":
+                # Compare each reported package with the one selected in
+                # that database before checking cross-build equality.
+                check(row.pop("effective_package", None) == runtime[build]["pkg"], (build, row["case"]))
             key = tuple(row[k] for k in keys)
-            check(key in expected and key not in run and None not in row, key)
+            check(key in expected and key not in run and None not in row and None not in row.values(), key)
             run[key] = row
     for build, run in runs.items():
         check(run.keys() == expected, (build, name))
@@ -45,10 +52,21 @@ def check_fixture():
     for name, tag in BUILDS.items():
         meta = runtime[name]
         check(meta["tag"] == tag and "@sha256:" in meta["image"], name)
+        check((meta["platform"], meta["python_client"], meta["python"], meta["sdk"]) ==
+              ("linux/arm64", "google-cloud-spanner", "3.13.7", "3.72.3"), name)
+        check((meta["go"], meta["go_client"]) ==
+              ("1.26.12", "cloud.google.com/go/spanner v1.96.2"), name)
+        check(meta["go_roles"] == {
+            "LedgerViewer": ["SELECT ON TABLE Ledger"],
+            "LedgerMonitor": ["SELECT ON TABLE Ledger", "ROLE spanner_sys_reader"],
+        }, name)
         check(meta["pkg"].startswith("analyze_") and meta["seed_batches"] == 10 and
               meta["seed_mutations_per_batch"] == 7000, name)
         check(meta["at"] < meta["group_begin"] < meta["group_end"] <
               meta["first_control"] < meta["last_python_control"], name)
+        check(datetime.fromisoformat(meta["last_python_control"]) <
+              datetime.fromisoformat(meta["go_begin"].replace("Z", "+00:00")) <=
+              datetime.fromisoformat(meta["go_end"].replace("Z", "+00:00")), name)
     for field in ("image", "pkg"):
         check(runtime["lts"][field] != runtime["r6"][field], field)
 
@@ -179,7 +197,6 @@ def check_statements():
         check(json.loads(row["result_rows"]) == result, key)
 
 
-
 def check_go():
     # The two named Go sessions have the same Ledger privileges. Giving
     # LedgerMonitor spanner_sys_reader permits monitoring, not Ledger writes.
@@ -193,6 +210,8 @@ def check_go():
     for (role, tx, stmt), row in go.items():
         equivalent = "LedgerViewer" if role and tx == "rw" else ""
         python = control[equivalent, tx, stmt]
+        check(row["rollback_requested"] == ("true" if tx == "rw" else "false"), (role, tx, stmt))
+        check((row["control_seq"], row["control_amount"]) == ("1", "23"), (role, tx, stmt))
         check(row["go_code"].upper() == python["code"].replace("_", "") and
               row["plan_nodes"] == python["plan_nodes"], (role, tx, stmt))
 
