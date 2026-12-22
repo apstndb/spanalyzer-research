@@ -51,12 +51,19 @@ def check_inputs():
         m = meta[build]
         assert m["requested_image"].endswith(":" + tag)
         assert m["platform"] == "linux/arm64" and m["schema_sha256"] == schema
-        assert m["pkg"].startswith("analyze_") and m["sdk"] == "3.72.3"
+        assert m["pkg"].startswith("analyze_") and m["sdk"] == "3.72.3" and m["python"] == "3.13.7"
         assert m["inputs"] == {n: sha(load(n)) for n in (
             "queries", "relations", "seed", "keys", "catalog", "updates")}
         seed_op, final_op = m["compactions"]
         assert [seed_op["stage"], final_op["stage"]] == ["seed", "changed"]
         assert seed_op["finished"] < final_op["submitted"]
+        assert m["actors_sha256"] == sha(load(build + "-actors"))
+        # These are local record times, not server execution timestamps.
+        times = m["history_recorded"]
+        a, b = times["writes"]
+        ordered = [seed_op["finished"], *times["before"], a, *times["partial"], b,
+                   *times["after"], final_op["submitted"], final_op["finished"], *times["compacted"]]
+        assert len(ordered) == 13 and all(x < y for x, y in zip(ordered, ordered[1:]))
         for op in m["compactions"]:
             assert op["metadata"].endswith(".CompactDatabaseMetadata") and op["done"]
             assert op["submitted"] < op["finished"]
@@ -258,6 +265,59 @@ def check_writes():
     assert len(reference) == 46
 
 
+def check_orders(meta):
+    """Validate results and actual work on identical order and filter scopes."""
+    inputs, rows = load("ordered-inputs"), load("ordered-reads")
+    trees, sql, runs = inputs["relations"], inputs["queries"], inputs["runs"]
+    assert len(sql) == 16 and all(sha(stmt)[:16] == k for k, stmt in sql.items())
+    assert all(sha(nodes)[:16] == k for k, nodes in trees.items())
+    assert runs.keys() == meta.keys()
+    for key, run in runs.items():
+        check_run(meta[key], run, rows)
+    assert set(trees) == {r["plan"] for r in rows}
+    assert set(sql) == {r["query"] for r in rows}
+    cases = indexed(rows, 96)
+    for table, layout in (("AscSeries", "asc"), ("DescSeries", "desc")):
+        for v, scope in product(range(4, 10), ("whole", "group", "flag")):
+            whole, flag = scope == "whole", scope == "flag"
+            where = "" if whole else " WHERE GroupId = @gid"
+            if flag:
+                where += " AND Flag = TRUE"
+            for prefix, seq in product(("asc", "desc") if whole else ("fixed",), ("asc", "desc")):
+                name = f"{table}-{scope}-{prefix}-{seq}-{v}"
+                row = cases[name]
+                order = ("GroupId " + prefix.upper() + ", " if whole else "") + "Seq " + seq.upper()
+                assert sql[row["query"]] == {
+                    "sql": f"SELECT Seq, Val FROM {table}{where} ORDER BY {order} LIMIT 1",
+                    "params": {} if whole else {"gid": 7},
+                }
+                group = {"asc": 1, "desc": 20, "fixed": 7}[prefix]
+                n = (13 if flag else 1) if seq == "asc" else (494 if flag else 500)
+                assert row["result"] == [[n, 500 * group + n]], name
+                assert row["requested"] == row["effective"] == v and row["deleted"] == 0
+                assert row["plan"] == row["profile"]
+                tree = trees[row["plan"]]
+                assert [t[2:4] for t in tree if t[1] == "Scan"] == [[table, "TableScan"]]
+                if prefix == "desc":
+                    count, sorts = 10000, ["Sort Limit"]
+                elif layout == seq:
+                    count, sorts = (1 if not flag else 13 if seq == "asc" else 7), []
+                elif whole:
+                    count, sorts = 501, ["Minor Sort Limit"] * 2
+                else:
+                    count, sorts = 500, ["Sort Limit"] * (2 if flag and v == 5 else 1)
+                assert row["scanned"] == count, name
+                assert [t[1] for t in tree if "Sort" in t[1]] == sorts, name
+
+
+def check_run(original, run, rows):
+    for field in ("requested_image", "platform", "image_id", "manifest_digest", "python", "sdk"):
+        assert run[field] == original[field]
+    assert run["pkg"].startswith("analyze_") and run["pkg"] != original["pkg"]
+    assert run["measurements_sha256"] == sha(rows)
+    assert run["packages"] == {run["pkg"]: len(rows)}
+
+
 def check_boundaries(meta, suite):
     """Cross-check the original subset and a fresh one-table, six-version run."""
     base, extra = load("boundary-cases"), load("boundary-hints")
@@ -266,11 +326,20 @@ def check_boundaries(meta, suite):
     assert len(paths) == 4 and all(sha(p)[:16] == k for k, p in paths.items())
     assert runs.keys() == meta.keys()
     for key, run in runs.items():
-        for field in ("requested_image", "platform", "image_id", "manifest_digest", "python", "sdk"):
-            assert run[field] == meta[key][field]
-        assert run["pkg"].startswith("analyze_") and run["pkg"] != meta[key]["pkg"]
-        assert run["unhinted_sha256"] == sha(base)
-        assert run["measurements_sha256"] == sha(extra)
+        check_run(meta[key], run, extra)
+        assert meta[key]["boundary_cases_sha256"] == sha(base)
+        assert meta[key]["boundary_packages"] == {meta[key]["pkg"]: len(base)}
+        assert run["queries_sha256"] == sha(load("boundary-sql"))
+
+    expected = {}
+    for mode, offset in product(("nohint", "base", "0", "1", "2"), (0, 500)):
+        hint = "" if mode == "nohint" else "@{FORCE_INDEX=_BASE_TABLE}"
+        if mode.isdigit():
+            hint = "@{FORCE_INDEX=_BASE_TABLE,SEEKABLE_KEY_SIZE=" + mode + "}"
+        expected[f"{mode}-{offset}"] = (
+            f"SELECT GroupId, Seq FROM AscSeries{hint} WHERE GroupId=1 OR Seq >= @first "
+            f"ORDER BY GroupId, Seq DESC LIMIT 1 OFFSET {offset}")
+    assert load("boundary-sql") == expected
 
     versions, starts = range(4, 10), (1, 7, 13, 103)
     errors = load("boundary-errors")
@@ -285,7 +354,8 @@ def check_boundaries(meta, suite):
         seek = width == "2" or (width == "1" and v <= 6)
         expr = "(($GroupId = 1) OR ($Seq >= @first))"
         condition = ["Scan", "Seek Condition"] if seek else ["Filter Scan", "Residual Condition"]
-        assert paths[row["path"]] == {
+        assert row["plan"] == row["profile"]
+        assert paths[row["plan"]] == {
             "target": "AscSeries", "method": "Row", "width": width, "minor": 2,
             "full": None if seek else "true",
             "conditions": [["Distributed Union", "Split Range", expr], [*condition, expr]],
@@ -299,7 +369,7 @@ def check_boundaries(meta, suite):
         assert row["emitted"] == (swept if width == "1" and seek else eligible), row
         assert row["seeks"] == {"0": None, "1": "1", "2": "4" if before_next else "6"}[width]
         data = [[1, s] for s in range(500, 0, -1)] + [[2, s] for s in range(500, start - 1, -1)]
-        assert row["version"] == v and row["result"] == data[offset:top]
+        assert row["requested"] == row["effective"] == v and row["result"] == data[offset:top]
 
     original = indexed(base, 48)
     queries = load("queries")
@@ -353,6 +423,8 @@ def main():
     print("48 additional r6.2 runs reproduced the original unhinted choices under two packages.")
     check_boundaries(meta, indexed(rows, 265))
     print("240 extra pairs per build agreed. 12 unforced size hints returned INVALID_ARGUMENT.")
+    check_orders(meta)
+    print("96 matched-order controls per build covered both tables and six versions.")
     check_writes()
     print("Both builds agreed on 24 nullable key writes and two changes of index membership.")
 

@@ -82,6 +82,8 @@ All 2,016 ordinary `Local Sort Limit` profiles matched the sum of `min(eligible 
 
 In [ordered reads](storage-probes-20261222.md#ordered-reads), `Minor Sort Limit` read 501 or 1,001 rows on two Omni builds. With `Flag` it read 513 or 1,013. Moving the next visited group across gaps left the first page at 513. This fits looking for one eligible row in the following group. The [access path](#q2) can also skip ineligible keys. Neither observation locates a physical merge.
 
+Across 96 matched `LIMIT 1` ordered-read pairs per build (v4 through v9) on `AscSeries` and `DescSeries`, aligned scans read 1, 7, or 13 rows without a sort. Whole-table `GroupId ASC` with opposite `Seq` order read 501 rows with two `Minor Sort Limit` nodes. Descending `GroupId` or opposite fixed-group `Seq` order read 10,000 or 500 rows with `Sort Limit` (two nodes on v5 with a fixed `GroupId`, `Flag = TRUE`, and opposite `Seq` order). These local Omni measurements do not establish physical scan direction.
+
 **Next test** — Move the last required group across a split, then vary server placement independently. Check whether local output changes for the same demand at the receiver.
 
 ### Q17

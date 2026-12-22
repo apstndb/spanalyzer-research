@@ -28,7 +28,7 @@ On 2026-12-22 UTC, we tested six storage and index questions on local `linux/arm
 
 The two original runs used the same schema (19 tables), seed fixture, and execution order. After loading data, each run executed `ANALYZE`, froze the new `analyze_*` package with `ALTER STATISTICS ... SET OPTIONS (allow_gc=false)`, and passed `optimizer_statistics_package` explicitly for every `PLAN` and `PROFILE` pair while recording the requested package and effective optimizer version.
 
-The combined runs total 1058 `PLAN` and `PROFILE` pairs (265 original pairs per build, 48 r6.2 repeats, and 240 supplementary `AscSeries` boundary pairs per build) plus 12 separate `INVALID_ARGUMENT` negative controls.
+Combined across all experiments, the runs total 1,250 `PLAN` and `PROFILE` pairs (265 original pairs per build, 48 additional r6.2 unhinted repeats, 240 separate `AscSeries` hint pairs per build, and 96 new ordered-read pairs per build) plus 12 separate rejected hint cases (all `INVALID_ARGUMENT`).
 
 Sorted row digests agreed across builds on all 265 original pairs. In those runs, `PLAN` and `PROFILE` matched on reduced relational shapes (node numbers, relational names, scan targets and types, and relational child links) within every pair. Eight original pairs changed access paths between builds, and six changed `rows_scanned`. Each container generated its own statistics. These comparisons cannot isolate a build effect. The tables separate live `rows_scanned`, `deleted_rows_scanned`, and returned rows.
 
@@ -67,11 +67,24 @@ Distinguish scanning an index from seeking a narrow bound, and assume no univers
 
 ## Ordered reads
 
-On 20 groups of 500 consecutive keys where `Flag` is true exactly when `Seq` is a multiple of 13 (v4, v5, and v9), descending both `AscSeries` keys with `LIMIT 1` read 10000 rows with `Sort Limit`, while forward `LIMIT 1` read 1. `GroupId = @gid ORDER BY Seq DESC LIMIT 1` with `@gid=7` read 500 rows with `Sort Limit` with or without `Flag`. `DescSeries` on `(GroupId, Seq DESC)` read 1 row without `Flag` and 7 rows with `Flag` to reach `Seq=494`.
+A separate two-table run loaded only `AscSeries` on `(GroupId ASC, Seq ASC)` and `DescSeries` on `(GroupId ASC, Seq DESC)`, each with 20 groups of 500 rows (`Seq` 1 to 500) where `Flag` is true exactly when `Seq` is a multiple of 13. Both Omni builds (`2026.r4-lts.3` and `2026.r6.2`), each using its own frozen package, produced identical reduced projections across 96 `LIMIT 1` `PLAN` and `PROFILE` pairs per build over optimizer versions v4 through v9.
+
+Aligned scans (1, 13, and 7 rows) used no sort. Whole-table queries that read 501 rows used two `Minor Sort Limit` nodes. Queries that read 10,000 or 500 rows used one `Sort Limit` node except on v5 with a fixed `GroupId`, `Flag = TRUE`, and opposite `Seq` order, which used two `Sort Limit` nodes. These counts do not establish physical scan direction.
+
+| Scope and `ORDER BY` (`LIMIT 1`, v4 to v9) | `AscSeries` scanned | `DescSeries` scanned |
+| --- | --- | --- |
+| Whole table, `GroupId ASC, Seq ASC` | 1 | 501 |
+| Whole table, `GroupId ASC, Seq DESC` | 501 | 1 |
+| Whole table, `GroupId DESC, Seq ASC` | 10000 | 10000 |
+| Whole table, `GroupId DESC, Seq DESC` | 10000 | 10000 |
+| `GroupId = 7`, `Seq ASC` | 1 | 500 |
+| `GroupId = 7`, `Seq DESC` | 500 | 1 |
+| `GroupId = 7 AND Flag = TRUE`, `Seq ASC` (`Seq = 13`) | 13 | 500 |
+| `GroupId = 7 AND Flag = TRUE`, `Seq DESC` (`Seq = 494`) | 500 | 7 |
 
 Mixed `GroupId ASC, Seq DESC` over `AscSeries` used `Minor Sort Limit`, reading 501 rows for up to 500 outputs and 1001 rows for 501 or 1000 outputs. With `Flag`, the first 38 outputs fit one group at 513 reads, and 39 or 76 outputs read 1013 rows. For `(GroupId=1 OR (GroupId>@gap AND Flag))` with `LIMIT 1`, reads held at 513 across gaps 1, 2, 4, and 9, consistent with checking for one eligible row in the next visited group.
 
-For the disjunction `GroupId=1 OR Seq >= @first` on `AscSeries`, scanning the gaps cost `500 + @first` rows up to `LIMIT + OFFSET = 500` and `1000 + @first` at 501. Separate end-of-range controls capped reads at the range size.
+For `GroupId=1 OR Seq >= @first` on `AscSeries`, the `500 + @first` and `1000 + @first` gap counts (for `LIMIT + OFFSET` up to 500 and at 501 respectively) apply at v9 width 0 in the 48 original disjunctions per build (v4, v5, and v9) and at widths 0 and 1, including forced widths, in the supplementary `OFFSET 0` and `OFFSET 500` controls. When `@first=1` there is no gap, so width 2 gives the same counts. Separate end-of-range controls capped reads at the range size.
 
 A separate run with only `AscSeries` used a fresh frozen package per build and matched across both builds on all 240 pairs per build (versions v4 to v9, variants `nohint`, `base`, `0`, `1`, `2`, `@first` in `1`, `7`, `13`, `103`, `OFFSET` `0`, `500`), while `SEEKABLE_KEY_SIZE=0` without `FORCE_INDEX` returned `INVALID_ARGUMENT` across all 12 negative controls (`@first=1`, `OFFSET 0`, v4 to v9, both builds).
 
@@ -106,7 +119,7 @@ Unhinted at v4, both builds picked the backing index. At v5 and v9, LTS picked t
 
 1. On a disposable Omni instance, create an empty GoogleSQL database for each run and apply [schema.sql](evidence/storage-probes-20261222/schema.sql) in statement order.
 2. Run [fixture.py](evidence/storage-probes-20261222/fixture.py) to print 55 replayable Mutation API insert batches as one JSON line per batch, interpreting `CreatedAt` timestamps as UTC. Apply only `initial` batches first, and stage `rollback`, `commit`, and `rmw` batches immediately before their corresponding concurrent controls.
-3. Generate and pin a fresh `ANALYZE` statistics package per run as described above. For the supplementary run, create and load only `AscSeries` and build a separate statistics package for that run.
+3. Generate and pin a fresh `ANALYZE` statistics package per run as described above. Use separate runs with fresh packages for the hint controls (`AscSeries` only) and matched orders (`AscSeries` and `DescSeries` only).
 4. Query live backing-index names on the target database with the lookup statements in [catalog.json](evidence/storage-probes-20261222/catalog.json) and avoid reusing recorded physical names.
 5. For each row in [lts-measurements.json](evidence/storage-probes-20261222/lts-measurements.json), look up `query` in [queries.json](evidence/storage-probes-20261222/queries.json) for `sql` and `params`, binding `STRING` for text, `INT64` for integers, and `TIMESTAMP` for `fromTs`, `toTs`, and `ts`. Execute `PLAN` and then `PROFILE` via `ExecuteSql` in separate single-use snapshots with the row's requested optimizer version. Read `optimizer_version` and `optimizer_statistics_package` from `PROFILE` `queryStats`, and map each row's `plan` and `profile` keys into [relations.json](evidence/storage-probes-20261222/relations.json).
 6. For the `before`, `partial`, `after`, and `compacted` job phases, measure the initial state after compaction, after each of the two updates in [updates.json](evidence/storage-probes-20261222/updates.json), and again after the second compaction completes.
@@ -126,7 +139,14 @@ python3 knowledge/research/runtime-verification/evidence/storage-probes-20261222
 | Schema and seed | [schema.sql](evidence/storage-probes-20261222/schema.sql), [fixture.py](evidence/storage-probes-20261222/fixture.py), [seed.json](evidence/storage-probes-20261222/seed.json), [catalog.json](evidence/storage-probes-20261222/catalog.json) |
 | Statistics, build identities, compactions and digests | [runtime.json](evidence/storage-probes-20261222/runtime.json), [boundary-runs.json](evidence/storage-probes-20261222/boundary-runs.json) |
 | SQL, trees and measurement deltas | [queries.json](evidence/storage-probes-20261222/queries.json), [relations.json](evidence/storage-probes-20261222/relations.json), [lts-measurements.json](evidence/storage-probes-20261222/lts-measurements.json), [r6-delta.json](evidence/storage-probes-20261222/r6-delta.json), [r6-repeat.json](evidence/storage-probes-20261222/r6-repeat.json) |
-| Original disjunctions and supplementary optimizer controls | [boundary-cases.json](evidence/storage-probes-20261222/boundary-cases.json), [boundary-paths.json](evidence/storage-probes-20261222/boundary-paths.json), [boundary-hints.json](evidence/storage-probes-20261222/boundary-hints.json), [boundary-errors.json](evidence/storage-probes-20261222/boundary-errors.json) |
+| Matched orders and run metadata | [ordered-inputs.json](evidence/storage-probes-20261222/ordered-inputs.json), [ordered-reads.json](evidence/storage-probes-20261222/ordered-reads.json) |
+| Original disjunctions and supplementary optimizer controls | [boundary-sql.json](evidence/storage-probes-20261222/boundary-sql.json), [boundary-cases.json](evidence/storage-probes-20261222/boundary-cases.json), [boundary-paths.json](evidence/storage-probes-20261222/boundary-paths.json), [boundary-hints.json](evidence/storage-probes-20261222/boundary-hints.json), [boundary-errors.json](evidence/storage-probes-20261222/boundary-errors.json) |
 | Writes and ordered transaction requests | [updates.json](evidence/storage-probes-20261222/updates.json), [keys.json](evidence/storage-probes-20261222/keys.json), [lts-actors.json](evidence/storage-probes-20261222/lts-actors.json), [r6-actors.json](evidence/storage-probes-20261222/r6-actors.json) |
 
-The original suite used 75 SQL and binding combinations and 29 reduced trees. In `boundary-hints.json` each case ID is `version-variant-first-offset`. Actor timings use milliseconds.
+The original suite used 75 SQL and binding combinations and 29 reduced trees. Actor timings use milliseconds.
+
+The 96 matched ordered-read pairs come from a separate two-table run on `2026.r4-lts.3` and `2026.r6.2` that loaded only `AscSeries` and `DescSeries` with a fresh frozen package per build. Run metadata, 16 SQL and binding combinations, and 12 reduced trees live in `ordered-inputs.json`, and the 96 pairs live in `ordered-reads.json`. Sorted result digests from the original suite do not establish output order.
+
+In the boundary files, `boundary-cases.json` is derived from the original 48 disjunctions per build to retain returned row order, scan emissions, and seek counts without adding executions, while `boundary-hints.json` records 240 new pairs per build from a separate one-table run with a fresh package per build. `boundary-sql.json` is keyed by `variant-offset`. Supplementary case IDs use `version-variant-first-offset`. Use the `first` component as the `INT64` binding. The `boundary-paths.json` keys identify projections of width, condition owners, method, target, sort count, and full-scan marker. Both boundary series record requested and effective versions plus separate `PLAN` and `PROFILE` keys.
+
+Where both builds produced identical measurements across catalog, nullable writes, updates, boundaries, and ordered reads, the shared projection is stored once after comparison alongside per-build digests, while `r6-repeat` retains measurements by digest. Offline verification checks retained evidence and cannot reconstruct original RPCs. Local job `history_recorded` markers confirm event order only. The retained error codes do not establish why the hint failed.
