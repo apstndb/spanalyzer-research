@@ -1,0 +1,241 @@
+study,case,parent_pk,child_pk,fk,refs,values,managed,declared,stage,code,mutations,rows
+slot,ABC-ABC-F-distinct,A B C,CA CB CC,CA CB CC,A B C,1 2 3,,,success,OK,3,1
+slot,ABC-ABC-F-equal,A B C,CA CB CC,CA CB CC,A B C,4 4 4,,,success,OK,3,1
+slot,ABC-ABC-F-partial,A B C,CA CB CC,CA CB CC,A B C,5 5 6,,,success,OK,3,1
+slot,ABC-ABC-F-miss,A B C,CA CB CC,CA CB CC,A B C,7 8 9,,,dml,FAILED_PRECONDITION,,0
+slot,ABC-ABC-I-distinct,A B C,CA CB CC,CA CB CC,A B C,1 2 3,,,success,OK,3,1
+slot,ABC-ABC-I-equal,A B C,CA CB CC,CA CB CC,A B C,4 4 4,,,success,OK,3,1
+slot,ABC-ABC-I-partial,A B C,CA CB CC,CA CB CC,A B C,5 5 6,,,success,OK,3,1
+slot,ABC-ABC-I-miss,A B C,CA CB CC,CA CB CC,A B C,7 8 9,,,dml,FAILED_PRECONDITION,,0
+slot,ABC-CAB-F-distinct,A B C,CC CA CB,CC CA CB,A B C,1 2 3,,,success,OK,3,1
+slot,ABC-CAB-F-equal,A B C,CC CA CB,CC CA CB,A B C,4 4 4,,,success,OK,3,1
+slot,ABC-CAB-F-partial,A B C,CC CA CB,CC CA CB,A B C,5 5 6,,,success,OK,3,1
+slot,ABC-CAB-F-miss,A B C,CC CA CB,CC CA CB,A B C,7 8 9,,,dml,FAILED_PRECONDITION,,0
+slot,ABC-CAB-I-distinct,A B C,CC CA CB,CC CA CB,A B C,1 2 3,,,success,OK,3,1
+slot,ABC-CAB-I-equal,A B C,CC CA CB,CC CA CB,A B C,4 4 4,,,success,OK,3,1
+slot,ABC-CAB-I-partial,A B C,CC CA CB,CC CA CB,A B C,5 5 6,,,success,OK,3,1
+slot,ABC-CAB-I-miss,A B C,CC CA CB,CC CA CB,A B C,7 8 9,,,dml,FAILED_PRECONDITION,,0
+slot,ABC-BAC-F-distinct,A B C,CB CA CC,CB CA CC,A B C,1 2 3,,,success,OK,3,1
+slot,ABC-BAC-F-equal,A B C,CB CA CC,CB CA CC,A B C,4 4 4,,,success,OK,3,1
+slot,ABC-BAC-F-partial,A B C,CB CA CC,CB CA CC,A B C,5 5 6,,,success,OK,3,1
+slot,ABC-BAC-F-miss,A B C,CB CA CC,CB CA CC,A B C,7 8 9,,,dml,FAILED_PRECONDITION,,0
+slot,ABC-BAC-I-distinct,A B C,CB CA CC,CB CA CC,A B C,1 2 3,,,success,OK,3,1
+slot,ABC-BAC-I-equal,A B C,CB CA CC,CB CA CC,A B C,4 4 4,,,success,OK,3,1
+slot,ABC-BAC-I-partial,A B C,CB CA CC,CB CA CC,A B C,5 5 6,,,success,OK,3,1
+slot,ABC-BAC-I-miss,A B C,CB CA CC,CB CA CC,A B C,7 8 9,,,dml,FAILED_PRECONDITION,,0
+slot,BCA-ABC-F-distinct,A B C,CB CC CA,CA CB CC,B C A,2 3 1,,,dml,INTERNAL,,0
+slot,BCA-ABC-F-equal,A B C,CB CC CA,CA CB CC,B C A,4 4 4,,,dml,INTERNAL,,0
+slot,BCA-ABC-F-partial,A B C,CB CC CA,CA CB CC,B C A,5 6 5,,,dml,INTERNAL,,0
+slot,BCA-ABC-F-miss,A B C,CB CC CA,CA CB CC,B C A,8 9 7,,,dml,INTERNAL,,0
+slot,BCA-ABC-I-distinct,A B C,CC CA CB,CA CB CC,B C A,2 3 1,CC CA CB,,success,OK,4,1
+slot,BCA-ABC-I-equal,A B C,CC CA CB,CA CB CC,B C A,4 4 4,CC CA CB,,success,OK,4,1
+slot,BCA-ABC-I-partial,A B C,CC CA CB,CA CB CC,B C A,5 6 5,CC CA CB,,success,OK,4,1
+slot,BCA-ABC-I-miss,A B C,CC CA CB,CA CB CC,B C A,8 9 7,CC CA CB,,dml,FAILED_PRECONDITION,,0
+slot,BCA-CAB-F-distinct,A B C,CA CB CC,CC CA CB,B C A,2 3 1,,,dml,INTERNAL,,0
+slot,BCA-CAB-F-equal,A B C,CA CB CC,CC CA CB,B C A,4 4 4,,,dml,INTERNAL,,0
+slot,BCA-CAB-F-partial,A B C,CA CB CC,CC CA CB,B C A,5 6 5,,,dml,INTERNAL,,0
+slot,BCA-CAB-F-miss,A B C,CA CB CC,CC CA CB,B C A,8 9 7,,,dml,INTERNAL,,0
+slot,BCA-CAB-I-distinct,A B C,CB CC CA,CC CA CB,B C A,2 3 1,CB CC CA,,success,OK,4,1
+slot,BCA-CAB-I-equal,A B C,CB CC CA,CC CA CB,B C A,4 4 4,CB CC CA,,success,OK,4,1
+slot,BCA-CAB-I-partial,A B C,CB CC CA,CC CA CB,B C A,5 6 5,CB CC CA,,success,OK,4,1
+slot,BCA-CAB-I-miss,A B C,CB CC CA,CC CA CB,B C A,8 9 7,CB CC CA,,dml,FAILED_PRECONDITION,,0
+slot,BCA-BAC-F-distinct,A B C,CA CC CB,CB CA CC,B C A,2 3 1,,,dml,INTERNAL,,0
+slot,BCA-BAC-F-equal,A B C,CA CC CB,CB CA CC,B C A,4 4 4,,,dml,INTERNAL,,0
+slot,BCA-BAC-F-partial,A B C,CA CC CB,CB CA CC,B C A,5 6 5,,,dml,INTERNAL,,0
+slot,BCA-BAC-F-miss,A B C,CA CC CB,CB CA CC,B C A,8 9 7,,,dml,INTERNAL,,0
+slot,BCA-BAC-I-distinct,A B C,CC CB CA,CB CA CC,B C A,2 3 1,CC CB CA,,success,OK,4,1
+slot,BCA-BAC-I-equal,A B C,CC CB CA,CB CA CC,B C A,4 4 4,CC CB CA,,success,OK,4,1
+slot,BCA-BAC-I-partial,A B C,CC CB CA,CB CA CC,B C A,5 6 5,CC CB CA,,success,OK,4,1
+slot,BCA-BAC-I-miss,A B C,CC CB CA,CB CA CC,B C A,8 9 7,CC CB CA,,dml,FAILED_PRECONDITION,,0
+slot,CAB-ABC-F-distinct,A B C,CC CA CB,CA CB CC,C A B,3 1 2,,,dml,INTERNAL,,0
+slot,CAB-ABC-F-equal,A B C,CC CA CB,CA CB CC,C A B,4 4 4,,,dml,INTERNAL,,0
+slot,CAB-ABC-F-partial,A B C,CC CA CB,CA CB CC,C A B,6 5 5,,,dml,INTERNAL,,0
+slot,CAB-ABC-F-miss,A B C,CC CA CB,CA CB CC,C A B,9 7 8,,,dml,INTERNAL,,0
+slot,CAB-ABC-I-distinct,A B C,CB CC CA,CA CB CC,C A B,3 1 2,CB CC CA,,success,OK,4,1
+slot,CAB-ABC-I-equal,A B C,CB CC CA,CA CB CC,C A B,4 4 4,CB CC CA,,success,OK,4,1
+slot,CAB-ABC-I-partial,A B C,CB CC CA,CA CB CC,C A B,6 5 5,CB CC CA,,success,OK,4,1
+slot,CAB-ABC-I-miss,A B C,CB CC CA,CA CB CC,C A B,9 7 8,CB CC CA,,dml,FAILED_PRECONDITION,,0
+slot,CAB-CAB-F-distinct,A B C,CB CC CA,CC CA CB,C A B,3 1 2,,,dml,INTERNAL,,0
+slot,CAB-CAB-F-equal,A B C,CB CC CA,CC CA CB,C A B,4 4 4,,,dml,INTERNAL,,0
+slot,CAB-CAB-F-partial,A B C,CB CC CA,CC CA CB,C A B,6 5 5,,,dml,INTERNAL,,0
+slot,CAB-CAB-F-miss,A B C,CB CC CA,CC CA CB,C A B,9 7 8,,,dml,INTERNAL,,0
+slot,CAB-CAB-I-distinct,A B C,CA CB CC,CC CA CB,C A B,3 1 2,CA CB CC,,success,OK,4,1
+slot,CAB-CAB-I-equal,A B C,CA CB CC,CC CA CB,C A B,4 4 4,CA CB CC,,success,OK,4,1
+slot,CAB-CAB-I-partial,A B C,CA CB CC,CC CA CB,C A B,6 5 5,CA CB CC,,success,OK,4,1
+slot,CAB-CAB-I-miss,A B C,CA CB CC,CC CA CB,C A B,9 7 8,CA CB CC,,dml,FAILED_PRECONDITION,,0
+slot,CAB-BAC-F-distinct,A B C,CC CB CA,CB CA CC,C A B,3 1 2,,,dml,INTERNAL,,0
+slot,CAB-BAC-F-equal,A B C,CC CB CA,CB CA CC,C A B,4 4 4,,,dml,INTERNAL,,0
+slot,CAB-BAC-F-partial,A B C,CC CB CA,CB CA CC,C A B,6 5 5,,,dml,INTERNAL,,0
+slot,CAB-BAC-F-miss,A B C,CC CB CA,CB CA CC,C A B,9 7 8,,,dml,INTERNAL,,0
+slot,CAB-BAC-I-distinct,A B C,CA CC CB,CB CA CC,C A B,3 1 2,CA CC CB,,success,OK,4,1
+slot,CAB-BAC-I-equal,A B C,CA CC CB,CB CA CC,C A B,4 4 4,CA CC CB,,success,OK,4,1
+slot,CAB-BAC-I-partial,A B C,CA CC CB,CB CA CC,C A B,6 5 5,CA CC CB,,success,OK,4,1
+slot,CAB-BAC-I-miss,A B C,CA CC CB,CB CA CC,C A B,9 7 8,CA CC CB,,dml,FAILED_PRECONDITION,,0
+suffix,ABC-FT,A B C,CA CB CC Id,CA CB CC,A B C,1 2 3,,,success,OK,4,1
+suffix,ABC-IT,A B C,CA CB CC Id,CA CB CC,A B C,1 2 3,,,success,OK,4,1
+suffix,ABC-FM,A B C,CA Id CB CC,CA CB CC,A B C,1 2 3,CA CB CC,,success,OK,5,1
+suffix,ABC-IF,A B C,Id CA CB CC,CA CB CC,A B C,1 2 3,CA CB CC,,success,OK,5,1
+suffix,ACB-FT,A B C,CA CC CB Id,CA CB CC,A C B,1 3 2,,,success,OK,4,1
+suffix,ACB-IT,A B C,CA CC CB Id,CA CB CC,A C B,1 3 2,,,success,OK,4,1
+suffix,ACB-FM,A B C,CA Id CC CB,CA CB CC,A C B,1 3 2,CA CC CB,,success,OK,5,1
+suffix,ACB-IF,A B C,Id CA CC CB,CA CB CC,A C B,1 3 2,CA CC CB,,success,OK,5,1
+suffix,BAC-FT,A B C,CB CA CC Id,CA CB CC,B A C,2 1 3,,,success,OK,4,1
+suffix,BAC-IT,A B C,CB CA CC Id,CA CB CC,B A C,2 1 3,,,success,OK,4,1
+suffix,BAC-FM,A B C,CB Id CA CC,CA CB CC,B A C,2 1 3,CB CA CC,,success,OK,5,1
+suffix,BAC-IF,A B C,Id CB CA CC,CA CB CC,B A C,2 1 3,CB CA CC,,success,OK,5,1
+suffix,BCA-FT,A B C,CB CC CA Id,CA CB CC,B C A,2 3 1,,,dml,INTERNAL,,0
+suffix,BCA-IT,A B C,CC CA CB Id,CA CB CC,B C A,2 3 1,CC CA CB,,success,OK,5,1
+suffix,BCA-FM,A B C,CB Id CC CA,CA CB CC,B C A,2 3 1,CC CA CB,,success,OK,5,1
+suffix,BCA-IF,A B C,Id CC CA CB,CA CB CC,B C A,2 3 1,CC CA CB,,success,OK,5,1
+suffix,CAB-FT,A B C,CC CA CB Id,CA CB CC,C A B,3 1 2,,,dml,INTERNAL,,0
+suffix,CAB-IT,A B C,CB CC CA Id,CA CB CC,C A B,3 1 2,CB CC CA,,success,OK,5,1
+suffix,CAB-FM,A B C,CC Id CA CB,CA CB CC,C A B,3 1 2,CB CC CA,,success,OK,5,1
+suffix,CAB-IF,A B C,Id CB CC CA,CA CB CC,C A B,3 1 2,CB CC CA,,success,OK,5,1
+suffix,CBA-FT,A B C,CC CB CA Id,CA CB CC,C B A,3 2 1,,,success,OK,4,1
+suffix,CBA-IT,A B C,CC CB CA Id,CA CB CC,C B A,3 2 1,,,success,OK,4,1
+suffix,CBA-FM,A B C,CC Id CB CA,CA CB CC,C B A,3 2 1,CC CB CA,,success,OK,5,1
+suffix,CBA-IF,A B C,Id CC CB CA,CA CB CC,C B A,3 2 1,CC CB CA,,success,OK,5,1
+key,ABC-F-dml-hit,A B C,CA CB CC,CA CB CC,A B C,1 2 3,,,success,OK,4,1
+key,ABC-F-dml-miss,A B C,CA CB CC,CA CB CC,A B C,7 8 9,,,dml,FAILED_PRECONDITION,,0
+key,ABC-F-api-hit,A B C,CA CB CC,CA CB CC,A B C,1 2 3,,,success,OK,4,1
+key,ABC-F-api-miss,A B C,CA CB CC,CA CB CC,A B C,7 8 9,,,commit,FAILED_PRECONDITION,,0
+key,ABC-I-dml-hit,A B C,CA CB CC,CA CB CC,A B C,1 2 3,,,success,OK,4,1
+key,ABC-I-dml-miss,A B C,CA CB CC,CA CB CC,A B C,7 8 9,,,dml,FAILED_PRECONDITION,,0
+key,ABC-I-api-hit,A B C,CA CB CC,CA CB CC,A B C,1 2 3,,,success,OK,4,1
+key,ABC-I-api-miss,A B C,CA CB CC,CA CB CC,A B C,7 8 9,,,commit,FAILED_PRECONDITION,,0
+key,ABC-S-dml-hit,A B C,Id,CA CB CC,A B C,1 2 3,CA CB CC,,success,OK,5,1
+key,ABC-S-dml-miss,A B C,Id,CA CB CC,A B C,7 8 9,CA CB CC,,dml,FAILED_PRECONDITION,,0
+key,ABC-S-api-hit,A B C,Id,CA CB CC,A B C,1 2 3,CA CB CC,,success,OK,5,1
+key,ABC-S-api-miss,A B C,Id,CA CB CC,A B C,7 8 9,CA CB CC,,commit,FAILED_PRECONDITION,,0
+key,ACB-F-dml-hit,A B C,CA CC CB,CA CB CC,A C B,1 3 2,,,success,OK,4,1
+key,ACB-F-dml-miss,A B C,CA CC CB,CA CB CC,A C B,7 9 8,,,dml,FAILED_PRECONDITION,,0
+key,ACB-F-api-hit,A B C,CA CC CB,CA CB CC,A C B,1 3 2,,,success,OK,4,1
+key,ACB-F-api-miss,A B C,CA CC CB,CA CB CC,A C B,7 9 8,,,commit,FAILED_PRECONDITION,,0
+key,ACB-I-dml-hit,A B C,CA CC CB,CA CB CC,A C B,1 3 2,,,success,OK,4,1
+key,ACB-I-dml-miss,A B C,CA CC CB,CA CB CC,A C B,7 9 8,,,dml,FAILED_PRECONDITION,,0
+key,ACB-I-api-hit,A B C,CA CC CB,CA CB CC,A C B,1 3 2,,,success,OK,4,1
+key,ACB-I-api-miss,A B C,CA CC CB,CA CB CC,A C B,7 9 8,,,commit,FAILED_PRECONDITION,,0
+key,ACB-S-dml-hit,A B C,Id,CA CB CC,A C B,1 3 2,CA CC CB,,success,OK,5,1
+key,ACB-S-dml-miss,A B C,Id,CA CB CC,A C B,7 9 8,CA CC CB,,dml,FAILED_PRECONDITION,,0
+key,ACB-S-api-hit,A B C,Id,CA CB CC,A C B,1 3 2,CA CC CB,,success,OK,5,1
+key,ACB-S-api-miss,A B C,Id,CA CB CC,A C B,7 9 8,CA CC CB,,commit,FAILED_PRECONDITION,,0
+key,BCA-F-dml-hit,A B C,CB CC CA,CA CB CC,B C A,2 3 1,,,dml,INTERNAL,,0
+key,BCA-F-dml-miss,A B C,CB CC CA,CA CB CC,B C A,8 9 7,,,dml,INTERNAL,,0
+key,BCA-F-api-hit,A B C,CB CC CA,CA CB CC,B C A,2 3 1,,,commit,INTERNAL,,0
+key,BCA-F-api-miss,A B C,CB CC CA,CA CB CC,B C A,8 9 7,,,commit,INTERNAL,,0
+key,BCA-I-dml-hit,A B C,CC CA CB,CA CB CC,B C A,2 3 1,CC CA CB,,success,OK,5,1
+key,BCA-I-dml-miss,A B C,CC CA CB,CA CB CC,B C A,8 9 7,CC CA CB,,dml,FAILED_PRECONDITION,,0
+key,BCA-I-api-hit,A B C,CC CA CB,CA CB CC,B C A,2 3 1,CC CA CB,,success,OK,5,1
+key,BCA-I-api-miss,A B C,CC CA CB,CA CB CC,B C A,8 9 7,CC CA CB,,commit,FAILED_PRECONDITION,,0
+key,BCA-S-dml-hit,A B C,Id,CA CB CC,B C A,2 3 1,CC CA CB,,success,OK,5,1
+key,BCA-S-dml-miss,A B C,Id,CA CB CC,B C A,8 9 7,CC CA CB,,dml,FAILED_PRECONDITION,,0
+key,BCA-S-api-hit,A B C,Id,CA CB CC,B C A,2 3 1,CC CA CB,,success,OK,5,1
+key,BCA-S-api-miss,A B C,Id,CA CB CC,B C A,8 9 7,CC CA CB,,commit,FAILED_PRECONDITION,,0
+key,CAB-F-dml-hit,A B C,CC CA CB,CA CB CC,C A B,3 1 2,,,dml,INTERNAL,,0
+key,CAB-F-dml-miss,A B C,CC CA CB,CA CB CC,C A B,9 7 8,,,dml,INTERNAL,,0
+key,CAB-F-api-hit,A B C,CC CA CB,CA CB CC,C A B,3 1 2,,,commit,INTERNAL,,0
+key,CAB-F-api-miss,A B C,CC CA CB,CA CB CC,C A B,9 7 8,,,commit,INTERNAL,,0
+key,CAB-I-dml-hit,A B C,CB CC CA,CA CB CC,C A B,3 1 2,CB CC CA,,success,OK,5,1
+key,CAB-I-dml-miss,A B C,CB CC CA,CA CB CC,C A B,9 7 8,CB CC CA,,dml,FAILED_PRECONDITION,,0
+key,CAB-I-api-hit,A B C,CB CC CA,CA CB CC,C A B,3 1 2,CB CC CA,,success,OK,5,1
+key,CAB-I-api-miss,A B C,CB CC CA,CA CB CC,C A B,9 7 8,CB CC CA,,commit,FAILED_PRECONDITION,,0
+key,CAB-S-dml-hit,A B C,Id,CA CB CC,C A B,3 1 2,CB CC CA,,success,OK,5,1
+key,CAB-S-dml-miss,A B C,Id,CA CB CC,C A B,9 7 8,CB CC CA,,dml,FAILED_PRECONDITION,,0
+key,CAB-S-api-hit,A B C,Id,CA CB CC,C A B,3 1 2,CB CC CA,,success,OK,5,1
+key,CAB-S-api-miss,A B C,Id,CA CB CC,C A B,9 7 8,CB CC CA,,commit,FAILED_PRECONDITION,,0
+seq,PA-ABC-ABC,A B C,CA CB CC,CA CB CC,A B C,1 2 3,,,success,OK,3,1
+seq,PA-ABC-ACB,A B C,CA CC CB,CA CB CC,A B C,1 2 3,CA CB CC,,success,OK,4,1
+seq,PA-ABC-BAC,A B C,CB CA CC,CA CB CC,A B C,1 2 3,CA CB CC,,success,OK,4,1
+seq,PA-ABC-BCA,A B C,CB CC CA,CA CB CC,A B C,1 2 3,CA CB CC,,success,OK,4,1
+seq,PA-ABC-CAB,A B C,CC CA CB,CA CB CC,A B C,1 2 3,CA CB CC,,success,OK,4,1
+seq,PA-ABC-CBA,A B C,CC CB CA,CA CB CC,A B C,1 2 3,CA CB CC,,success,OK,4,1
+seq,PA-ACB-ABC,A B C,CA CB CC,CA CB CC,A C B,1 3 2,CA CC CB,,success,OK,4,1
+seq,PA-ACB-ACB,A B C,CA CC CB,CA CB CC,A C B,1 3 2,,,success,OK,3,1
+seq,PA-ACB-BAC,A B C,CB CA CC,CA CB CC,A C B,1 3 2,CA CC CB,,success,OK,4,1
+seq,PA-ACB-BCA,A B C,CB CC CA,CA CB CC,A C B,1 3 2,CA CC CB,,success,OK,4,1
+seq,PA-ACB-CAB,A B C,CC CA CB,CA CB CC,A C B,1 3 2,CA CC CB,,success,OK,4,1
+seq,PA-ACB-CBA,A B C,CC CB CA,CA CB CC,A C B,1 3 2,CA CC CB,,success,OK,4,1
+seq,PA-BAC-ABC,A B C,CA CB CC,CA CB CC,B A C,2 1 3,CB CA CC,,success,OK,4,1
+seq,PA-BAC-ACB,A B C,CA CC CB,CA CB CC,B A C,2 1 3,CB CA CC,,success,OK,4,1
+seq,PA-BAC-BAC,A B C,CB CA CC,CA CB CC,B A C,2 1 3,,,success,OK,3,1
+seq,PA-BAC-BCA,A B C,CB CC CA,CA CB CC,B A C,2 1 3,CB CA CC,,success,OK,4,1
+seq,PA-BAC-CAB,A B C,CC CA CB,CA CB CC,B A C,2 1 3,CB CA CC,,success,OK,4,1
+seq,PA-BAC-CBA,A B C,CC CB CA,CA CB CC,B A C,2 1 3,CB CA CC,,success,OK,4,1
+seq,PA-BCA-ABC,A B C,CA CB CC,CA CB CC,B C A,2 3 1,CC CA CB,,success,OK,4,1
+seq,PA-BCA-ACB,A B C,CA CC CB,CA CB CC,B C A,2 3 1,CC CA CB,,success,OK,4,1
+seq,PA-BCA-BAC,A B C,CB CA CC,CA CB CC,B C A,2 3 1,CC CA CB,,success,OK,4,1
+seq,PA-BCA-BCA,A B C,CB CC CA,CA CB CC,B C A,2 3 1,,,dml,INTERNAL,,0
+seq,PA-BCA-CAB,A B C,CC CA CB,CA CB CC,B C A,2 3 1,CC CA CB,,success,OK,4,1
+seq,PA-BCA-CBA,A B C,CC CB CA,CA CB CC,B C A,2 3 1,CC CA CB,,success,OK,4,1
+seq,PA-CAB-ABC,A B C,CA CB CC,CA CB CC,C A B,3 1 2,CB CC CA,,success,OK,4,1
+seq,PA-CAB-ACB,A B C,CA CC CB,CA CB CC,C A B,3 1 2,CB CC CA,,success,OK,4,1
+seq,PA-CAB-BAC,A B C,CB CA CC,CA CB CC,C A B,3 1 2,CB CC CA,,success,OK,4,1
+seq,PA-CAB-BCA,A B C,CB CC CA,CA CB CC,C A B,3 1 2,CB CC CA,,success,OK,4,1
+seq,PA-CAB-CAB,A B C,CC CA CB,CA CB CC,C A B,3 1 2,,,dml,INTERNAL,,0
+seq,PA-CAB-CBA,A B C,CC CB CA,CA CB CC,C A B,3 1 2,CB CC CA,,success,OK,4,1
+seq,PA-CBA-ABC,A B C,CA CB CC,CA CB CC,C B A,3 2 1,CC CB CA,,success,OK,4,1
+seq,PA-CBA-ACB,A B C,CA CC CB,CA CB CC,C B A,3 2 1,CC CB CA,,success,OK,4,1
+seq,PA-CBA-BAC,A B C,CB CA CC,CA CB CC,C B A,3 2 1,CC CB CA,,success,OK,4,1
+seq,PA-CBA-BCA,A B C,CB CC CA,CA CB CC,C B A,3 2 1,CC CB CA,,success,OK,4,1
+seq,PA-CBA-CAB,A B C,CC CA CB,CA CB CC,C B A,3 2 1,CC CB CA,,success,OK,4,1
+seq,PA-CBA-CBA,A B C,CC CB CA,CA CB CC,C B A,3 2 1,,,success,OK,3,1
+seq,PB-ABC-ABC,C A B,CA CB CC,CA CB CC,A B C,1 2 3,CC CA CB,,success,OK,4,1
+seq,PB-ABC-ACB,C A B,CA CC CB,CA CB CC,A B C,1 2 3,CC CA CB,,success,OK,4,1
+seq,PB-ABC-BAC,C A B,CB CA CC,CA CB CC,A B C,1 2 3,CC CA CB,,success,OK,4,1
+seq,PB-ABC-BCA,C A B,CB CC CA,CA CB CC,A B C,1 2 3,,,dml,INTERNAL,,0
+seq,PB-ABC-CAB,C A B,CC CA CB,CA CB CC,A B C,1 2 3,CC CA CB,,success,OK,4,1
+seq,PB-ABC-CBA,C A B,CC CB CA,CA CB CC,A B C,1 2 3,CC CA CB,,success,OK,4,1
+seq,PB-ACB-ABC,C A B,CA CB CC,CA CB CC,A C B,1 3 2,CB CA CC,,success,OK,4,1
+seq,PB-ACB-ACB,C A B,CA CC CB,CA CB CC,A C B,1 3 2,CB CA CC,,success,OK,4,1
+seq,PB-ACB-BAC,C A B,CB CA CC,CA CB CC,A C B,1 3 2,,,success,OK,3,1
+seq,PB-ACB-BCA,C A B,CB CC CA,CA CB CC,A C B,1 3 2,CB CA CC,,success,OK,4,1
+seq,PB-ACB-CAB,C A B,CC CA CB,CA CB CC,A C B,1 3 2,CB CA CC,,success,OK,4,1
+seq,PB-ACB-CBA,C A B,CC CB CA,CA CB CC,A C B,1 3 2,CB CA CC,,success,OK,4,1
+seq,PB-BAC-ABC,C A B,CA CB CC,CA CB CC,B A C,2 1 3,CC CB CA,,success,OK,4,1
+seq,PB-BAC-ACB,C A B,CA CC CB,CA CB CC,B A C,2 1 3,CC CB CA,,success,OK,4,1
+seq,PB-BAC-BAC,C A B,CB CA CC,CA CB CC,B A C,2 1 3,CC CB CA,,success,OK,4,1
+seq,PB-BAC-BCA,C A B,CB CC CA,CA CB CC,B A C,2 1 3,CC CB CA,,success,OK,4,1
+seq,PB-BAC-CAB,C A B,CC CA CB,CA CB CC,B A C,2 1 3,CC CB CA,,success,OK,4,1
+seq,PB-BAC-CBA,C A B,CC CB CA,CA CB CC,B A C,2 1 3,,,success,OK,3,1
+seq,PB-BCA-ABC,C A B,CA CB CC,CA CB CC,B C A,2 3 1,CB CC CA,,success,OK,4,1
+seq,PB-BCA-ACB,C A B,CA CC CB,CA CB CC,B C A,2 3 1,CB CC CA,,success,OK,4,1
+seq,PB-BCA-BAC,C A B,CB CA CC,CA CB CC,B C A,2 3 1,CB CC CA,,success,OK,4,1
+seq,PB-BCA-BCA,C A B,CB CC CA,CA CB CC,B C A,2 3 1,CB CC CA,,success,OK,4,1
+seq,PB-BCA-CAB,C A B,CC CA CB,CA CB CC,B C A,2 3 1,,,dml,INTERNAL,,0
+seq,PB-BCA-CBA,C A B,CC CB CA,CA CB CC,B C A,2 3 1,CB CC CA,,success,OK,4,1
+seq,PB-CAB-ABC,C A B,CA CB CC,CA CB CC,C A B,3 1 2,,,success,OK,3,1
+seq,PB-CAB-ACB,C A B,CA CC CB,CA CB CC,C A B,3 1 2,CA CB CC,,success,OK,4,1
+seq,PB-CAB-BAC,C A B,CB CA CC,CA CB CC,C A B,3 1 2,CA CB CC,,success,OK,4,1
+seq,PB-CAB-BCA,C A B,CB CC CA,CA CB CC,C A B,3 1 2,CA CB CC,,success,OK,4,1
+seq,PB-CAB-CAB,C A B,CC CA CB,CA CB CC,C A B,3 1 2,CA CB CC,,success,OK,4,1
+seq,PB-CAB-CBA,C A B,CC CB CA,CA CB CC,C A B,3 1 2,CA CB CC,,success,OK,4,1
+seq,PB-CBA-ABC,C A B,CA CB CC,CA CB CC,C B A,3 2 1,CA CC CB,,success,OK,4,1
+seq,PB-CBA-ACB,C A B,CA CC CB,CA CB CC,C B A,3 2 1,,,success,OK,3,1
+seq,PB-CBA-BAC,C A B,CB CA CC,CA CB CC,C B A,3 2 1,CA CC CB,,success,OK,4,1
+seq,PB-CBA-BCA,C A B,CB CC CA,CA CB CC,C B A,3 2 1,CA CC CB,,success,OK,4,1
+seq,PB-CBA-CAB,C A B,CC CA CB,CA CB CC,C B A,3 2 1,CA CC CB,,success,OK,4,1
+seq,PB-CBA-CBA,C A B,CC CB CA,CA CB CC,C B A,3 2 1,CA CC CB,,success,OK,4,1
+edge,BCA-F-bare,A B C,CB CC CA,CA CB CC,B C A,2 3 1,,,dml,INTERNAL,,0
+edge,BCA-F-before,A B C,CB CC CA,CA CB CC,B C A,2 3 1,,CC CA CB,dml,INTERNAL,,0
+edge,BCA-F-after,A B C,CB CC CA,CA CB CC,B C A,2 3 1,,CC CA CB,dml,INTERNAL,,0
+edge,BCA-F-ordered,A B C,CB CC CA,CC CA CB,A B C,1 2 3,CC CA CB,,success,OK,5,1
+edge,BCA-I-bare,A B C,CC CA CB,CA CB CC,B C A,2 3 1,CC CA CB,,success,OK,5,1
+edge,BCA-I-before,A B C,CC CA CB,CA CB CC,B C A,2 3 1,CC CA CB,CC CA CB,success,OK,6,1
+edge,BCA-I-after,A B C,CC CA CB,CA CB CC,B C A,2 3 1,CC CA CB,CC CA CB,success,OK,6,1
+edge,BCA-I-ordered,A B C,CC CA CB,CC CA CB,A B C,1 2 3,,,success,OK,4,1
+edge,CAB-F-bare,A B C,CC CA CB,CA CB CC,C A B,3 1 2,,,dml,INTERNAL,,0
+edge,CAB-F-before,A B C,CC CA CB,CA CB CC,C A B,3 1 2,,CB CC CA,dml,INTERNAL,,0
+edge,CAB-F-after,A B C,CC CA CB,CA CB CC,C A B,3 1 2,,CB CC CA,dml,INTERNAL,,0
+edge,CAB-F-ordered,A B C,CC CA CB,CB CC CA,A B C,1 2 3,CB CC CA,,success,OK,5,1
+edge,CAB-I-bare,A B C,CB CC CA,CA CB CC,C A B,3 1 2,CB CC CA,,success,OK,5,1
+edge,CAB-I-before,A B C,CB CC CA,CA CB CC,C A B,3 1 2,CB CC CA,CB CC CA,success,OK,6,1
+edge,CAB-I-after,A B C,CB CC CA,CA CB CC,C A B,3 1 2,CB CC CA,CB CC CA,success,OK,6,1
+edge,CAB-I-ordered,A B C,CB CC CA,CB CC CA,A B C,1 2 3,,,success,OK,4,1
+edge,ABC-F-bare,A B C,CA CB CC,CA CB CC,A B C,1 2 3,,,success,OK,4,1
+edge,ABC-F-before,A B C,CA CB CC,CA CB CC,A B C,1 2 3,,CA CB CC,success,OK,5,1
+edge,ABC-F-after,A B C,CA CB CC,CA CB CC,A B C,1 2 3,,CA CB CC,success,OK,5,1
+edge,ABC-F-ordered,A B C,CA CB CC,CA CB CC,A B C,1 2 3,,,success,OK,4,1
+edge,ABC-I-bare,A B C,CA CB CC,CA CB CC,A B C,1 2 3,,,success,OK,4,1
+edge,ABC-I-before,A B C,CA CB CC,CA CB CC,A B C,1 2 3,,CA CB CC,success,OK,5,1
+edge,ABC-I-after,A B C,CA CB CC,CA CB CC,A B C,1 2 3,,CA CB CC,success,OK,5,1
+edge,ABC-I-ordered,A B C,CA CB CC,CA CB CC,A B C,1 2 3,,,success,OK,4,1

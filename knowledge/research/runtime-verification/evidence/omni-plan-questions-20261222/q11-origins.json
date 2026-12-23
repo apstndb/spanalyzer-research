@@ -1,0 +1,417 @@
+{
+  "program_base": "0bd6c6a6dd9c0f4c07f0b3828433f622574ffdfe",
+  "local_source_sha256": {
+    "cmd/internal/querycli/plan_report.go": "fef4591c100142841aa682f06243e3582884e8a3f363c17087048f514207a537",
+    "cmd/internal/querycli/plan_report_reference_origins.go": "8853fef028908394f89fbdbe2e7cd23d3091072b3d1bb2ae2de07f9197bccfba",
+    "cmd/internal/querycli/plan_report_reference_scopes.go": "7632b652437f285926a6020e428992a893ed02364d7a873108a43e789c88541e",
+    "cmd/internal/querycli/plan_report_computed_fields.go": "0e106f2b240c4b34837227e4b5a2965106a9051c44975083e6bdbe54508bbcf3"
+  },
+  "cases": {
+    "anon0": [
+      {
+        "reference_index": 43,
+        "reference": "$sort_v1_1'",
+        "consumer_index": 42,
+        "kind": "field_access",
+        "operator_index": 24,
+        "operator": "Sort",
+        "field_path": [
+          {
+            "index": 42,
+            "ordinal": 0
+          }
+        ],
+        "outputs": [
+          {
+            "spool": {
+              "scan_index": 26,
+              "slot_index": 27,
+              "slot": "Spool[R#0]",
+              "build_index": 2,
+              "reference_index": 23,
+              "reference": "$v1"
+            },
+            "variable": "sort_v1_1'",
+            "child_index": 41,
+            "expression": "Reference",
+            "input_reference": "$v1_1'"
+          }
+        ]
+      }
+    ],
+    "anon1": [
+      {
+        "reference_index": 43,
+        "reference": "$sort_v1_1'",
+        "consumer_index": 42,
+        "kind": "field_access",
+        "operator_index": 24,
+        "operator": "Sort",
+        "field_path": [
+          {
+            "index": 42,
+            "ordinal": 1
+          }
+        ],
+        "outputs": [
+          {
+            "spool": {
+              "scan_index": 26,
+              "slot_index": 27,
+              "slot": "Spool[R#0]",
+              "build_index": 2,
+              "reference_index": 23,
+              "reference": "$v1"
+            },
+            "variable": "sort_v1_1'",
+            "child_index": 41,
+            "expression": "Reference",
+            "input_reference": "$v1_1'"
+          }
+        ]
+      }
+    ],
+    "distinct0": [
+      {
+        "reference_index": 41,
+        "reference": "$sort_v1_1'",
+        "consumer_index": 40,
+        "kind": "field_access",
+        "operator_index": 22,
+        "operator": "Sort",
+        "field_path": [
+          {
+            "source": {
+              "operator_index": 5,
+              "variable": "v1.Pid1",
+              "child_index": 15
+            },
+            "index": 40,
+            "name": "Pid1"
+          }
+        ],
+        "outputs": [
+          {
+            "spool": {
+              "scan_index": 24,
+              "slot_index": 25,
+              "slot": "Spool[R#0]",
+              "build_index": 2,
+              "reference_index": 21,
+              "reference": "$v1"
+            },
+            "variable": "sort_v1_1'",
+            "child_index": 39,
+            "expression": "Reference",
+            "input_reference": "$v1_1'"
+          }
+        ]
+      }
+    ],
+    "distinct1": [
+      {
+        "reference_index": 41,
+        "reference": "$sort_v1_1'",
+        "consumer_index": 40,
+        "kind": "field_access",
+        "operator_index": 22,
+        "operator": "Sort",
+        "field_path": [
+          {
+            "source": {
+              "operator_index": 5,
+              "variable": "v1.Cost1",
+              "child_index": 16
+            },
+            "index": 40,
+            "name": "Cost1"
+          }
+        ],
+        "outputs": [
+          {
+            "spool": {
+              "scan_index": 24,
+              "slot_index": 25,
+              "slot": "Spool[R#0]",
+              "build_index": 2,
+              "reference_index": 21,
+              "reference": "$v1"
+            },
+            "variable": "sort_v1_1'",
+            "child_index": 39,
+            "expression": "Reference",
+            "input_reference": "$v1_1'"
+          }
+        ]
+      }
+    ],
+    "tied0": [
+      {
+        "reference_index": 41,
+        "reference": "$sort_v1_1'",
+        "consumer_index": 40,
+        "kind": "field_access",
+        "operator_index": 22,
+        "operator": "Sort",
+        "field_path": [
+          {
+            "candidates": [
+              {
+                "operator_index": 5,
+                "variable": "v1.Pid1",
+                "child_index": 15
+              },
+              {
+                "operator_index": 5,
+                "variable": "v1.Pid1",
+                "child_index": 16
+              }
+            ],
+            "index": 40,
+            "name": "Pid1"
+          }
+        ],
+        "outputs": [
+          {
+            "spool": {
+              "scan_index": 24,
+              "slot_index": 25,
+              "slot": "Spool[R#0]",
+              "build_index": 2,
+              "reference_index": 21,
+              "reference": "$v1"
+            },
+            "variable": "sort_v1_1'",
+            "child_index": 39,
+            "expression": "Reference",
+            "input_reference": "$v1_1'"
+          }
+        ]
+      }
+    ],
+    "tied1": [
+      {
+        "reference_index": 41,
+        "reference": "$sort_v1_1'",
+        "consumer_index": 40,
+        "kind": "field_access",
+        "operator_index": 22,
+        "operator": "Sort",
+        "field_path": [
+          {
+            "candidates": [
+              {
+                "operator_index": 5,
+                "variable": "v1.Pid1",
+                "child_index": 15
+              },
+              {
+                "operator_index": 5,
+                "variable": "v1.Pid1",
+                "child_index": 16
+              }
+            ],
+            "index": 40,
+            "name": "Pid1"
+          }
+        ],
+        "outputs": [
+          {
+            "spool": {
+              "scan_index": 24,
+              "slot_index": 25,
+              "slot": "Spool[R#0]",
+              "build_index": 2,
+              "reference_index": 21,
+              "reference": "$v1"
+            },
+            "variable": "sort_v1_1'",
+            "child_index": 39,
+            "expression": "Reference",
+            "input_reference": "$v1_1'"
+          }
+        ]
+      }
+    ],
+    "lr": [
+      {
+        "reference_index": 45,
+        "reference": "$struct",
+        "consumer_index": 14,
+        "kind": "struct_fields",
+        "operator_index": 17,
+        "operator": "Compute Struct",
+        "outputs": [
+          {
+            "variable": "struct.PartC",
+            "child_index": 34,
+            "expression": "Reference",
+            "input_reference": "$PartC",
+            "scan": {
+              "index": 19,
+              "target": "LeftEntries",
+              "column": "PartC"
+            }
+          }
+        ]
+      },
+      {
+        "reference_index": 71,
+        "reference": "$struct_1",
+        "consumer_index": 46,
+        "kind": "struct_fields",
+        "operator_index": 49,
+        "operator": "Compute Struct",
+        "outputs": [
+          {
+            "variable": "struct_1.PartC",
+            "child_index": 63,
+            "expression": "Reference",
+            "input_reference": "$PartC_2",
+            "scan": {
+              "index": 51,
+              "target": "RightEntries",
+              "column": "PartC"
+            }
+          }
+        ]
+      }
+    ],
+    "rl": [
+      {
+        "reference_index": 39,
+        "reference": "$struct",
+        "consumer_index": 14,
+        "kind": "struct_fields",
+        "operator_index": 17,
+        "operator": "Compute Struct",
+        "outputs": [
+          {
+            "variable": "struct.PartC",
+            "child_index": 31,
+            "expression": "Reference",
+            "input_reference": "$PartC",
+            "scan": {
+              "index": 19,
+              "target": "RightEntries",
+              "column": "PartC"
+            }
+          }
+        ]
+      },
+      {
+        "reference_index": 71,
+        "reference": "$struct_1",
+        "consumer_index": 40,
+        "kind": "struct_fields",
+        "operator_index": 43,
+        "operator": "Compute Struct",
+        "outputs": [
+          {
+            "variable": "struct_1.PartC",
+            "child_index": 60,
+            "expression": "Reference",
+            "input_reference": "$PartC_2",
+            "scan": {
+              "index": 45,
+              "target": "LeftEntries",
+              "column": "PartC"
+            }
+          }
+        ]
+      }
+    ],
+    "suml-lr": [
+      {
+        "reference_index": 75,
+        "reference": "$struct",
+        "consumer_index": 50,
+        "kind": "struct_fields",
+        "operator_index": 53,
+        "operator": "Compute Struct",
+        "outputs": [
+          {
+            "variable": "struct.PartC",
+            "child_index": 67,
+            "expression": "Reference",
+            "input_reference": "$PartC_1",
+            "scan": {
+              "index": 55,
+              "target": "RightEntries",
+              "column": "PartC"
+            }
+          }
+        ]
+      }
+    ],
+    "suml-rl": [
+      {
+        "reference_index": 74,
+        "reference": "$struct",
+        "consumer_index": 49,
+        "kind": "struct_fields",
+        "operator_index": 52,
+        "operator": "Compute Struct",
+        "outputs": [
+          {
+            "variable": "struct.PartC",
+            "child_index": 66,
+            "expression": "Reference",
+            "input_reference": "$PartC",
+            "scan": {
+              "index": 54,
+              "target": "RightEntries",
+              "column": "PartC"
+            }
+          }
+        ]
+      }
+    ],
+    "sumr-lr": [
+      {
+        "reference_index": 74,
+        "reference": "$struct",
+        "consumer_index": 43,
+        "kind": "struct_fields",
+        "operator_index": 46,
+        "operator": "Compute Struct",
+        "outputs": [
+          {
+            "variable": "struct.PartC",
+            "child_index": 63,
+            "expression": "Reference",
+            "input_reference": "$PartC",
+            "scan": {
+              "index": 48,
+              "target": "LeftEntries",
+              "column": "PartC"
+            }
+          }
+        ]
+      }
+    ],
+    "sumr-rl": [
+      {
+        "reference_index": 75,
+        "reference": "$struct",
+        "consumer_index": 44,
+        "kind": "struct_fields",
+        "operator_index": 47,
+        "operator": "Compute Struct",
+        "outputs": [
+          {
+            "variable": "struct.PartC",
+            "child_index": 64,
+            "expression": "Reference",
+            "input_reference": "$PartC_1",
+            "scan": {
+              "index": 49,
+              "target": "LeftEntries",
+              "column": "PartC"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

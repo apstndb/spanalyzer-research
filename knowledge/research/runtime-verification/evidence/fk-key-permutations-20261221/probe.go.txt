@@ -1,0 +1,187 @@
+// Replay Q15 on an empty disposable GoogleSQL database. Run from a private
+// directory containing only the generated cases.json and the compiled probe.
+package main
+
+import (
+	"context"
+	"crypto/sha256"
+	"encoding/json"
+	"fmt"
+	"os"
+	"regexp"
+	"strings"
+	"time"
+
+	admin "cloud.google.com/go/spanner/admin/database/apiv1"
+	dbpb "cloud.google.com/go/spanner/admin/database/apiv1/databasepb"
+	sp "cloud.google.com/go/spanner/apiv1"
+	pb "cloud.google.com/go/spanner/apiv1/spannerpb"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+)
+
+type trial struct{ Case, Table, SQL, DML string }
+type schema struct {
+	Parent, DDL, Seed string
+	Children          []trial
+}
+
+func must(e error) {
+	if e != nil {
+		panic(e)
+	}
+}
+func require(ok bool, s string) {
+	if !ok {
+		panic(s)
+	}
+}
+func read(ctx context.Context, c *sp.Client, s, sql string) [][]any {
+	ro := &pb.TransactionOptions_ReadOnly{TimestampBound: &pb.TransactionOptions_ReadOnly_Strong{Strong: true}}
+	opts := &pb.TransactionOptions{Mode: &pb.TransactionOptions_ReadOnly_{ReadOnly: ro}}
+	sel := &pb.TransactionSelector{Selector: &pb.TransactionSelector_SingleUse{SingleUse: opts}}
+	r, e := c.ExecuteSql(ctx, &pb.ExecuteSqlRequest{Session: s, Sql: sql, Transaction: sel})
+	must(e)
+	rows := make([][]any, 0, len(r.Rows))
+	for _, v := range r.Rows {
+		rows = append(rows, v.AsSlice())
+	}
+	return rows
+}
+
+// A rejected INSERT and a successful commit with a missing counter have
+// different meanings. Do not manufacture counts for either outcome.
+func insert(ctx context.Context, c *sp.Client, s, sql string) (string, any, any, error) {
+	rw := &pb.TransactionOptions{Mode: &pb.TransactionOptions_ReadWrite_{ReadWrite: &pb.TransactionOptions_ReadWrite{}}}
+	tx, e := c.BeginTransaction(ctx, &pb.BeginTransactionRequest{Session: s, Options: rw})
+	if e != nil {
+		return "begin", nil, nil, e
+	}
+	sel := &pb.TransactionSelector{Selector: &pb.TransactionSelector_Id{Id: tx.Id}}
+	r, e := c.ExecuteSql(ctx, &pb.ExecuteSqlRequest{Session: s, Sql: sql, Transaction: sel, Seqno: 1})
+	if e != nil {
+		_ = c.Rollback(ctx, &pb.RollbackRequest{Session: s, TransactionId: tx.Id})
+		return "dml", nil, nil, e
+	}
+	n := r.GetStats().GetRowCountExact()
+	require(n == 1, "affected rows")
+	req := &pb.CommitRequest{Session: s, Transaction: &pb.CommitRequest_TransactionId{TransactionId: tx.Id}, ReturnCommitStats: true, PrecommitToken: r.PrecommitToken}
+	for range 4 {
+		resp, e := c.Commit(ctx, req)
+		if e != nil {
+			return "commit", n, nil, e
+		}
+		if resp.GetCommitTimestamp() != nil {
+			require(resp.GetCommitStats() != nil, "missing commit stats")
+			return "commit", n, resp.CommitStats.MutationCount, nil
+		}
+		require(resp.GetPrecommitToken() != nil, "missing commit decision")
+		req.PrecommitToken = resp.GetPrecommitToken()
+	}
+	panic("precommit retries exhausted")
+}
+
+func write(ctx context.Context, c *sp.Client, s, sql string) map[string]any {
+	for attempt := 1; ; attempt++ {
+		stage, n, count, e := insert(ctx, c, s, sql)
+		if status.Code(e) == codes.Aborted && attempt < 5 {
+			time.Sleep(time.Duration(attempt) * 200 * time.Millisecond)
+			continue
+		}
+		if e != nil {
+			fmt.Fprintf(os.Stderr, "%s %s %v\n", sql, stage, e)
+			if stage == "begin" {
+				must(e)
+			}
+		}
+		return map[string]any{"stage": stage, "code": strings.ToUpper(status.Code(e).String()), "affected": n, "count": count, "attempts": attempt}
+	}
+}
+
+const tables = "SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA='' AND TABLE_TYPE='BASE TABLE' ORDER BY TABLE_NAME"
+const indexes = "SELECT TABLE_NAME,INDEX_NAME,INDEX_TYPE,IS_UNIQUE,IS_NULL_FILTERED,SPANNER_IS_MANAGED FROM INFORMATION_SCHEMA.INDEXES WHERE TABLE_SCHEMA='' ORDER BY TABLE_NAME,INDEX_NAME"
+const columns = "SELECT TABLE_NAME,INDEX_NAME,COLUMN_NAME,ORDINAL_POSITION,COLUMN_ORDERING FROM INFORMATION_SCHEMA.INDEX_COLUMNS WHERE TABLE_SCHEMA='' ORDER BY TABLE_NAME,INDEX_NAME,ORDINAL_POSITION"
+const usage = "SELECT TABLE_NAME,CONSTRAINT_NAME,COLUMN_NAME,ORDINAL_POSITION,POSITION_IN_UNIQUE_CONSTRAINT FROM INFORMATION_SCHEMA.KEY_COLUMN_USAGE WHERE TABLE_SCHEMA='' AND POSITION_IN_UNIQUE_CONSTRAINT IS NOT NULL ORDER BY TABLE_NAME,CONSTRAINT_NAME,ORDINAL_POSITION"
+const refs = "SELECT CONSTRAINT_NAME,UNIQUE_CONSTRAINT_NAME FROM INFORMATION_SCHEMA.REFERENTIAL_CONSTRAINTS WHERE CONSTRAINT_SCHEMA='' ORDER BY CONSTRAINT_NAME"
+
+func main() {
+	raw, e := os.ReadFile("cases.json")
+	must(e)
+	require(fmt.Sprintf("%x", sha256.Sum256(raw)) == "792450512916c0935326e9a3acc88bfffc3873b853131c714fd4d8b2e307ba1a", "unexpected inputs")
+	var groups []schema
+	must(json.Unmarshal(raw, &groups))
+	require(len(groups) == 3, "schema count")
+	for _, g := range groups {
+		require(len(g.Children) == 72 && g.Children[0].Case != "", "child count")
+	}
+	if len(os.Args) == 2 && os.Args[1] == "validate" {
+		fmt.Println("216 inputs validated")
+		return
+	}
+	db := os.Getenv("SPANNER_Q15_DB")
+	require(len(os.Args) == 1 && os.Getenv("SPANNER_EMULATOR_HOST") == "" && regexp.MustCompile("^projects/[^/]+/instances/[^/]+/databases/mq15[a-f0-9]{16}$").MatchString(db), "dedicated database required")
+	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Hour)
+	defer cancel()
+	a, e := admin.NewDatabaseAdminClient(ctx)
+	must(e)
+	defer a.Close()
+	desc, e := a.GetDatabase(ctx, &dbpb.GetDatabaseRequest{Name: db})
+	must(e)
+	require(desc.DatabaseDialect == dbpb.DatabaseDialect_GOOGLE_STANDARD_SQL, "dialect")
+	c, e := sp.NewClient(ctx)
+	must(e)
+	defer c.Close()
+	sess, e := c.CreateSession(ctx, &pb.CreateSessionRequest{Database: db, Session: &pb.Session{Multiplexed: true}})
+	must(e)
+	s := sess.Name
+	require(sess.Multiplexed && strings.HasPrefix(s, db+"/sessions/"), "unexpected session")
+	defer func() { _ = c.DeleteSession(ctx, &pb.DeleteSessionRequest{Name: s}) }()
+	query := func(sql string) [][]any { return read(ctx, c, s, sql) }
+	check := query("SELECT 1")
+	require(len(check) == 1 && check[0][0] == "1", "preflight")
+	out, e := os.OpenFile("managed.jsonl", os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)
+	must(e)
+	defer out.Close()
+	save := func(v map[string]any) { must(json.NewEncoder(out).Encode(v)); must(out.Sync()) }
+	log := func(args ...any) { fmt.Print(time.Now().UTC().Format(time.RFC3339), " "); fmt.Println(args...) }
+	ddl := func(sql []string) {
+		log("DDL", len(sql), sql[0][:12])
+		op, e := a.UpdateDatabaseDdl(ctx, &dbpb.UpdateDatabaseDdlRequest{Database: db, Statements: sql})
+		must(e)
+		must(op.Wait(ctx))
+	}
+	for gi, g := range groups {
+		require(len(query(tables)) == 0, "expected empty schema")
+		log("parent", g.Parent)
+		ddl([]string{g.DDL})
+		seed := write(ctx, c, s, g.Seed)
+		require(seed["code"] == "OK", "seed error")
+		parent := query("SELECT A,B,C,D FROM P")
+		require(fmt.Sprint(parent) == "[[1 2 3 4]]", "unexpected parent")
+		create := []string{}
+		drop := []string{}
+		for _, t := range g.Children {
+			create = append(create, t.SQL)
+			drop = append(drop, "DROP TABLE "+t.Table)
+		}
+		ddl(create)
+		require(len(query(tables)) == 73, "missing tables")
+		save(map[string]any{"parent": g.Parent, "seed": seed, "read": parent, "indexes": query(indexes), "columns": query(columns), "usage": query(usage), "refs": query(refs)})
+		log("metadata saved", g.Parent)
+		totals := map[string]int{}
+		for i, t := range g.Children {
+			r := write(ctx, c, s, t.DML)
+			r["parent"], r["case"], r["table"] = g.Parent, t.Case, t.Table
+			r["rows"] = query("SELECT CA,CB,CC,CD,Id FROM " + t.Table)
+			save(r)
+			totals[fmt.Sprint(r["code"], "/", r["count"])]++
+			if (i+1)%12 == 0 {
+				log(g.Parent, i+1, totals)
+			}
+		}
+		if gi+1 < len(groups) {
+			ddl(append(drop, "DROP TABLE P"))
+		}
+	}
+	log("complete", 216)
+}

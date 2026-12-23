@@ -1,10 +1,44 @@
-"""Regression checks for the destination of a historical export."""
+"""Regression checks for research navigation and historical exports."""
 from pathlib import Path
 import subprocess
 import tempfile
 import unittest
 
-from verify import checkouts, recovery_directory
+from verify import check_question_statuses, checkouts, recovery_directory
+
+
+class QuestionStatusTest(unittest.TestCase):
+    page = """# Open questions
+
+## Current status
+
+| Status | Links |
+| --- | --- |
+| Open | [Q8 versions](#q8), [Q11](#q11) |
+
+Start with [Q8](#q8).
+
+## Plans
+
+### Q11
+
+### Q8
+"""
+
+    def test_independent_of_order_and_prose(self):
+        check_question_statuses(self.page)
+
+    def test_bad_assignments(self):
+        for change, message in (
+            (self.page.replace("[Q8 versions](#q8), ", ""), "Missing question status"),
+            (self.page.replace("## Plans", "| Other | [Q11](#q11) |\n\n## Plans"), "Duplicate status"),
+            (self.page.replace("| Open |", "|  |"), "Missing question status"),
+            (self.page.replace("#q11", "#q8"), "Unexpected status link"),
+            (self.page + "### Q11\n", "unique question headings"),
+        ):
+            with self.subTest(message=message):
+                with self.assertRaisesRegex(SystemExit, message):
+                    check_question_statuses(change)
 
 
 class RecoveryDirectoryTest(unittest.TestCase):

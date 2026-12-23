@@ -176,6 +176,12 @@
       "document_kind": "concept"
     },
     {
+      "entry_id": "research/runtime-verification/fk-key-permutations-20261221",
+      "path": "knowledge/research/runtime-verification/fk-key-permutations-20261221.md",
+      "parent_entry_id": "research/runtime-verification/index",
+      "document_kind": "concept"
+    },
+    {
       "entry_id": "research/runtime-verification/fts-index-choice-and-emulator-1.5.58-20260915",
       "path": "knowledge/research/runtime-verification/fts-index-choice-and-emulator-1.5.58-20260915.md",
       "parent_entry_id": "research/runtime-verification/index",
@@ -268,6 +274,12 @@
     {
       "entry_id": "research/runtime-verification/managed-information-schema-is-inherited-rollout-20260916",
       "path": "knowledge/research/runtime-verification/managed-information-schema-is-inherited-rollout-20260916.md",
+      "parent_entry_id": "research/runtime-verification/index",
+      "document_kind": "concept"
+    },
+    {
+      "entry_id": "research/runtime-verification/managed-integrity-20261222",
+      "path": "knowledge/research/runtime-verification/managed-integrity-20261222.md",
       "parent_entry_id": "research/runtime-verification/index",
       "document_kind": "concept"
     },
@@ -512,6 +524,18 @@
       "document_kind": "concept"
     },
     {
+      "entry_id": "research/runtime-verification/omni-open-review-20261222",
+      "path": "knowledge/research/runtime-verification/omni-open-review-20261222.md",
+      "parent_entry_id": "research/runtime-verification/index",
+      "document_kind": "concept"
+    },
+    {
+      "entry_id": "research/runtime-verification/omni-operator-controls-20261221",
+      "path": "knowledge/research/runtime-verification/omni-operator-controls-20261221.md",
+      "parent_entry_id": "research/runtime-verification/index",
+      "document_kind": "concept"
+    },
+    {
       "entry_id": "research/runtime-verification/omni-optimizer-access-20261213",
       "path": "knowledge/research/runtime-verification/omni-optimizer-access-20261213.md",
       "parent_entry_id": "research/runtime-verification/index",
@@ -550,6 +574,12 @@
     {
       "entry_id": "research/runtime-verification/omni-order-limit-replay-20261206",
       "path": "knowledge/research/runtime-verification/omni-order-limit-replay-20261206.md",
+      "parent_entry_id": "research/runtime-verification/index",
+      "document_kind": "concept"
+    },
+    {
+      "entry_id": "research/runtime-verification/omni-plan-questions-20261222",
+      "path": "knowledge/research/runtime-verification/omni-plan-questions-20261222.md",
       "parent_entry_id": "research/runtime-verification/index",
       "document_kind": "concept"
     },

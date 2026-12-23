@@ -1,0 +1,816 @@
+{
+  "ddl": [
+    "CREATE TABLE Chips (Pid INT64 NOT NULL, N INT64 NOT NULL, Cost INT64 NOT NULL) PRIMARY KEY(Pid, N)",
+    "CREATE TABLE GuardProbes (ProbeId INT64 NOT NULL, PartA INT64, PartB INT64 NOT NULL, PartC INT64 NOT NULL, LowC INT64 NOT NULL, HighC INT64 NOT NULL, Gate BOOL NOT NULL, ExtraTag STRING(MAX), LabelKey STRING(MAX), PartDigest BYTES(32)) PRIMARY KEY (ProbeId)",
+    "CREATE TABLE LeftEntries (PartDigest BYTES(32) NOT NULL, PartB INT64 NOT NULL, PartC INT64 NOT NULL, Body STRING(MAX)) PRIMARY KEY (PartDigest, PartB, PartC)",
+    "CREATE TABLE RightEntries (PartDigest BYTES(32) NOT NULL, PartB INT64 NOT NULL, PartC INT64 NOT NULL, Body STRING(MAX)) PRIMARY KEY (PartDigest, PartB, PartC)"
+  ],
+  "seed": {
+    "chips": [
+      {
+        "Pid": 0,
+        "N": 0,
+        "Cost": 0
+      },
+      {
+        "Pid": 0,
+        "N": 1,
+        "Cost": 7
+      },
+      {
+        "Pid": 0,
+        "N": 2,
+        "Cost": 14
+      }
+    ],
+    "digests": {
+      "d": "4a44dc15364204a80fe80e9039455cc1608281820fe2b24f1e5233ade6af1dd5",
+      "e": "6ab9f1eb8f7d3388f4f9d586f66e99fd54080df2c446f0e58668b09c08a16dd0",
+      "d_text": "10",
+      "e_text": "k1"
+    },
+    "guard_probes": [
+      [
+        1,
+        1,
+        10,
+        15,
+        10,
+        30,
+        true,
+        "tag1",
+        "alpha",
+        "d"
+      ],
+      [
+        2,
+        1,
+        10,
+        25,
+        10,
+        30,
+        false,
+        "tag2",
+        "alpha",
+        "d"
+      ],
+      [
+        3,
+        1,
+        10,
+        25,
+        10,
+        30,
+        true,
+        null,
+        null,
+        "d"
+      ],
+      [
+        4,
+        null,
+        10,
+        15,
+        10,
+        30,
+        true,
+        "tag4",
+        "beta",
+        "d"
+      ]
+    ],
+    "entries": {
+      "left": {
+        "offset": 100,
+        "prefix": "l"
+      },
+      "right": {
+        "offset": 200,
+        "prefix": "r"
+      },
+      "shared_pairs": [
+        [
+          10,
+          15
+        ],
+        [
+          10,
+          25
+        ]
+      ],
+      "extra": [
+        [
+          5,
+          1
+        ],
+        [
+          15,
+          2
+        ],
+        [
+          25,
+          3
+        ],
+        [
+          35,
+          4
+        ]
+      ]
+    },
+    "commit": "one"
+  },
+  "inputs": {
+    "optimizer_version": "9",
+    "statistics": "default",
+    "plan_mode": "PLAN",
+    "row_mode": "NORMAL",
+    "cases": [
+      "anon0",
+      "anon1",
+      "distinct0",
+      "distinct1",
+      "tied0",
+      "tied1",
+      "lr",
+      "rl",
+      "suml-lr",
+      "suml-rl",
+      "sumr-lr",
+      "sumr-rl"
+    ]
+  },
+  "cases": {
+    "anon0": {
+      "sql": "WITH R AS (\n SELECT STRUCT(Pid+0,Cost+0,N AS N) AS v1\n FROM Chips WHERE Pid=0)\nSELECT a.v1[OFFSET(0)] AS Answer\nFROM R AS a JOIN R AS b ON a.v1.N = b.v1.N\nORDER BY b.v1.N",
+      "plan": "1e0c6dc4e36ac57b713b9bbc72b304301b2b12a88aefa15d139d7c4fba451b75",
+      "rows": [
+        [
+          {
+            "name": "Answer",
+            "value": 0
+          }
+        ],
+        [
+          {
+            "name": "Answer",
+            "value": 0
+          }
+        ],
+        [
+          {
+            "name": "Answer",
+            "value": 0
+          }
+        ]
+      ]
+    },
+    "anon1": {
+      "sql": "WITH R AS (\n SELECT STRUCT(Pid+0,Cost+0,N AS N) AS v1\n FROM Chips WHERE Pid=0)\nSELECT a.v1[OFFSET(1)] AS Answer\nFROM R AS a JOIN R AS b ON a.v1.N = b.v1.N\nORDER BY b.v1.N",
+      "plan": "4a73bc40957004f07db7895be718b614b08225a53740a37ca7a8861f65d576c9",
+      "rows": [
+        [
+          {
+            "name": "Answer",
+            "value": 0
+          }
+        ],
+        [
+          {
+            "name": "Answer",
+            "value": 7
+          }
+        ],
+        [
+          {
+            "name": "Answer",
+            "value": 14
+          }
+        ]
+      ]
+    },
+    "distinct0": {
+      "sql": "WITH R AS (\n SELECT STRUCT(Pid AS Pid1,Cost AS Cost1,N AS N) AS v1\n FROM Chips WHERE Pid=0)\nSELECT a.v1[OFFSET(0)] AS Answer\nFROM R AS a JOIN R AS b ON a.v1.N = b.v1.N\nORDER BY b.v1.N",
+      "plan": "282adc5a8aa48db62b62548d05e594ee406fdc302b5ad51cc2a6473801eccd73",
+      "rows": [
+        [
+          {
+            "name": "Answer",
+            "value": 0
+          }
+        ],
+        [
+          {
+            "name": "Answer",
+            "value": 0
+          }
+        ],
+        [
+          {
+            "name": "Answer",
+            "value": 0
+          }
+        ]
+      ]
+    },
+    "distinct1": {
+      "sql": "WITH R AS (\n SELECT STRUCT(Pid AS Pid1,Cost AS Cost1,N AS N) AS v1\n FROM Chips WHERE Pid=0)\nSELECT a.v1[OFFSET(1)] AS Answer\nFROM R AS a JOIN R AS b ON a.v1.N = b.v1.N\nORDER BY b.v1.N",
+      "plan": "a18df2f178729222d543e7c8b055d040ed5dd846d8bb49418f0abe172bf203de",
+      "rows": [
+        [
+          {
+            "name": "Answer",
+            "value": 0
+          }
+        ],
+        [
+          {
+            "name": "Answer",
+            "value": 7
+          }
+        ],
+        [
+          {
+            "name": "Answer",
+            "value": 14
+          }
+        ]
+      ]
+    },
+    "tied0": {
+      "sql": "WITH R AS (\n SELECT STRUCT(Pid AS Pid1,Cost AS Pid1,N AS N) AS v1\n FROM Chips WHERE Pid=0)\nSELECT a.v1[OFFSET(0)] AS Answer\nFROM R AS a JOIN R AS b ON a.v1.N = b.v1.N\nORDER BY b.v1.N",
+      "plan": "039403a53b18c58ed96bb18cd0a26edfb7037ec552cd7fb871782c425077aebd",
+      "rows": [
+        [
+          {
+            "name": "Answer",
+            "value": 0
+          }
+        ],
+        [
+          {
+            "name": "Answer",
+            "value": 0
+          }
+        ],
+        [
+          {
+            "name": "Answer",
+            "value": 0
+          }
+        ]
+      ]
+    },
+    "tied1": {
+      "sql": "WITH R AS (\n SELECT STRUCT(Pid AS Pid1,Cost AS Pid1,N AS N) AS v1\n FROM Chips WHERE Pid=0)\nSELECT a.v1[OFFSET(1)] AS Answer\nFROM R AS a JOIN R AS b ON a.v1.N = b.v1.N\nORDER BY b.v1.N",
+      "plan": "039403a53b18c58ed96bb18cd0a26edfb7037ec552cd7fb871782c425077aebd",
+      "rows": [
+        [
+          {
+            "name": "Answer",
+            "value": 0
+          }
+        ],
+        [
+          {
+            "name": "Answer",
+            "value": 7
+          }
+        ],
+        [
+          {
+            "name": "Answer",
+            "value": 14
+          }
+        ]
+      ]
+    },
+    "lr": {
+      "sql": "SELECT p.ProbeId, ARRAY(SELECT AS STRUCT l.PartC FROM LeftEntries AS l WHERE l.PartDigest = p.PartDigest AND l.PartB = p.PartB AND l.PartC < 120 ORDER BY l.PartC) AS left_a, ARRAY(SELECT AS STRUCT r.PartC FROM RightEntries AS r WHERE r.PartDigest = p.PartDigest AND r.PartB = p.PartB ORDER BY r.PartC) AS right_a FROM GuardProbes AS p WHERE p.Gate ORDER BY p.ProbeId",
+      "plan": "f68ff98152bf476339ab558e05ec187800ad8c1885fe415973577d1f0cccb626",
+      "rows": [
+        [
+          {
+            "name": "ProbeId",
+            "value": 1
+          },
+          {
+            "name": "left_a",
+            "value": [
+              [
+                {
+                  "name": "PartC",
+                  "value": 115
+                }
+              ]
+            ]
+          },
+          {
+            "name": "right_a",
+            "value": [
+              [
+                {
+                  "name": "PartC",
+                  "value": 215
+                }
+              ],
+              [
+                {
+                  "name": "PartC",
+                  "value": 225
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "name": "ProbeId",
+            "value": 3
+          },
+          {
+            "name": "left_a",
+            "value": [
+              [
+                {
+                  "name": "PartC",
+                  "value": 115
+                }
+              ]
+            ]
+          },
+          {
+            "name": "right_a",
+            "value": [
+              [
+                {
+                  "name": "PartC",
+                  "value": 215
+                }
+              ],
+              [
+                {
+                  "name": "PartC",
+                  "value": 225
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "name": "ProbeId",
+            "value": 4
+          },
+          {
+            "name": "left_a",
+            "value": [
+              [
+                {
+                  "name": "PartC",
+                  "value": 115
+                }
+              ]
+            ]
+          },
+          {
+            "name": "right_a",
+            "value": [
+              [
+                {
+                  "name": "PartC",
+                  "value": 215
+                }
+              ],
+              [
+                {
+                  "name": "PartC",
+                  "value": 225
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    "rl": {
+      "sql": "SELECT p.ProbeId, ARRAY(SELECT AS STRUCT r.PartC FROM RightEntries AS r WHERE r.PartDigest = p.PartDigest AND r.PartB = p.PartB ORDER BY r.PartC) AS right_a, ARRAY(SELECT AS STRUCT l.PartC FROM LeftEntries AS l WHERE l.PartDigest = p.PartDigest AND l.PartB = p.PartB AND l.PartC < 120 ORDER BY l.PartC) AS left_a FROM GuardProbes AS p WHERE p.Gate ORDER BY p.ProbeId",
+      "plan": "a837d2b81fc748787c93b02772164e95d2271c5217b5f3d10f5b6b7c493da105",
+      "rows": [
+        [
+          {
+            "name": "ProbeId",
+            "value": 1
+          },
+          {
+            "name": "right_a",
+            "value": [
+              [
+                {
+                  "name": "PartC",
+                  "value": 215
+                }
+              ],
+              [
+                {
+                  "name": "PartC",
+                  "value": 225
+                }
+              ]
+            ]
+          },
+          {
+            "name": "left_a",
+            "value": [
+              [
+                {
+                  "name": "PartC",
+                  "value": 115
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "name": "ProbeId",
+            "value": 3
+          },
+          {
+            "name": "right_a",
+            "value": [
+              [
+                {
+                  "name": "PartC",
+                  "value": 215
+                }
+              ],
+              [
+                {
+                  "name": "PartC",
+                  "value": 225
+                }
+              ]
+            ]
+          },
+          {
+            "name": "left_a",
+            "value": [
+              [
+                {
+                  "name": "PartC",
+                  "value": 115
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "name": "ProbeId",
+            "value": 4
+          },
+          {
+            "name": "right_a",
+            "value": [
+              [
+                {
+                  "name": "PartC",
+                  "value": 215
+                }
+              ],
+              [
+                {
+                  "name": "PartC",
+                  "value": 225
+                }
+              ]
+            ]
+          },
+          {
+            "name": "left_a",
+            "value": [
+              [
+                {
+                  "name": "PartC",
+                  "value": 115
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    "suml-lr": {
+      "sql": "SELECT p.ProbeId, (SELECT SUM(l.PartC) FROM LeftEntries AS l WHERE l.PartDigest = p.PartDigest AND l.PartB = p.PartB AND l.PartC < 120) AS left_a, ARRAY(SELECT AS STRUCT r.PartC FROM RightEntries AS r WHERE r.PartDigest = p.PartDigest AND r.PartB = p.PartB ORDER BY r.PartC) AS right_a FROM GuardProbes AS p WHERE p.Gate ORDER BY p.ProbeId",
+      "plan": "90cfe6268ff0c61d8d286487af192302cad94cd5540dd5db25f3b2944a757008",
+      "rows": [
+        [
+          {
+            "name": "ProbeId",
+            "value": 1
+          },
+          {
+            "name": "left_a",
+            "value": 115
+          },
+          {
+            "name": "right_a",
+            "value": [
+              [
+                {
+                  "name": "PartC",
+                  "value": 215
+                }
+              ],
+              [
+                {
+                  "name": "PartC",
+                  "value": 225
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "name": "ProbeId",
+            "value": 3
+          },
+          {
+            "name": "left_a",
+            "value": 115
+          },
+          {
+            "name": "right_a",
+            "value": [
+              [
+                {
+                  "name": "PartC",
+                  "value": 215
+                }
+              ],
+              [
+                {
+                  "name": "PartC",
+                  "value": 225
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "name": "ProbeId",
+            "value": 4
+          },
+          {
+            "name": "left_a",
+            "value": 115
+          },
+          {
+            "name": "right_a",
+            "value": [
+              [
+                {
+                  "name": "PartC",
+                  "value": 215
+                }
+              ],
+              [
+                {
+                  "name": "PartC",
+                  "value": 225
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    "suml-rl": {
+      "sql": "SELECT p.ProbeId, ARRAY(SELECT AS STRUCT r.PartC FROM RightEntries AS r WHERE r.PartDigest = p.PartDigest AND r.PartB = p.PartB ORDER BY r.PartC) AS right_a, (SELECT SUM(l.PartC) FROM LeftEntries AS l WHERE l.PartDigest = p.PartDigest AND l.PartB = p.PartB AND l.PartC < 120) AS left_a FROM GuardProbes AS p WHERE p.Gate ORDER BY p.ProbeId",
+      "plan": "b1ced74588f1e056d2297f88e44cf0182f6b7d4b08a1092157540411a42dbff7",
+      "rows": [
+        [
+          {
+            "name": "ProbeId",
+            "value": 1
+          },
+          {
+            "name": "right_a",
+            "value": [
+              [
+                {
+                  "name": "PartC",
+                  "value": 215
+                }
+              ],
+              [
+                {
+                  "name": "PartC",
+                  "value": 225
+                }
+              ]
+            ]
+          },
+          {
+            "name": "left_a",
+            "value": 115
+          }
+        ],
+        [
+          {
+            "name": "ProbeId",
+            "value": 3
+          },
+          {
+            "name": "right_a",
+            "value": [
+              [
+                {
+                  "name": "PartC",
+                  "value": 215
+                }
+              ],
+              [
+                {
+                  "name": "PartC",
+                  "value": 225
+                }
+              ]
+            ]
+          },
+          {
+            "name": "left_a",
+            "value": 115
+          }
+        ],
+        [
+          {
+            "name": "ProbeId",
+            "value": 4
+          },
+          {
+            "name": "right_a",
+            "value": [
+              [
+                {
+                  "name": "PartC",
+                  "value": 215
+                }
+              ],
+              [
+                {
+                  "name": "PartC",
+                  "value": 225
+                }
+              ]
+            ]
+          },
+          {
+            "name": "left_a",
+            "value": 115
+          }
+        ]
+      ]
+    },
+    "sumr-lr": {
+      "sql": "SELECT p.ProbeId, ARRAY(SELECT AS STRUCT l.PartC FROM LeftEntries AS l WHERE l.PartDigest = p.PartDigest AND l.PartB = p.PartB AND l.PartC < 120 ORDER BY l.PartC) AS left_a, (SELECT SUM(r.PartC) FROM RightEntries AS r WHERE r.PartDigest = p.PartDigest AND r.PartB = p.PartB) AS right_a FROM GuardProbes AS p WHERE p.Gate ORDER BY p.ProbeId",
+      "plan": "4be219d8d1a065f65ed2c66f2713d5f09f91175e6ef9f6f9df2ad4cc03f55b4d",
+      "rows": [
+        [
+          {
+            "name": "ProbeId",
+            "value": 1
+          },
+          {
+            "name": "left_a",
+            "value": [
+              [
+                {
+                  "name": "PartC",
+                  "value": 115
+                }
+              ]
+            ]
+          },
+          {
+            "name": "right_a",
+            "value": 440
+          }
+        ],
+        [
+          {
+            "name": "ProbeId",
+            "value": 3
+          },
+          {
+            "name": "left_a",
+            "value": [
+              [
+                {
+                  "name": "PartC",
+                  "value": 115
+                }
+              ]
+            ]
+          },
+          {
+            "name": "right_a",
+            "value": 440
+          }
+        ],
+        [
+          {
+            "name": "ProbeId",
+            "value": 4
+          },
+          {
+            "name": "left_a",
+            "value": [
+              [
+                {
+                  "name": "PartC",
+                  "value": 115
+                }
+              ]
+            ]
+          },
+          {
+            "name": "right_a",
+            "value": 440
+          }
+        ]
+      ]
+    },
+    "sumr-rl": {
+      "sql": "SELECT p.ProbeId, (SELECT SUM(r.PartC) FROM RightEntries AS r WHERE r.PartDigest = p.PartDigest AND r.PartB = p.PartB) AS right_a, ARRAY(SELECT AS STRUCT l.PartC FROM LeftEntries AS l WHERE l.PartDigest = p.PartDigest AND l.PartB = p.PartB AND l.PartC < 120 ORDER BY l.PartC) AS left_a FROM GuardProbes AS p WHERE p.Gate ORDER BY p.ProbeId",
+      "plan": "c5fe28c34155c37586d8578c12673fb10f2672e89fc81e9cf1289365305623be",
+      "rows": [
+        [
+          {
+            "name": "ProbeId",
+            "value": 1
+          },
+          {
+            "name": "right_a",
+            "value": 440
+          },
+          {
+            "name": "left_a",
+            "value": [
+              [
+                {
+                  "name": "PartC",
+                  "value": 115
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "name": "ProbeId",
+            "value": 3
+          },
+          {
+            "name": "right_a",
+            "value": 440
+          },
+          {
+            "name": "left_a",
+            "value": [
+              [
+                {
+                  "name": "PartC",
+                  "value": 115
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "name": "ProbeId",
+            "value": 4
+          },
+          {
+            "name": "right_a",
+            "value": 440
+          },
+          {
+            "name": "left_a",
+            "value": [
+              [
+                {
+                  "name": "PartC",
+                  "value": 115
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  }
+}

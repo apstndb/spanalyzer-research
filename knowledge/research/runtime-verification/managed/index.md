@@ -113,6 +113,8 @@ observation date.
 | 2026-12-19 UTC, GoogleSQL | First coverage | Transaction byte averages matched r6.1 for all 146 original write tags. Index key limits applied at 8,192 logical bytes even when the stored payload exceeded that size. | [Transaction bytes and array sizes](../managed-transaction-bytes-20261219.md) |
 | 2026-12-19 UTC, GoogleSQL | Follow-up | Bound zero preserved all 100 wildcard signatures. Literal zero failed on 19 views. A separate set of 51 views reported v4 with API v5 and v5 with the statement hint. | [Catalog projections](../catalog-projections-20261219.md#managed-spanner-comparison) |
 | 2026-12-20 UTC, GoogleSQL | Follow-up | All 1,024 commit counts and 18 final reads matched both Omni builds. Among 32 single buffered updates, ten old-row estimates of 6 were actually 4, 7 or 8. | [Stored index entries](../update-index-mutation-counts-20261220.md) |
+| 2026-12-21 UTC, GoogleSQL | Follow-up | All 216 four-column foreign keys matched Omni on index order and write outcomes. The 174 commits cost five or six mutations. The other 42 inserts failed during DML. | [Composite foreign keys](../fk-key-permutations-20261221.md) |
+| 2026-12-22 UTC, GoogleSQL | Follow-up | Managed Spanner reproduced four wrong `ADD` decisions in 24 attempts and 12 missing and 12 extra IDs in 48 signed-zero updates. | [Foreign keys and signed zero](../managed-integrity-20261222.md) |
 
 ## Publication and source context
 
