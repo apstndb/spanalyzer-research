@@ -14,6 +14,9 @@ sources:
   - id: comparison
     resource: https://github.com/apstndb/spanalyzer/blob/877f4501b9f7e30972cb2fdfc0a8b6ce9b64f03e/cmd/spanner-query-gen/profile_compare.go#L944-L983
     title: Selected metrics in spanalyzer PROFILE comparisons
+  - id: first-use
+    resource: omni-plan-questions-20261222.md
+    title: Statistics package timing and scan totals on Omni
   - id: clocks
     resource: omni-node-clocks-20261217.md
     title: End timestamps, operator windows and the field audit
@@ -55,7 +58,7 @@ The [PROFILE comparison in spanalyzer](https://github.com/apstndb/spanalyzer/blo
 | --- | --- | --- |
 | `optimizer_version`, `optimizer_statistics_package` | **Observed.** Check the returned settings. Some older captures have an empty package name. A requested version can differ from the [reported version](optimizer-version-history.md). [Explicit statistics packages](ndv-index-choice-20261212.md) can change the index choice. | Record both request and response. Hold the data and version fixed when swapping packages. |
 | `query_plan_creation_time`, `query_plan_cached`, `runtime_creation_time`, `runtime_cached` | **Observed.** [Fourteen records](evidence/omni-node-clocks-20261217/audit.csv) paired a plan cache hit with runtime creation. One previous Omni capture reported `query_plan_cached=true` and `runtime_creation_time=1.17 msecs`. The [cache controls](omni-optimizer-controls-20261212.md) also varied the session. | Warm the plan, then change only the session, bind types or statistics package. Track both flags and both creation fields separately. |
-| `statistics_load_time` | **Open.** The value was the string `0` in all 36,092 audited records with query statistics, including first use of explicit packages. | Compare a fresh server and several packages. A zero cannot distinguish no work, rounding or an inactive counter. |
+| `statistics_load_time` | **Open.** The value was the string `0` in all 36,092 audited records with query statistics, including first use of explicit packages. It stayed `0` in [five filtered counts and 72 joins](omni-plan-questions-20261222.md#first-filter-in-plan-or-profile) with 726 or 13,600 child reads per join. | Look for a nonzero control. Zero alone leaves no work, rounding and an inactive counter indistinguishable. |
 | `query_text`, `auto_parameters`, `is_graph_query`, `trace_id` | **Observed.** These describe a request or aid correlation. The sample includes optional parameter and trace fields. It has no positive graph control. | Compare literal and bound forms and a graph query. Keep sensitive text, values and identifiers out of shared captures. |
 | `rows_returned`, `time_to_first_row`, `bytes_returned` | **Observed.** The first-row field appeared exactly when `rows_returned` was positive in the audited requests. | Fix the row count and vary value width, nulls, schema and response framing. The byte count alone does not establish wire size. |
 | `rows_scanned`, `deleted_rows_scanned`, `data_bytes_read` | **Observed.** In 5,822 records `rows_scanned` was positive while `data_bytes_read` was zero. Some search plans omitted the byte field altogether. See [scan accounting](#scan-accounting). | Compare the same projection before and after compaction and on repeated reads. Keep an absent field separate from an explicit zero. |

@@ -1,0 +1,270 @@
+{
+  "q6": {
+    "ddl": "CREATE TABLE Ranked (K INT64 NOT NULL, Id INT64 NOT NULL, V INT64 NOT NULL) PRIMARY KEY (K, Id)",
+    "seed": "INSERT INTO Ranked (K, Id, V) SELECT MOD(i, 1000), i, MOD(7 * i, 10000) FROM UNNEST(GENERATE_ARRAY(0, 9999)) AS i",
+    "split_cuts": [
+      {
+        "K": 0,
+        "Id": 1000
+      },
+      {
+        "K": 0,
+        "Id": 2000
+      },
+      {
+        "K": 0,
+        "Id": 3000
+      },
+      {
+        "K": 0,
+        "Id": 4000
+      },
+      {
+        "K": 0,
+        "Id": 5000
+      },
+      {
+        "K": 0,
+        "Id": 6000
+      },
+      {
+        "K": 0,
+        "Id": 7000
+      },
+      {
+        "K": 500,
+        "Id": 500
+      }
+    ],
+    "split_check_sql": "SELECT COUNT(*) FROM Ranked",
+    "hints": {
+      "more": "@{USE_ADDITIONAL_PARALLELISM=TRUE}",
+      "offMore": "@{USE_ADDITIONAL_PARALLELISM=TRUE,ALLOW_DISTRIBUTED_MERGE=FALSE}"
+    },
+    "shapes": {
+      "inline": "SELECT Id,REPEAT(CAST(MOD(Id,10) AS STRING), @size) AS Payload FROM Ranked ORDER BY V,Id LIMIT 1 OFFSET 68",
+      "outer": "SELECT Id,REPEAT(CAST(MOD(Id,10) AS STRING), @size) AS Payload FROM (SELECT Id FROM Ranked ORDER BY V,Id LIMIT 1 OFFSET 68)",
+      "hidden": "SELECT Id FROM (SELECT Id,REPEAT(CAST(MOD(Id,10) AS STRING), @size) AS Payload FROM Ranked ORDER BY V,Id LIMIT 1 OFFSET 68)"
+    },
+    "sizes": [
+      1,
+      32768
+    ],
+    "passes": 3,
+    "api_optimizer_version": "9"
+  },
+  "q7": {
+    "southmap": "CREATE TABLE SouthMap (Id INT64 NOT NULL, G INT64 NOT NULL, H INT64 NOT NULL) PRIMARY KEY (Id)",
+    "southrows": "CREATE TABLE SouthRows (Pid INT64 NOT NULL, N INT64 NOT NULL, Cost INT64 NOT NULL) PRIMARY KEY (Pid, N)",
+    "seed_map": "INSERT INTO SouthMap (Id, G, H) SELECT i, MOD(i, 25), MOD(i, 25) FROM UNNEST(GENERATE_ARRAY(0, 799)) AS i",
+    "seed_rows": "INSERT INTO SouthRows (Pid, N, Cost) SELECT DIV(j, 17), MOD(j, 17), j * 7 FROM UNNEST(GENERATE_ARRAY(0, 13599)) AS j",
+    "target_g": "@{AUTO_PARAMETER='OFF',FORCE_JOIN_ORDER=TRUE} SELECT c.Pid,c.N FROM SouthRows c JOIN@{JOIN_METHOD=APPLY_JOIN,BATCH_MODE=TRUE} SouthMap p ON c.Pid=p.Id WHERE p.G=@val ORDER BY c.Pid,c.N LIMIT @k",
+    "target_h": "@{AUTO_PARAMETER='OFF',FORCE_JOIN_ORDER=TRUE} SELECT c.Pid,c.N FROM SouthRows c JOIN@{JOIN_METHOD=APPLY_JOIN,BATCH_MODE=TRUE} SouthMap p ON c.Pid=p.Id WHERE p.H=@val ORDER BY c.Pid,c.N LIMIT @k",
+    "target_bind": {
+      "val": 0,
+      "k": 16
+    },
+    "wait_after_final_analyze_s": 125,
+    "batch": {
+      "package_order": [
+        "idle",
+        "eq",
+        "range",
+        "computed",
+        "broad"
+      ],
+      "early": {
+        "eq": {
+          "sql": "@{AUTO_PARAMETER='OFF'} SELECT COUNT(*) FROM SouthMap WHERE G=@val",
+          "bind": {
+            "val": 0
+          }
+        },
+        "range": {
+          "sql": "@{AUTO_PARAMETER='OFF'} SELECT COUNT(*) FROM SouthMap WHERE G<@cap",
+          "bind": {
+            "cap": 1
+          }
+        },
+        "computed": {
+          "sql": "@{AUTO_PARAMETER='OFF'} SELECT COUNT(*) FROM SouthMap WHERE MOD(G,99)=@val",
+          "bind": {
+            "val": 0
+          }
+        },
+        "broad": {
+          "sql": "@{AUTO_PARAMETER='OFF'} SELECT COUNT(*) FROM SouthMap WHERE G<@cap",
+          "bind": {
+            "cap": 25
+          }
+        }
+      },
+      "pass1": [
+        "broad-H",
+        "broad-G",
+        "computed-G",
+        "computed-H",
+        "range-G",
+        "range-H",
+        "eq-H",
+        "eq-G",
+        "idle-G",
+        "idle-H"
+      ]
+    },
+    "clipping": {
+      "package_order": [
+        "expr",
+        "eq",
+        "flip",
+        "between",
+        "idle"
+      ],
+      "early": {
+        "expr": {
+          "sql": "@{AUTO_PARAMETER='OFF'} SELECT COUNT(*) FROM SouthMap WHERE MOD(G,99)=@val",
+          "bind": {
+            "val": 0
+          }
+        },
+        "eq": {
+          "sql": "@{AUTO_PARAMETER='OFF'} SELECT COUNT(*) FROM SouthMap WHERE G=@val",
+          "bind": {
+            "val": 0
+          }
+        },
+        "flip": {
+          "sql": "@{AUTO_PARAMETER='OFF'} SELECT COUNT(*) FROM SouthMap WHERE @val=G",
+          "bind": {
+            "val": 0
+          }
+        },
+        "between": {
+          "sql": "@{AUTO_PARAMETER='OFF'} SELECT COUNT(*) FROM SouthMap WHERE G BETWEEN @val AND @val",
+          "bind": {
+            "val": 0
+          }
+        }
+      },
+      "pass1": [
+        "idle-G",
+        "idle-H",
+        "between-H",
+        "between-G",
+        "flip-G",
+        "flip-H",
+        "eq-G",
+        "eq-H",
+        "expr-H",
+        "expr-G"
+      ]
+    }
+  },
+  "q8": {
+    "ddl": [
+      "CREATE TABLE P1 (Id INT64 NOT NULL, K INT64 NOT NULL) PRIMARY KEY(Id)",
+      "CREATE TABLE P2 (Id INT64 NOT NULL, K INT64 NOT NULL) PRIMARY KEY(Id)",
+      "CREATE VIEW V1 SQL SECURITY INVOKER AS SELECT P1.K FROM P1",
+      "CREATE VIEW V2 SQL SECURITY INVOKER AS SELECT a.K AS K FROM P1 a JOIN P2 b ON a.Id=b.Id"
+    ],
+    "seed": {
+      "P1": [
+        {
+          "Id": 1,
+          "K": 1
+        },
+        {
+          "Id": 2,
+          "K": 2
+        },
+        {
+          "Id": 3,
+          "K": 3
+        },
+        {
+          "Id": 4,
+          "K": 4
+        },
+        {
+          "Id": 5,
+          "K": 5
+        }
+      ],
+      "P2": [
+        {
+          "Id": 1,
+          "K": 1
+        },
+        {
+          "Id": 2,
+          "K": 2
+        },
+        {
+          "Id": 3,
+          "K": 3
+        },
+        {
+          "Id": 4,
+          "K": 4
+        },
+        {
+          "Id": 5,
+          "K": 5
+        }
+      ]
+    },
+    "families": [
+      "base",
+      "vsingle",
+      "vdouble",
+      "constant",
+      "unused",
+      "unused2",
+      "scalar",
+      "literal"
+    ],
+    "n": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "modes": [
+      "api5",
+      "hint5"
+    ],
+    "api_optimizer_version": "5",
+    "analyze": false,
+    "query_mode": "PROFILE",
+    "one_arm": {
+      "base": "SELECT MIN(v) AS m FROM (SELECT MIN(K) AS v FROM P1)",
+      "vsingle": "SELECT MIN(v) AS m FROM (SELECT MIN(K) AS v FROM V1)",
+      "vdouble": "SELECT MIN(v) AS m FROM (SELECT MIN(K) AS v FROM V2)",
+      "constant": "WITH Unused AS (SELECT 1 AS K) SELECT MIN(v) AS m FROM (SELECT MIN(K) AS v FROM P1)",
+      "unused": "WITH Unused AS (SELECT K FROM P2) SELECT MIN(v) AS m FROM (SELECT MIN(K) AS v FROM P1)",
+      "unused2": "WITH Unused AS (SELECT K FROM V2) SELECT MIN(v) AS m FROM (SELECT MIN(K) AS v FROM P1)",
+      "scalar": "SELECT MIN(v) AS m FROM (SELECT MIN(K) AS v FROM P1) WHERE 1=(SELECT MIN(K) FROM P2)",
+      "literal": "SELECT MIN(v) AS m FROM (SELECT MIN(K) AS v FROM P1) WHERE 1=(SELECT 1)"
+    }
+  },
+  "q14": {
+    "ddl": [
+      "CREATE TABLE PlainT (\n  Id INT64 NOT NULL,\n  K INT64 NOT NULL,\n  J INT64 NOT NULL,\n  V FLOAT64 NOT NULL,\n  W INT64 NOT NULL,\n  X INT64 NOT NULL\n) PRIMARY KEY (Id)",
+      "CREATE TABLE UniqueT (\n  Id INT64 NOT NULL,\n  K INT64 NOT NULL,\n  J INT64 NOT NULL,\n  V FLOAT64 NOT NULL,\n  W INT64 NOT NULL,\n  X INT64 NOT NULL\n) PRIMARY KEY (Id)",
+      "CREATE INDEX PlainIx ON PlainT(K,J) STORING (V,W,X)",
+      "CREATE UNIQUE INDEX UniqueIx ON UniqueT(K,J) STORING (V,W,X)"
+    ],
+    "queries": {
+      "plain": {
+        "table": "SELECT V, IEEE_DIVIDE(1.0,V), W, J, K FROM PlainT@{FORCE_INDEX=_BASE_TABLE} WHERE Id={id}",
+        "index": "SELECT V, IEEE_DIVIDE(1.0,V), W, J, K FROM PlainT@{FORCE_INDEX=PlainIx} WHERE Id={id}"
+      },
+      "unique": {
+        "table": "SELECT V, IEEE_DIVIDE(1.0,V), W, J, K FROM UniqueT@{FORCE_INDEX=_BASE_TABLE} WHERE Id={id}",
+        "index": "SELECT V, IEEE_DIVIDE(1.0,V), W, J, K FROM UniqueT@{FORCE_INDEX=UniqueIx} WHERE Id={id}"
+      }
+    }
+  }
+}

@@ -32,6 +32,11 @@ preserve the baseline.
 
 - [Grouping, scans and DML plans on Spanner Omni](group-plan-20261222.md) compares 540 `PLAN` and `PROFILE` grouping and scan pairs plus 372 statement controls and 108 Go `AnalyzeQuery` calls across two Omni builds.
 - [When an index saves work on Spanner Omni](storage-probes-20261222.md) compares 1,250 PLAN and PROFILE pairs, index membership changes and concurrent writes across two builds.
+- [Foreign key validation and signed-zero lookups on managed Spanner](managed-integrity-20261222.md) compares existing rows and IDs returned by different paths at the same timestamp.
+- [Foreign key checks, signed zero, statistics and struct fields](omni-plan-questions-20261222.md) shows how a join count can hide an invalid row and how an index can change membership.
+- [Rechecking 786 Omni cases](omni-open-review-20261222.md) separates completed tests from follow-ups for seek, split, optimizer, histogram and write-cost questions.
+- [Composite foreign key order](fk-key-permutations-20261221.md) compares 216 managed and Omni inserts, then changes the order of the same column pairs on Omni.
+- [Projection width, package use, optimizer v5 and signed zero](omni-operator-controls-20261221.md) compares 172 profiles and 48 write sequences on Omni.
 - [STRING_AGG ordering and Emulator foreign keys](engine-controls-20261221.md) crosses nonempty delimiters and sort keys on six targets and checks the December 17 integrity results.
 - [When an UPDATE rewrites a stored index entry](update-index-mutation-counts-20261220.md) compares 1,024 commits across three runtimes and checks intermediate reads and signed zero on Omni.
 - [Querying system catalogs](catalog-projections-20261219.md) checks 957 fields on Omni and Emulator. The [managed comparison](catalog-projections-20261219.md#managed-spanner-comparison) separates 19 literal-zero failures from 51 views that reported v4 on API v5.

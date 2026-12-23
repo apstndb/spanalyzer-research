@@ -37,6 +37,24 @@ def git(directory, *args):
     return subprocess.check_output(["git", "--no-replace-objects", *args], cwd=directory)
 
 
+def check_question_statuses(text):
+    """Each question has one status, independent of its position or topic."""
+    ids = re.findall(r"^### (Q[0-9]+)\s*$", text, re.MULTILINE)
+    require(ids and len(ids) == len(set(ids)), "Expected unique question headings")
+    overview = text.partition("\n## Current status\n")[2].partition("\n## ")[0]
+    assigned = set()
+    # Links in the prose below the status table can repeat its priorities.
+    for row in overview.splitlines():
+        if not row.startswith("|") or not row.split("|", 2)[1].strip():
+            continue
+        for label, target in re.findall(r"\[(Q[0-9]+)\b[^\]]*\]\(#([^)]+)\)", row):
+            require(label in ids and label.lower() == target, f"Unexpected status link: {label} → #{target}")
+            require(label not in assigned, f"Duplicate status for {label}")
+            assigned.add(label)
+    missing = set(ids) - assigned
+    require(not missing, f"Missing question status: {sorted(missing)}")
+
+
 def check_register():
     tracked = set(git(ROOT, "ls-files", "-z").decode().split("\0"))
     reports = {p for p in tracked if p.endswith(".md") and (
@@ -171,6 +189,8 @@ def main():
     if args.restore is not None and args.source is None:
         parser.error("--restore requires --source")
     check_register()
+    questions = ROOT / "knowledge/research/runtime-verification/optimizer-open-questions.md"
+    check_question_statuses(questions.read_text(encoding="utf-8"))
     if args.source is not None:
         verify_source(args.source, args.restore)
 

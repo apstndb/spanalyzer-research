@@ -8,6 +8,21 @@ sources:
   - id: storage-probes
     resource: storage-probes-20261222.md
     title: Index access, scan boundaries and writes on two Omni builds
+  - id: managed-integrity
+    resource: managed-integrity-20261222.md
+    title: Validation of existing rows during foreign key creation and signed-zero lookups on managed Spanner and Omni
+  - id: result-controls
+    resource: omni-plan-questions-20261222.md
+    title: Foreign key checks, signed zero, first use of statistics and repeated struct names
+  - id: saved-controls
+    resource: omni-open-review-20261222.md
+    title: Review of 786 saved Omni cases
+  - id: key-order
+    resource: fk-key-permutations-20261221.md
+    title: Child key order and insert outcomes
+  - id: operator-controls
+    resource: omni-operator-controls-20261221.md
+    title: Projection width, package use, optimizer v5 and signed zero
   - id: omni-controls
     resource: omni-open-controls-20261220.md
     title: Effective version, timestamp pruning, array bindings and histogram buckets
@@ -47,12 +62,26 @@ sources:
 
 Use this page to choose the next experiment. The [original study](optimizer-open-questions-20261215.md) records the first tests. The [follow-up observations](evidence/optimizer-counterprobes-20261215/observations.json) summarize 42 local runs on single-server Spanner Omni 2026.r4-lts.3 or 2026.r6.1 by question ID. The offline verifier covers the original study. The follow-up probes and their local source manifest are outside the repository. [Q16](#q16) also includes fresh managed measurements. A missing counter is distinct from a reported zero.
 
-Keep question IDs and links stable. When evidence changes, link the dated run, revise the question, and replace the next test. When a question closes, keep its ID with a link to the answer. Give new questions unused IDs.
+Keep question IDs and links stable. When evidence changes, link the dated run, revise the question, and update the status and next action. When a question closes, keep its ID with a link to the answer. Give new questions unused IDs.
 
 - [Work across splits](#work-across-splits) — [Q4 dispatch](#q4), [Q5 union rows](#q5), [Q6 local sorts](#q6), [Q17 histogram samples](#q17), [Q18 child end times](#q18), [Q19 latency](#q19)
 - [Plans and runtime state](#plans-and-runtime-state) — [Q7 batching](#q7), [Q8 effective version](#q8), [Q11 bindings](#q11), [Q12 automatic parameters](#q12), [Q16 managed comparisons](#q16)
 - [Seek and scan boundaries](#seek-and-scan-boundaries) — [Q1 missing keys](#q1), [Q2 hint limits](#q2), [Q3 clipping](#q3), [Q9 timestamps](#q9), [Q10 hash joins](#q10)
-- [Indexes and write costs](#indexes-and-write-costs) — [Q13 advice](#q13), [Q14 mutation counts](#q14), [Q15 foreign keys](#q15)
+- [Indexes and write costs](#indexes-and-write-costs) — [Q13 advice](#q13), [Q14 mutation counts](#q14), [Q15 foreign keys](#q15), [Q20 paired reordering](#q20), [Q21 signed zero](#q21)
+
+## Current status
+
+Each question appears in one row. Follow its link for the supporting results and the next comparison. Keep the ID when the status changes. An operational answer applies only to its stated scope.
+
+| Status | What to do | Questions |
+| --- | --- | --- |
+| Open | Run a comparison that can distinguish two explanations. | [Q6 local sorts](#q6), [Q13 index advice](#q13) |
+| Partially explained | Find the limits of a model that fits the measurements so far. | [Q1 missing keys](#q1), [Q3 clipping](#q3), [Q5 union rows](#q5), [Q7 batching](#q7), [Q8 effective version](#q8), [Q9 timestamps](#q9), [Q12 automatic parameters](#q12), [Q14 mutations](#q14), [Q16 engine comparisons](#q16), [Q17 histogram samples](#q17), [Q18 child end times](#q18), [Q20 foreign key enforcement](#q20), [Q21 signed zero](#q21) |
+| Operationally resolved | Use the scoped rule. Reopen on a counterexample or a change of scope. | [Q2 hint limits](#q2), [Q11 bindings](#q11), [Q15 foreign key indexes](#q15) |
+| Requires upstream evidence | Obtain placement data, traces or an implementation contract. | [Q10 hash join memory](#q10), [Q19 cumulative latency](#q19) |
+| Regression watch | Recheck the accounting on a new build or plan shape. | [Q4 dispatch](#q4) |
+
+Prioritize result correctness. [Q20](#q20) can change a join count without changing the underlying rows. [Q21](#q21) can change which IDs a query returns at the same snapshot. Both [also reproduced on managed Spanner](managed-integrity-20261222.md). For the next Omni experiment, [Q7](#q7) has a transition between the 55 and 65 second observations.
 
 ## Work across splits
 
@@ -64,7 +93,9 @@ For an ordered `LIMIT 1` over 32 ranges, the second value was 5 with `USE_ADDITI
 
 The [field audit](profile-statistics.md#dispatch) reconciled both parts with the plan. Sum the positive callers' `remote_calls.total` for the denominator and the execution counts of their `subquery_cluster_node` targets for the numerator. One query yielded `6/8` with just one caller execution. The counters leave the physical meaning of the two unpaired calls open.
 
-**Next test** — Move the last required row across a split boundary, and compare the reported number with ranges scheduled, started, and cancelled if a trace exposes them.
+In [270 more profiles](omni-open-review-20261222.md#q4-to-q6) with one caller, the numerator still matched the target execution count.
+
+**Regression trigger** — Recheck both sums for a new caller shape or a changed counter format. Distinguishing started and cancelled ranges requires a trace.
 
 ### Q5
 
@@ -72,7 +103,9 @@ The [field audit](profile-statistics.md#dispatch) reconciled both parts with the
 
 With `LIMIT 10 OFFSET 5`, distributed merge disabled and extra parallelism enabled, 52 local candidates produced 104 reported union rows across 12 executions and ten final rows.
 
-**Next test** — Capture sender and receiver counts separately as the page size changes. Check whether their sum explains the union counter across both merge settings.
+In [270 profiles](omni-open-review-20261222.md#q4-to-q6), subtracting target rows only when the union reported multiple executions left a count that depended on the union's parent. For a minor sort and a page of three, that count rose from 11 to 19 between offsets 7 and 8.
+
+**Next test** — Vary the rows per leading key as well as the page size around the transition. Check whether the jump follows a key group or a fixed row count.
 
 ### Q6
 
@@ -84,7 +117,9 @@ In [ordered reads](storage-probes-20261222.md#ordered-reads), `Minor Sort Limit`
 
 Across 96 matched `LIMIT 1` ordered-read pairs per build (v4 through v9) on `AscSeries` and `DescSeries`, aligned scans read 1, 7, or 13 rows without a sort. Whole-table `GroupId ASC` with opposite `Seq` order read 501 rows with two `Minor Sort Limit` nodes. Descending `GroupId` or opposite fixed-group `Seq` order read 10,000 or 500 rows with `Sort Limit` (two nodes on v5 with a fixed `GroupId`, `Flag = TRUE`, and opposite `Seq` order). These local Omni measurements do not establish physical scan direction.
 
-**Next test** — Move the last required group across a split, then vary server placement independently. Check whether local output changes for the same demand at the receiver.
+With [nine scan executions](omni-operator-controls-20261221.md#q6) and the same single client frame, a wider projected value reduced local output from 145 to 96–104 candidates. Dropping that value from the projection or disabling distributed merge restored 145. Final result size in rows and client frame count alone cannot explain the difference.
+
+**Next test** — Hold split points and receiver demand fixed. Vary payload length and compressibility independently around the first change in local output. Compare range totals before varying server placement.
 
 ### Q17
 
@@ -106,7 +141,9 @@ The [field audit](profile-statistics.md#distributions) also found that nonempty 
 
 With [1,003, 1,004 and 1,005 rows per long interval](omni-open-controls-20261220.md#q17), the small samples moved to the next bucket at 1,004. At the saved timestamp the count fell from four to three to none as one and then four intervals changed. All 18 samples remained accounted for.
 
-**Next test** — Edit four keys in one long interval, then one key in each of four intervals on a fresh copy. Compare the same snapshot and bucket counts to distinguish edited intervals from edit count.
+With four edits each, [one touched long interval, four long intervals and four short intervals](omni-open-review-20261222.md#q17) left three, zero and four small samples respectively at the same historical timestamp after compaction. All current reads kept four.
+
+**Next test** — Hold the touched long intervals fixed and change only which keys they contain at the two read timestamps. Check the small buckets and standard deviation together.
 
 ### Q18
 
@@ -122,7 +159,7 @@ In the [timing experiment](omni-node-clocks-20261217.md#when-the-child-ends-late
 
 The [fixed-plan comparison](omni-node-clocks-20261217.md#latency-and-the-node-window) changed only the hash input length. At eight executions, Scan latency shifted from above the observed time window to below it. A sum over active intervals could include overlap while excluding consumer work, and the endpoints do not reveal either quantity.
 
-**Next test** — Vary the number of simultaneously active ranges independently of the number of executions. Compare the summed durations from a worker trace against `latency.total` and the first-to-last window.
+**Needed evidence** — Vary concurrency independently of the execution count. Check the summed durations from a worker trace against `latency.total` and the first-to-last window.
 
 ## Plans and runtime state
 
@@ -138,7 +175,13 @@ In the [first-use tests](omni-optimizer-counterprobes-20261217.md#q7), starting 
 
 On both builds, an early count with a filter on G led to 13,600 child reads even when that filter matched no parent rows. An equivalent filter on `MOD(Id,25)` led to 726. Both filters at zero select the same 32 parents in this fixture. Computing the equality inside an aggregate without filtering also led to 726. The later joins all returned the same 16 rows in one reported batch.
 
-**Next test** — Add a column H with the same values as G. Cross early filters on G and H with later joins filtering on G and H. If the effect follows the column rather than the table, only matching columns should give the larger scan.
+When [G and H had identical values](omni-operator-controls-20261221.md#q7), an early direct predicate on G preceded 13,600 child reads for G but only 726 for H. A computed predicate on G and no early predicate both preceded 726 for either column. Each later join returned the same 16 rows in one reported batch.
+
+[Two further sweeps](omni-plan-questions-20261222.md#q7) swapped the early filters and reversed column declarations. All 16 profiles following an early direct filter on the same package and column read 13,600 child rows. All 32 with later or no prior contact read 726. Each column retained its visible plan, and every profile reported the requested package.
+
+In a [third database](omni-plan-questions-20261222.md#first-filter-in-plan-or-profile), later joins read 13,600 child rows after a first filtered count at 10, 35, 45 or 55 seconds from first catalog visibility. At 65 seconds and with no prior count, they read 726. Using either PLAN or PROFILE for the initial request showed the same pattern.
+
+**Next test** — Shift the creation time of each package relative to server startup. Test independent columns between 55 and 65 seconds after first visibility, swapping the first request mode on matched copies. Check whether the transition follows package age or a shared refresh cycle.
 
 ### Q8
 
@@ -150,7 +193,11 @@ Even without a CTE, adding a fifth `MIN(K)` arm under an outer `MIN` switched an
 
 A [fifth arm with an empty input](omni-open-controls-20261220.md#q8) still changed API v5 to v4 while leaving four scans and 20 rows scanned. A Unit Relation survived in the plan.
 
-**Next test** — Replace the fifth aggregate with a typed NULL, then remove its arm entirely. Compare the reported version and surviving operators at equal scan counts.
+With [four arms](omni-operator-controls-20261221.md#q8), an unused CTE referencing another table changed the reported version to v4 while leaving 20 rows scanned. Four arms reading a two-table view kept v5 at 40 rows scanned. The input syntax may matter before view expansion. A statement hint kept all 48 hinted cases at v5.
+
+In [seven query forms](omni-open-review-20261222.md#q8), repeated and distinct base tables both switched at five inputs. One unused table-reading CTE moved the transition to four. Reading a CTE gave v4 even with a single input. All 42 hinted requests reported v5.
+
+**Next test** — In a three-arm comparison, test two unused table references, one referenced CTE built only from constants, and a scalar subquery with no table. Keep the surviving scans fixed where possible.
 
 ### Q11
 
@@ -162,7 +209,9 @@ The [paired stored-digest plans](omni-predicate-options-20261219.md#two-ways-to-
 
 In [two correlated arrays](omni-open-controls-20261220.md#q11), swapping projection order switched the tables under `struct.PartC` and `struct_1.PartC`. The predicate on the left table followed its scan across both positions.
 
-**Next test** — Replace one array with a scalar aggregate. Check which links still identify the outer bindings and whether the other array keeps its field names.
+The earlier absence of duplicate names was specific to that sample. [Twelve new comparisons](omni-plan-questions-20261222.md#q11) include a repeated field name whose two SQL offsets returned different values with the same public plan. The two `v1.Pid1` outputs pointed to scalar nodes 15 and 16. Replacing either correlated array with a scalar aggregate left the remaining array under `struct.PartC` in both projection orders.
+
+**Use now** — Follow the consumer, scalar link, materialized slot and constructor. Keep all candidates when the field name repeats. Use an explicit ordinal only where the field metadata carries one. Reopen on a new plan shape or new ordinal information.
 
 ### Q12
 
@@ -172,7 +221,9 @@ Switching statistics packages preserved recorded SQL and rows scanned across 64 
 
 In [the catalog controls](catalog-projections-20261219.md#automatic-parameters-on-managed-spanner), `AUTO` preserved the 19 literal-zero failures on managed Spanner. Under `ON` those wildcard queries passed, but a typed empty array failed even with `LIMIT 1`. Acceptance alone does not identify which literal was parameterized.
 
-**Next test** — Check whether the two queries appear in query statistics under `AUTO` and `ON` and compare the recorded SQL where available. For the prefix test, vary length and escaping one at a time and compare recorded SQL, split bounds, and reads separately.
+In [eleven pattern comparisons](omni-open-review-20261222.md#q12), recorded SQL kept each `LIKE` literal under `AUTO` and used a parameter under `ON`. The rejected catalog and empty-array controls had no retained recorded SQL.
+
+**Next test** — Keep the same literal and change only the operator among equality, `STARTS_WITH` and `LIKE`. Compare the recorded SQL, split bounds and scan work independently.
 
 ### Q16
 
@@ -190,7 +241,7 @@ The [independent loads](omni-optimizer-counterprobes-20261217.md#q16) matched th
 
 In the [logical delete controls](storage-probes-20261222.md#logical-deletes), both Omni builds counted 9,000 deleted rows on the null equality and `NULL_FILTERED` token paths before compaction and zero afterward. Restricting the time range to survivors avoided all deleted rows on the first path only. The two leading predicates differ, and the managed comparison remains open.
 
-**Next test** — Repeat the moves on the same table object in disjoint key ranges. Leave one copy idle and sample another at fixed intervals without manual compaction. If the counts fall, check that the old snapshots still return their original rows. On managed Spanner, replay the fixed-time test across two compactions on both access paths.
+**Next test** — Compare fixed historical reads on managed Spanner across two compactions. On Omni, repeat the moves on disjoint ranges of the same table. Use a longer idle control and compare sampled and idle ranges. If deleted counts fall, check the old snapshots again.
 
 ## Seek and scan boundaries
 
@@ -200,7 +251,9 @@ In the [logical delete controls](storage-probes-20261222.md#logical-deletes), bo
 
 Requesting eight existing keys and one missing key (35) gave 9, 10 and 9 seeks with the cut at 34, 35 and 36 respectively.
 
-**Next test** — Keep the cut at 35 and add one empty [leading prefix](seek-count-prefix-units-20261129.md) at a time. Repeat with the cut at 34 to isolate the cost of exhausting a prefix.
+In [90 position lists](omni-open-review-20261222.md#q1), seeks equaled the number of requested positions times the number of prefixes, plus one when a missing position matched the cut. Three empty prefixes did not multiply that extra seek.
+
+**Next test** — Put two missing positions on two cuts in the same [leading prefix](seek-count-prefix-units-20261129.md). Then distribute those cuts across different prefixes to test whether the increments add.
 
 ### Q2
 
@@ -210,7 +263,9 @@ On a three-column key, the highest accepted `SEEKABLE_KEY_SIZE` was 1, 1 and 3 f
 
 On both Omni builds the [ordered disjunction](storage-probes-20261222.md#ordered-reads) read 1,103 rows at width 0 and 899 at width 2 for `@first=103` and `OFFSET 500`. Width 1 read 1,103 rows on both sides of v7 even though the condition moved from `Scan` to `Filter Scan`. At width 0 the plan retained a `Split Range` and omitted `Seek Count`.
 
-**Next test** — Move the same calculation across the join boundary and compare the accepted hint with the displayed width. Establishing physical positioning would require storage-level evidence.
+In the [width sweep](omni-open-review-20261222.md#q2), moving `ABS` from the join expression to a precomputed input changed the displayed width from 2 to 0. Both forms accepted hints through 3.
+
+**Use now** — Check hint acceptance separately from displayed width, predicates and reads. Width zero alone does not establish physical positioning. Reopen the physical question if a storage trace becomes available.
 
 ### Q3
 
@@ -218,7 +273,9 @@ On both Omni builds the [ordered disjunction](storage-probes-20261222.md#ordered
 
 At width 0 or 1, a cut inside the gap reduced reads from 230 to 8 for `OR` and `IN UNNEST`. An equivalent `IF` still read 230.
 
-**Next test** — Move the gap across fixed split points. Determine whether each range receives clipped bounds or applies them locally.
+[Moving the gap](omni-open-review-20261222.md#q3) exposed an endpoint exception. A cut at the start of the second interval gave eight reads on a two-column key and 104 with a third key, including when the third key column's value equaled the cut's last component.
+
+**Next test** — Constrain the trailing column explicitly, then move its value across the fixed cut. Check whether the difference follows the specified bound or the actual key.
 
 ### Q9
 
@@ -236,7 +293,9 @@ The [single-execution tests](omni-optimizer-counterprobes-20261217.md#q9) produc
 
 In [two interleaved writes](omni-open-controls-20261220.md#q9), 1,024 matches cost 1,024 reads only after compaction between commits and before final compaction, with pushdown on. Reading the payload left those counts unchanged. With a strict lower bound at the second commit, pushdown reduced the scan to zero in all four stages.
 
-**Next test** — Keep the two commit sizes and cutoffs fixed. Fill one contiguous gap, then compare it with evenly spaced gaps before and after the final compaction.
+A [middle gap, a tail and evenly spaced gaps](omni-open-review-20261222.md#q9) all cost 1,024 reads before the last compaction and 8,192 afterwards for the same 1,024 matches with pushdown enabled.
+
+**Next test** — Divide the late rows into two commits, compact between them in only one copy, and move the bound between their timestamps. Compare both copies with a single late commit at the same positions.
 
 ### Q10
 
@@ -246,7 +305,7 @@ Two extra build passes meant three executions of the direct Probe input, and its
 
 [On one Omni runtime](omni-profile-resources-20261219.md#when-fewer-reads-took-longer), varying CPU and memory limits with up to four concurrent joins preserved pass and disk-use counters at each width, with no memory limit hits or OOM kills recorded. The test did not vary worker placement independently.
 
-**Next test** — Vary worker placement independently, holding build bytes and concurrent requests fixed. Check actual memory pressure and overlapping build intervals.
+**Needed evidence** — Vary worker placement independently, holding build bytes and concurrent requests fixed. Check memory pressure and overlapping build intervals on the workers.
 
 ## Indexes and write costs
 
@@ -256,7 +315,9 @@ Two extra build passes meant three executions of the direct Probe input, and its
 
 On r6.1 we forced the same index before and after adding a stored column. A 12-row update scanned 24 rows before and 12 after. Its mutation count rose from 24 to 48.
 
-**Next test** — Vary the write mix at a fixed read workload and measure backfill, coexistence, and steady state separately.
+In [five write mixes](omni-open-review-20261222.md#q13), the suggestion to add V appeared only with the original index. Replacing the index saved 0 to 192 mutations over coexistence depending on the mix. The advice did not reveal which write costs entered the decision.
+
+**Next test** — Compare independently seeded workloads with the same final data and schema but different sustained write histories. Track when advice changes and measure backfill separately.
 
 ### Q14
 
@@ -266,7 +327,11 @@ Changing an indexed key from `a` to `b` and back cost 6 mutations through the Mu
 
 Across 24 [nullable primary key writes](storage-probes-20261222.md#nullable-primary-keys) per Omni build, omitting `Bucket` cost 2 mutations and supplying explicit `NULL` cost 3 for the paired inserts and buffered writes. DML `INSERT` with `DEFAULT` and DML `UPDATE` with `Bucket IS NULL` also cost 3. Both ordinary and `HIDDEN` layouts agreed.
 
-**Next test** — On managed Spanner, compare `UNIQUE` and ordinary indexes with the key supplied unchanged and only one of three stored values changed. Flip the sign of zero in a stored column, then compare table and covering index reciprocals at the same read timestamp.
+In [48 additional Omni sequences](omni-operator-controls-20261221.md#q14), supplying an unchanged key with the opposite zero sign and a changed integer cost six mutations on the unique index and nine on the plain index. The signed-zero difference persisted in 16 of 24 unique cases after a second update. Moving the key or writing only the floating-point column restored agreement.
+
+[Managed Spanner and Omni](managed-integrity-20261222.md#q21) agreed on the costs of the sign change and key move through both write APIs. In a separate managed control the unique index cost six mutations whether the update supplied unchanged `K` or omitted it, yet the [sets of IDs at one timestamp](#q21) differed only when the update supplied `K`.
+
+**Next test** — Keep the earlier Omni sequence of second updates separate. Compare those intermediate writes on managed Spanner before extending the count model to them.
 
 ### Q15
 
@@ -276,4 +341,32 @@ Reversing constraint creation order preserved the shared index name in GoogleSQL
 
 On both Omni builds [forced reads of the backing index](storage-probes-20261222.md#descending-keys) read one row when the requested order matched the base primary key and ten in the opposite direction. The catalog listed only `TypeCode ASC`. This fits inherited suffix direction without proving the physical layout. Unhinted v5 and v9 plans differed by build and independently generated statistics.
 
-**Next test** — Compare a restored schema with a fresh one and check the catalog before assuming the name is portable.
+The [216 four-column cases](fk-key-permutations-20261221.md) matched across fresh managed and Omni schemas, including observed index names. The primary key prefix used to omit a child index can differ from the key order of a created index. A matching name in fresh schemas does not establish name stability across restores.
+
+**Use now** — Predict key order separately from index naming. Resolve the physical name and sharing from the live catalog. Recheck prediction and hint resolution across fresh and restored schemas before treating names as portable.
+
+### Q20
+
+**Does reordering both lists of a composite foreign key preserve enforcement on populated tables?**
+
+On [fresh Omni tables](fk-key-permutations-20261221.md#reordering-column-pairs), two matching inserts that failed with `INTERNAL` succeeded after reordering the FK lists together. An ordinary index on the same columns did not help. The column pairs and primary key stayed fixed.
+
+[On populated Omni tables](omni-plan-questions-20261222.md#q20) and [on managed Spanner](managed-integrity-20261222.md#q20), both list orders specified the same column pairs. Across 24 attempts per engine, the original order admitted two unmatched rows and rejected two matching rows. The paired order agreed with the independent comparison in all twelve cases.
+
+[With base rows fixed](managed-integrity-20261222.md#the-count-changed-with-the-constraint), the direct join count for an unmatched child went from 0 to 1 and back to 0 across `ADD` and `DROP`. Only the middle plan omitted the parent Scan. Check base values independently. On managed Spanner, deleting either incorrectly accepted child's parent candidate [returned `INTERNAL`](managed-integrity-20261222.md#a-separate-delete-after-validation).
+
+**Hypothesis** — A positional comparison with the physical child key prefix fits the two validation errors in each parent layout. The observations do not identify the internal comparison.
+
+**Next test** — Compare a four-cycle against a self-inverse permutation while holding the column mapping constant. Use a separate table pair per test. Check existing rows, new inserts and parent operations separately.
+
+### Q21
+
+**Which signed-zero updates change query results through a covering index?**
+
+[Managed Spanner and Omni](managed-integrity-20261222.md#q21) returned different IDs through the table and covering index after 24 of 48 sign changes. Each comparison ran in a single read-only transaction. The index missed 12 IDs after flips to negative zero and returned 12 extra after flips to positive zero. The back join filtered on the index and returned the same IDs as the covering query.
+
+Supplying unchanged `K` while flipping `V` left the old sign visible through both index types. When `W` also changed, this occurred only on the `UNIQUE` index. In [separate managed controls](managed-integrity-20261222.md#managed-controls), the optimizer chose an index without a hint and the same 24 differences appeared. Omitting `K` from 16 further `V,W` updates avoided the discrepancy on this fixture. For the unique index, both variants cost six mutations.
+
+**Hypothesis** — Supplying an unchanged index key may enable a comparison that treats the two zero signs as equal. The plan and mutation count do not reveal which stored values were rewritten.
+
+**Next test** — Put `V` in the index key instead of `STORING`. Vary whether a second unchanged key is supplied. Compare IDs, reciprocals and predicate placement at one timestamp.

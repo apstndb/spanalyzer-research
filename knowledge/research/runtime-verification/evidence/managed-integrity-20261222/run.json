@@ -1,0 +1,10 @@
+{
+"engine":"managed Spanner",
+"dialect":"GoogleSQL",
+"service_build":null,
+"python":"3.13.7",
+"google_cloud_spanner":"3.72.3",
+"fixture_sha256":{"q20-joins.json":"986b335f75ffa075c94eba86e12bcaa03ca024da33f57e6b5dedd8bfb7d30dfa","q20-permutations.json":"4ca04fb9fbaee7464ded6cc7436d961f1d9f47b349b77be1be2e99b0171258be","q20.json":"0a143c34889f67783be51e743bd58a376c290de3c0196551cdbf4248bb8fddb6","q21-plans.json":"3ebb7a1e7595da6fcf350b9c1b086f8b8fb6dfafdf62eb235978a38a093d42ee","q21.json":"ce1abef496ad1c03e5536caa5051ce345e3c404787523d4d1cbf1c1c0dad0d53"},
+"runs":{"joins":{"setup_complete":"2026-12-22T06:48:15.330001+00:00","complete":"2026-12-22T06:53:17.467755+00:00","cases":8},"sign":{"setup_complete":"2026-12-22T06:53:37.227852+00:00","complete":"2026-12-22T06:55:24.424267+00:00","cases":48},"permutations":{"setup_complete":"2026-12-22T06:55:51.678956+00:00","complete":"2026-12-22T07:20:07.340868+00:00","cases":24},"vw":{"setup_complete":null,"complete":"2026-12-22T06:59:41.520304+00:00","cases":16},"controls":{"setup_complete":"2026-12-22T07:20:28.076684+00:00","complete":"2026-12-22T08:00:56.243471+00:00","cases":22}},
+"query_options":{"joins":{"optimizer_version":"9","optimizer_statistics_package":""},"permutations":{"optimizer_version":"9","optimizer_statistics_package":""},"controls":{"optimizer_version":"9","optimizer_statistics_package":""},"sign":null,"vw":null}
+}
