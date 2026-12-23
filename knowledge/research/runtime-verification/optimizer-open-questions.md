@@ -5,6 +5,15 @@ description: What the current evidence leaves unresolved about Spanner optimizer
 tags: [spanner-omni, managed-spanner, query-plan, profile, optimizer, research-questions]
 status: draft
 sources:
+  - id: omni-rechecks
+    resource: omni-scan-rechecks-20261222.md
+    title: What a zero-match scan counts on Spanner Omni
+  - id: managed-observe
+    resource: managed-observe-20261222.md
+    title: Index choice, grouping and read-only observation on managed Spanner
+  - id: multi-timestamp
+    resource: timestamp-columns-20261222.md
+    title: Choosing a Timestamp Condition across multiple columns
   - id: storage-probes
     resource: storage-probes-20261222.md
     title: Index access, scan boundaries and writes on two Omni builds
@@ -115,7 +124,7 @@ All 2,016 ordinary `Local Sort Limit` profiles matched the sum of `min(eligible 
 
 In [ordered reads](storage-probes-20261222.md#ordered-reads), `Minor Sort Limit` read 501 or 1,001 rows on two Omni builds. With `Flag` it read 513 or 1,013. Moving the next visited group across gaps left the first page at 513. This fits looking for one eligible row in the following group. The [access path](#q2) can also skip ineligible keys. Neither observation locates a physical merge.
 
-Across 96 matched `LIMIT 1` ordered-read pairs per build (v4 through v9) on `AscSeries` and `DescSeries`, aligned scans read 1, 7, or 13 rows without a sort. Whole-table `GroupId ASC` with opposite `Seq` order read 501 rows with two `Minor Sort Limit` nodes. Descending `GroupId` or opposite fixed-group `Seq` order read 10,000 or 500 rows with `Sort Limit` (two nodes on v5 with a fixed `GroupId`, `Flag = TRUE`, and opposite `Seq` order). These local Omni measurements do not establish physical scan direction.
+Across 96 matched `LIMIT 1` ordered-read pairs per build (v4 through v9) on `AscSeries` and `DescSeries`, aligned scans read 1, 7, or 13 rows without a sort. Whole-table `GroupId ASC` with opposite `Seq` order read 501 rows with two `Minor Sort Limit` nodes. Descending `GroupId` or opposite fixed-group `Seq` order read 10,000 or 500 rows with `Sort Limit` (two nodes on v5 with a fixed `GroupId`, `Flag = TRUE`, and opposite `Seq` order). The [managed replay](managed-observe-20261222.md#replaying-the-storage-suite) matched all 96. These counters do not establish physical scan direction.
 
 With [nine scan executions](omni-operator-controls-20261221.md#q6) and the same single client frame, a wider projected value reduced local output from 145 to 96–104 candidates. Dropping that value from the projection or disabling distributed merge restored 145. Final result size in rows and client frame count alone cannot explain the difference.
 
@@ -239,7 +248,7 @@ The [independent loads](omni-optimizer-counterprobes-20261217.md#q16) matched th
 
 [Two Omni builds](omni-deleted-rows-20261220.md) reported 40,000, 0, 0, then 40,000 in `deleted_rows_scanned` at one fixed read timestamp while returning the same 100 visible rows and plan per path. The relevant writes varied by indexed columns and by ranges at compaction, and we have not repeated this sequence on managed Spanner.
 
-In the [logical delete controls](storage-probes-20261222.md#logical-deletes), both Omni builds counted 9,000 deleted rows on the null equality and `NULL_FILTERED` token paths before compaction and zero afterward. Restricting the time range to survivors avoided all deleted rows on the first path only. The two leading predicates differ, and the managed comparison remains open.
+In the [logical delete controls](storage-probes-20261222.md#logical-deletes), both Omni builds counted 9,000 deleted rows on the null equality and `NULL_FILTERED` token paths before compaction and zero afterward. Restricting the time range to survivors avoided all deleted rows on the first path only. The [managed replay](managed-observe-20261222.md#replaying-the-storage-suite) matched these controls. The leading predicates still differ, and the fixed-time, two-compaction comparison above remains open.
 
 **Next test** — Compare fixed historical reads on managed Spanner across two compactions. On Omni, repeat the moves on disjoint ranges of the same table. Use a longer idle control and compare sampled and idle ranges. If deleted counts fall, check the old snapshots again.
 
@@ -261,7 +270,7 @@ In [90 position lists](omni-open-review-20261222.md#q1), seeks equaled the numbe
 
 On a three-column key, the highest accepted `SEEKABLE_KEY_SIZE` was 1, 1 and 3 for one, two and three scalar equalities. Correlated inputs allowed 3 throughout, even when the displayed width was zero.
 
-On both Omni builds the [ordered disjunction](storage-probes-20261222.md#ordered-reads) read 1,103 rows at width 0 and 899 at width 2 for `@first=103` and `OFFSET 500`. Width 1 read 1,103 rows on both sides of v7 even though the condition moved from `Scan` to `Filter Scan`. At width 0 the plan retained a `Split Range` and omitted `Seek Count`.
+On [managed Spanner](managed-observe-20261222.md#replaying-the-storage-suite) and both Omni builds the [ordered disjunction](storage-probes-20261222.md#ordered-reads) read 1,103 rows at width 0 and 899 at width 2 for `@first=103` and `OFFSET 500`. Width 1 read 1,103 rows on both sides of v7 even though the condition moved from `Scan` to `Filter Scan`. At width 0 the plan retained a `Split Range` and omitted `Seek Count`.
 
 In the [width sweep](omni-open-review-20261222.md#q2), moving `ABS` from the join expression to a precomputed input changed the displayed width from 2 to 0. Both forms accepted hints through 3.
 
@@ -295,7 +304,15 @@ In [two interleaved writes](omni-open-controls-20261220.md#q9), 1,024 matches co
 
 A [middle gap, a tail and evenly spaced gaps](omni-open-review-20261222.md#q9) all cost 1,024 reads before the last compaction and 8,192 afterwards for the same 1,024 matches with pushdown enabled.
 
-**Next test** — Divide the late rows into two commits, compact between them in only one copy, and move the bound between their timestamps. Compare both copies with a single late commit at the same positions.
+On managed Spanner and both Omni builds, [three commit-timestamp columns](timestamp-columns-20261222.md) exposed another variable. Swapping two eligible lower bounds switched the selected column, even with column declarations reversed. Before the payload write, one zero-match conjunction scanned 4,096 rows or none depending on predicate order. After the write and recompaction the latter read 2,048 plus 2,048 reported deleted. [Insert-only Omni controls](timestamp-columns-20261222.md#does-a-deleted-count-require-a-delete) gave the same split at 50% NULL without a delete or update.
+
+[Contiguous and striped gaps](omni-scan-rechecks-20261222.md#contiguous-and-striped-gaps) gave the same scan counts in all 128 cases on each Omni build. With timestamp pushdown enabled, both layouts scanned 1,024 rows when measured after compaction between inserts and before the final compaction.
+
+[Updating two other columns](omni-scan-rechecks-20261222.md#which-writes-count) narrowed the question. For a strict cutoff at the first update, the deleted counter matched the union of keys touched by either update (96 or 128), even when reading only the first column. Compacting between updates reduced this to zero for that column and 64 for the second. No timestamp value changed.
+
+**Next test** — Place a manual split between the two disjoint sets of keys before compacting the seed. Keep the two sets, column projections and cutoffs fixed. If this separates the writes for scan accounting, reading just the first updated column should no longer count all 128 keys. Check the split placement and Scan executions before interpreting the counts.
+
+A separate test can isolate commit boundaries. Divide the late rows into two commits, compact between them in only one copy, and move the bound between their timestamps. Compare both copies with a single late commit at the same positions.
 
 ### Q10
 
@@ -325,7 +342,7 @@ In [five write mixes](omni-open-review-20261222.md#q13), the suggestion to add V
 
 Changing an indexed key from `a` to `b` and back cost 6 mutations through the Mutation API and 10 through DML. Two separate commits cost 10 either way. [The mixed case](update-index-mutation-counts-20261220.md) also cost 10. Both Omni builds matched managed Spanner on 1,024 commits. In 112 further triples on Omni LTS, a primary key read, an index read, or no read before commit gave the same total. A separate [Omni compaction control](update-index-mutation-counts-20261220.md#compaction-control) retained all 12 differences between the table and index signs after compaction.
 
-Across 24 [nullable primary key writes](storage-probes-20261222.md#nullable-primary-keys) per Omni build, omitting `Bucket` cost 2 mutations and supplying explicit `NULL` cost 3 for the paired inserts and buffered writes. DML `INSERT` with `DEFAULT` and DML `UPDATE` with `Bucket IS NULL` also cost 3. Both ordinary and `HIDDEN` layouts agreed.
+Across 24 [nullable primary key writes](storage-probes-20261222.md#nullable-primary-keys) per Omni build and in the [managed replay](managed-observe-20261222.md#replaying-the-storage-suite), omitting `Bucket` cost 2 mutations and supplying explicit `NULL` cost 3 for the paired inserts and buffered writes. DML `INSERT` with `DEFAULT` and DML `UPDATE` with `Bucket IS NULL` also cost 3. Both ordinary and `HIDDEN` layouts agreed.
 
 In [48 additional Omni sequences](omni-operator-controls-20261221.md#q14), supplying an unchanged key with the opposite zero sign and a changed integer cost six mutations on the unique index and nine on the plain index. The signed-zero difference persisted in 16 of 24 unique cases after a second update. Moving the key or writing only the floating-point column restored agreement.
 
@@ -339,7 +356,9 @@ In [48 additional Omni sequences](omni-operator-controls-20261221.md#q14), suppl
 
 Reversing constraint creation order preserved the shared index name in GoogleSQL and PostgreSQL. Hint resolution followed the live constraints.
 
-On both Omni builds [forced reads of the backing index](storage-probes-20261222.md#descending-keys) read one row when the requested order matched the base primary key and ten in the opposite direction. The catalog listed only `TypeCode ASC`. This fits inherited suffix direction without proving the physical layout. Unhinted v5 and v9 plans differed by build and independently generated statistics.
+On [managed Spanner](managed-observe-20261222.md#audit-reads-under-two-statistics-packages) and both Omni builds [forced reads of the backing index](storage-probes-20261222.md#descending-keys) read one row when the requested order matched the base primary key and ten in the opposite direction. The catalog listed only `TypeCode ASC`. This fits inherited suffix direction without proving the physical layout. For unhinted queries the original Omni builds used independently generated statistics. Switching packages on the same managed database changed v5 through v9 from backing index to base table. Both packages selected the index at v4. This test does not isolate which statistics caused the switch.
+
+[Six manual packages per run](omni-scan-rechecks-20261222.md#repeated-statistics-packages) reproduced the unhinted switch even on unchanged data with no manual compaction. Switching back to the first package restored the FK index. The second package produced zero, one or two opposing-order base scans at v5 across six LTS runs. These path choices leave the name portability question open.
 
 The [216 four-column cases](fk-key-permutations-20261221.md) matched across fresh managed and Omni schemas, including observed index names. The primary key prefix used to omit a child index can differ from the key order of a created index. A matching name in fresh schemas does not establish name stability across restores.
 

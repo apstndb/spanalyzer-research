@@ -34,6 +34,8 @@ On 2026-12-22 UTC, two dedicated local Spanner Omni GoogleSQL builds (`2026.r4-l
 
 Across the broader sweep, `GROUPBY_SCAN_OPTIMIZATION` governed `MAX(ShardId)` scan counts for `GROUP BY TenantId` (20 versus 10,000 rows) independently of `GROUP_METHOD` ([query syntax](https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax)). Standard DML `PLAN` required an explicit read-write transaction in these tests, and each read-write transaction was explicitly rolled back as a precaution. In the v9 `unordered` example, `memory_peak_usage_bytes` and `total_memory_peak_usage_byte` ranked `HASH_GROUP` and `STREAM_GROUP` in opposite directions, establishing no general ordering or latency bound.
 
+The [managed follow-up](managed-observe-20261222.md#grouping-and-scan-optimization) compares these projections and permission outcomes. Its [stored column controls](managed-observe-20261222.md#changing-only-the-stored-column) keep index keys and data fixed on all three engines.
+
 ## Fixture and grouping controls
 
 Each build created `Ledger` with primary key `(TenantId, ShardId DESC, Seq)` and `LedgerByBucket` on `(TenantId, Bucket) STORING (Amount)`, then inserted 10,000 deterministic rows via the Mutation API in ten batches of 1,000 (7,000 mutations each). After seeding, each run executed `ANALYZE`, selected the new `analyze_*` name from `INFORMATION_SCHEMA.SPANNER_STATISTICS`, pinned it with `ALTER STATISTICS ... SET OPTIONS (allow_gc=false)`, and passed it explicitly through `QueryOptions.optimizer_statistics_package` without reusing another database's package name ([cases.py](evidence/group-plan-20261222/cases.py), [runtime.json](evidence/group-plan-20261222/runtime.json)).

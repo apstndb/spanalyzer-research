@@ -115,6 +115,8 @@ observation date.
 | 2026-12-20 UTC, GoogleSQL | Follow-up | All 1,024 commit counts and 18 final reads matched both Omni builds. Among 32 single buffered updates, ten old-row estimates of 6 were actually 4, 7 or 8. | [Stored index entries](../update-index-mutation-counts-20261220.md) |
 | 2026-12-21 UTC, GoogleSQL | Follow-up | All 216 four-column foreign keys matched Omni on index order and write outcomes. The 174 commits cost five or six mutations. The other 42 inserts failed during DML. | [Composite foreign keys](../fk-key-permutations-20261221.md) |
 | 2026-12-22 UTC, GoogleSQL | Follow-up | Managed Spanner reproduced four wrong `ADD` decisions in 24 attempts and 12 missing and 12 extra IDs in 48 signed-zero updates. | [Foreign keys and signed zero](../managed-integrity-20261222.md) |
+| 2026-12-22 UTC, GoogleSQL | Follow-up | Switching statistics packages on the same audit rows changed the index choice at v5 through v9. All 270 grouping cases matched both Omni builds on reduced plans and scans. | [Managed replay and read-only observation](../managed-observe-20261222.md) |
+| 2026-12-22 UTC, GoogleSQL | First coverage | Reordering the lower bounds changed which column supplied `Timestamp Condition`. All 942 condition projections, row counts and aggregate results matched both Omni builds. | [Multiple timestamp columns](../timestamp-columns-20261222.md) |
 
 ## Publication and source context
 

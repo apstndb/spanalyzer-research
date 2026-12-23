@@ -1,0 +1,481 @@
+{
+  "command": "github.com/apstndb/spanalyzer/cmd/spanalyzer",
+  "module": "github.com/apstndb/spanalyzer/cmd@v0.0.0-20261222114148-31f7b09b3e2d",
+  "go": "1.27.5",
+  "revision": "31f7b09b3e2dc11ffb67cc0f5334dbc34020e38c",
+  "binary_sha256": "b0a2459d9420749f0edd1bba0951375194e8b4a66c5e7d28d9e354d1265130de",
+  "capture": {
+    "storage-minute": {
+      "version": "v1alpha1",
+      "interval": "MINUTE",
+      "after": "2026-12-22T13:51:00Z",
+      "through": "2026-12-22T13:57:00Z",
+      "observed_at": "2026-12-22T13:57:29.166454742Z",
+      "exit": 0,
+      "limit": 100,
+      "query_stats": {
+        "status": "ok",
+        "rows": 17
+      },
+      "query_profiles": {
+        "status": "empty",
+        "rows": 0
+      },
+      "index_columns": {
+        "status": "ok",
+        "rows": 44
+      }
+    },
+    "storage-stats": {
+      "version": "v1alpha1",
+      "interval": "MINUTE",
+      "after": "2026-12-22T13:53:00Z",
+      "through": "2026-12-22T13:59:00Z",
+      "observed_at": "2026-12-22T13:59:24.276389305Z",
+      "exit": 0,
+      "limit": 100,
+      "query_stats": {
+        "status": "ok",
+        "rows": 92
+      },
+      "query_profiles": {
+        "status": "ok",
+        "rows": 2
+      },
+      "index_columns": {
+        "status": "ok",
+        "rows": 44
+      }
+    },
+    "group-capture-viewer": {
+      "version": "v1alpha1",
+      "interval": "MINUTE",
+      "after": "2026-12-22T14:00:00Z",
+      "through": "2026-12-22T14:06:00Z",
+      "observed_at": "2026-12-22T14:06:02.888487588Z",
+      "exit": 1,
+      "limit": 100,
+      "query_stats": {
+        "status": "denied",
+        "rows": 0,
+        "code": "PermissionDenied"
+      },
+      "query_profiles": {
+        "status": "denied",
+        "rows": 0,
+        "code": "PermissionDenied"
+      },
+      "index_columns": {
+        "status": "ok",
+        "rows": 6
+      },
+      "index": [
+        [
+          "Amount",
+          null
+        ],
+        [
+          "TenantId",
+          1
+        ],
+        [
+          "Bucket",
+          2
+        ]
+      ]
+    },
+    "fixed-full": {
+      "version": "v1alpha1",
+      "interval": "MINUTE",
+      "after": "2026-12-22T14:00:00Z",
+      "through": "2026-12-22T14:06:00Z",
+      "observed_at": "2026-12-22T14:07:10.944371919Z",
+      "exit": 0,
+      "limit": 100,
+      "query_stats": {
+        "status": "limited",
+        "rows": 100
+      },
+      "query_profiles": {
+        "status": "empty",
+        "rows": 0
+      },
+      "index_columns": {
+        "status": "ok",
+        "rows": 6
+      },
+      "index": [
+        [
+          "Amount",
+          null
+        ],
+        [
+          "TenantId",
+          1
+        ],
+        [
+          "Bucket",
+          2
+        ]
+      ],
+      "synthetic_tags": [
+        {
+          "size": "huge",
+          "sent_bytes": 86524,
+          "stats_bytes": 65536,
+          "raw_contains_marker": true,
+          "text_truncated": true,
+          "incomplete": true,
+          "masked_sql": "@{AUTO_PARAMETER=OFF} SELECT TenantId, Seq FROM Ledger WHERE TenantId = ? AND Seq=? AND CAST(Bucket AS STRING) != ?"
+        },
+        {
+          "size": "large",
+          "sent_bytes": 21724,
+          "stats_bytes": 21724,
+          "raw_contains_marker": true,
+          "text_truncated": false,
+          "incomplete": false,
+          "masked_sql": "@{AUTO_PARAMETER=OFF} SELECT TenantId, Seq FROM Ledger WHERE TenantId = ? AND Seq=? AND CAST(Bucket AS STRING) != ? LIMIT ?"
+        },
+        {
+          "size": "small",
+          "sent_bytes": 143,
+          "stats_bytes": 143,
+          "raw_contains_marker": true,
+          "text_truncated": false,
+          "incomplete": false,
+          "masked_sql": "@{AUTO_PARAMETER=OFF} SELECT TenantId, Seq FROM Ledger WHERE TenantId = ? AND Seq=? AND CAST(Bucket AS STRING) != ? LIMIT ?"
+        }
+      ]
+    },
+    "fixed-monitor": {
+      "version": "v1alpha1",
+      "interval": "MINUTE",
+      "after": "2026-12-22T14:00:00Z",
+      "through": "2026-12-22T14:06:00Z",
+      "observed_at": "2026-12-22T14:07:13.171743744Z",
+      "exit": 0,
+      "limit": 100,
+      "query_stats": {
+        "status": "limited",
+        "rows": 100
+      },
+      "query_profiles": {
+        "status": "empty",
+        "rows": 0
+      },
+      "index_columns": {
+        "status": "ok",
+        "rows": 6
+      },
+      "index": [
+        [
+          "Amount",
+          null
+        ],
+        [
+          "TenantId",
+          1
+        ],
+        [
+          "Bucket",
+          2
+        ]
+      ],
+      "synthetic_tags": [
+        {
+          "size": "huge",
+          "sent_bytes": 86524,
+          "stats_bytes": 65536,
+          "raw_contains_marker": true,
+          "text_truncated": true,
+          "incomplete": true,
+          "masked_sql": "@{AUTO_PARAMETER=OFF} SELECT TenantId, Seq FROM Ledger WHERE TenantId = ? AND Seq=? AND CAST(Bucket AS STRING) != ?"
+        },
+        {
+          "size": "large",
+          "sent_bytes": 21724,
+          "stats_bytes": 21724,
+          "raw_contains_marker": true,
+          "text_truncated": false,
+          "incomplete": false,
+          "masked_sql": "@{AUTO_PARAMETER=OFF} SELECT TenantId, Seq FROM Ledger WHERE TenantId = ? AND Seq=? AND CAST(Bucket AS STRING) != ? LIMIT ?"
+        },
+        {
+          "size": "small",
+          "sent_bytes": 143,
+          "stats_bytes": 143,
+          "raw_contains_marker": true,
+          "text_truncated": false,
+          "incomplete": false,
+          "masked_sql": "@{AUTO_PARAMETER=OFF} SELECT TenantId, Seq FROM Ledger WHERE TenantId = ? AND Seq=? AND CAST(Bucket AS STRING) != ? LIMIT ?"
+        }
+      ]
+    },
+    "cover-initial": {
+      "version": "v1alpha1",
+      "interval": "MINUTE",
+      "after": "2026-12-22T14:02:00Z",
+      "through": "2026-12-22T14:08:00Z",
+      "observed_at": "2026-12-22T14:08:44.608622354Z",
+      "exit": 0,
+      "limit": 20,
+      "query_stats": {
+        "status": "limited",
+        "rows": 20
+      },
+      "query_profiles": {
+        "status": "empty",
+        "rows": 0
+      },
+      "index_columns": {
+        "status": "ok",
+        "rows": 6
+      },
+      "index": [
+        [
+          "Amount",
+          null
+        ],
+        [
+          "TenantId",
+          1
+        ],
+        [
+          "Bucket",
+          2
+        ]
+      ]
+    },
+    "cover-plain": {
+      "version": "v1alpha1",
+      "interval": "MINUTE",
+      "after": "2026-12-22T14:02:00Z",
+      "through": "2026-12-22T14:08:00Z",
+      "observed_at": "2026-12-22T14:08:58.316263536Z",
+      "exit": 0,
+      "limit": 20,
+      "query_stats": {
+        "status": "limited",
+        "rows": 20
+      },
+      "query_profiles": {
+        "status": "empty",
+        "rows": 0
+      },
+      "index_columns": {
+        "status": "ok",
+        "rows": 5
+      },
+      "index": [
+        [
+          "TenantId",
+          1
+        ],
+        [
+          "Bucket",
+          2
+        ]
+      ]
+    },
+    "cover-restored": {
+      "version": "v1alpha1",
+      "interval": "MINUTE",
+      "after": "2026-12-22T14:03:00Z",
+      "through": "2026-12-22T14:09:00Z",
+      "observed_at": "2026-12-22T14:09:16.873272936Z",
+      "exit": 0,
+      "limit": 20,
+      "query_stats": {
+        "status": "limited",
+        "rows": 20
+      },
+      "query_profiles": {
+        "status": "ok",
+        "rows": 1
+      },
+      "index_columns": {
+        "status": "ok",
+        "rows": 6
+      },
+      "index": [
+        [
+          "Amount",
+          null
+        ],
+        [
+          "TenantId",
+          1
+        ],
+        [
+          "Bucket",
+          2
+        ]
+      ]
+    }
+  },
+  "plan": {
+    "storage-select": {
+      "exit": 0,
+      "nodes": 24,
+      "relational": 7,
+      "projection": "ea4d529d298d3653",
+      "targets": [
+        "AscSeries"
+      ],
+      "timestamp": [],
+      "offline_operator_tree_digest": "11b8ea10856fa403369bef160578044d4d1de572437b48f5567b4444e1edde0d"
+    },
+    "audit-a-ok": {
+      "exit": 0,
+      "nodes": 33,
+      "relational": 7,
+      "projection": "83dbb994d52d4368",
+      "targets": [
+        "IDX_AscAuditLogs_TypeCode_63E4FEFCFE10F750"
+      ],
+      "timestamp": [],
+      "offline_operator_tree_digest": "1f8bea7525808dd62e0b24c269482c2b184a416144866007f62553d094c2b779"
+    },
+    "audit-b-ok": {
+      "exit": 0,
+      "nodes": 29,
+      "relational": 7,
+      "projection": "9c89220039983e22",
+      "targets": [
+        "AscAuditLogs"
+      ],
+      "timestamp": [],
+      "offline_operator_tree_digest": "963764b2277fdb4302c09c23b8050385355df67e68a4c78ee3c887dfd1802550"
+    },
+    "group-plan-full": {
+      "exit": 0,
+      "nodes": 21,
+      "relational": 6,
+      "projection": "56a1cc1d6ddad7cb",
+      "targets": [
+        "LedgerByBucket"
+      ],
+      "timestamp": []
+    },
+    "group-plan-viewer": {
+      "exit": 0,
+      "nodes": 21,
+      "relational": 6,
+      "projection": "56a1cc1d6ddad7cb",
+      "targets": [
+        "LedgerByBucket"
+      ],
+      "timestamp": []
+    },
+    "group-plan-monitor": {
+      "exit": 0,
+      "nodes": 21,
+      "relational": 6,
+      "projection": "56a1cc1d6ddad7cb",
+      "targets": [
+        "LedgerByBucket"
+      ],
+      "timestamp": []
+    },
+    "cover-plan-initial": {
+      "exit": 0,
+      "nodes": 21,
+      "relational": 6,
+      "projection": "56a1cc1d6ddad7cb",
+      "targets": [
+        "LedgerByBucket"
+      ],
+      "timestamp": []
+    },
+    "cover-plan-plain": {
+      "exit": 0,
+      "nodes": 83,
+      "relational": 17,
+      "projection": "fb20dbf10312a567",
+      "targets": [
+        "LedgerByBucket",
+        "Ledger"
+      ],
+      "timestamp": []
+    },
+    "cover-plan-restored": {
+      "exit": 0,
+      "nodes": 21,
+      "relational": 6,
+      "projection": "56a1cc1d6ddad7cb",
+      "targets": [
+        "LedgerByBucket"
+      ],
+      "timestamp": []
+    },
+    "time-changed-deleted": {
+      "exit": 0,
+      "nodes": 51,
+      "relational": 7,
+      "projection": "c1326bbae5b30170",
+      "targets": [
+        "EventsForward"
+      ],
+      "timestamp": [
+        "($UpdatedAt >= ?)"
+      ]
+    },
+    "time-deleted-changed": {
+      "exit": 0,
+      "nodes": 51,
+      "relational": 7,
+      "projection": "c1326bbae5b30170",
+      "targets": [
+        "EventsForward"
+      ],
+      "timestamp": [
+        "($DeletedAt >= ?)"
+      ]
+    },
+    "time-older-first": {
+      "exit": 0,
+      "nodes": 51,
+      "relational": 7,
+      "projection": "c1326bbae5b30170",
+      "targets": [
+        "EventsForward"
+      ],
+      "timestamp": [
+        "($UpdatedAt >= ?)"
+      ]
+    },
+    "time-newer-first": {
+      "exit": 0,
+      "nodes": 51,
+      "relational": 7,
+      "projection": "c1326bbae5b30170",
+      "targets": [
+        "EventsForward"
+      ],
+      "timestamp": [
+        "($DeletedAt >= ?)"
+      ]
+    },
+    "group-reject": {
+      "exit": 1,
+      "message": "error: expected one non-locking GoogleSQL SELECT and matching typed bindings",
+      "bytes": 0
+    },
+    "audit-a": {
+      "exit": 1,
+      "message": "error: SELECT PLAN failed (InvalidArgument)",
+      "bytes": 0
+    }
+  },
+  "offline_profile": {
+    "from": "storage-stats",
+    "index": 0,
+    "nodes": 4,
+    "plan_nodes_sha256": "78b88af26614047ffbb6f128c38fcdceea9b8b1c24208b90f365431a9f032d16",
+    "rows_scanned": "0",
+    "deleted_rows_scanned": "0",
+    "optimizer_version": "4",
+    "optimizer_statistics_package": null
+  }
+}

@@ -30,6 +30,9 @@ preserve the baseline.
 
 ## Selected investigations
 
+- [Index choice, grouping and read-only observation on managed Spanner](managed-observe-20261222.md) replays the storage and grouping fixtures, changes one stored column and checks the CLI against direct requests.
+- [Choosing a Timestamp Condition across multiple columns](timestamp-columns-20261222.md) compares predicate order on three engines, with separate insert-only NULL controls on two Omni builds.
+- [What a zero-match scan counts on Spanner Omni](omni-scan-rechecks-20261222.md) tests overlapping writes, omitted NULLs, timestamp bounds, covering indexes and repeated statistics packages.
 - [Grouping, scans and DML plans on Spanner Omni](group-plan-20261222.md) compares 540 `PLAN` and `PROFILE` grouping and scan pairs plus 372 statement controls and 108 Go `AnalyzeQuery` calls across two Omni builds.
 - [When an index saves work on Spanner Omni](storage-probes-20261222.md) compares 1,250 PLAN and PROFILE pairs, index membership changes and concurrent writes across two builds.
 - [Foreign key validation and signed-zero lookups on managed Spanner](managed-integrity-20261222.md) compares existing rows and IDs returned by different paths at the same timestamp.
