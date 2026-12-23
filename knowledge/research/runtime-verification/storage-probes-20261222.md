@@ -32,6 +32,8 @@ Combined across all experiments, the runs total 1,250 `PLAN` and `PROFILE` pairs
 
 Sorted row digests agreed across builds on all 265 original pairs. In those runs, `PLAN` and `PROFILE` matched on reduced relational shapes (node numbers, relational names, scan targets and types, and relational child links) within every pair. Eight original pairs changed access paths between builds, and six changed `rows_scanned`. Each container generated its own statistics. These comparisons cannot isolate a build effect. The tables separate live `rows_scanned`, `deleted_rows_scanned`, and returned rows.
 
+A [separate managed replay](managed-observe-20261222.md#replaying-the-storage-suite) matched the LTS projection. [Alternating two statistics packages](managed-observe-20261222.md#audit-reads-under-two-statistics-packages) on one managed database reproduced both unhinted audit access paths.
+
 ## Logical deletes
 
 Extending [prior checks](omni-deleted-rows-20261220.md), we compacted 10000 `Jobs` rows with `DeletedAt` `NULL` and unique `ActiveToken` values `t00001` through `t10000`. Initially, both forced index queries read 10000 live and 0 deleted rows. `UPDATE Jobs SET DeletedAt = @ts WHERE JobId <= @cutoff` with `@cutoff=9000` cost 36000 mutations and left `JobsByDeletedCreated` on `(DeletedAt, CreatedAt)` reading 1000 live plus 9000 deleted rows for `DeletedAt IS NULL`, with `JobsByActiveToken` unchanged. `UPDATE Jobs SET ActiveToken = NULL WHERE JobId <= @cutoff` with the same cutoff cost 27000 mutations and left the `NULL_FILTERED` index on `(ActiveToken, CreatedAt)` reading 1000 live plus 9000 deleted rows for `ActiveToken IS NOT NULL`. After the second `CALL compact_all()` completed, both paths read 1000 live and 0 deleted rows.

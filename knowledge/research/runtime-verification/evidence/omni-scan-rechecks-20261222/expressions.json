@@ -1,0 +1,182 @@
+{
+  "priority": {
+    "tight-p-t": {
+      "Residual Condition": [
+        "(ISNOTNULL($D) AND ISNOTNULL($T))"
+      ]
+    },
+    "wide-p-t": {
+      "Residual Condition": [
+        "(ISNOTNULL($T) AND ISNOTNULL($D))"
+      ]
+    },
+    "du-p-t": {
+      "Residual Condition": [
+        "(ISNOTNULL($D) AND ($U >= @c))"
+      ],
+      "Timestamp Condition": [
+        "($U >= @c)"
+      ]
+    },
+    "du-p-f": {
+      "Residual Condition": [
+        "(ISNOTNULL($D) AND ($U >= @c))"
+      ]
+    }
+  },
+  "ordinary": {
+    "onlyN-a-t": {
+      "Residual Condition": [
+        "ISNOTNULL($N)"
+      ]
+    },
+    "nne-a-t": {
+      "Residual Condition": [
+        "($N = 7)"
+      ]
+    }
+  },
+  "overlap": {
+    "overlap-p-t": {
+      "Residual Condition": [
+        "($C > @c)"
+      ],
+      "Timestamp Condition": [
+        "($C >= IF((@c < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@c, 1, NANOSECOND)))"
+      ]
+    },
+    "overlap-q-t": {
+      "Residual Condition": [
+        "($C > @c)"
+      ],
+      "Timestamp Condition": [
+        "($C >= IF((@c < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@c, 1, NANOSECOND)))"
+      ]
+    },
+    "overlap-r-t": {
+      "Residual Condition": [
+        "($C > @c)"
+      ],
+      "Timestamp Condition": [
+        "($C >= IF((@c < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@c, 1, NANOSECOND)))"
+      ]
+    }
+  },
+  "blocks": {
+    "subud-t": {
+      "Residual Condition": [
+        "(($UpdatedAt > @c) AND ($DeletedAt > @d))"
+      ],
+      "Timestamp Condition": [
+        "($UpdatedAt >= IF((@c < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@c, 1, NANOSECOND)))"
+      ]
+    },
+    "ctedu-t": {
+      "Residual Condition": [
+        "(($DeletedAt > @d) AND ($UpdatedAt > @c))"
+      ],
+      "Timestamp Condition": [
+        "($DeletedAt >= IF((@d < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@d, 1, NANOSECOND)))"
+      ]
+    },
+    "view-t": {
+      "Residual Condition": [
+        "(($UpdatedAt > timestamp (2019-12-31 16:00:00-08:00)) AND ($DeletedAt'2 > @d))"
+      ],
+      "Timestamp Condition": [
+        "($UpdatedAt >= IF((timestamp (2019-12-31 16:00:00-08:00) < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(timestamp (2019-12-31 16:00:00-08:00), 1, NANOSECOND)))"
+      ]
+    },
+    "coladd-t": {
+      "Residual Condition": [
+        "(TIMESTAMP_ADD($DeletedAt, 0, SECOND) > @d)"
+      ]
+    },
+    "fold-t": {
+      "Residual Condition": [
+        "($DeletedAt > TIMESTAMP_SUB(@d, 0, SECOND))"
+      ],
+      "Timestamp Condition": [
+        "($DeletedAt >= IF((TIMESTAMP_SUB(@d, 0, SECOND) < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(TIMESTAMP_SUB(@d, 0, SECOND), 1, NANOSECOND)))"
+      ]
+    }
+  },
+  "bounds": {
+    "bd-bind-t": {
+      "Residual Condition": [
+        "(($DeletedAt > @d) AND BETWEEN($UpdatedAt, @c, @z))"
+      ],
+      "Timestamp Condition": [
+        "($DeletedAt >= IF((@d < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@d, 1, NANOSECOND)))"
+      ]
+    },
+    "ed-bind-t": {
+      "Residual Condition": [
+        "(($UpdatedAt >= @c) AND ($UpdatedAt <= @z) AND ($DeletedAt > @d))"
+      ],
+      "Timestamp Condition": [
+        "($UpdatedAt >= @c)"
+      ]
+    },
+    "ub-bind-t": {
+      "Residual Condition": [
+        "BETWEEN($UpdatedAt, @c, @z)"
+      ]
+    },
+    "ue-bind-t": {
+      "Residual Condition": [
+        "(($UpdatedAt >= @c) AND ($UpdatedAt <= @z))"
+      ],
+      "Timestamp Condition": [
+        "($UpdatedAt >= @c)"
+      ]
+    },
+    "dup-bind-t": {
+      "Residual Condition": [
+        "(($UpdatedAt > @c) AND ($UpdatedAt > @d) AND ($DeletedAt > @d))"
+      ],
+      "Timestamp Condition": [
+        "($UpdatedAt >= IF((@c < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@c, 1, NANOSECOND)))"
+      ]
+    },
+    "dup-on-t": {
+      "Residual Condition": [
+        "(($UpdatedAt > @_auto_p1_timestamp_) AND ($UpdatedAt > @_auto_p2_timestamp_) AND ($DeletedAt > @_auto_p3_timestamp_))"
+      ],
+      "Timestamp Condition": [
+        "($UpdatedAt >= IF((@_auto_p1_timestamp_ < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@_auto_p1_timestamp_, 1, NANOSECOND)))"
+      ]
+    },
+    "dup-off-t": {
+      "Residual Condition": [
+        "(($UpdatedAt > timestamp (2026-12-22 07:57:47.324997-08:00)) AND ($DeletedAt > timestamp (2026-12-22 07:57:47.324997-08:00)))"
+      ],
+      "Timestamp Condition": [
+        "($UpdatedAt >= IF((timestamp (2026-12-22 07:57:47.324997-08:00) < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(timestamp (2026-12-22 07:57:47.324997-08:00), 1, NANOSECOND)))"
+      ]
+    },
+    "dup-auto-t": {
+      "Residual Condition": [
+        "(($UpdatedAt > timestamp (2026-12-22 07:57:47.324997-08:00)) AND ($DeletedAt > timestamp (2026-12-22 07:57:47.324997-08:00)))"
+      ],
+      "Timestamp Condition": [
+        "($UpdatedAt >= IF((timestamp (2026-12-22 07:57:47.324997-08:00) < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(timestamp (2026-12-22 07:57:47.324997-08:00), 1, NANOSECOND)))"
+      ]
+    }
+  },
+  "cover": {
+    "i-one-d-t": {
+      "Residual Condition": [
+        "($DeletedAt > @d)"
+      ],
+      "Timestamp Condition": [
+        "($DeletedAt >= IF((@d < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@d, 1, NANOSECOND)))"
+      ]
+    },
+    "i-one-d-f": {
+      "Residual Condition": [
+        "($DeletedAt > @d)"
+      ]
+    }
+  }
+}

@@ -5,6 +5,15 @@ description: Current evidence, counterexamples and next tests for queryStats, ex
 tags: [spanner, spanner-omni, query-plan, profile, execution-statistics]
 status: draft
 sources:
+  - id: omni-rechecks
+    resource: omni-scan-rechecks-20261222.md
+    title: What a zero-match scan counts on Spanner Omni
+  - id: multi-timestamp
+    resource: timestamp-columns-20261222.md
+    title: Choosing a Timestamp Condition across multiple columns
+  - id: managed-observe
+    resource: managed-observe-20261222.md
+    title: Index choice, grouping and read-only observation on managed Spanner
   - id: profile-api
     resource: https://docs.cloud.google.com/spanner/docs/reference/rest/v1/ResultSetStats
     title: ResultSetStats and PlanNode
@@ -92,6 +101,10 @@ For a reported `remote_server_calls=A/B`, try this rule on a captured plan.
 
 - **Observed.** The [correlated lookups](omni-predicate-options-20261219.md#correlated-lookups) show three states on the inner Scan. Computing the digest reported three seeks. Using the stored digest omitted the counter despite three executions. Disabling the lookup omitted Scan execution statistics entirely, while the query reported zero reads.
 - **Observed.** On 40,196 nodes with all three counters, `scanned_rows.total` equalled `rows.total + filtered_rows.total` in the audit. Use `rows` for the operator output and `filtered_rows` for rows rejected at that stage. This identity alone cannot identify the rejecting predicate. [Deleted rows](major-compaction-20261216.md) have a separate `deleted_rows` counter that can change after an update or compaction without a SQL delete.
+- **Counterexample.** On [insert-only Omni data](timestamp-columns-20261222.md#does-a-deleted-count-require-a-delete), `IS NOT NULL` on a half-NULL column reported 2,048 rows scanned plus 2,048 deleted even with no `Timestamp Condition`. A lower bound selecting the same IDs on a column with older values in place of NULLs gave 4,096 plus zero. On [managed Spanner and both Omni builds](timestamp-columns-20261222.md#same-matches-different-scan-counters), even SQL predicate order changed the two counters. Keep them separate and record which column was chosen.
+- **Counterexample.** On [two Omni builds](omni-scan-rechecks-20261222.md#sql-null-and-the-deleted-counter), even ordinary integer and string columns produced nonzero `deleted_rows_scanned` under `IS NOT NULL`. On all-NULL data, a count alone reported zero deleted when both columns were omitted on every insert and 4,096 when both were explicitly set to NULL on one row. Adding a payload length sum gave 4,096 in both cases.
+- **Observed.** After [overlapping payload writes](omni-scan-rechecks-20261222.md#which-writes-count), the deleted count for a single projected payload matched the union of touched keys when there was no compaction between writes. Record projection, cutoff and compaction order. Even with the same package and row counts, `data_bytes_read` varied in 35 of 96 repeated LTS queries.
+- **Observed.** In [stored column controls](managed-observe-20261222.md#changing-only-the-stored-column) the non-covering `SUM` scanned 10,000 index and 10,000 base rows. The intermediate `BatchScan` had no `scanned_rows` counter. Removing the column left `COUNT(*)` at 10,000.
 - **Counterexample.** Summing `scanned_rows.total` across nodes missed 233 archived query totals, all of which had search counters. A [search example](evidence/cross-engine-doc-delta-20261029/omni-lts.jsonl) reported four at query level with no matching node total. Keep the query total when node coverage is incomplete.
 - **Open.** In the [earlier Omni runs](omni-node-clocks-20261217.md#earlier-observations), 89 query records had positive `filesystem_delay_seconds`. Both query and node values used milliseconds. The sum of reported node totals was within 0.01 ms of the query field. Vary the number of readers to check overlap. `Seek Count` depends on the [intervals and prefixes visited](seek-count-prefix-units-20261129.md). Test `Search Leaf Seeks`, `Search File Seeks`, `Search Bytes Read`, `Search Term Count` and `Search Backjoin Count` separately by changing one term, disjunction or projection at a time.
 

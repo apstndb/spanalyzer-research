@@ -1,0 +1,66 @@
+{
+  "keys": {
+    "count": 24,
+    "sha256": "fa8853cf5b9d1a5859a92cfd76b4f9568fcc089a4dcf26cf6f2a7d9f69b25385"
+  },
+  "updates": {
+    "count": 2,
+    "sha256": "f4c801f2c2e89ff406f9a7b065cd7fd22710bcacfbec3efdc82e88fe12720246"
+  },
+  "relations": {
+    "count": 29,
+    "sha256": "a0097a269187f4a71742fa91afc956fe4bc7152f1a2534444427181cd5ef5e5a"
+  },
+  "queries": {
+    "count": 75,
+    "sha256": "c27fb6eb26638c69a220c7888d5e98b0b7c7ad16a911c9b6939babe78fa227d1"
+  },
+  "seed": {
+    "count": 55,
+    "sha256": "99ed179ee48dcff863cb913c3615e8995a69e4988305f81552aaa09d204e98b3"
+  },
+  "catalog": {
+    "count": 2,
+    "sha256": "ad4b29c4139b8c9f8ba0951c68026a5b49e6f87a8de77afc10d0f6faab0d4442"
+  },
+  "measurements": {
+    "count": 265,
+    "sha256": "d2f83cedf6564be531c26fd52ac4ea5a71ce3a1a0a2d8ebd138db149c4c90ba7"
+  },
+  "actors": {
+    "count": 46,
+    "sha256": "067ded00b13b32a4f6bb4a6e9b6b5d3d333c1b8c2a41112ca852b09879ab4f2b"
+  },
+  "boundary-cases": {
+    "count": 48,
+    "sha256": "5db9549d31dfc988a069676e86864b6648ed11c917c47f94b49530239aec03c8"
+  },
+  "boundary-hints": {
+    "count": 240,
+    "sha256": "43b2c2a9691c93151ff71b80eb3f750ebb22598fbd0069efa7ec911ecc38fc0d"
+  },
+  "ordered-reads": {
+    "count": 96,
+    "sha256": "3ea7b549b807f1aa34556aeb37a79b86d507a6362c0d0af7a9d341460cf2c7c9"
+  },
+  "trees": {
+    "count": 18,
+    "sha256": "a7f303d3881c1fe9d2e0314d559f1fbc409433a4567697e7ffc3505004ee2cc8"
+  },
+  "roles": {
+    "count": 14,
+    "sha256": "285ad76a61fe8e48ea64abe6725707b2107ebe8e30d9c95ca0b6bb72edd26a02"
+  },
+  "groups": {
+    "count": 270,
+    "sha256": "e981ea08955ff14328436d051739a5c434069bc70f80a2590a58f008beac6eb6"
+  },
+  "statements": {
+    "count": 186,
+    "sha256": "741e836ce2695c84b31131d39ec48ac6e1341edc3ac5ef33609cea9d1b5a2edf"
+  },
+  "go-plans": {
+    "count": 54,
+    "sha256": "aad3a46c86629b88f037e581a0ca9e599d31ceba53b968388d3fd2d87431135b"
+  }
+}

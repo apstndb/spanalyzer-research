@@ -1,0 +1,38 @@
+{
+  "cover-plan-initial": {
+    "offline_mask_sha256": "7f4d18624ac642676522bba2147986077dfcfce93930bde267e3df9c2fcb3d5d",
+    "live_observe_plan_sha256": "7f4d18624ac642676522bba2147986077dfcfce93930bde267e3df9c2fcb3d5d"
+  },
+  "cover-plan-plain": {
+    "offline_mask_sha256": "351dd30de85c3d9b219c86a2d4ede2566b2f265fc4f96017cb42ff36890b1c8a",
+    "live_observe_plan_sha256": "351dd30de85c3d9b219c86a2d4ede2566b2f265fc4f96017cb42ff36890b1c8a"
+  },
+  "cover-plan-restored": {
+    "offline_mask_sha256": "7f4d18624ac642676522bba2147986077dfcfce93930bde267e3df9c2fcb3d5d",
+    "live_observe_plan_sha256": "7f4d18624ac642676522bba2147986077dfcfce93930bde267e3df9c2fcb3d5d"
+  },
+  "time-changed-deleted": {
+    "offline_mask_sha256": "6eaf5135ea5263cbbb29837f661c0a65ad72f6a8a1cc4cb35be7d1589058642f",
+    "live_observe_plan_sha256": "6eaf5135ea5263cbbb29837f661c0a65ad72f6a8a1cc4cb35be7d1589058642f"
+  },
+  "time-deleted-changed": {
+    "offline_mask_sha256": "77ea92000e3c5e6e7ab2d23b032a1498042f0aa8ce0eaf3e5b8b4e502b368bb5",
+    "live_observe_plan_sha256": "77ea92000e3c5e6e7ab2d23b032a1498042f0aa8ce0eaf3e5b8b4e502b368bb5"
+  },
+  "time-older-first": {
+    "offline_mask_sha256": "6eaf5135ea5263cbbb29837f661c0a65ad72f6a8a1cc4cb35be7d1589058642f",
+    "live_observe_plan_sha256": "6eaf5135ea5263cbbb29837f661c0a65ad72f6a8a1cc4cb35be7d1589058642f"
+  },
+  "time-newer-first": {
+    "offline_mask_sha256": "77ea92000e3c5e6e7ab2d23b032a1498042f0aa8ce0eaf3e5b8b4e502b368bb5",
+    "live_observe_plan_sha256": "77ea92000e3c5e6e7ab2d23b032a1498042f0aa8ce0eaf3e5b8b4e502b368bb5"
+  },
+  "audit-a-ok": {
+    "offline_mask_sha256": "652dc242a4b02585f1dd092eabf1b479ff007b59654cad8fc22ff0a001c83625",
+    "live_observe_plan_sha256": "652dc242a4b02585f1dd092eabf1b479ff007b59654cad8fc22ff0a001c83625"
+  },
+  "audit-b-ok": {
+    "offline_mask_sha256": "4231e7d8c34295e4010183befb9ab2a59f90922162c0cd14ddb03732865049af",
+    "live_observe_plan_sha256": "4231e7d8c34295e4010183befb9ab2a59f90922162c0cd14ddb03732865049af"
+  }
+}

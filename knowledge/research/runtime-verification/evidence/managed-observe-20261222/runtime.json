@@ -1,0 +1,295 @@
+{
+  "dialect": "GoogleSQL",
+  "created": "2026-12-22T13:55:28.598235Z",
+  "storage": {
+    "pkg": "analyze_20261222_13_56_14UTC",
+    "at": "2026-12-22T13:57:44.389874+00:00",
+    "python": "3.13.7",
+    "sdk": "3.72.3",
+    "schema_sha256": "57cdc11c10f34f8fd66fcd40bc85003e6228b2e0c3d1f149c299c9ac104a960c",
+    "compactions": [
+      {
+        "stage": "seed",
+        "submitted": "2026-12-22T13:59:02.382874+00:00",
+        "finished": "2026-12-22T13:59:13.142129+00:00",
+        "metadata": "type.googleapis.com/google.spanner.admin.database.v1.CompactDatabaseMetadata",
+        "done": true
+      },
+      {
+        "stage": "changed",
+        "submitted": "2026-12-22T13:59:19.496891+00:00",
+        "finished": "2026-12-22T13:59:33.831633+00:00",
+        "metadata": "type.googleapis.com/google.spanner.admin.database.v1.CompactDatabaseMetadata",
+        "done": true
+      }
+    ],
+    "history_recorded": {
+      "before": [
+        "2026-12-22T13:59:14.864548+00:00",
+        "2026-12-22T13:59:15.871351+00:00"
+      ],
+      "partial": [
+        "2026-12-22T13:59:16.692223+00:00",
+        "2026-12-22T13:59:17.778800+00:00"
+      ],
+      "after": [
+        "2026-12-22T13:59:18.277699+00:00",
+        "2026-12-22T13:59:19.063023+00:00"
+      ],
+      "compacted": [
+        "2026-12-22T13:59:35.521483+00:00",
+        "2026-12-22T13:59:36.301869+00:00"
+      ],
+      "writes": [
+        "2026-12-22T13:59:16.596653+00:00",
+        "2026-12-22T13:59:18.200486+00:00"
+      ]
+    },
+    "first_pair": "2026-12-22T13:58:18.524945+00:00",
+    "last_pair": "2026-12-22T13:59:36.301869+00:00"
+  },
+  "reanalysis": {
+    "pkg": "analyze_20261222_14_00_12UTC",
+    "at": "2026-12-22T14:00:25.206431+00:00",
+    "repeat_window": [
+      "2026-12-22T14:00:31.906729+00:00",
+      "2026-12-22T14:00:40.987394+00:00"
+    ],
+    "additional_window": [
+      "2026-12-22T14:01:41.170918+00:00",
+      "2026-12-22T14:01:44.748154+00:00"
+    ]
+  },
+  "disjunction": {
+    "pkg": "analyze_20261222_14_10_07UTC",
+    "at": "2026-12-22T14:10:29.224196+00:00",
+    "python": "3.13.7",
+    "sdk": "3.72.3",
+    "without_force_index": {
+      "4": "INVALID_ARGUMENT",
+      "5": "INVALID_ARGUMENT",
+      "6": "INVALID_ARGUMENT",
+      "7": "INVALID_ARGUMENT",
+      "8": "INVALID_ARGUMENT",
+      "9": "INVALID_ARGUMENT"
+    }
+  },
+  "ordered": {
+    "pkg": "analyze_20261222_14_11_44UTC",
+    "at": "2026-12-22T14:12:06.513812+00:00",
+    "python": "3.13.7",
+    "sdk": "3.72.3"
+  },
+  "ledger": {
+    "at": "2026-12-22T14:03:14.936278+00:00",
+    "first_control": "2026-12-22T14:03:52.075224+00:00",
+    "group_begin": "2026-12-22T14:03:16.607755+00:00",
+    "group_end": "2026-12-22T14:03:49.800968+00:00",
+    "last_control": "2026-12-22T14:07:37.095807+00:00",
+    "pkg": "analyze_20261222_14_02_56UTC",
+    "python": "3.13.7",
+    "sdk": "3.72.3",
+    "seed_batches": 10,
+    "seed_mutations_per_batch": 7000,
+    "memory_sha256": "7b1dc8913a34a854266021cbb10161f28c180dac9c2e5e07347ef688acb6a53d"
+  },
+  "cover": {
+    "managed": {
+      "pkg": "analyze_20261222_14_02_56UTC",
+      "at": "2026-12-22T14:03:14.936278+00:00",
+      "python": "3.13.7",
+      "sdk": "3.72.3",
+      "catalog": {
+        "initial": {
+          "at": "2026-12-22T14:08:41.703600+00:00",
+          "columns": [
+            [
+              "Amount",
+              null
+            ],
+            [
+              "TenantId",
+              1
+            ],
+            [
+              "Bucket",
+              2
+            ]
+          ]
+        },
+        "plain": {
+          "at": "2026-12-22T14:08:54.135478+00:00",
+          "columns": [
+            [
+              "TenantId",
+              1
+            ],
+            [
+              "Bucket",
+              2
+            ]
+          ]
+        },
+        "restored": {
+          "at": "2026-12-22T14:09:14.051734+00:00",
+          "columns": [
+            [
+              "Amount",
+              null
+            ],
+            [
+              "TenantId",
+              1
+            ],
+            [
+              "Bucket",
+              2
+            ]
+          ]
+        }
+      },
+      "begin": "2026-12-22T14:08:41.881628+00:00",
+      "end": "2026-12-22T14:09:15.296880+00:00",
+      "measurements_sha256": "4dbb8125d561404fbfc3d9414b7ed2eb7e1596d1198bd29ffaeade91e04716c1"
+    },
+    "lts": {
+      "pkg": "analyze_20261222_14_10_18UTC",
+      "at": "2026-12-22T14:10:27.606500+00:00",
+      "python": "3.13.7",
+      "sdk": "3.72.3",
+      "image": {
+        "requested_image": "us-docker.pkg.dev/spanner-omni/images/spanner-omni:2026.r4-lts.3",
+        "image_id": "sha256:952455576a4c52aeafbb3136d43de8778dc35e3e38fa86b58297d3f4a8e2468a",
+        "manifest_digest": "sha256:e1ee15b1b1f9e2f32ce9b9935998ce96f584ef60d3abe550d67dbc2a5eca521b",
+        "platform": "linux/arm64",
+        "observed_at": "2026-12-22T14:03:19.436034Z"
+      },
+      "catalog": {
+        "initial": {
+          "at": "2026-12-22T14:10:29.141441+00:00",
+          "columns": [
+            [
+              "Amount",
+              null
+            ],
+            [
+              "TenantId",
+              1
+            ],
+            [
+              "Bucket",
+              2
+            ]
+          ]
+        },
+        "plain": {
+          "at": "2026-12-22T14:10:33.860215+00:00",
+          "columns": [
+            [
+              "TenantId",
+              1
+            ],
+            [
+              "Bucket",
+              2
+            ]
+          ]
+        },
+        "restored": {
+          "at": "2026-12-22T14:10:51.305804+00:00",
+          "columns": [
+            [
+              "Amount",
+              null
+            ],
+            [
+              "TenantId",
+              1
+            ],
+            [
+              "Bucket",
+              2
+            ]
+          ]
+        }
+      },
+      "begin": "2026-12-22T14:10:29.345630+00:00",
+      "end": "2026-12-22T14:10:52.072846+00:00",
+      "measurements_sha256": "4dbb8125d561404fbfc3d9414b7ed2eb7e1596d1198bd29ffaeade91e04716c1"
+    },
+    "r6": {
+      "pkg": "analyze_20261222_14_14_28UTC",
+      "at": "2026-12-22T14:14:40.771260+00:00",
+      "python": "3.13.7",
+      "sdk": "3.72.3",
+      "image": {
+        "requested_image": "us-docker.pkg.dev/spanner-omni/images/spanner-omni:2026.r6.2",
+        "image_id": "sha256:3e0a92fe76faa8171a1fd0c73c4306bda40281ae1fb2ec672115014c7273edcb",
+        "manifest_digest": "sha256:3e104f492c9b2efbbdbae05698ba37f1de7fde6df8b8b0a9d5ce3ef76ef72532",
+        "platform": "linux/arm64",
+        "observed_at": "2026-12-22T14:10:47.350711Z"
+      },
+      "catalog": {
+        "initial": {
+          "at": "2026-12-22T14:14:41.138019+00:00",
+          "columns": [
+            [
+              "Amount",
+              null
+            ],
+            [
+              "TenantId",
+              1
+            ],
+            [
+              "Bucket",
+              2
+            ]
+          ]
+        },
+        "plain": {
+          "at": "2026-12-22T14:14:45.834977+00:00",
+          "columns": [
+            [
+              "TenantId",
+              1
+            ],
+            [
+              "Bucket",
+              2
+            ]
+          ]
+        },
+        "restored": {
+          "at": "2026-12-22T14:14:52.072461+00:00",
+          "columns": [
+            [
+              "Amount",
+              null
+            ],
+            [
+              "TenantId",
+              1
+            ],
+            [
+              "Bucket",
+              2
+            ]
+          ]
+        }
+      },
+      "begin": "2026-12-22T14:14:41.247911+00:00",
+      "end": "2026-12-22T14:14:52.583487+00:00",
+      "measurements_sha256": "4dbb8125d561404fbfc3d9414b7ed2eb7e1596d1198bd29ffaeade91e04716c1"
+    }
+  },
+  "drop_not_found_inventory_equal_at": "2026-12-22T14:16:55Z",
+  "verify_not_found_inventory_equal_at": "2026-12-22T14:16:56Z",
+  "go": {
+    "version": "1.26.12",
+    "spanner": "v1.96.2",
+    "requested": 9,
+    "package": "analyze_20261222_14_02_56UTC",
+    "calls": 54
+  }
+}

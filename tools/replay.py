@@ -30,6 +30,7 @@ LOCAL = [
     "managed-index-shapes-20261217/verify.py",
     "managed-index-shapes-20261217/verify_keys.py",
     "managed-integrity-20261222/verify.py",
+    "managed-observe-20261222/verify.py",
     "managed-recheck-20260929/verify.py",
     "managed-recheck-20261005/verify.py",
     "managed-recheck-20261007/verify.py",
@@ -47,6 +48,7 @@ LOCAL = [
     "omni-profile-resources-20261219/verify.py",
     "omni-r3-20260926/verify.py",
     "omni-r4-20261004/verify.py",
+    "omni-scan-rechecks-20261222/verify.py",
     "omni-split-compaction-20261216/verify.py",
     "optimizer-open-questions-20261215/verify.py",
     "queues-20260918/verify-catalog.py",
@@ -55,6 +57,7 @@ LOCAL = [
     "release-notes-20260922/verify.py",
     "seek-expression-controls-20261215/verify.py",
     "storage-probes-20261222/verify.py",
+    "timestamp-columns-20261222/verify.py",
     "update-index-mutation-counts-20261220/verify.py",
     "vector-rebuild-20260921/verify.py",
 ]

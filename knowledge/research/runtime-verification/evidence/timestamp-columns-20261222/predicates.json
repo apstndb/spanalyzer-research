@@ -1,0 +1,731 @@
+{
+  "dfd4b75f97124504": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($CreatedAt > @c)"],
+    ["Scan", "Timestamp Condition", "($CreatedAt >= IF((@c < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@c, 1, NANOSECOND)))"]
+  ],
+  "e41974a1b5ba246e": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($CreatedAt > @c)"]
+  ],
+  "e0d6514c96171035": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($UpdatedAt > @c)"],
+    ["Scan", "Timestamp Condition", "($UpdatedAt >= IF((@c < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@c, 1, NANOSECOND)))"]
+  ],
+  "ae328c1889d98427": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($UpdatedAt > @c)"]
+  ],
+  "ff2fa0a73ca47417": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($DeletedAt > @u)"]
+  ],
+  "b8344b0a6f240704": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($DeletedAt > @u)"],
+    ["Scan", "Timestamp Condition", "($DeletedAt >= IF((@u < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@u, 1, NANOSECOND)))"]
+  ],
+  "8e3920674d0e8ebb": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($UpdatedAt >= @u)"],
+    ["Scan", "Timestamp Condition", "($UpdatedAt >= @u)"]
+  ],
+  "eec1ca38a04fbdf3": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($UpdatedAt >= @u)"]
+  ],
+  "af20ee494944d748": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($UpdatedAt > @u)"],
+    ["Scan", "Timestamp Condition", "($UpdatedAt >= IF((@u < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@u, 1, NANOSECOND)))"]
+  ],
+  "0e6b9368f7375bc5": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($UpdatedAt > @u)"]
+  ],
+  "5161c994830f1694": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($CreatedAt > @d)"]
+  ],
+  "43f9fef97e45e8e2": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($CreatedAt > @d)"],
+    ["Scan", "Timestamp Condition", "($CreatedAt >= IF((@d < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@d, 1, NANOSECOND)))"]
+  ],
+  "d8b3b7bc7e865617": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($UpdatedAt > @d)"],
+    ["Scan", "Timestamp Condition", "($UpdatedAt >= IF((@d < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@d, 1, NANOSECOND)))"]
+  ],
+  "0afb124a0649d8c8": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($UpdatedAt > @d)"]
+  ],
+  "d5159d00363eb6d8": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($DeletedAt > @d)"],
+    ["Scan", "Timestamp Condition", "($DeletedAt >= IF((@d < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@d, 1, NANOSECOND)))"]
+  ],
+  "ee7c79a61f49e2b9": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($DeletedAt > @d)"]
+  ],
+  "d8900d5222db30c5": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($DeletedAt >= @d)"]
+  ],
+  "dfdeaa25576fc699": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($DeletedAt >= @d)"],
+    ["Scan", "Timestamp Condition", "($DeletedAt >= @d)"]
+  ],
+  "e5527b5c53bc8652": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($DeletedAt >= @plus)"],
+    ["Scan", "Timestamp Condition", "($DeletedAt >= @plus)"]
+  ],
+  "6a7e8120fd9b479a": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($DeletedAt >= @plus)"]
+  ],
+  "9c28d5e00baeed0d": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($UpdatedAt >= @plus)"],
+    ["Scan", "Timestamp Condition", "($UpdatedAt >= @plus)"]
+  ],
+  "0e16df4103379630": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($UpdatedAt >= @plus)"]
+  ],
+  "124e0dd128decbe6": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($PlainAt > @d)"]
+  ],
+  "3867abbc31f7fe81": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($DeletedAt <= @d)"]
+  ],
+  "367d77e4720ec7b6": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "ISNULL($DeletedAt)"]
+  ],
+  "c7160f5745252b4e": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(ISNULL($DeletedAt) AND ($UpdatedAt > @c))"]
+  ],
+  "a483d9c8f2727e51": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(ISNULL($DeletedAt) AND ($UpdatedAt > @c))"],
+    ["Scan", "Timestamp Condition", "($UpdatedAt >= IF((@c < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@c, 1, NANOSECOND)))"]
+  ],
+  "6e7c5b3f12240116": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($UpdatedAt > @c) AND ($DeletedAt > @u))"],
+    ["Scan", "Timestamp Condition", "($UpdatedAt >= IF((@c < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@c, 1, NANOSECOND)))"]
+  ],
+  "59b3dcc480efa3e9": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($UpdatedAt > @c) AND ($DeletedAt > @u))"]
+  ],
+  "f317884119779429": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($DeletedAt > @u) AND ($UpdatedAt > @c))"],
+    ["Scan", "Timestamp Condition", "($DeletedAt >= IF((@u < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@u, 1, NANOSECOND)))"]
+  ],
+  "362bdde8364fee3c": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($DeletedAt > @u) AND ($UpdatedAt > @c))"]
+  ],
+  "7b1be0edd8793f3c": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($UpdatedAt > @c) AND ($DeletedAt > @d))"]
+  ],
+  "9c1b67d5d84ef712": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($UpdatedAt > @c) AND ($DeletedAt > @d))"],
+    ["Scan", "Timestamp Condition", "($UpdatedAt >= IF((@c < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@c, 1, NANOSECOND)))"]
+  ],
+  "fac730d42b97995f": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($DeletedAt > @d) AND ($UpdatedAt > @c))"],
+    ["Scan", "Timestamp Condition", "($DeletedAt >= IF((@d < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@d, 1, NANOSECOND)))"]
+  ],
+  "0dc04171cdc1cf59": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($DeletedAt > @d) AND ($UpdatedAt > @c))"]
+  ],
+  "a2bc7e7e44cbe455": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($DeletedAt > @c) AND ($UpdatedAt > @d))"],
+    ["Scan", "Timestamp Condition", "($DeletedAt >= IF((@c < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@c, 1, NANOSECOND)))"]
+  ],
+  "084e1d5083abd30d": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($DeletedAt > @c) AND ($UpdatedAt > @d))"]
+  ],
+  "c2323f2123c2a7ff": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($UpdatedAt > @d) AND ($DeletedAt > @c))"]
+  ],
+  "c7814869cbd06956": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($UpdatedAt > @d) AND ($DeletedAt > @c))"],
+    ["Scan", "Timestamp Condition", "($UpdatedAt >= IF((@d < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@d, 1, NANOSECOND)))"]
+  ],
+  "90f4911ccd192de8": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($CreatedAt > @c) AND ($UpdatedAt > @u) AND ($DeletedAt > @d))"],
+    ["Scan", "Timestamp Condition", "($CreatedAt >= IF((@c < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@c, 1, NANOSECOND)))"]
+  ],
+  "007a1e8268b549ac": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($CreatedAt > @c) AND ($UpdatedAt > @u) AND ($DeletedAt > @d))"]
+  ],
+  "4c92f9874742409b": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($DeletedAt > @d) AND ($UpdatedAt > @u) AND ($CreatedAt > @c))"],
+    ["Scan", "Timestamp Condition", "($DeletedAt >= IF((@d < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@d, 1, NANOSECOND)))"]
+  ],
+  "60f809c321d25934": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($DeletedAt > @d) AND ($UpdatedAt > @u) AND ($CreatedAt > @c))"]
+  ],
+  "1f2ce726d85d20cc": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($UpdatedAt > @c) AND ($DeletedAt > @c))"]
+  ],
+  "245fea020d4e9742": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($UpdatedAt > @c) AND ($DeletedAt > @c))"],
+    ["Scan", "Timestamp Condition", "($UpdatedAt >= IF((@c < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@c, 1, NANOSECOND)))"]
+  ],
+  "54c4fbddb1fd3ec8": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($UpdatedAt > @c) AND ($UpdatedAt > @d))"],
+    ["Scan", "Timestamp Condition", "($UpdatedAt >= IF((@c < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@c, 1, NANOSECOND)))"]
+  ],
+  "73755d69ea8edae7": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($UpdatedAt > @c) AND ($UpdatedAt > @d))"]
+  ],
+  "f717226656894832": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($UpdatedAt > @c) OR ($DeletedAt > @u))"]
+  ],
+  "7d6d0886b582cd29": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($UpdatedAt > @d) OR ($DeletedAt > @d))"]
+  ],
+  "777dca2af414a0f2": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($UpdatedAt > @d) AND (ISNULL($DeletedAt) OR ($CreatedAt > @c)))"],
+    ["Scan", "Timestamp Condition", "($UpdatedAt >= IF((@d < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@d, 1, NANOSECOND)))"]
+  ],
+  "660459f274bb5233": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($UpdatedAt > @d) AND (ISNULL($DeletedAt) OR ($CreatedAt > @c)))"]
+  ],
+  "f71cc40460c3d1ba": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($UpdatedAt > @c) AND ($PlainAt > @d))"],
+    ["Scan", "Timestamp Condition", "($UpdatedAt >= IF((@c < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@c, 1, NANOSECOND)))"]
+  ],
+  "fdfa00595e4a89fb": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($UpdatedAt > @c) AND ($PlainAt > @d))"]
+  ],
+  "49a7e7ba65f8ff18": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($PlainAt > @d) AND ($UpdatedAt > @c))"]
+  ],
+  "802351fe58253ac8": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($PlainAt > @d) AND ($UpdatedAt > @c))"],
+    ["Scan", "Timestamp Condition", "($UpdatedAt >= IF((@c < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@c, 1, NANOSECOND)))"]
+  ],
+  "43b3018fb73fb946": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($DeletedAt <= @d) AND ($UpdatedAt > @c))"],
+    ["Scan", "Timestamp Condition", "($UpdatedAt >= IF((@c < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@c, 1, NANOSECOND)))"]
+  ],
+  "10874bf4e8183639": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($DeletedAt <= @d) AND ($UpdatedAt > @c))"]
+  ],
+  "dcb6d6d346299bc6": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($UpdatedAt >= @u) AND ($DeletedAt > @d))"],
+    ["Scan", "Timestamp Condition", "($UpdatedAt >= @u)"]
+  ],
+  "2fa4ec9c937919b0": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($UpdatedAt >= @u) AND ($DeletedAt > @d))"]
+  ],
+  "ef5286f21c12dc02": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($DeletedAt > @d) AND ($UpdatedAt >= @u))"]
+  ],
+  "9b793e687ba5a09e": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($DeletedAt > @d) AND ($UpdatedAt >= @u))"],
+    ["Scan", "Timestamp Condition", "($DeletedAt >= IF((@d < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@d, 1, NANOSECOND)))"]
+  ],
+  "9482daa467713107": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($CreatedAt > @p)"],
+    ["Scan", "Timestamp Condition", "($CreatedAt >= IF((@p < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@p, 1, NANOSECOND)))"]
+  ],
+  "a5e2cbe6392a01e0": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($CreatedAt > @p)"]
+  ],
+  "ae51cb43c635fd3f": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($UpdatedAt > @p)"],
+    ["Scan", "Timestamp Condition", "($UpdatedAt >= IF((@p < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@p, 1, NANOSECOND)))"]
+  ],
+  "d8bead57a0164c68": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($UpdatedAt > @p)"]
+  ],
+  "f3eb6a65501bcfd5": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($DeletedAt > @p)"]
+  ],
+  "4a41e5d039632750": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($DeletedAt > @p)"],
+    ["Scan", "Timestamp Condition", "($DeletedAt >= IF((@p < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@p, 1, NANOSECOND)))"]
+  ],
+  "5f6ebbef8e57324a": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($UpdatedAt >= @p)"],
+    ["Scan", "Timestamp Condition", "($UpdatedAt >= @p)"]
+  ],
+  "ad01906675632b75": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($UpdatedAt >= @p)"]
+  ],
+  "375785dc33faeef4": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($CreatedAt > @c) AND ($UpdatedAt > @u) AND ($DeletedAt > @p))"],
+    ["Scan", "Timestamp Condition", "($CreatedAt >= IF((@c < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@c, 1, NANOSECOND)))"]
+  ],
+  "da2d167f2254fa25": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($CreatedAt > @c) AND ($DeletedAt > @p) AND ($UpdatedAt > @u))"],
+    ["Scan", "Timestamp Condition", "($CreatedAt >= IF((@c < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@c, 1, NANOSECOND)))"]
+  ],
+  "e61108e0a732d534": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($UpdatedAt > @u) AND ($CreatedAt > @c) AND ($DeletedAt > @p))"],
+    ["Scan", "Timestamp Condition", "($UpdatedAt >= IF((@u < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@u, 1, NANOSECOND)))"]
+  ],
+  "c4ec0305a961f95d": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($UpdatedAt > @u) AND ($DeletedAt > @p) AND ($CreatedAt > @c))"],
+    ["Scan", "Timestamp Condition", "($UpdatedAt >= IF((@u < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@u, 1, NANOSECOND)))"]
+  ],
+  "a603eb134cc7995d": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($DeletedAt > @p) AND ($CreatedAt > @c) AND ($UpdatedAt > @u))"],
+    ["Scan", "Timestamp Condition", "($DeletedAt >= IF((@p < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@p, 1, NANOSECOND)))"]
+  ],
+  "92f51b7bc269d7b3": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($DeletedAt > @p) AND ($UpdatedAt > @u) AND ($CreatedAt > @c))"],
+    ["Scan", "Timestamp Condition", "($DeletedAt >= IF((@p < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@p, 1, NANOSECOND)))"]
+  ],
+  "55206be3b5a6d093": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($DeletedAt > @p) AND ($UpdatedAt > @c))"],
+    ["Scan", "Timestamp Condition", "($DeletedAt >= IF((@p < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@p, 1, NANOSECOND)))"]
+  ],
+  "4f7ef790c24f1865": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(ISNOTNULL($DeletedAt) AND ($UpdatedAt > @c) AND ($DeletedAt > @p))"],
+    ["Scan", "Timestamp Condition", "($UpdatedAt >= IF((@c < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@c, 1, NANOSECOND)))"]
+  ],
+  "6e66a679eb85e89f": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(ISNOTNULL($DeletedAt) AND ($DeletedAt > @p) AND ($UpdatedAt > @c))"],
+    ["Scan", "Timestamp Condition", "($DeletedAt >= IF((@p < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@p, 1, NANOSECOND)))"]
+  ],
+  "7a7d838af4050aea": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($UpdatedAt > @c) AND ($UpdatedAt > @p))"],
+    ["Scan", "Timestamp Condition", "($UpdatedAt >= IF((@c < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@c, 1, NANOSECOND)))"]
+  ],
+  "1e2009eded5b23fd": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($UpdatedAt > @p) AND ($UpdatedAt > @c))"],
+    ["Scan", "Timestamp Condition", "($UpdatedAt >= IF((@p < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@p, 1, NANOSECOND)))"]
+  ],
+  "a320e34d3c93e71e": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($PlainAt > @u) AND ($CreatedAt > @p))"],
+    ["Scan", "Timestamp Condition", "($CreatedAt >= IF((@p < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@p, 1, NANOSECOND)))"]
+  ],
+  "3ea4ff33044c9fef": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($UpdatedAt <= @u) AND ($CreatedAt > @p))"],
+    ["Scan", "Timestamp Condition", "($CreatedAt >= IF((@p < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@p, 1, NANOSECOND)))"]
+  ],
+  "729cf5715761c553": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($CreatedAt > @p) AND ($UpdatedAt <= @u))"],
+    ["Scan", "Timestamp Condition", "($CreatedAt >= IF((@p < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@p, 1, NANOSECOND)))"]
+  ],
+  "9fcc50aac6a67c06": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($CreatedAt > @p) OR ($DeletedAt > @p))"]
+  ],
+  "54d9dd5816b508ed": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($UpdatedAt > @x) AND ($DeletedAt > @y))"],
+    ["Scan", "Timestamp Condition", "($UpdatedAt >= IF((@x < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@x, 1, NANOSECOND)))"]
+  ],
+  "c7223cbbda23570a": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($D0 >= @c)"],
+    ["Scan", "Timestamp Condition", "($D0 >= @c)"]
+  ],
+  "6a78eb6b3e85a734": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($D0 >= @c)"]
+  ],
+  "51a2dc3ea1d7e577": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($D0 >= @c) AND ($UpdatedAt >= @c))"],
+    ["Scan", "Timestamp Condition", "($D0 >= @c)"]
+  ],
+  "b40eb8354cc5b454": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($D0 >= @c) AND ($UpdatedAt >= @c))"]
+  ],
+  "8d53f45a656735be": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($UpdatedAt >= @c) AND ($D0 >= @c))"],
+    ["Scan", "Timestamp Condition", "($UpdatedAt >= @c)"]
+  ],
+  "c87ad6665d44c9c0": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($UpdatedAt >= @c) AND ($D0 >= @c))"]
+  ],
+  "cb4fc392d57b7fbe": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($D0 > @c)"],
+    ["Scan", "Timestamp Condition", "($D0 >= IF((@c < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@c, 1, NANOSECOND)))"]
+  ],
+  "8c1cec6f1bc30ece": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($D0 > @c)"]
+  ],
+  "71ee8bb0649f3cef": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "ISNOTNULL($D0)"]
+  ],
+  "a5ace7f74a847bb3": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($D1 >= @c)"],
+    ["Scan", "Timestamp Condition", "($D1 >= @c)"]
+  ],
+  "da981b54263301b1": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($D1 >= @c)"]
+  ],
+  "96062f776b3ab50f": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($D1 >= @c) AND ($UpdatedAt >= @c))"],
+    ["Scan", "Timestamp Condition", "($D1 >= @c)"]
+  ],
+  "8170908da192394d": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($D1 >= @c) AND ($UpdatedAt >= @c))"]
+  ],
+  "5ebfa6beb22f2f05": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($UpdatedAt >= @c) AND ($D1 >= @c))"],
+    ["Scan", "Timestamp Condition", "($UpdatedAt >= @c)"]
+  ],
+  "b042ab18b0b52131": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($UpdatedAt >= @c) AND ($D1 >= @c))"]
+  ],
+  "c025ac432a7809ba": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($D1 > @c)"],
+    ["Scan", "Timestamp Condition", "($D1 >= IF((@c < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@c, 1, NANOSECOND)))"]
+  ],
+  "b86948a47117cefe": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($D1 > @c)"]
+  ],
+  "f80f08c67607d01e": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "ISNOTNULL($D1)"]
+  ],
+  "955d596e2676355c": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($D2 >= @c)"],
+    ["Scan", "Timestamp Condition", "($D2 >= @c)"]
+  ],
+  "3b7c19397942c687": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($D2 >= @c)"]
+  ],
+  "0abf5fc634dc6385": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($D2 >= @c) AND ($UpdatedAt >= @c))"],
+    ["Scan", "Timestamp Condition", "($D2 >= @c)"]
+  ],
+  "c74bee9a1a355f2d": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($D2 >= @c) AND ($UpdatedAt >= @c))"]
+  ],
+  "34942ad43c6b3ee4": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($UpdatedAt >= @c) AND ($D2 >= @c))"],
+    ["Scan", "Timestamp Condition", "($UpdatedAt >= @c)"]
+  ],
+  "ae4942d31c7d6479": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($UpdatedAt >= @c) AND ($D2 >= @c))"]
+  ],
+  "de2120dafa1a720b": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($D2 > @c)"],
+    ["Scan", "Timestamp Condition", "($D2 >= IF((@c < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@c, 1, NANOSECOND)))"]
+  ],
+  "4a1b48ea30046479": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($D2 > @c)"]
+  ],
+  "c12d4139fb812b7b": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "ISNOTNULL($D2)"]
+  ],
+  "7a6cad05b2256ebf": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($D3 >= @c)"],
+    ["Scan", "Timestamp Condition", "($D3 >= @c)"]
+  ],
+  "4f1e5ea400d07c5f": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($D3 >= @c)"]
+  ],
+  "8286b2b88454aa4d": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($D3 >= @c) AND ($UpdatedAt >= @c))"],
+    ["Scan", "Timestamp Condition", "($D3 >= @c)"]
+  ],
+  "beb148f23a0f9b4c": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($D3 >= @c) AND ($UpdatedAt >= @c))"]
+  ],
+  "0923718a9d85305d": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($UpdatedAt >= @c) AND ($D3 >= @c))"],
+    ["Scan", "Timestamp Condition", "($UpdatedAt >= @c)"]
+  ],
+  "5639317425252cb9": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($UpdatedAt >= @c) AND ($D3 >= @c))"]
+  ],
+  "c4b7187fe2edd6fd": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($D3 > @c)"],
+    ["Scan", "Timestamp Condition", "($D3 >= IF((@c < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@c, 1, NANOSECOND)))"]
+  ],
+  "043afabe7e60d501": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($D3 > @c)"]
+  ],
+  "6913f81114e6aae5": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "ISNOTNULL($D3)"]
+  ],
+  "c116d92a47480073": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($D4 >= @c)"],
+    ["Scan", "Timestamp Condition", "($D4 >= @c)"]
+  ],
+  "0843ca57dae97948": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($D4 >= @c)"]
+  ],
+  "53b9d9baca1869eb": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($D4 >= @c) AND ($UpdatedAt >= @c))"],
+    ["Scan", "Timestamp Condition", "($D4 >= @c)"]
+  ],
+  "b308a9cc74e4b711": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($D4 >= @c) AND ($UpdatedAt >= @c))"]
+  ],
+  "0d20fec782ce0846": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($UpdatedAt >= @c) AND ($D4 >= @c))"],
+    ["Scan", "Timestamp Condition", "($UpdatedAt >= @c)"]
+  ],
+  "c14902b172b77275": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($UpdatedAt >= @c) AND ($D4 >= @c))"]
+  ],
+  "f022c8f019debe0d": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($D4 > @c)"],
+    ["Scan", "Timestamp Condition", "($D4 >= IF((@c < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@c, 1, NANOSECOND)))"]
+  ],
+  "11cea86a648364ac": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($D4 > @c)"]
+  ],
+  "0acc9932381c2ae4": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "ISNOTNULL($D4)"]
+  ],
+  "ba45fac2d285843e": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($Opposite >= @c)"],
+    ["Scan", "Timestamp Condition", "($Opposite >= @c)"]
+  ],
+  "c8beb4dd1ed00fe4": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($Opposite >= @c)"]
+  ],
+  "517d6a3808a9bf5f": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($Opposite >= @c) AND ($UpdatedAt >= @c))"],
+    ["Scan", "Timestamp Condition", "($Opposite >= @c)"]
+  ],
+  "35435c27f3443aa5": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($Opposite >= @c) AND ($UpdatedAt >= @c))"]
+  ],
+  "69624ba2c19b3f53": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($UpdatedAt >= @c) AND ($Opposite >= @c))"],
+    ["Scan", "Timestamp Condition", "($UpdatedAt >= @c)"]
+  ],
+  "305d4e66d2b531c9": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($UpdatedAt >= @c) AND ($Opposite >= @c))"]
+  ],
+  "700a83953b64fa18": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($Opposite > @c)"],
+    ["Scan", "Timestamp Condition", "($Opposite >= IF((@c < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@c, 1, NANOSECOND)))"]
+  ],
+  "dcd0ca1aae6de0bb": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($Opposite > @c)"]
+  ],
+  "ea2e3a115694cd8a": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "ISNOTNULL($Opposite)"]
+  ],
+  "c5bf544a392010f6": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($Mixed >= @c)"],
+    ["Scan", "Timestamp Condition", "($Mixed >= @c)"]
+  ],
+  "e997a0e0d39213cd": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($Mixed >= @c)"]
+  ],
+  "e121708d1c73c271": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($Mixed >= @c) AND ($UpdatedAt >= @c))"],
+    ["Scan", "Timestamp Condition", "($Mixed >= @c)"]
+  ],
+  "30203e8b83ff68d4": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($Mixed >= @c) AND ($UpdatedAt >= @c))"]
+  ],
+  "08faa8dab24878e7": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($UpdatedAt >= @c) AND ($Mixed >= @c))"],
+    ["Scan", "Timestamp Condition", "($UpdatedAt >= @c)"]
+  ],
+  "adec658854cb5af9": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($UpdatedAt >= @c) AND ($Mixed >= @c))"]
+  ],
+  "e76050fbba40a2e6": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($Mixed > @c)"],
+    ["Scan", "Timestamp Condition", "($Mixed >= IF((@c < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@c, 1, NANOSECOND)))"]
+  ],
+  "fce89bd9d4f60875": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($Mixed > @c)"]
+  ],
+  "fe7a1cc75111c823": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "ISNOTNULL($Mixed)"]
+  ],
+  "a523abd73f1f9b56": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($Earlier >= @c)"],
+    ["Scan", "Timestamp Condition", "($Earlier >= @c)"]
+  ],
+  "85c044c3b77bbe5c": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($Earlier >= @c)"]
+  ],
+  "268adf78ec936015": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($Earlier >= @c) AND ($UpdatedAt >= @c))"],
+    ["Scan", "Timestamp Condition", "($Earlier >= @c)"]
+  ],
+  "5d592e0ecf4144fb": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($Earlier >= @c) AND ($UpdatedAt >= @c))"]
+  ],
+  "b8b08da55103046a": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($UpdatedAt >= @c) AND ($Earlier >= @c))"],
+    ["Scan", "Timestamp Condition", "($UpdatedAt >= @c)"]
+  ],
+  "75ca6adcd14054c9": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($UpdatedAt >= @c) AND ($Earlier >= @c))"]
+  ],
+  "7891d2da19ea9f19": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($Earlier > @c)"],
+    ["Scan", "Timestamp Condition", "($Earlier >= IF((@c < timestamp (0-12-31 16:07:02-07:52)), timestamp (0-12-31 16:07:02-07:52), TIMESTAMP_ADD(@c, 1, NANOSECOND)))"]
+  ],
+  "feb80dadf7409ee3": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "($Earlier > @c)"]
+  ],
+  "1035558f37b6a16f": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "ISNOTNULL($Earlier)"]
+  ],
+  "47de34a0b00a1fbf": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($D2 >= @c) AND ($Opposite >= @c))"],
+    ["Scan", "Timestamp Condition", "($D2 >= @c)"]
+  ],
+  "95ff9b21aea1da55": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($D2 >= @c) AND ($Opposite >= @c))"]
+  ],
+  "4c9ae04d667d8c51": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($Opposite >= @c) AND ($D2 >= @c))"],
+    ["Scan", "Timestamp Condition", "($Opposite >= @c)"]
+  ],
+  "0df177e9977c2d99": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($Opposite >= @c) AND ($D2 >= @c))"]
+  ],
+  "5c4e5ccb64084206": [
+    ["Distributed Union", "Split Range", "true"],
+    ["Filter Scan", "Residual Condition", "(($D2 >= @c) OR ($Opposite >= @c))"]
+  ]
+}
