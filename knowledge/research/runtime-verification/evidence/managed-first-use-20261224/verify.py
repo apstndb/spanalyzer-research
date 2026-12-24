@@ -112,7 +112,7 @@ def first_use():
             else:
                 p = primes[series, pkg + "-" + when]
                 assert p["mode"] == ref["mode"] and p["code"] == ref["code"]
-                assert abs(age(p, slot) - int(when)) < 0.5
+                assert abs(age(p, slot) - int(when)) < 0.02
                 assert stamp(p["issued"]) <= stamp(p["at"]) <= stamp(r["issued"])
                 if p["code"] != "OK":
                     assert (series, pkg, when, p["code"]) == ("freeze", "b", "10", "INVALID_ARGUMENT")
@@ -475,13 +475,26 @@ def first_paths():
         # Do not infer user deletes from its name.
         reported = {"subset": 160 if load == "many" else 5, "any": seed[0]}
         assert r["deleted"] == reported.get(query, 0), key
+        assert r["versions_deleted"] == reported.get(query)
+        assert r["plan"] == r["head"] and r["plan_shape"] == r["shape"]
         heads[r["head"] == ref["head"]] += 1
         by_query[load, query, version][phase] = r
         lookup(shapes, r["plan_shape"])
     assert heads[True] == 72
     assert len(by_query) == 24
-    for triplet in by_query.values():
+    for (load, query, version), triplet in by_query.items():
         assert set(triplet) == {"now", "early", "late"}
+        now, early, late = (triplet[p] for p in ("now", "early", "late"))
+        for field in ("scanned", "detail_rows", "seeks", "returned", "deleted", "versions_deleted", "result_digest"):
+            assert now[field] == early[field] == late[field], (load, query, version, field)
+        moved = load == "many" and query == "apply" and version in ("6", "9")
+        for field in ("head", "shape", "plan", "plan_shape"):
+            assert now[field] == early[field]
+            assert (now[field] != late[field]) == moved, (load, query, version, field)
+        if moved:
+            assert now["head"] == ["Distributed Union", "Serialize Result", "Distributed Outer Apply",
+                                   "Create Batch", "Compute Struct"]
+            assert late["head"] == now["head"][1:] + ["Distributed Union"]
     print("First-use path controls: 72 matched result digests and scans, matching prefixes", heads[True])
 
 

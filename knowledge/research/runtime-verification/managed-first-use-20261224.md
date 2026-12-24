@@ -53,7 +53,7 @@ Because reordering both column lists also changed the access structure, this com
 
 ### Holding the orphan fixed
 
-On a separate three-column fixture, the same unmatched child row remained visible through a forced base read across every stage. Each stage ran the base reads and eight queries in one read-only transaction. At optimizer v9, direct inner-join `COUNT(*)` behaved as follows.
+On a separate three-column fixture, the same unmatched child row remained visible through a forced base read across every stage. Each stage ran the base reads and eight queries in one read-only transaction. We checked the snapshot after each request during capture and retain the timestamp once per stage. At optimizer v9, direct inner-join `COUNT(*)` behaved as follows.
 
 | Constraint | Before ADD | After ADD | With `USE_UNENFORCED_FOREIGN_KEY=FALSE` | After DROP |
 | --- | ---: | ---: | ---: | ---: |
@@ -132,7 +132,7 @@ Package age is measured from the client's first observation in `INFORMATION_SCHE
 
 ### Repeating one read timestamp
 
-After the 630-second pass on the second pin schedule, we replayed the eleven joins six times in alternating order with the same bindings and pinned package. The first set shared one read-only transaction. Each pair in the second set opened a new read-only transaction pinned to the **same exact timestamp** (`2026-12-24T08:12:37.678351Z`). Every pair ran PLAN followed by PROFILE.
+After the 630-second pass on the second pin schedule, we replayed the eleven joins six times in alternating order with the same bindings and pinned package. The first set shared one read-only transaction. Each pair in the second set opened a new read-only transaction pinned to the **same exact timestamp** (`2026-12-24T08:12:37.678351Z`). Every pair ran PLAN followed by PROFILE. During collection we checked the client snapshot after each pair in the shared transaction and on opening every fresh transaction. The archive records one common read timestamp and issue times. It cannot independently certify the transaction timestamp of each RPC.
 
 | Scheduled age of the first filter | Long scans in one transaction | Long scans with new transactions |
 | --- | ---: | ---: |
@@ -174,7 +174,9 @@ When query order opposed table order, the base table scanned 100 rows versus 10 
 
 The [adjacent access-path experiment](omni-first-use-integrity-20261224.md#access-paths) used a different query set from the limited join above. We replayed its 72 cases separately using [the same tables, generator and typed bindings](evidence/optimizer-paths-20261224/cases.py) across `s32` (16,648 rows), `s16` (8,456 rows), and `many` (20,736 rows). For each load, the first fixture ran `apply`, `subset`, `left_apply`, and `any` at v6 and v9 (starting with `apply` at v6, PLAN before PROFILE), repeated the pass after 180 seconds, and then recreated the tables and package from scratch with at least a 180-second wait before the first workload query. Whereas the Omni comparison used two databases per load, the managed run serialized these fixtures in one database.
 
-All 72 managed reads agreed with the Omni reference on returned row counts, multiset digests, total rows scanned, retained relational-node prefixes, and recorded detail scan counters, with all three phases per load yielding identical measurements for every query and version.
+All 72 managed reads agreed with the Omni reference on returned row counts, multiset digests, total rows scanned, retained relational-node prefixes, and recorded detail scan counters. For a fixed query, load and version, the result digests, returned counts, total scans, deleted-row counts and detail counters stayed constant across all three phases.
+
+The node order did change in two of 24 comparisons. For `many` with `apply` at v6 and v9, the first two passes started with `Distributed Union` followed by `Serialize Result`. The late-first pass started with `Serialize Result`, with `Distributed Union` fifth in the retained list. PLAN and PROFILE showed the same change as Omni. This pass also used rebuilt tables and a new statistics package, so the comparison cannot isolate the effect of package age.
 
 | Load | `apply` v6 / v9 | `subset` both | `left_apply` both | `any` both |
 | --- | ---: | ---: | ---: | ---: |
@@ -184,7 +186,7 @@ All 72 managed reads agreed with the Omni reference on returned row counts, mult
 
 The table reports total rows scanned. On `s32`, the v9 detail scan contributed 640 rows and reported 965 seeks, while the v6 counterpart contributed 10,240 rows and omitted a seek count. Neither `s16` nor `many` showed that reduction.
 
-Even on this insert-only fixture, managed `deleted_rows_scanned` was positive on 36 queries. The `Versions` scan reported 5, 5, and 160 deleted rows for `subset` and 8, 8, and 256 for `any` across the three loads, respectively, while remaining zero on `apply` and `left_apply`. Because the corresponding Omni summary omits that counter, this remains a managed-only observation. A positive counter alone does not prove a user deletion.
+Even on this insert-only fixture, managed `deleted_rows_scanned` was positive on 36 queries. The `Versions` scan reported 5, 5, and 160 deleted rows for `subset` and 8, 8, and 256 for `any` across the three loads, respectively, while remaining zero on `apply` and `left_apply`. Because the corresponding Omni summary omits that counter, this remains a managed-only observation. The `versions_deleted` field retains the scan-level total and is null where there was no `Versions` scan. A positive counter alone does not prove a user deletion.
 
 Results are compared as multisets. For `apply`, identical `(OrderId, ItemCode)` pairs are reduced to triples with multiplicity, then sorted by compact JSON encoding and hashed as a compact array. All other queries apply the same sort and digest without grouping. The [verification script](evidence/managed-first-use-20261224/verify.py) independently derives these digests from the seed recipes.
 
