@@ -108,6 +108,18 @@ def check_rpc():
 
 
 def check_grants():
+    roles = read("roles")
+    assert set(RUN["initial_role_ddl"]) == (
+        {f"CREATE ROLE {n}" for n in [*roles, "LedgerDenied"]}
+        | {f"GRANT {g} ON TABLE Ledger TO ROLE {n}" for n, g in roles.items() if g}
+    )
+    binding = RUN["role_binding"]
+    assert binding["role"] == "roles/spanner.databaseRoleUser"
+    listed = []
+    for expr in binding["conditions"]:
+        assert expr.startswith('resource.type == "spanner.googleapis.com/DatabaseRole" && (')
+        listed.extend(re.findall(r'resource\.name\.endsWith\("/(Ledger[A-Za-z]+)"\)', expr))
+    assert sorted(listed) == sorted(roles) and "LedgerDenied" not in roles
     gates = RUN["role_gates"]
     assert set(gates) == {"only-A", "only-use", "combined"}
     for name, gate in gates.items():
@@ -116,7 +128,7 @@ def check_grants():
                                     "LedgerWriter": "OK" if name == "combined" else DENIED}
     # Expand the small set of GRANT forms used here. No general SQL parsing.
     by_role = {}
-    for name, grants in read("roles").items():
+    for name, grants in roles.items():
         rights = set()
         for op, cols in re.findall(r"(SELECT|INSERT|DELETE|UPDATE)(?: \(([^)]+)\))?", grants):
             rights.update((op, col) for col in (cols.split(", ") if cols else COLS))

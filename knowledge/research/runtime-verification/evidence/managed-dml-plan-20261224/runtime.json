@@ -634,5 +634,52 @@
         "LedgerWriter": "PermissionDenied"
       }
     }
+  },
+  "initial_role_ddl": [
+    "CREATE ROLE LedgerDeleteKey",
+    "CREATE ROLE LedgerDeleteOnly",
+    "CREATE ROLE LedgerEditor",
+    "CREATE ROLE LedgerInsertOnly",
+    "CREATE ROLE LedgerInserter",
+    "CREATE ROLE LedgerNobody",
+    "CREATE ROLE LedgerRemover",
+    "CREATE ROLE LedgerUpdateKey",
+    "CREATE ROLE LedgerUpdateOnly",
+    "CREATE ROLE LedgerUpdatePart",
+    "CREATE ROLE LedgerUpdateValue",
+    "CREATE ROLE LedgerViewer",
+    "CREATE ROLE LedgerWriteOnly",
+    "CREATE ROLE LedgerWriter",
+    "CREATE ROLE LedgerInsertAmount",
+    "CREATE ROLE LedgerInsertPartial",
+    "CREATE ROLE LedgerDeletePart",
+    "CREATE ROLE LedgerUpdateNoSelect",
+    "CREATE ROLE LedgerDenied",
+    "GRANT SELECT (TenantId, ShardId, Seq), DELETE ON TABLE Ledger TO ROLE LedgerDeleteKey",
+    "GRANT DELETE ON TABLE Ledger TO ROLE LedgerDeleteOnly",
+    "GRANT SELECT, UPDATE ON TABLE Ledger TO ROLE LedgerEditor",
+    "GRANT INSERT ON TABLE Ledger TO ROLE LedgerInsertOnly",
+    "GRANT SELECT, INSERT ON TABLE Ledger TO ROLE LedgerInserter",
+    "GRANT SELECT, DELETE ON TABLE Ledger TO ROLE LedgerRemover",
+    "GRANT SELECT (TenantId, ShardId, Seq), UPDATE (Amount) ON TABLE Ledger TO ROLE LedgerUpdateKey",
+    "GRANT UPDATE ON TABLE Ledger TO ROLE LedgerUpdateOnly",
+    "GRANT SELECT (TenantId, ShardId), UPDATE (Amount) ON TABLE Ledger TO ROLE LedgerUpdatePart",
+    "GRANT SELECT (TenantId, ShardId, Seq, Amount), UPDATE (Amount) ON TABLE Ledger TO ROLE LedgerUpdateValue",
+    "GRANT SELECT ON TABLE Ledger TO ROLE LedgerViewer",
+    "GRANT INSERT, UPDATE, DELETE ON TABLE Ledger TO ROLE LedgerWriteOnly",
+    "GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE Ledger TO ROLE LedgerWriter",
+    "GRANT SELECT (Amount), INSERT ON TABLE Ledger TO ROLE LedgerInsertAmount",
+    "GRANT INSERT (TenantId, ShardId, Seq, Bucket) ON TABLE Ledger TO ROLE LedgerInsertPartial",
+    "GRANT SELECT (TenantId, ShardId), DELETE ON TABLE Ledger TO ROLE LedgerDeletePart",
+    "GRANT UPDATE (Amount) ON TABLE Ledger TO ROLE LedgerUpdateNoSelect"
+  ],
+  "role_binding": {
+    "role": "roles/spanner.databaseRoleUser",
+    "conditions": [
+      "resource.type == \"spanner.googleapis.com/DatabaseRole\" && (resource.name.endsWith(\"/LedgerDeleteKey\") || resource.name.endsWith(\"/LedgerDeleteOnly\") || resource.name.endsWith(\"/LedgerDeletePart\") || resource.name.endsWith(\"/LedgerEditor\") || resource.name.endsWith(\"/LedgerInsertAmount\"))",
+      "resource.type == \"spanner.googleapis.com/DatabaseRole\" && (resource.name.endsWith(\"/LedgerInsertOnly\") || resource.name.endsWith(\"/LedgerInsertPartial\") || resource.name.endsWith(\"/LedgerInserter\") || resource.name.endsWith(\"/LedgerNobody\") || resource.name.endsWith(\"/LedgerRemover\"))",
+      "resource.type == \"spanner.googleapis.com/DatabaseRole\" && (resource.name.endsWith(\"/LedgerUpdateKey\") || resource.name.endsWith(\"/LedgerUpdateNoSelect\") || resource.name.endsWith(\"/LedgerUpdateOnly\") || resource.name.endsWith(\"/LedgerUpdatePart\") || resource.name.endsWith(\"/LedgerUpdateValue\"))",
+      "resource.type == \"spanner.googleapis.com/DatabaseRole\" && (resource.name.endsWith(\"/LedgerViewer\") || resource.name.endsWith(\"/LedgerWriteOnly\") || resource.name.endsWith(\"/LedgerWriter\"))"
+    ]
   }
 }
