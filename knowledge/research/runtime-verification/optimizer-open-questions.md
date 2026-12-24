@@ -5,6 +5,9 @@ description: What the current evidence leaves unresolved about Spanner optimizer
 tags: [spanner-omni, managed-spanner, query-plan, profile, optimizer, research-questions]
 status: draft
 sources:
+  - id: managed-first-use
+    resource: managed-first-use-20261224.md
+    title: Managed replay of foreign key validation, signed-zero projections and statistics first use
   - id: omni-first-use-integrity
     resource: omni-first-use-integrity-20261224.md
     title: Foreign key validation, signed zero, package first use, and optimizer controls on Spanner Omni
@@ -93,7 +96,7 @@ Each question appears in one row. Follow its link for the supporting results and
 | Requires upstream evidence | Obtain placement data, traces or an implementation contract. | [Q10 hash join memory](#q10), [Q19 cumulative latency](#q19) |
 | Regression watch | Recheck the accounting on a new build or plan shape. | [Q4 dispatch](#q4) |
 
-Prioritize result correctness. [Q20](#q20) can change a join count without changing the underlying rows, and [December 24 Omni controls](omni-first-use-integrity-20261224.md#q20) extended the validation reversal to four columns alongside anti-join audit checks. [Q21](#q21) now shows signed-zero ID mismatches on initial index-key reads and unindexed predicates on Omni, in addition to the [managed stored-column results](managed-integrity-20261222.md#q21). On [Q7](#q7), the batching transition narrowed to 57 versus 58 seconds. A separate crossover linked first use to the unhinted audit-index switch. The next priority is verifying the new Q20, Q21, and Q7 controls on managed Spanner.
+Read the [current controls](managed-first-use-20261224.md) before designing a follow-up. [Q20](#q20) and [Q21](#q21) affect result sets on both engines. Check stored keys and sign-sensitive expressions independently of the plan under test. [Q7](#q7) instead changes the work needed for identical rows. The first-use distinction transferred to the audit access path, but a fixed time cutoff did not predict the managed join scan.
 
 ## Work across splits
 
@@ -195,7 +198,9 @@ In a [third database](omni-plan-questions-20261222.md#first-filter-in-plan-or-pr
 
 In [December 24 Omni controls](omni-first-use-integrity-20261224.md#q7), three staggered packages spaced 24.6 and 24.9 seconds apart placed the transition between 56 and 58 seconds from first observed visibility, and two databases varying the freeze time sharpened it to 57 versus 58 seconds while holding past 630 seconds. Delaying first use on 1,000-row audit tables kept all 96 unhinted `v4`, `v5`, and `v9` reads on the foreign key index, and a two-database crossover showed early-probed packages chose the base table (100 rows scanned) while delayed peers chose the index (10 rows scanned) for opposing scan orders at `v5` and `v9` regardless of package ordinal.
 
-**Next test** — Run the early-versus-delayed package crossover on managed Spanner, recording server statistics creation timestamps alongside first visibility to test whether the same first-use transition governs managed batch sizes and unhinted audit paths.
+[On managed Spanner](managed-first-use-20261224.md#q7), only 22 of 42 joins after an accepted first contact by 57 seconds read 13,600 child rows. Omni had 42/42. The other 20 and every later or untouched control read 726. At one read timestamp, three of eleven columns switched between both counts even within one read-only transaction. The package, ordered plan nodes without execution statistics, 16 output rows and single reported batch stayed fixed for each column. Two consecutive passes even reported `query_plan_cached=true` for both counts. The [audit crossover](managed-first-use-20261224.md#timing-and-access-paths-on-audit-tables) did transfer. At v5 and v9 the early package retained the base path and its delayed peer selected the foreign key index, in either package order.
+
+**Next test** — Alternate two sessions at the same read timestamp and interleave identical requests across columns first touched early, late and never. Randomize the schedule and repeat with a fresh package. Obtain per-access statistics and placement diagnostics before attributing switches to a cache, worker or batch-size decision.
 
 ### Q8
 
@@ -387,7 +392,9 @@ On [fresh Omni tables](fk-key-permutations-20261221.md#reordering-column-pairs),
 
 In [December 24 Omni controls](omni-first-use-integrity-20261224.md#q20), the 32-case sweep on populated tables found that the original four-column FK declaration rejected logical match `(2, 3, 4, 1)` and accepted unmatched `(4, 1, 2, 3)` under child primary key `(CB, CC, CD, CA)` in both `ASC` and `DESC` leading order while rejecting `(3, 4, 1, 2)`. Reordering both lists together, using `PRIMARY KEY (Id)` with a separate managed child index, self-inverse swaps, and `NULL` controls all agreed, and on a three-key orphan `USE_UNENFORCED_FOREIGN_KEY=FALSE` prevented the `0/1/0` count jump only for the informational constraint while `NOT EXISTS` and both `LEFT` anti-joins detected the orphan in all 24 checks.
 
-**Next test** — Repeat the four-cycle, separate-index, `NULL`, and anti-join checks on managed Spanner, and test `INSERT`, `UPDATE`, and parent `DELETE` after `ADD` on separate table pairs.
+The [managed four-column comparison](managed-first-use-20261224.md#q20) reproduced all 32 validation outcomes. In both cases where validation admitted an unmatched child, the join count was one and a projection of both payload IDs returned no rows in the same snapshot. The 64 three-column controls also agreed across services. The informational-constraint hint left the enforced case unchanged. Check key pairs directly before relying on an eliminated join.
+
+**Next test** — On separate fresh pairs, compare the original and paired declarations for a matching insert, a child key update and a parent delete after validation. Retain the base tuples, DDL status and count and payload plans at each stage.
 
 ### Q21
 
@@ -403,4 +410,6 @@ In [December 24 Omni controls](omni-first-use-integrity-20261224.md#q21), 22 of 
 
 In unindexed projection controls on `2026.r4-lts.3`, `SELECT Id, V, IEEE_DIVIDE(1.0, V) FROM Z WHERE V = @z` returned IDs `1, 2, 5` with the bind sign across all four tested versions. An unfiltered base scan at the same snapshot returned `-`, `+`, `-`. For `K = 77` without an equality on `V`, base and `STORING` paths preserved the signs while both key indexes returned `+0.0` for IDs `1` and `5`. Use an unfiltered base-table read as the sign control.
 
-**Next test** — Replay the initial index-key read and unindexed `V = @z AND IEEE_DIVIDE(1.0, V) < 0` controls on managed Spanner, and test `FLOAT32` and `UNIQUE` index-key signed-zero collisions in one snapshot.
+The [managed projection controls](managed-first-use-20261224.md#q21) reproduced the unindexed case for both bind signs and both predicate orders at v1, v4, v5 and v9. Testing the predicates separately and intersecting the IDs gave `1, 5`. Their conjunction gave none for positive zero and `1, 2, 5` for negative zero. This happens without writes after seeding. Keep equality-based substitution, sign changes visible on index-key reads and post-update stored-column discrepancies separate. The unchanged-key hypothesis above addresses only the last case.
+
+**Next test** — Repeat at one read timestamp with typed `FLOAT32` parameters, comparisons wrapped in casts, and a `UNIQUE` index where the signs collide on the entire key. Check both the raw cells and their reciprocals. Compare DML and Mutation API updates separately.

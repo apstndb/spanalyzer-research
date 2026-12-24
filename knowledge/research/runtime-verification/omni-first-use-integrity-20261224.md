@@ -134,6 +134,8 @@ Live replays belong on disposable local Omni containers (`2026.r4-lts.3` or `202
 
 ### Next tests
 
+The [managed follow-up](managed-first-use-20261224.md) covers the first two items below. It distinguishes the observed ANALYZE commit from first catalog visibility. The service did not expose the point at which individual column statistics became ready.
+
 - Replay the four-column foreign key controls, initial signed-zero index-key reads, and unindexed `V = @z AND IEEE_DIVIDE(1.0, V) < 0` predicates on an authorized disposable managed Spanner database.
 - Repeat the early-versus-delayed statistics package crossover on managed Spanner while recording server package creation timestamps alongside first visibility.
 - Test nested subqueries at the four-to-five input boundary for `v5` fallback, and compare equality, `STARTS_WITH`, and `LIKE` alongside the 16-shape `AUTO_PARAMETER=AUTO` matrix on managed Spanner.
