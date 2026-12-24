@@ -230,6 +230,12 @@
       "document_kind": "concept"
     },
     {
+      "entry_id": "research/runtime-verification/latest-index-20261224",
+      "path": "knowledge/research/runtime-verification/latest-index-20261224.md",
+      "parent_entry_id": "research/runtime-verification/index",
+      "document_kind": "concept"
+    },
+    {
       "entry_id": "research/runtime-verification/major-compaction-20261216",
       "path": "knowledge/research/runtime-verification/major-compaction-20261216.md",
       "parent_entry_id": "research/runtime-verification/index",
