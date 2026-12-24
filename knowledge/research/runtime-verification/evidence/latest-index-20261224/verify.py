@@ -81,6 +81,11 @@ def check_access(load, key, row, graph):
     desc = "-desc-" in key
     v = "VersionsLatestDesc" if desc else "Versions"
     assert row["v_seeks"] == ("" if desc else row["v_exec"])
+    # These counts matched the size and repetition of the all-NULL group.
+    # The fixture was insert-only. Keep them separate from rows_scanned.
+    repeats = 1 if key.startswith(("latest-", "group-")) else 8
+    assert row["deleted"] == row["v_deleted"]
+    assert int(row["deleted"]) == (0 if desc else (depth - future) * repeats)
     scans = int(row["versions"])
     assert int(row["scanned"]) == scans + sum(int(row[k] or 0) for k in ("orders", "flags", "details"))
     if key.startswith(("group-", "latest-")):

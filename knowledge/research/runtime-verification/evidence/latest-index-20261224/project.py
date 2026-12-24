@@ -65,7 +65,8 @@ def scans(stats, suffix):
         assert name not in out
         x = node["executionStats"]
         out[name] = [x["scanned_rows"]["total"], x["rows"]["total"],
-                     x["execution_summary"]["num_executions"], x.get("Seek Count", {}).get("total")]
+                     x["execution_summary"]["num_executions"], x.get("Seek Count", {}).get("total"),
+                     x["deleted_rows"]["total"]]
     return out
 
 
@@ -82,7 +83,7 @@ def project(src, dest):
         out = csv.writer(f, lineterminator="\n")
         out.writerow(("engine load case issued request effective package plan profile result "
                       "returned scanned flags orders versions v_rows v_exec v_seeks "
-                      "details d_rows d_exec d_seeks").split())
+                      "details d_rows d_exec d_seeks deleted v_deleted").split())
         for engine, directory in ENGINES.items():
             folder = src / directory
             pin = read("pinned")
@@ -116,10 +117,12 @@ def project(src, dest):
                 v = [m for t, m in metrics.items() if t.startswith("Versions")]
                 d = [m for t, m in metrics.items() if t.startswith("Details")]
                 assert len(v) == 1 and len(d) <= 1
+                assert int(q["deleted_rows_scanned"]) == sum(int(m[4]) for m in metrics.values())
                 out.writerow([engine, load, case, raw["issued"], raw["version"], q["optimizer_version"],
                               q["optimizer_statistics_package"], *plans_for_pair, intern(results, result),
                               len(data_rows), q["rows_scanned"], metrics["OrdersByFlags"][0],
-                              metrics["Orders"][0], *v[0], *(d[0] if d else [None] * 4)])
+                              metrics["Orders"][0], *v[0][:4], *(d[0][:4] if d else [None] * 4),
+                              q["deleted_rows_scanned"], v[0][4]])
     for name, store in (("plans", plans), ("results", results)):
         (dest / (name + ".json")).write_text("[\n" + ",\n".join(store) + "\n]\n")
     (dest / "runtime.json").write_text(json.dumps(runtime, indent=2) + "\n")
