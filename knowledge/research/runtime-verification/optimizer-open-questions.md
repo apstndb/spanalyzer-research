@@ -5,6 +5,12 @@ description: What the current evidence leaves unresolved about Spanner optimizer
 tags: [spanner-omni, managed-spanner, query-plan, profile, optimizer, research-questions]
 status: draft
 sources:
+  - id: load-state
+    resource: load-state-20261224.md
+    title: Join predicates and statistics before and after deleting active rows
+  - id: update-costs
+    resource: update-costs-20261224.md
+    title: Single-row updates, index maintenance and commit waits on managed Spanner and Spanner Omni
   - id: group-access
     resource: group-access-20261224.md
     title: Grouped access paths after UNNEST and distinct active keys on managed Spanner and Spanner Omni
@@ -112,6 +118,8 @@ For an ordered `LIMIT 1` over 32 ranges, the second value was 5 with `USE_ADDITI
 The [field audit](profile-statistics.md#dispatch) reconciled both parts with the plan. Sum the positive callers' `remote_calls.total` for the denominator and the execution counts of their `subquery_cluster_node` targets for the numerator. One query yielded `6/8` with just one caller execution. The counters leave the physical meaning of the two unpaired calls open.
 
 In [270 more profiles](omni-open-review-20261222.md#q4-to-q6) with one caller, the numerator still matched the target execution count.
+
+In [two single-zone Spanner Omni `2026.r5.2` `arm64` deployments](update-costs-20261224.md#single-zone-participant-controls), the same aggregate changed from `0/0` to `8/8` with seven manual split points while only the root server was running. After a second server joined, both endpoints still reported `8/8`. A separate full-payload read added roughly 4.8 MB at the second server's network interface and at most 149 bytes at the root's interface. The counter alone cannot establish a physical RPC count or a cross-server route.
 
 **Regression trigger** — Recheck both sums for a new caller shape or a changed counter format. Distinguishing started and cancelled ranges requires a trace.
 
@@ -223,6 +231,8 @@ In [December 24 Omni controls](omni-first-use-integrity-20261224.md#q8), a refer
 
 In the December 24, 2026 [effective version check](group-access-20261224.md#effective-version), the fixed-output `Entries` queries on managed Spanner and `amd64` Omni illustrate why the distinction matters. Requesting optimizer version 5 through API query options reported effective version 4, whereas combining API version 5 with an explicit statement hint `@{OPTIMIZER_VERSION=5}` reported effective version 5 and changed the plan from two `Hash Aggregate` operators to one `Stream Aggregate` operator with identical scan work.
 
+In the [900-row join comparison](load-state-20261224.md#final-join-after-unnest) the API request for v5 also reported v4 on managed Spanner and `arm64` Spanner Omni. A different boundary appeared at v6. With either named statistics package, `item.UpdatedAt < d.max_upd` kept Apply Join at 186 scanned rows, while `<>` selected Hash Join at 1,024 for v6 through v9. Both predicates returned the same 62 rows.
+
 **Next test** — Compare scalar subqueries on Omni and replay the four-way and five-way joins and referenced constant-only CTE on managed Spanner to test whether the threshold applies across general query forms.
 
 ### Q11
@@ -271,7 +281,11 @@ In the [logical delete controls](storage-probes-20261222.md#logical-deletes), bo
 
 On [the 9,000-row `Entries` loads](group-access-20261224.md#joining-after-unnest), automatic final joins at versions 6 through 9 used point lookups on managed Spanner and a full scan on both tested Omni architectures. Forced paths matched across the three targets.
 
-In the December 24, 2026 [distinct active keys comparison](group-access-20261224.md#distinct-active-keys), managed Spanner and both Spanner Omni `2026.r5.2` architectures agreed across 128 read-only cases per target on `Items`. Ordinary `ItemsByDeletedRef(DeletedAt, RefKey)` used distinct-key seeks (`distinct + 1`) on several active-key distributions where `NULL_FILTERED` `ItemsByActiveRef(IsActive, RefKey)` scanned all active rows with `Seek Count` absent, and hard-deleting 800 extra active keys before `ANALYZE` added 800 deleted rows scanned only on the filtered path while soft delete-and-restore cycles matched the base counts. On managed Spanner and `amd64` Omni controls, `GROUPBY_SCAN_OPTIMIZATION=TRUE` forced 40 scanned rows and 41 seeks on both indexes regardless of inactive key count or namespace overlap, whereas `FALSE` scanned all 200 active rows on both.
+In the December 24, 2026 [distinct active keys comparison](group-access-20261224.md#distinct-active-keys), managed Spanner and both Spanner Omni `2026.r5.2` architectures agreed across 128 read-only cases per target on `Items`. Ordinary `ItemsByDeletedRef(DeletedAt, RefKey)` used distinct-key seeks (`distinct + 1`) on several active-key distributions where `NULL_FILTERED` `ItemsByActiveRef(IsActive, RefKey)` scanned all active rows with `Seek Count` absent, and hard-deleting 800 additional rows (new primary keys, same 40 active `RefKey` values) before `ANALYZE` added 800 deleted rows scanned only on the filtered path while soft delete-and-restore cycles matched the base counts. On managed Spanner and `amd64` Omni controls, `GROUPBY_SCAN_OPTIMIZATION=TRUE` forced 40 scanned rows and 41 seeks on both indexes regardless of inactive key count or namespace overlap, whereas `FALSE` scanned all 200 active rows on both.
+
+In [192 further comparisons](load-state-20261224.md#distinct-active-keys-after-an-update-or-delete), all 1,000 rows started active. After marking or deleting 800 of them, both indexes reported 200 rows scanned and 800 deleted rows scanned under the earlier package, the new one and the default. The forced base table distinguished soft updates (1,000 and 0) from physical deletes (200 and 800). For 40 distinct surviving keys, the ordinary index used one seek here and 41 in the earlier purge control. Keep the initial key distribution and write history fixed when testing the effect of statistics.
+
+In two [Omni CLI controls](load-state-20261224.md#deleted-entries-and-the-first-surviving-row) (64 and 60 phase comparisons on `arm64`), `GROUPBY_SCAN_OPTIMIZATION=TRUE` on either forced index scanned 40 live rows across 41 seeks. Counting deleted entries up to the first surviving row per `RefKey` in `(RefKey, Id)` order, or all entries for a key with no survivor, predicted 0, 400 or 800 deleted rows scanned in the six-table control. The rule has yet to be tested on managed Spanner.
 
 **Next test** — Compare fixed historical reads on managed Spanner across two compactions. On Omni, repeat the moves on disjoint ranges of the same table. Use a longer idle control and compare sampled and idle ranges. If deleted counts fall, check the old snapshots again.
 
@@ -370,6 +384,8 @@ Across 24 [nullable primary key writes](storage-probes-20261222.md#nullable-prim
 In [48 additional Omni sequences](omni-operator-controls-20261221.md#q14), supplying an unchanged key with the opposite zero sign and a changed integer cost six mutations on the unique index and nine on the plain index. The signed-zero difference persisted in 16 of 24 unique cases after a second update. Moving the key or writing only the floating-point column restored agreement.
 
 [Managed Spanner and Omni](managed-integrity-20261222.md#q21) agreed on the costs of the sign change and key move through both write APIs. In a separate managed control the unique index cost six mutations whether the update supplied unchanged `K` or omitted it, yet the [sets of IDs at one timestamp](#q21) differed only when the update supplied `K`.
+
+The [four update layouts](update-costs-20261224.md) matched across 480 standalone commits per target. A flag flip cost one additional mutation via the Mutation API compared with DML. The 114 reader and writer trials per target also matched on managed Spanner and arm64 Omni. Changes and reversals used separate commits, leaving the intermediate-write question open.
 
 **Next test** — Keep the earlier Omni sequence of second updates separate. Compare those intermediate writes on managed Spanner before extending the count model to them.
 

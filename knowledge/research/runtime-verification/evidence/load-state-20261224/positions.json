@@ -1,0 +1,339 @@
+{
+  "fixture": {
+    "version": "v1alpha1",
+    "ddl": [
+      "CREATE TABLE RowsA (Id INT64 NOT NULL, RefKey INT64 NOT NULL, DeletedAt TIMESTAMP, IsActive BOOL AS (IF(DeletedAt IS NULL, TRUE, NULL)) STORED) PRIMARY KEY (Id)",
+      "CREATE INDEX OrdA ON RowsA(DeletedAt, RefKey)",
+      "CREATE NULL_FILTERED INDEX ActiveA ON RowsA(IsActive, RefKey)",
+      "CREATE TABLE RowsB (Id INT64 NOT NULL, RefKey INT64 NOT NULL, DeletedAt TIMESTAMP, IsActive BOOL AS (IF(DeletedAt IS NULL, TRUE, NULL)) STORED) PRIMARY KEY (Id)",
+      "CREATE INDEX OrdB ON RowsB(DeletedAt, RefKey)",
+      "CREATE NULL_FILTERED INDEX ActiveB ON RowsB(IsActive, RefKey)",
+      "CREATE TABLE RowsC (Id INT64 NOT NULL, RefKey INT64 NOT NULL, DeletedAt TIMESTAMP, IsActive BOOL AS (IF(DeletedAt IS NULL, TRUE, NULL)) STORED) PRIMARY KEY (Id)",
+      "CREATE INDEX OrdC ON RowsC(DeletedAt, RefKey)",
+      "CREATE NULL_FILTERED INDEX ActiveC ON RowsC(IsActive, RefKey)",
+      "CREATE TABLE RowsD (Id INT64 NOT NULL, RefKey INT64 NOT NULL, DeletedAt TIMESTAMP, IsActive BOOL AS (IF(DeletedAt IS NULL, TRUE, NULL)) STORED) PRIMARY KEY (Id)",
+      "CREATE INDEX OrdD ON RowsD(DeletedAt, RefKey)",
+      "CREATE NULL_FILTERED INDEX ActiveD ON RowsD(IsActive, RefKey)",
+      "CREATE TABLE RowsE (Id INT64 NOT NULL, RefKey INT64 NOT NULL, DeletedAt TIMESTAMP, IsActive BOOL AS (IF(DeletedAt IS NULL, TRUE, NULL)) STORED) PRIMARY KEY (Id)",
+      "CREATE INDEX OrdE ON RowsE(DeletedAt, RefKey)",
+      "CREATE NULL_FILTERED INDEX ActiveE ON RowsE(IsActive, RefKey)",
+      "CREATE TABLE RowsF (Id INT64 NOT NULL, RefKey INT64 NOT NULL, DeletedAt TIMESTAMP, IsActive BOOL AS (IF(DeletedAt IS NULL, TRUE, NULL)) STORED) PRIMARY KEY (Id)",
+      "CREATE INDEX OrdF ON RowsF(DeletedAt, RefKey)",
+      "CREATE NULL_FILTERED INDEX ActiveF ON RowsF(IsActive, RefKey)"
+    ],
+    "seed_commits": [
+      [
+        "INSERT INTO RowsA (Id, RefKey, DeletedAt) SELECT i, 2 * MOD(i, 40) + IF(i < 200, 0, 0), CAST(NULL AS TIMESTAMP) FROM UNNEST(GENERATE_ARRAY(0, 999)) AS i",
+        "INSERT INTO RowsB (Id, RefKey, DeletedAt) SELECT IF(i >= 200, i - 1000, i), 2 * MOD(i, 40) + IF(i < 200, 0, 0), CAST(NULL AS TIMESTAMP) FROM UNNEST(GENERATE_ARRAY(0, 999)) AS i",
+        "INSERT INTO RowsC (Id, RefKey, DeletedAt) SELECT i, 2 * MOD(i, 40) + IF(i < 200, 0, 80), CAST(NULL AS TIMESTAMP) FROM UNNEST(GENERATE_ARRAY(0, 999)) AS i",
+        "INSERT INTO RowsD (Id, RefKey, DeletedAt) SELECT i, 2 * MOD(i, 40) + IF(i < 200, 0, 1), CAST(NULL AS TIMESTAMP) FROM UNNEST(GENERATE_ARRAY(0, 999)) AS i",
+        "INSERT INTO RowsE (Id, RefKey, DeletedAt) SELECT i, 2 * MOD(i, 40) + IF(i < 200, 0, 40), CAST(NULL AS TIMESTAMP) FROM UNNEST(GENERATE_ARRAY(0, 999)) AS i",
+        "INSERT INTO RowsF (Id, RefKey, DeletedAt) SELECT IF(i >= 200 AND i < 600, i - 1000, i), 2 * MOD(i, 40) + IF(i < 200, 0, 0), CAST(NULL AS TIMESTAMP) FROM UNNEST(GENERATE_ARRAY(0, 999)) AS i"
+      ],
+      [
+        "DELETE FROM RowsA WHERE Id < 0 OR Id >= 200",
+        "DELETE FROM RowsB WHERE Id < 0 OR Id >= 200",
+        "DELETE FROM RowsC WHERE Id < 0 OR Id >= 200",
+        "DELETE FROM RowsD WHERE Id < 0 OR Id >= 200",
+        "DELETE FROM RowsE WHERE Id < 0 OR Id >= 200",
+        "DELETE FROM RowsF WHERE Id < 0 OR Id >= 200"
+      ]
+    ],
+    "analyze": true,
+    "seed_check": {
+      "sql": "SELECT 'A' AS Arm, COUNT(*) AS N, COUNT(DISTINCT RefKey) AS Ndv, COUNTIF(DeletedAt IS NULL AND RefKey=2*MOD(Id,40) AND Id BETWEEN 0 AND 199) AS ValidRows FROM RowsA UNION ALL SELECT 'B' AS Arm, COUNT(*) AS N, COUNT(DISTINCT RefKey) AS Ndv, COUNTIF(DeletedAt IS NULL AND RefKey=2*MOD(Id,40) AND Id BETWEEN 0 AND 199) AS ValidRows FROM RowsB UNION ALL SELECT 'C' AS Arm, COUNT(*) AS N, COUNT(DISTINCT RefKey) AS Ndv, COUNTIF(DeletedAt IS NULL AND RefKey=2*MOD(Id,40) AND Id BETWEEN 0 AND 199) AS ValidRows FROM RowsC UNION ALL SELECT 'D' AS Arm, COUNT(*) AS N, COUNT(DISTINCT RefKey) AS Ndv, COUNTIF(DeletedAt IS NULL AND RefKey=2*MOD(Id,40) AND Id BETWEEN 0 AND 199) AS ValidRows FROM RowsD UNION ALL SELECT 'E' AS Arm, COUNT(*) AS N, COUNT(DISTINCT RefKey) AS Ndv, COUNTIF(DeletedAt IS NULL AND RefKey=2*MOD(Id,40) AND Id BETWEEN 0 AND 199) AS ValidRows FROM RowsE UNION ALL SELECT 'F' AS Arm, COUNT(*) AS N, COUNT(DISTINCT RefKey) AS Ndv, COUNTIF(DeletedAt IS NULL AND RefKey=2*MOD(Id,40) AND Id BETWEEN 0 AND 199) AS ValidRows FROM RowsF ORDER BY Arm",
+      "expected_rows": [
+        [
+          "A",
+          "200",
+          "40",
+          "200"
+        ],
+        [
+          "B",
+          "200",
+          "40",
+          "200"
+        ],
+        [
+          "C",
+          "200",
+          "40",
+          "200"
+        ],
+        [
+          "D",
+          "200",
+          "40",
+          "200"
+        ],
+        [
+          "E",
+          "200",
+          "40",
+          "200"
+        ],
+        [
+          "F",
+          "200",
+          "40",
+          "200"
+        ]
+      ]
+    }
+  },
+  "capture": {
+    "version": "v1alpha1",
+    "pairs": [
+      {
+        "case_id": "A-auto-default",
+        "baseline_sql": "SELECT DISTINCT RefKey FROM RowsA WHERE DeletedAt IS NULL",
+        "candidate_sql": "SELECT DISTINCT RefKey FROM RowsA WHERE DeletedAt IS NULL",
+        "bindings": {}
+      },
+      {
+        "case_id": "A-ordinary-TRUE",
+        "baseline_sql": "SELECT DISTINCT RefKey FROM RowsA@{FORCE_INDEX=OrdA, GROUPBY_SCAN_OPTIMIZATION=TRUE} WHERE DeletedAt IS NULL",
+        "candidate_sql": "SELECT DISTINCT RefKey FROM RowsA@{FORCE_INDEX=OrdA, GROUPBY_SCAN_OPTIMIZATION=TRUE} WHERE DeletedAt IS NULL",
+        "bindings": {}
+      },
+      {
+        "case_id": "A-ordinary-FALSE",
+        "baseline_sql": "SELECT DISTINCT RefKey FROM RowsA@{FORCE_INDEX=OrdA, GROUPBY_SCAN_OPTIMIZATION=FALSE} WHERE DeletedAt IS NULL",
+        "candidate_sql": "SELECT DISTINCT RefKey FROM RowsA@{FORCE_INDEX=OrdA, GROUPBY_SCAN_OPTIMIZATION=FALSE} WHERE DeletedAt IS NULL",
+        "bindings": {}
+      },
+      {
+        "case_id": "A-filtered-TRUE",
+        "baseline_sql": "SELECT DISTINCT RefKey FROM RowsA@{FORCE_INDEX=ActiveA, GROUPBY_SCAN_OPTIMIZATION=TRUE} WHERE IsActive=TRUE",
+        "candidate_sql": "SELECT DISTINCT RefKey FROM RowsA@{FORCE_INDEX=ActiveA, GROUPBY_SCAN_OPTIMIZATION=TRUE} WHERE IsActive=TRUE",
+        "bindings": {}
+      },
+      {
+        "case_id": "A-filtered-FALSE",
+        "baseline_sql": "SELECT DISTINCT RefKey FROM RowsA@{FORCE_INDEX=ActiveA, GROUPBY_SCAN_OPTIMIZATION=FALSE} WHERE IsActive=TRUE",
+        "candidate_sql": "SELECT DISTINCT RefKey FROM RowsA@{FORCE_INDEX=ActiveA, GROUPBY_SCAN_OPTIMIZATION=FALSE} WHERE IsActive=TRUE",
+        "bindings": {}
+      },
+      {
+        "case_id": "B-auto-default",
+        "baseline_sql": "SELECT DISTINCT RefKey FROM RowsB WHERE DeletedAt IS NULL",
+        "candidate_sql": "SELECT DISTINCT RefKey FROM RowsB WHERE DeletedAt IS NULL",
+        "bindings": {}
+      },
+      {
+        "case_id": "B-ordinary-TRUE",
+        "baseline_sql": "SELECT DISTINCT RefKey FROM RowsB@{FORCE_INDEX=OrdB, GROUPBY_SCAN_OPTIMIZATION=TRUE} WHERE DeletedAt IS NULL",
+        "candidate_sql": "SELECT DISTINCT RefKey FROM RowsB@{FORCE_INDEX=OrdB, GROUPBY_SCAN_OPTIMIZATION=TRUE} WHERE DeletedAt IS NULL",
+        "bindings": {}
+      },
+      {
+        "case_id": "B-ordinary-FALSE",
+        "baseline_sql": "SELECT DISTINCT RefKey FROM RowsB@{FORCE_INDEX=OrdB, GROUPBY_SCAN_OPTIMIZATION=FALSE} WHERE DeletedAt IS NULL",
+        "candidate_sql": "SELECT DISTINCT RefKey FROM RowsB@{FORCE_INDEX=OrdB, GROUPBY_SCAN_OPTIMIZATION=FALSE} WHERE DeletedAt IS NULL",
+        "bindings": {}
+      },
+      {
+        "case_id": "B-filtered-TRUE",
+        "baseline_sql": "SELECT DISTINCT RefKey FROM RowsB@{FORCE_INDEX=ActiveB, GROUPBY_SCAN_OPTIMIZATION=TRUE} WHERE IsActive=TRUE",
+        "candidate_sql": "SELECT DISTINCT RefKey FROM RowsB@{FORCE_INDEX=ActiveB, GROUPBY_SCAN_OPTIMIZATION=TRUE} WHERE IsActive=TRUE",
+        "bindings": {}
+      },
+      {
+        "case_id": "B-filtered-FALSE",
+        "baseline_sql": "SELECT DISTINCT RefKey FROM RowsB@{FORCE_INDEX=ActiveB, GROUPBY_SCAN_OPTIMIZATION=FALSE} WHERE IsActive=TRUE",
+        "candidate_sql": "SELECT DISTINCT RefKey FROM RowsB@{FORCE_INDEX=ActiveB, GROUPBY_SCAN_OPTIMIZATION=FALSE} WHERE IsActive=TRUE",
+        "bindings": {}
+      },
+      {
+        "case_id": "C-auto-default",
+        "baseline_sql": "SELECT DISTINCT RefKey FROM RowsC WHERE DeletedAt IS NULL",
+        "candidate_sql": "SELECT DISTINCT RefKey FROM RowsC WHERE DeletedAt IS NULL",
+        "bindings": {}
+      },
+      {
+        "case_id": "C-ordinary-TRUE",
+        "baseline_sql": "SELECT DISTINCT RefKey FROM RowsC@{FORCE_INDEX=OrdC, GROUPBY_SCAN_OPTIMIZATION=TRUE} WHERE DeletedAt IS NULL",
+        "candidate_sql": "SELECT DISTINCT RefKey FROM RowsC@{FORCE_INDEX=OrdC, GROUPBY_SCAN_OPTIMIZATION=TRUE} WHERE DeletedAt IS NULL",
+        "bindings": {}
+      },
+      {
+        "case_id": "C-ordinary-FALSE",
+        "baseline_sql": "SELECT DISTINCT RefKey FROM RowsC@{FORCE_INDEX=OrdC, GROUPBY_SCAN_OPTIMIZATION=FALSE} WHERE DeletedAt IS NULL",
+        "candidate_sql": "SELECT DISTINCT RefKey FROM RowsC@{FORCE_INDEX=OrdC, GROUPBY_SCAN_OPTIMIZATION=FALSE} WHERE DeletedAt IS NULL",
+        "bindings": {}
+      },
+      {
+        "case_id": "C-filtered-TRUE",
+        "baseline_sql": "SELECT DISTINCT RefKey FROM RowsC@{FORCE_INDEX=ActiveC, GROUPBY_SCAN_OPTIMIZATION=TRUE} WHERE IsActive=TRUE",
+        "candidate_sql": "SELECT DISTINCT RefKey FROM RowsC@{FORCE_INDEX=ActiveC, GROUPBY_SCAN_OPTIMIZATION=TRUE} WHERE IsActive=TRUE",
+        "bindings": {}
+      },
+      {
+        "case_id": "C-filtered-FALSE",
+        "baseline_sql": "SELECT DISTINCT RefKey FROM RowsC@{FORCE_INDEX=ActiveC, GROUPBY_SCAN_OPTIMIZATION=FALSE} WHERE IsActive=TRUE",
+        "candidate_sql": "SELECT DISTINCT RefKey FROM RowsC@{FORCE_INDEX=ActiveC, GROUPBY_SCAN_OPTIMIZATION=FALSE} WHERE IsActive=TRUE",
+        "bindings": {}
+      },
+      {
+        "case_id": "D-auto-default",
+        "baseline_sql": "SELECT DISTINCT RefKey FROM RowsD WHERE DeletedAt IS NULL",
+        "candidate_sql": "SELECT DISTINCT RefKey FROM RowsD WHERE DeletedAt IS NULL",
+        "bindings": {}
+      },
+      {
+        "case_id": "D-ordinary-TRUE",
+        "baseline_sql": "SELECT DISTINCT RefKey FROM RowsD@{FORCE_INDEX=OrdD, GROUPBY_SCAN_OPTIMIZATION=TRUE} WHERE DeletedAt IS NULL",
+        "candidate_sql": "SELECT DISTINCT RefKey FROM RowsD@{FORCE_INDEX=OrdD, GROUPBY_SCAN_OPTIMIZATION=TRUE} WHERE DeletedAt IS NULL",
+        "bindings": {}
+      },
+      {
+        "case_id": "D-ordinary-FALSE",
+        "baseline_sql": "SELECT DISTINCT RefKey FROM RowsD@{FORCE_INDEX=OrdD, GROUPBY_SCAN_OPTIMIZATION=FALSE} WHERE DeletedAt IS NULL",
+        "candidate_sql": "SELECT DISTINCT RefKey FROM RowsD@{FORCE_INDEX=OrdD, GROUPBY_SCAN_OPTIMIZATION=FALSE} WHERE DeletedAt IS NULL",
+        "bindings": {}
+      },
+      {
+        "case_id": "D-filtered-TRUE",
+        "baseline_sql": "SELECT DISTINCT RefKey FROM RowsD@{FORCE_INDEX=ActiveD, GROUPBY_SCAN_OPTIMIZATION=TRUE} WHERE IsActive=TRUE",
+        "candidate_sql": "SELECT DISTINCT RefKey FROM RowsD@{FORCE_INDEX=ActiveD, GROUPBY_SCAN_OPTIMIZATION=TRUE} WHERE IsActive=TRUE",
+        "bindings": {}
+      },
+      {
+        "case_id": "D-filtered-FALSE",
+        "baseline_sql": "SELECT DISTINCT RefKey FROM RowsD@{FORCE_INDEX=ActiveD, GROUPBY_SCAN_OPTIMIZATION=FALSE} WHERE IsActive=TRUE",
+        "candidate_sql": "SELECT DISTINCT RefKey FROM RowsD@{FORCE_INDEX=ActiveD, GROUPBY_SCAN_OPTIMIZATION=FALSE} WHERE IsActive=TRUE",
+        "bindings": {}
+      },
+      {
+        "case_id": "E-auto-default",
+        "baseline_sql": "SELECT DISTINCT RefKey FROM RowsE WHERE DeletedAt IS NULL",
+        "candidate_sql": "SELECT DISTINCT RefKey FROM RowsE WHERE DeletedAt IS NULL",
+        "bindings": {}
+      },
+      {
+        "case_id": "E-ordinary-TRUE",
+        "baseline_sql": "SELECT DISTINCT RefKey FROM RowsE@{FORCE_INDEX=OrdE, GROUPBY_SCAN_OPTIMIZATION=TRUE} WHERE DeletedAt IS NULL",
+        "candidate_sql": "SELECT DISTINCT RefKey FROM RowsE@{FORCE_INDEX=OrdE, GROUPBY_SCAN_OPTIMIZATION=TRUE} WHERE DeletedAt IS NULL",
+        "bindings": {}
+      },
+      {
+        "case_id": "E-ordinary-FALSE",
+        "baseline_sql": "SELECT DISTINCT RefKey FROM RowsE@{FORCE_INDEX=OrdE, GROUPBY_SCAN_OPTIMIZATION=FALSE} WHERE DeletedAt IS NULL",
+        "candidate_sql": "SELECT DISTINCT RefKey FROM RowsE@{FORCE_INDEX=OrdE, GROUPBY_SCAN_OPTIMIZATION=FALSE} WHERE DeletedAt IS NULL",
+        "bindings": {}
+      },
+      {
+        "case_id": "E-filtered-TRUE",
+        "baseline_sql": "SELECT DISTINCT RefKey FROM RowsE@{FORCE_INDEX=ActiveE, GROUPBY_SCAN_OPTIMIZATION=TRUE} WHERE IsActive=TRUE",
+        "candidate_sql": "SELECT DISTINCT RefKey FROM RowsE@{FORCE_INDEX=ActiveE, GROUPBY_SCAN_OPTIMIZATION=TRUE} WHERE IsActive=TRUE",
+        "bindings": {}
+      },
+      {
+        "case_id": "E-filtered-FALSE",
+        "baseline_sql": "SELECT DISTINCT RefKey FROM RowsE@{FORCE_INDEX=ActiveE, GROUPBY_SCAN_OPTIMIZATION=FALSE} WHERE IsActive=TRUE",
+        "candidate_sql": "SELECT DISTINCT RefKey FROM RowsE@{FORCE_INDEX=ActiveE, GROUPBY_SCAN_OPTIMIZATION=FALSE} WHERE IsActive=TRUE",
+        "bindings": {}
+      },
+      {
+        "case_id": "F-auto-default",
+        "baseline_sql": "SELECT DISTINCT RefKey FROM RowsF WHERE DeletedAt IS NULL",
+        "candidate_sql": "SELECT DISTINCT RefKey FROM RowsF WHERE DeletedAt IS NULL",
+        "bindings": {}
+      },
+      {
+        "case_id": "F-ordinary-TRUE",
+        "baseline_sql": "SELECT DISTINCT RefKey FROM RowsF@{FORCE_INDEX=OrdF, GROUPBY_SCAN_OPTIMIZATION=TRUE} WHERE DeletedAt IS NULL",
+        "candidate_sql": "SELECT DISTINCT RefKey FROM RowsF@{FORCE_INDEX=OrdF, GROUPBY_SCAN_OPTIMIZATION=TRUE} WHERE DeletedAt IS NULL",
+        "bindings": {}
+      },
+      {
+        "case_id": "F-ordinary-FALSE",
+        "baseline_sql": "SELECT DISTINCT RefKey FROM RowsF@{FORCE_INDEX=OrdF, GROUPBY_SCAN_OPTIMIZATION=FALSE} WHERE DeletedAt IS NULL",
+        "candidate_sql": "SELECT DISTINCT RefKey FROM RowsF@{FORCE_INDEX=OrdF, GROUPBY_SCAN_OPTIMIZATION=FALSE} WHERE DeletedAt IS NULL",
+        "bindings": {}
+      },
+      {
+        "case_id": "F-filtered-TRUE",
+        "baseline_sql": "SELECT DISTINCT RefKey FROM RowsF@{FORCE_INDEX=ActiveF, GROUPBY_SCAN_OPTIMIZATION=TRUE} WHERE IsActive=TRUE",
+        "candidate_sql": "SELECT DISTINCT RefKey FROM RowsF@{FORCE_INDEX=ActiveF, GROUPBY_SCAN_OPTIMIZATION=TRUE} WHERE IsActive=TRUE",
+        "bindings": {}
+      },
+      {
+        "case_id": "F-filtered-FALSE",
+        "baseline_sql": "SELECT DISTINCT RefKey FROM RowsF@{FORCE_INDEX=ActiveF, GROUPBY_SCAN_OPTIMIZATION=FALSE} WHERE IsActive=TRUE",
+        "candidate_sql": "SELECT DISTINCT RefKey FROM RowsF@{FORCE_INDEX=ActiveF, GROUPBY_SCAN_OPTIMIZATION=FALSE} WHERE IsActive=TRUE",
+        "bindings": {}
+      }
+    ]
+  },
+  "cli": "e0c358e537a03b9bd66e245f33baf15a31dabab4",
+  "omni_tag": "2026.r5.2",
+  "platform": "linux/arm64",
+  "image": "sha256:7b8bcc80c16693536016fb75ea5d9a344119f3709364e06161ecbdd6f255bf21",
+  "seed_check": {
+    "sql_sha256": "0fdb1dfee9618177a610f0b180bd40562dca0c703754e53ee63bc12944d4fbce",
+    "rows": 6,
+    "rows_sha256": "da08ee116f5985ce5cccf185cca16dec12e26780b06f5cf81cb58a0af441868b",
+    "expected_rows_matched": true,
+    "unchanged_after_workload": true
+  },
+  "before": "2026-12-24T13:32:32.503883+00:00",
+  "frozen": "2026-12-24T13:35:20.999869+00:00",
+  "after": "2026-12-24T13:38:21.190486+00:00",
+  "capture_after_freeze_us": 180078741,
+  "requested": "analyze_20261224_13_32_33UTC",
+  "columns": [
+    "id",
+    "sql_sha256",
+    "before_rows",
+    "before_multiset_match",
+    "after_rows",
+    "after_multiset_match",
+    "before_baseline",
+    "before_candidate",
+    "after_candidate"
+  ],
+  "observations": [
+    "version",
+    "package",
+    "target",
+    "rows_scanned",
+    "deleted_rows_scanned",
+    "Seek Count",
+    "stream_aggregate",
+    "hash_aggregate"
+  ],
+  "rows": [
+    ["A-auto-default","29c2dda5def50257b75d568945d8143d1ddc73173f47e70ab84193581c33de64",40,true,40,true,[9,null,"OrdA",200,800,1,2,0],[9,null,"OrdA",200,800,1,2,0],[9,"analyze_20261224_13_32_33UTC","OrdA",200,800,1,2,0]],
+    ["A-ordinary-TRUE","3791a0e6cd8e4ca702083a8d47a899b8e43236d9a8bcc92ffc06169141ba978c",40,true,40,true,[9,null,"OrdA",40,0,41,2,0],[9,null,"OrdA",40,0,41,2,0],[9,"analyze_20261224_13_32_33UTC","OrdA",40,0,41,2,0]],
+    ["A-ordinary-FALSE","f34ea1b32aaa8df69c24042d1beeab703a30b36f87e53fe5a3a8b8da34805096",40,true,40,true,[9,null,"OrdA",200,800,1,2,0],[9,null,"OrdA",200,800,1,2,0],[9,"analyze_20261224_13_32_33UTC","OrdA",200,800,1,2,0]],
+    ["A-filtered-TRUE","b5190a4d3e55be4fa52d0dd01c3a03f47beb78eff540c1486838d1a2c195032e",40,true,40,true,[9,null,"ActiveA",40,0,41,2,0],[9,null,"ActiveA",40,0,41,2,0],[9,"analyze_20261224_13_32_33UTC","ActiveA",40,0,41,2,0]],
+    ["A-filtered-FALSE","844036a3c792cae707d37dfaa653a3637b3de55b61c2531e46f8a7c775773b14",40,true,40,true,[9,null,"ActiveA",200,800,null,2,0],[9,null,"ActiveA",200,800,null,2,0],[9,"analyze_20261224_13_32_33UTC","ActiveA",200,800,null,2,0]],
+    ["B-auto-default","8998905f925fe58b470b2277e9c0816fd293dc14f962f749150cb6937d88df23",40,true,40,true,[9,null,"OrdB",200,800,1,2,0],[9,null,"OrdB",200,800,1,2,0],[9,"analyze_20261224_13_32_33UTC","OrdB",200,800,1,2,0]],
+    ["B-ordinary-TRUE","9de24c08183e9eb143f668e13cef9352564ebb6cf2375c106a3ef29a4438a5aa",40,true,40,true,[9,null,"OrdB",40,800,41,2,0],[9,null,"OrdB",40,800,41,2,0],[9,"analyze_20261224_13_32_33UTC","OrdB",40,800,41,2,0]],
+    ["B-ordinary-FALSE","f781f4926e7e73e00e81347823c92c0e45c8d687516aa8b7c63fcf8f39bee0a3",40,true,40,true,[9,null,"OrdB",200,800,1,2,0],[9,null,"OrdB",200,800,1,2,0],[9,"analyze_20261224_13_32_33UTC","OrdB",200,800,1,2,0]],
+    ["B-filtered-TRUE","c2f3721532cc839263c585334eced60a63438f747ecb931a9d3d9870cdab86cf",40,true,40,true,[9,null,"ActiveB",40,800,41,2,0],[9,null,"ActiveB",40,800,41,2,0],[9,"analyze_20261224_13_32_33UTC","ActiveB",40,800,41,2,0]],
+    ["B-filtered-FALSE","ce5668fb429f7f146791389381afe3b980efed6d27f1d6bf3aec8e9780de2f97",40,true,40,true,[9,null,"ActiveB",200,800,null,2,0],[9,null,"ActiveB",200,800,null,2,0],[9,"analyze_20261224_13_32_33UTC","ActiveB",200,800,null,2,0]],
+    ["C-auto-default","6c9e5ca88793b89b30c66162f9c807e8aa23f38c102d0c057472be7d61e0ffcf",40,true,40,true,[9,null,"OrdC",200,800,1,2,0],[9,null,"OrdC",200,800,1,2,0],[9,"analyze_20261224_13_32_33UTC","OrdC",200,800,1,2,0]],
+    ["C-ordinary-TRUE","c98f9fb5640f8f6401c47b741501327615ef6cd64fe31d0d3d01973a719099b0",40,true,40,true,[9,null,"OrdC",40,800,41,2,0],[9,null,"OrdC",40,800,41,2,0],[9,"analyze_20261224_13_32_33UTC","OrdC",40,800,41,2,0]],
+    ["C-ordinary-FALSE","990c14eba6259c660294d7cc2a892c97cd15e84dcad23895eec848a074d407af",40,true,40,true,[9,null,"OrdC",200,800,1,2,0],[9,null,"OrdC",200,800,1,2,0],[9,"analyze_20261224_13_32_33UTC","OrdC",200,800,1,2,0]],
+    ["C-filtered-TRUE","f0f4604c9a435205256df3e3592d3c628ca1d56291446119418b44cc0f7b87fc",40,true,40,true,[9,null,"ActiveC",40,800,41,2,0],[9,null,"ActiveC",40,800,41,2,0],[9,"analyze_20261224_13_32_33UTC","ActiveC",40,800,41,2,0]],
+    ["C-filtered-FALSE","446526ab797e47e10f8e8df5d2a72944b1738716d6d9cfe4378e34751ab116f9",40,true,40,true,[9,null,"ActiveC",200,800,null,2,0],[9,null,"ActiveC",200,800,null,2,0],[9,"analyze_20261224_13_32_33UTC","ActiveC",200,800,null,2,0]],
+    ["D-auto-default","bfe66474c4c1e23cc8cf0e99ed2e1895b9f854da39ac49604e402b88fd64f4d2",40,true,40,true,[9,null,"OrdD",200,800,1,2,0],[9,null,"OrdD",200,800,1,2,0],[9,"analyze_20261224_13_32_33UTC","OrdD",200,800,1,2,0]],
+    ["D-ordinary-TRUE","092c0b274b0d1edb4f5eab77be6c1d7b65b9aeb5ae50a9f19e4b73cc2a73ae11",40,true,40,true,[9,null,"OrdD",40,800,41,2,0],[9,null,"OrdD",40,800,41,2,0],[9,"analyze_20261224_13_32_33UTC","OrdD",40,800,41,2,0]],
+    ["D-ordinary-FALSE","b745faa76105ea6c781db0c329cde7c51ca3018197cb91f5b4af13d6f662a24d",40,true,40,true,[9,null,"OrdD",200,800,1,2,0],[9,null,"OrdD",200,800,1,2,0],[9,"analyze_20261224_13_32_33UTC","OrdD",200,800,1,2,0]],
+    ["D-filtered-TRUE","81e1c0d6e9e1074235250f85670d9395f06f9a4bc2c0bd240ef758a7c4bfb907",40,true,40,true,[9,null,"ActiveD",40,800,41,2,0],[9,null,"ActiveD",40,800,41,2,0],[9,"analyze_20261224_13_32_33UTC","ActiveD",40,800,41,2,0]],
+    ["D-filtered-FALSE","3af6f0d3e7f0d159903db1d1416e587215fd5918daf45cddd8ac9ac428db922a",40,true,40,true,[9,null,"ActiveD",200,800,null,2,0],[9,null,"ActiveD",200,800,null,2,0],[9,"analyze_20261224_13_32_33UTC","ActiveD",200,800,null,2,0]],
+    ["E-auto-default","fb596f9fe5cd0afa98ad8afefda068a705fa7efb75b7b91ccb19a3489c59b478",40,true,40,true,[9,null,"OrdE",200,800,1,2,0],[9,null,"OrdE",200,800,1,2,0],[9,"analyze_20261224_13_32_33UTC","OrdE",200,800,1,2,0]],
+    ["E-ordinary-TRUE","90769946963a6a7ef506e8c3e0c64d9ca512a69d46162e06f44d232c8a755a76",40,true,40,true,[9,null,"OrdE",40,400,41,2,0],[9,null,"OrdE",40,400,41,2,0],[9,"analyze_20261224_13_32_33UTC","OrdE",40,400,41,2,0]],
+    ["E-ordinary-FALSE","37b05f21588172b6d247159d8265d2ca9cf0b1ef9f0cac62a9e064d0b52a6cd9",40,true,40,true,[9,null,"OrdE",200,800,1,2,0],[9,null,"OrdE",200,800,1,2,0],[9,"analyze_20261224_13_32_33UTC","OrdE",200,800,1,2,0]],
+    ["E-filtered-TRUE","c8bc420d17fa02022be2e7788e70bcd7dfb7d6dbf9672170a88706396b5cc544",40,true,40,true,[9,null,"ActiveE",40,400,41,2,0],[9,null,"ActiveE",40,400,41,2,0],[9,"analyze_20261224_13_32_33UTC","ActiveE",40,400,41,2,0]],
+    ["E-filtered-FALSE","9097103d612547e8e202991bc27ee6a525c8743413b7e3f4a46a3a0e50902903",40,true,40,true,[9,null,"ActiveE",200,800,null,2,0],[9,null,"ActiveE",200,800,null,2,0],[9,"analyze_20261224_13_32_33UTC","ActiveE",200,800,null,2,0]],
+    ["F-auto-default","5d318eb33c8b526d1f36665c727f7ea1ea5ddd4f25eab4da9503f82ebee40065",40,true,40,true,[9,null,"OrdF",200,800,1,2,0],[9,null,"OrdF",200,800,1,2,0],[9,"analyze_20261224_13_32_33UTC","OrdF",200,800,1,2,0]],
+    ["F-ordinary-TRUE","aa66b6b2d5530538fa827794b9f756234580448377873e298a90835aa393701a",40,true,40,true,[9,null,"OrdF",40,400,41,2,0],[9,null,"OrdF",40,400,41,2,0],[9,"analyze_20261224_13_32_33UTC","OrdF",40,400,41,2,0]],
+    ["F-ordinary-FALSE","a0a71b17676ba7369ee3de0928877233cad5fc9a613b16dee15ddd9606d4e4ce",40,true,40,true,[9,null,"OrdF",200,800,1,2,0],[9,null,"OrdF",200,800,1,2,0],[9,"analyze_20261224_13_32_33UTC","OrdF",200,800,1,2,0]],
+    ["F-filtered-TRUE","c30f0f13693291e8e80e46eb0080eaf7267e6cc48b71e71248ee5991005acf10",40,true,40,true,[9,null,"ActiveF",40,400,41,2,0],[9,null,"ActiveF",40,400,41,2,0],[9,"analyze_20261224_13_32_33UTC","ActiveF",40,400,41,2,0]],
+    ["F-filtered-FALSE","56fbd7944a7532c79d2c0cc00cda2f2d12b4618d84ea7dfbfcb9d9db1b9393e8",40,true,40,true,[9,null,"ActiveF",200,800,null,2,0],[9,null,"ActiveF",200,800,null,2,0],[9,"analyze_20261224_13_32_33UTC","ActiveF",200,800,null,2,0]]
+  ]
+}
