@@ -76,7 +76,7 @@ def distinct(engine, kind, group, shapes):
     assert len(rows) == len(inputs.STAGES) * len(inputs.PATHS)
     times = [at(r[1]) for r in rows]
     # Keep the service commit timestamp distinct from the caller clock.
-    # Three local cases issued the next read up to 32 ms "before" the
+    # Three local cases issued the next read up to 32.037 ms "before" the
     # commit. Completion and post-write result digests define this boundary.
     assert times == sorted(times)
     assert times[3] < at(group["packages"][0][1])
@@ -178,4 +178,5 @@ if __name__ == "__main__":
     writes.validate(json.loads((HERE / "writes.json").read_bytes(), object_pairs_hook=unique))
     participants.validate(json.loads((HERE / "participants.json").read_bytes(), object_pairs_hook=unique))
     print("Validated 192 DISTINCT and 252 join PLAN/PROFILE pairs, 1440 standalone writes, "
-          "228 overlaps with restorations and 90 transaction statistics rows")
+          "228 overlaps with restorations, 90 single-row transaction statistics rows, "
+          "and 960 additional participant-control commits")
