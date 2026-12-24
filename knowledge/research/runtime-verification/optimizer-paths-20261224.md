@@ -1,7 +1,7 @@
 ---
 type: Research Note
 title: Optimizer Paths, CTE Spools, Pipe Queries, and Latest-Row Plans on Managed Spanner and Omni
-description: Managed Spanner and Omni 2026.r5.2 GoogleSQL comparison on 2026-12-24 UTC across 9 distributions and optimizer versions 1 through 9 (1,539 PLAN/PROFILE pairs plus 225 v9 PROFILE-only samples per engine).
+description: Managed Spanner and Omni 2026.r5.2 GoogleSQL comparison on 2026-12-24 UTC across 9 distributions and optimizer versions 1 through 9 plus a 252-cell CLI replay on s32 with explicit statistics packages and 171 managed snapshot controls.
 status: draft
 tags:
   - spanner
@@ -35,6 +35,12 @@ sources:
   - id: optimizer-paths-verify
     resource: evidence/optimizer-paths-20261224/verify.py
     title: Offline verification script for retained evidence
+  - id: optimizer-paths-cli-matrix
+    resource: evidence/optimizer-paths-20261224/cli-matrix.json
+    title: CLI observations, archived plan fingerprints and managed snapshot controls for s32
+  - id: optimizer-paths-cli-replay
+    resource: evidence/optimizer-paths-20261224/cli_matrix.py
+    title: Offline CLI matrix checks and s32 input generator
   - id: spanner-optimizer-versions
     resource: https://docs.cloud.google.com/spanner/docs/query-optimizer/versions
     title: Spanner query optimizer version history (context only)
@@ -42,13 +48,15 @@ sources:
 
 # Optimizer paths, CTE spools, pipe queries, and latest-row plans
 
-This note records a 2026-12-24 UTC GoogleSQL comparison between one disposable managed Spanner database (deleted and verified absent after the run) and standalone Spanner Omni `2026.r5.2`. Both engines ran the same 19 queries across optimizer versions `v1` through `v9` on nine data distributions (`1,539` `PLAN`/`PROFILE` pairs plus `225` `v9` `PROFILE`-only samples per engine).
+The original 2026-12-24 UTC GoogleSQL sweep compared query plans between one disposable managed Spanner database (deleted and verified absent after the run) and standalone Spanner Omni `2026.r5.2`. Both engines ran the same 19 named cases across optimizer versions `v1` through `v9` on nine data distributions (`1,539` `PLAN`/`PROFILE` pairs plus `225` `v9` `PROFILE`-only samples per engine).
+
+A [separate CLI replay on `s32`](#replaying-s32-with-the-cli) checks 252 `PROFILE` cells per engine against the original sweep, with 171 additional managed reads at the CLI timestamp.
 
 ## Method and scope
 
 The single-server Omni image was `linux/arm64 us-docker.pkg.dev/spanner-omni/images/spanner-omni@sha256:09fbca681b5185bb223cae2b0d87276b47b7541f2a4901c4f28522f7ff27ce05`.
 
-For each distribution, the runner uses [cases.py](evidence/optimizer-paths-20261224/cases.py) to reset the schema (`Orders`, `Versions`, interleaved `Details`, plus `OrdersByFlags` and `VersionsByStartAt`), insert rows in commits of up to 500 per table, run `ANALYZE`, and retain the freshly generated `analyze_*` statistics package with `allow_gc=false`. Every run uses the standard Python Spanner client (`3.72.3` on Python `3.13.7`, see [loads.json](evidence/optimizer-paths-20261224/loads.json)) and passes both the selected package name and the requested optimizer version in `QueryOptions` to separate strong read-only snapshots for `PLAN` and `PROFILE`. `PROFILE` reports the effective optimizer version and statistics package. `PLAN` supplies only the plan.
+For each distribution, the runner uses [cases.py](evidence/optimizer-paths-20261224/cases.py) to reset the schema (`Orders`, `Versions`, interleaved `Details`, plus `OrdersByFlags` and `VersionsByStartAt`), insert rows in commits of up to 500 per table, run `ANALYZE`, and retain the freshly generated `analyze_*` statistics package with `allow_gc=false`. Each run in the original sweep uses the standard Python Spanner client (`3.72.3` on Python `3.13.7`, see [loads.json](evidence/optimizer-paths-20261224/loads.json)) and passes both the selected package name and the requested optimizer version in `QueryOptions` to separate strong read-only snapshots for `PLAN` and `PROFILE`. `PROFILE` reports the effective optimizer version and statistics package. `PLAN` supplies only the plan.
 
 The main sweep records `sample 0` for all `19 × 9 × 9 = 1,539` pairs per engine. After the sweep on each load, the runner collects `samples 1..5` (`PROFILE`-only) at `v9`, rotating five statements (`225` runs per engine). Reported `v9` CPU medians exclude `sample 0`. Neither environment was isolated for timing comparisons.
 
@@ -126,12 +134,63 @@ Each load tuple `(groups, versions/group, items, schemes)` defines the seeded ta
 
 Retest with duplicate and missing orders, `CreatedAt` ties, skewed group distributions, non-forced controls, and future optimizer versions before generalizing these shapes.
 
+## Replaying s32 with the CLI
+
+The 2026-12-24 UTC follow-up used `spanalyzer profile compare --optimizer-versions` on `s32` alone. We paired the saved standalone [Omni CLI run](https://github.com/apstndb/spanalyzer/pull/278) (`2026.r5.2`, `linux/arm64`) with a new managed GoogleSQL run using [spanalyzer `f962af9`](https://github.com/apstndb/spanalyzer/commit/f962af9c6e92b8aa33929b28ce82b1564e607db9). Both used the same five DDL statements, 66 seed statements in one transaction, capture pairs and typed bindings. We checked every managed source value before and after the reads (8 `Orders`, 256 `Versions`, 16,384 `Details`), deleted the dedicated database and verified its absence.
+
+The Omni CLI pinned the `linux/arm64` manifest `sha256:7b8bcc80c16693536016fb75ea5d9a344119f3709364e06161ecbdd6f255bf21` from the OCI index identified above. Each engine used one read timestamp for its matrix and explicitly requested its own fresh `ANALYZE` package. All 252 `PROFILE` responses per engine confirmed that selection. The follow-up reused the archived `PLAN` reads.
+
+| Engine | Requested and effective statistics package | CLI read timestamp (UTC) |
+| --- | --- | --- |
+| Omni | `analyze_20261224_04_24_32UTC` | `04:27:08.846878` |
+| Managed | `analyze_20261224_05_15_08UTC` | `05:17:33.821827` |
+
+The 14 pairs × 2 sides × 9 versions produced 252 successful `PROFILE` cells per engine. Counting each named case once per version gives 19 cases (17 SQL texts including one with three sets of bindings) × 9 = 171 distinct conditions. Eight cells per engine requested `v5` and reported `v4` across the six `WITH` cases above. The pairs use `shared` and `join` twice each.
+
+| Check | Result |
+| --- | --- |
+| CLI metrics against both engines' `s32` sample 0 | All effective versions, total and `Details` scanned rows, reported `Details` seeks and result counts agreed. For `apply` from `v6` to `v7`, total scans fell from 10,250 to 650 rows and `Details` scans from 10,240 to 640. The seek count went from unreported to 965. |
+| CLI against each engine's own archived `PLAN` and `PROFILE` | Both `plan_nodes_sha256` and `operator_tree_digest` matched for 252/252 cells per engine. The former excludes execution statistics and plan-level advice. |
+| CLI digests between engines | Both matched for 243/252 cells. On `unordered_pipe` at `v1`–`v9` the projected relational operators matched. Omni used literal constants and managed Spanner used automatic parameters in `Split Range` and `Seek Condition`. |
+| CLI comparisons within each engine | Row multisets and column names matched for 126/126 candidate-to-baseline comparisons and 224/224 later-version comparisons against `v1`. Order differed in 9 and 15 comparisons respectively. |
+| Separate managed reads at the CLI timestamp | All 171 `PROFILE` controls matched the sorted row digests in both sample-0 archives, including duplicates. |
+
+The CLI reports equality within a run. To compare values across runs, we repeated each distinct managed read with `spanner.ReadTimestamp` set to the CLI timestamp, the same bindings and the same `QueryOptions` for version and package. We hashed the [original row projection](evidence/optimizer-paths-20261224/project.py) twice, once in delivery order and once sorted with duplicates retained. For each of the 171 conditions, both hashes matched the corresponding archived rows on both engines.
+
+The nine order differences between paired queries all involved `array` versus `correlated`. Against `v1`, `array` and `any` changed order at `v4` and `v6`–`v9`. Counting `array` in two pairs gives 15 comparisons. None of these queries specifies a final `ORDER BY`. Agreement on `LIMIT` without `ORDER BY` does not guarantee identical membership on a future read. These measurements establish neither the cause of automatic parameterization nor a timing advantage.
+
+### Reproducing the matrix
+
+The [CLI record](evidence/optimizer-paths-20261224/cli-matrix.json) indexes each cell into `observations` and each pair of digests into `fingerprints`. The `reference` entries use case name and requested version. Their `managed` and `omni` arrays point to the archived `PLAN` and `PROFILE` fingerprints, in that order. The managed control's `profile` and `result` refer to the original `plans.json` and `results.json` IDs. The `row_order` entries point to `ordered_results` for the Omni archive, managed archive and managed control. All indexes are zero-based. The [offline checker](evidence/optimizer-paths-20261224/cli_matrix.py) verifies those references and can regenerate both input files in a new directory.
+
+```sh
+evidence=knowledge/research/runtime-verification/evidence/optimizer-paths-20261224
+python3 -B "$evidence/cli_matrix.py" --inputs s32
+```
+
+For an optional live replay, Omni loads the fixture and passes the package created by `"analyze": true`. On a separate, empty managed GoogleSQL database, apply the fixture's `ddl` array, commit its `seed` array as one batch, then run `ANALYZE`. Set `DATABASE` to the database resource and `PACKAGE` to the newly created name from `INFORMATION_SCHEMA.SPANNER_STATISTICS`. The managed run retained that package with `allow_gc=false`. Clear any inherited `SPANNER_OPTIMIZER_STATISTICS_PACKAGE` before using the Omni fixture. The managed CLI command only reads the prepared data.
+
+```sh
+versions=1,2,3,4,5,6,7,8,9
+spanalyzer profile compare --capture s32/s32-capture.json \
+  --fixture s32/s32-fixture.json --omni-tag 2026.r5.2 \
+  --optimizer-versions "$versions" > s32/omni.json
+spanalyzer profile compare --capture s32/s32-capture.json \
+  --database "$DATABASE" --optimizer-statistics-package "$PACKAGE" \
+  --optimizer-versions "$versions" > s32/managed.json
+python3 -B "$evidence/cli_matrix.py" --report omni s32/omni.json
+python3 -B "$evidence/cli_matrix.py" --report managed s32/managed.json
+```
+
+`--report` checks a fresh export against the recorded CLI observations, including the order comparisons. It accepts new timestamps and package names. Inspect differences before drawing conclusions about a changed plan. The separate 171 controls require access to the managed snapshot and are outside this CLI command.
+
 ## Offline verification and retained artifacts
 
-The retained files are [loads.json](evidence/optimizer-paths-20261224/loads.json), [cases.py](evidence/optimizer-paths-20261224/cases.py), [matrix.csv](evidence/optimizer-paths-20261224/matrix.csv), [plans.json](evidence/optimizer-paths-20261224/plans.json), [results.json](evidence/optimizer-paths-20261224/results.json), [project.py](evidence/optimizer-paths-20261224/project.py) (projects private raw exports only), and [verify.py](evidence/optimizer-paths-20261224/verify.py). Recheck the stored artifacts offline without cloud credentials.
+The original sweep retains [loads.json](evidence/optimizer-paths-20261224/loads.json), [cases.py](evidence/optimizer-paths-20261224/cases.py), [matrix.csv](evidence/optimizer-paths-20261224/matrix.csv), [plans.json](evidence/optimizer-paths-20261224/plans.json), [results.json](evidence/optimizer-paths-20261224/results.json), [project.py](evidence/optimizer-paths-20261224/project.py) (projects private raw exports only), and [verify.py](evidence/optimizer-paths-20261224/verify.py). Recheck the original sweep and the CLI replay separately without cloud credentials.
 
 ```sh
 python3 -B knowledge/research/runtime-verification/evidence/optimizer-paths-20261224/verify.py
+python3 -B knowledge/research/runtime-verification/evidence/optimizer-paths-20261224/cli_matrix.py
 ```
 
 ## References

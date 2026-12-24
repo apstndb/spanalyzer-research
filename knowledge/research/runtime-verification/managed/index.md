@@ -119,6 +119,7 @@ observation date.
 | 2026-12-22 UTC, GoogleSQL | First coverage | Reordering the lower bounds changed which column supplied `Timestamp Condition`. All 942 condition projections, row counts and aggregate results matched both Omni builds. | [Multiple timestamp columns](../timestamp-columns-20261222.md) |
 | 2026-12-24 UTC, GoogleSQL | Follow-up | Without a database role, read-write transaction permission alone did not authorize DML `PLAN`. A named role used conditional access and column grants. | [DML plan minimum access](../managed-dml-plan-20261224.md) |
 | 2026-12-24 UTC, GoogleSQL | First coverage | Across 1,539 `PLAN`/`PROFILE` pairs over 9 distributions (`v1`–`v9`), matched Omni `2026.r5.2` on effective versions, multisets, scans, seeks, and operator structures. `v7`–`v9` moved `Scheme IN` into `Seek Condition` on `s32` and `wide` only, and `v5` reported `v4` on six `WITH` shapes. | [Optimizer paths and latest-row plans](../optimizer-paths-20261224.md) |
+| 2026-12-24 UTC, GoogleSQL | Follow-up | The `s32` CLI replay matched the archived scan counts and both plan digests in 252/252 cells. All 171 managed reads at the CLI timestamp matched the saved row multisets on both engines. | [CLI replay with pinned statistics](../optimizer-paths-20261224.md#replaying-s32-with-the-cli) |
 
 ## Publication and source context
 

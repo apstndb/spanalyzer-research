@@ -2264,6 +2264,8 @@
     "optimizer-open-questions-20261215/sort.csv": "1968cc44c2c7098984dd1595d4be572b5776b84499851dee1397ac4855977d46",
     "optimizer-open-questions-20261215/verify.py": "2e9f3699ff592a343ef23c0e1701a3a69f1c1b885116988c5ee9f1bb7e1143ba",
     "optimizer-paths-20261224/cases.py": "c4674350b3407a35327d6bbc275b6388972564c4a8af1801f22ea5374b293988",
+    "optimizer-paths-20261224/cli-matrix.json": "714711b5549677630e9f338c7374b5593ad74139bd2474aac57cc0bae8d553ce",
+    "optimizer-paths-20261224/cli_matrix.py": "79b232f2e491172d6cc103e742e57377331abd9d06cf0a9a5066da135150be1b",
     "optimizer-paths-20261224/loads.json": "ecca4d98741b450242cd863b0e24946156374afdebedef595a6a48704b7948cb",
     "optimizer-paths-20261224/matrix.csv": "416cf77a11a47cddaae93e7d492b082f5031b9327de5f7bc3dbac8145cc7ab97",
     "optimizer-paths-20261224/plans.json": "680ab2e8ff2df0d0a3700403c7efb27217435f9638f844a9683288dc941e8b73",
