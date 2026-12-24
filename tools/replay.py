@@ -40,6 +40,7 @@ LOCAL = [
     "managed-recheck-20261011/verify.py",
     "managed-transaction-bytes-20261219/verify.py",
     "omni-deleted-rows-20261220/verify.py",
+    "omni-first-use-integrity-20261224/verify.py",
     "omni-node-clocks-20261217/verify.py",
     "omni-open-controls-20261220/verify.py",
     "omni-open-review-20261222/verify.py",

@@ -30,6 +30,7 @@ preserve the baseline.
 
 ## Selected investigations
 
+- [Foreign key validation, signed zero, package first use, and optimizer controls on Spanner Omni](omni-first-use-integrity-20261224.md) tests four-column composite foreign keys, signed-zero index keys and unindexed predicates, statistics first-use timing across packages, `APPLY_JOIN` seek pushdown, `v5` version fallbacks, automatic parameters, right-side CTE spools, and grouped extrema on two Omni builds.
 - [Descending latest-row indexes, scheme lookups, and batched apply joins on managed Spanner and Omni](latest-index-20261224.md) compares 348 `PLAN`/`PROFILE` pairs per engine across 8 loads at optimizer `v9` on managed Spanner and Omni `2026.r5.2`, covering `NULL_FILTERED` descending latest-row scans, future-dated rows, `APPLY_JOIN` fan-out, `STREAM_GROUP` sort placement, and `BATCH_MODE` defaults.
 - [Optimizer paths, CTE spools, pipe queries, and latest-row plans](optimizer-paths-20261224.md) compares 1,539 `PLAN`/`PROFILE` pairs plus 225 `v9` `PROFILE`-only samples per engine across 9 distributions on managed Spanner and Omni `2026.r5.2`. The [`s32` CLI replay](optimizer-paths-20261224.md#replaying-s32-with-the-cli) checks 252 `PROFILE` cells per engine with explicit statistics packages and 171 managed snapshot controls.
 - [Minimum access observed for GoogleSQL DML plans](managed-dml-plan-20261224.md) separates database-wide IAM permissions from named-role grants in 576 direct RPC attempts and 420 Go client checks.

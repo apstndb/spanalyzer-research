@@ -5,6 +5,9 @@ description: What the current evidence leaves unresolved about Spanner optimizer
 tags: [spanner-omni, managed-spanner, query-plan, profile, optimizer, research-questions]
 status: draft
 sources:
+  - id: omni-first-use-integrity
+    resource: omni-first-use-integrity-20261224.md
+    title: Foreign key validation, signed zero, package first use, and optimizer controls on Spanner Omni
   - id: omni-rechecks
     resource: omni-scan-rechecks-20261222.md
     title: What a zero-match scan counts on Spanner Omni
@@ -90,7 +93,7 @@ Each question appears in one row. Follow its link for the supporting results and
 | Requires upstream evidence | Obtain placement data, traces or an implementation contract. | [Q10 hash join memory](#q10), [Q19 cumulative latency](#q19) |
 | Regression watch | Recheck the accounting on a new build or plan shape. | [Q4 dispatch](#q4) |
 
-Prioritize result correctness. [Q20](#q20) can change a join count without changing the underlying rows. [Q21](#q21) can change which IDs a query returns at the same snapshot. Both [also reproduced on managed Spanner](managed-integrity-20261222.md). For the next Omni experiment, [Q7](#q7) has a transition between the 55 and 65 second observations.
+Prioritize result correctness. [Q20](#q20) can change a join count without changing the underlying rows, and [December 24 Omni controls](omni-first-use-integrity-20261224.md#q20) extended the validation reversal to four columns alongside anti-join audit checks. [Q21](#q21) now shows signed-zero ID mismatches on initial index-key reads and unindexed predicates on Omni, in addition to the [managed stored-column results](managed-integrity-20261222.md#q21). On [Q7](#q7), the batching transition narrowed to 57 versus 58 seconds. A separate crossover linked first use to the unhinted audit-index switch. The next priority is verifying the new Q20, Q21, and Q7 controls on managed Spanner.
 
 ## Work across splits
 
@@ -190,7 +193,9 @@ When [G and H had identical values](omni-operator-controls-20261221.md#q7), an e
 
 In a [third database](omni-plan-questions-20261222.md#first-filter-in-plan-or-profile), later joins read 13,600 child rows after a first filtered count at 10, 35, 45 or 55 seconds from first catalog visibility. At 65 seconds and with no prior count, they read 726. Using either PLAN or PROFILE for the initial request showed the same pattern.
 
-**Next test** — Shift the creation time of each package relative to server startup. Test independent columns between 55 and 65 seconds after first visibility, swapping the first request mode on matched copies. Check whether the transition follows package age or a shared refresh cycle.
+In [December 24 Omni controls](omni-first-use-integrity-20261224.md#q7), three staggered packages spaced 24.6 and 24.9 seconds apart placed the transition between 56 and 58 seconds from first observed visibility, and two databases varying the freeze time sharpened it to 57 versus 58 seconds while holding past 630 seconds. Delaying first use on 1,000-row audit tables kept all 96 unhinted `v4`, `v5`, and `v9` reads on the foreign key index, and a two-database crossover showed early-probed packages chose the base table (100 rows scanned) while delayed peers chose the index (10 rows scanned) for opposing scan orders at `v5` and `v9` regardless of package ordinal.
+
+**Next test** — Run the early-versus-delayed package crossover on managed Spanner, recording server statistics creation timestamps alongside first visibility to test whether the same first-use transition governs managed batch sizes and unhinted audit paths.
 
 ### Q8
 
@@ -206,7 +211,9 @@ With [four arms](omni-operator-controls-20261221.md#q8), an unused CTE referenci
 
 In [seven query forms](omni-open-review-20261222.md#q8), repeated and distinct base tables both switched at five inputs. One unused table-reading CTE moved the transition to four. Reading a CTE gave v4 even with a single input. All 42 hinted requests reported v5.
 
-**Next test** — In a three-arm comparison, test two unused table references, one referenced CTE built only from constants, and a scalar subquery with no table. Keep the surviving scans fixed where possible.
+In [December 24 Omni controls](omni-first-use-integrity-20261224.md#q8), a referenced constant-only CTE with no table scan still reported `v4` on an API `v5` request, two unused table references shifted the `UNION ALL` threshold from five arms down to three, unused constant CTEs left the threshold unchanged, and all 26 statement-hinted `v5` controls stayed at `v5`. A join without `UNION ALL` or `WITH` changed from `v5` to `v4` at five inputs.
+
+**Next test** — Compare scalar subqueries on Omni and replay the four-way and five-way joins and referenced constant-only CTE on managed Spanner to test whether the threshold applies across general query forms.
 
 ### Q11
 
@@ -232,7 +239,9 @@ In [the catalog controls](catalog-projections-20261219.md#automatic-parameters-o
 
 In [eleven pattern comparisons](omni-open-review-20261222.md#q12), recorded SQL kept each `LIKE` literal under `AUTO` and used a parameter under `ON`. The rejected catalog and empty-array controls had no retained recorded SQL.
 
-**Next test** — Keep the same literal and change only the operator among equality, `STARTS_WITH` and `LIKE`. Compare the recorded SQL, split bounds and scan work independently.
+In [December 24 `r5.2` controls](omni-first-use-integrity-20261224.md#q12) at `v9`, `AUTO_PARAMETER=AUTO` emitted visible automatic parameters in 5 of 16 shapes (all four unordered unlimited forms plus only the flat `SELECT` with `LIMIT` and no `ORDER BY`), while `ON` parameterized all 16 and `OFF` parameterized none.
+
+**Next test** — Keep one literal fixed across equality, `STARTS_WITH`, and `LIKE`, and replay the 16-shape pipe and `LIMIT` matrix on managed Spanner to separate operator rules from cross-engine `AUTO` differences.
 
 ### Q16
 
@@ -376,7 +385,9 @@ On [fresh Omni tables](fk-key-permutations-20261221.md#reordering-column-pairs),
 
 **Hypothesis** — A positional comparison with the physical child key prefix fits the two validation errors in each parent layout. The observations do not identify the internal comparison.
 
-**Next test** — Compare a four-cycle against a self-inverse permutation while holding the column mapping constant. Use a separate table pair per test. Check existing rows, new inserts and parent operations separately.
+In [December 24 Omni controls](omni-first-use-integrity-20261224.md#q20), the 32-case sweep on populated tables found that the original four-column FK declaration rejected logical match `(2, 3, 4, 1)` and accepted unmatched `(4, 1, 2, 3)` under child primary key `(CB, CC, CD, CA)` in both `ASC` and `DESC` leading order while rejecting `(3, 4, 1, 2)`. Reordering both lists together, using `PRIMARY KEY (Id)` with a separate managed child index, self-inverse swaps, and `NULL` controls all agreed, and on a three-key orphan `USE_UNENFORCED_FOREIGN_KEY=FALSE` prevented the `0/1/0` count jump only for the informational constraint while `NOT EXISTS` and both `LEFT` anti-joins detected the orphan in all 24 checks.
+
+**Next test** — Repeat the four-cycle, separate-index, `NULL`, and anti-join checks on managed Spanner, and test `INSERT`, `UPDATE`, and parent `DELETE` after `ADD` on separate table pairs.
 
 ### Q21
 
@@ -388,4 +399,8 @@ Supplying unchanged `K` while flipping `V` left the old sign visible through bot
 
 **Hypothesis** — Supplying an unchanged index key may enable a comparison that treats the two zero signs as equal. The plan and mutation count do not reveal which stored values were rewritten.
 
-**Next test** — Put `V` in the index key instead of `STORING`. Vary whether a second unchanged key is supplied. Compare IDs, reciprocals and predicate placement at one timestamp.
+In [December 24 Omni controls](omni-first-use-integrity-20261224.md#q21), 22 of 32 after-write ID sets differed for `(K, J) STORING (V, W)`. Differences included updates supplying unchanged `K`, `J`, or both. Updating `V` alone and `REPLACE` agreed. Putting `V` in the index key produced 32 of 64 mismatches on the initial read before any update, and without indexes `V = @z AND IEEE_DIVIDE(1.0, V) < 0` returned no rows for `@z = +0.0` and rows `1, 2, 5` for `@z = -0.0` across `v1`, `v4`, `v5`, and `v9` while `ABS(V) = @z` and an `IF` guard returned `1, 5` for both signs.
+
+In unindexed projection controls on `2026.r4-lts.3`, `SELECT Id, V, IEEE_DIVIDE(1.0, V) FROM Z WHERE V = @z` returned IDs `1, 2, 5` with the bind sign across all four tested versions. An unfiltered base scan at the same snapshot returned `-`, `+`, `-`. For `K = 77` without an equality on `V`, base and `STORING` paths preserved the signs while both key indexes returned `+0.0` for IDs `1` and `5`. Use an unfiltered base-table read as the sign control.
+
+**Next test** — Replay the initial index-key read and unindexed `V = @z AND IEEE_DIVIDE(1.0, V) < 0` controls on managed Spanner, and test `FLOAT32` and `UNIQUE` index-key signed-zero collisions in one snapshot.
