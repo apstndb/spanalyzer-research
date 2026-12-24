@@ -656,6 +656,12 @@
       "document_kind": "concept"
     },
     {
+      "entry_id": "research/runtime-verification/optimizer-paths-20261224",
+      "path": "knowledge/research/runtime-verification/optimizer-paths-20261224.md",
+      "parent_entry_id": "research/runtime-verification/index",
+      "document_kind": "concept"
+    },
+    {
       "entry_id": "research/runtime-verification/optimizer-version-history",
       "path": "knowledge/research/runtime-verification/optimizer-version-history.md",
       "parent_entry_id": "research/runtime-verification/index",

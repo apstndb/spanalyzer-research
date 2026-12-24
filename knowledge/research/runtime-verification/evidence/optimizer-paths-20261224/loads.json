@@ -1,0 +1,254 @@
+[
+  {
+    "engine": "omni",
+    "load": "tiny",
+    "counts": {
+      "Orders": 8,
+      "Versions": 40,
+      "Details": 256
+    },
+    "package": "analyze_20261224_03_16_02UTC",
+    "first": "2026-12-24T03:18:35.018511+00:00",
+    "last": "2026-12-24T03:18:48.624272+00:00",
+    "sdk": "3.72.3",
+    "python": "3.13.7"
+  },
+  {
+    "engine": "omni",
+    "load": "many",
+    "counts": {
+      "Orders": 256,
+      "Versions": 4096,
+      "Details": 16384
+    },
+    "package": "analyze_20261224_03_18_56UTC",
+    "first": "2026-12-24T03:19:04.633686+00:00",
+    "last": "2026-12-24T03:19:18.582070+00:00",
+    "sdk": "3.72.3",
+    "python": "3.13.7"
+  },
+  {
+    "engine": "omni",
+    "load": "deep",
+    "counts": {
+      "Orders": 16,
+      "Versions": 4096,
+      "Details": 16384
+    },
+    "package": "analyze_20261224_03_19_27UTC",
+    "first": "2026-12-24T03:19:38.442697+00:00",
+    "last": "2026-12-24T03:19:57.362556+00:00",
+    "sdk": "3.72.3",
+    "python": "3.13.7"
+  },
+  {
+    "engine": "omni",
+    "load": "dense",
+    "counts": {
+      "Orders": 256,
+      "Versions": 4096,
+      "Details": 16384
+    },
+    "package": "analyze_20261224_03_20_06UTC",
+    "first": "2026-12-24T03:20:16.261171+00:00",
+    "last": "2026-12-24T03:20:32.033932+00:00",
+    "sdk": "3.72.3",
+    "python": "3.13.7"
+  },
+  {
+    "engine": "omni",
+    "load": "wide",
+    "counts": {
+      "Orders": 8,
+      "Versions": 256,
+      "Details": 32768
+    },
+    "package": "analyze_20261224_03_20_39UTC",
+    "first": "2026-12-24T03:20:49.774628+00:00",
+    "last": "2026-12-24T03:21:08.432593+00:00",
+    "sdk": "3.72.3",
+    "python": "3.13.7"
+  },
+  {
+    "engine": "omni",
+    "load": "s08",
+    "counts": {
+      "Orders": 8,
+      "Versions": 256,
+      "Details": 4096
+    },
+    "package": "analyze_20261224_03_22_24UTC",
+    "first": "2026-12-24T03:22:35.197347+00:00",
+    "last": "2026-12-24T03:22:49.368913+00:00",
+    "sdk": "3.72.3",
+    "python": "3.13.7"
+  },
+  {
+    "engine": "omni",
+    "load": "s16",
+    "counts": {
+      "Orders": 8,
+      "Versions": 256,
+      "Details": 8192
+    },
+    "package": "analyze_20261224_03_22_59UTC",
+    "first": "2026-12-24T03:23:12.754527+00:00",
+    "last": "2026-12-24T03:23:35.086789+00:00",
+    "sdk": "3.72.3",
+    "python": "3.13.7"
+  },
+  {
+    "engine": "omni",
+    "load": "s32",
+    "counts": {
+      "Orders": 8,
+      "Versions": 256,
+      "Details": 16384
+    },
+    "package": "analyze_20261224_03_23_45UTC",
+    "first": "2026-12-24T03:24:07.763088+00:00",
+    "last": "2026-12-24T03:24:30.693066+00:00",
+    "sdk": "3.72.3",
+    "python": "3.13.7"
+  },
+  {
+    "engine": "omni",
+    "load": "balanced",
+    "counts": {
+      "Orders": 8,
+      "Versions": 256,
+      "Details": 32768
+    },
+    "package": "analyze_20261224_03_24_43UTC",
+    "first": "2026-12-24T03:24:58.530753+00:00",
+    "last": "2026-12-24T03:25:23.351707+00:00",
+    "sdk": "3.72.3",
+    "python": "3.13.7"
+  },
+  {
+    "engine": "managed",
+    "load": "tiny",
+    "counts": {
+      "Orders": 8,
+      "Versions": 40,
+      "Details": 256
+    },
+    "package": "analyze_20261224_03_23_45UTC",
+    "first": "2026-12-24T03:24:58.779634+00:00",
+    "last": "2026-12-24T03:25:38.302924+00:00",
+    "sdk": "3.72.3",
+    "python": "3.13.7"
+  },
+  {
+    "engine": "managed",
+    "load": "many",
+    "counts": {
+      "Orders": 256,
+      "Versions": 4096,
+      "Details": 16384
+    },
+    "package": "analyze_20261224_03_25_58UTC",
+    "first": "2026-12-24T03:26:13.163242+00:00",
+    "last": "2026-12-24T03:26:49.504375+00:00",
+    "sdk": "3.72.3",
+    "python": "3.13.7"
+  },
+  {
+    "engine": "managed",
+    "load": "deep",
+    "counts": {
+      "Orders": 16,
+      "Versions": 4096,
+      "Details": 16384
+    },
+    "package": "analyze_20261224_03_27_09UTC",
+    "first": "2026-12-24T03:27:23.954869+00:00",
+    "last": "2026-12-24T03:28:01.730655+00:00",
+    "sdk": "3.72.3",
+    "python": "3.13.7"
+  },
+  {
+    "engine": "managed",
+    "load": "dense",
+    "counts": {
+      "Orders": 256,
+      "Versions": 4096,
+      "Details": 16384
+    },
+    "package": "analyze_20261224_03_28_21UTC",
+    "first": "2026-12-24T03:28:40.751310+00:00",
+    "last": "2026-12-24T03:29:20.670570+00:00",
+    "sdk": "3.72.3",
+    "python": "3.13.7"
+  },
+  {
+    "engine": "managed",
+    "load": "wide",
+    "counts": {
+      "Orders": 8,
+      "Versions": 256,
+      "Details": 32768
+    },
+    "package": "analyze_20261224_03_29_38UTC",
+    "first": "2026-12-24T03:29:58.983673+00:00",
+    "last": "2026-12-24T03:30:38.304686+00:00",
+    "sdk": "3.72.3",
+    "python": "3.13.7"
+  },
+  {
+    "engine": "managed",
+    "load": "s08",
+    "counts": {
+      "Orders": 8,
+      "Versions": 256,
+      "Details": 4096
+    },
+    "package": "analyze_20261224_03_30_54UTC",
+    "first": "2026-12-24T03:31:16.318741+00:00",
+    "last": "2026-12-24T03:31:57.252814+00:00",
+    "sdk": "3.72.3",
+    "python": "3.13.7"
+  },
+  {
+    "engine": "managed",
+    "load": "s16",
+    "counts": {
+      "Orders": 8,
+      "Versions": 256,
+      "Details": 8192
+    },
+    "package": "analyze_20261224_03_32_11UTC",
+    "first": "2026-12-24T03:32:33.336734+00:00",
+    "last": "2026-12-24T03:33:13.869477+00:00",
+    "sdk": "3.72.3",
+    "python": "3.13.7"
+  },
+  {
+    "engine": "managed",
+    "load": "s32",
+    "counts": {
+      "Orders": 8,
+      "Versions": 256,
+      "Details": 16384
+    },
+    "package": "analyze_20261224_03_33_28UTC",
+    "first": "2026-12-24T03:33:46.538187+00:00",
+    "last": "2026-12-24T03:34:23.576960+00:00",
+    "sdk": "3.72.3",
+    "python": "3.13.7"
+  },
+  {
+    "engine": "managed",
+    "load": "balanced",
+    "counts": {
+      "Orders": 8,
+      "Versions": 256,
+      "Details": 32768
+    },
+    "package": "analyze_20261224_03_34_42UTC",
+    "first": "2026-12-24T03:35:03.405677+00:00",
+    "last": "2026-12-24T03:35:40.883541+00:00",
+    "sdk": "3.72.3",
+    "python": "3.13.7"
+  }
+]
