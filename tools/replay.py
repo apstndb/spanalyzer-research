@@ -22,6 +22,7 @@ LOCAL = [
     "fk-index-resolution-20261118/verify.py",
     "fk-key-permutations-20261221/verify.py",
     "fts-index-choice-20260915/verify.py",
+    "group-access-20261224/verify.py",
     "group-plan-20261222/verify.py",
     "join-matrix-20260916/verify.py",
     "json-cross-engine-20261010/verify.py",

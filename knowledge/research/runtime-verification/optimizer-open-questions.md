@@ -5,6 +5,9 @@ description: What the current evidence leaves unresolved about Spanner optimizer
 tags: [spanner-omni, managed-spanner, query-plan, profile, optimizer, research-questions]
 status: draft
 sources:
+  - id: group-access
+    resource: group-access-20261224.md
+    title: Grouped access paths after UNNEST and distinct active keys on managed Spanner and Spanner Omni
   - id: managed-first-use
     resource: managed-first-use-20261224.md
     title: Managed replay of foreign key validation, signed-zero projections and statistics first use
@@ -218,6 +221,8 @@ In [seven query forms](omni-open-review-20261222.md#q8), repeated and distinct b
 
 In [December 24 Omni controls](omni-first-use-integrity-20261224.md#q8), a referenced constant-only CTE with no table scan still reported `v4` on an API `v5` request, two unused table references shifted the `UNION ALL` threshold from five arms down to three, unused constant CTEs left the threshold unchanged, and all 26 statement-hinted `v5` controls stayed at `v5`. A join without `UNION ALL` or `WITH` changed from `v5` to `v4` at five inputs.
 
+In the December 24, 2026 [effective version check](group-access-20261224.md#effective-version), the fixed-output `Entries` queries on managed Spanner and `amd64` Omni illustrate why the distinction matters. Requesting optimizer version 5 through API query options reported effective version 4, whereas combining API version 5 with an explicit statement hint `@{OPTIMIZER_VERSION=5}` reported effective version 5 and changed the plan from two `Hash Aggregate` operators to one `Stream Aggregate` operator with identical scan work.
+
 **Next test** — Compare scalar subqueries on Omni and replay the four-way and five-way joins and referenced constant-only CTE on managed Spanner to test whether the threshold applies across general query forms.
 
 ### Q11
@@ -263,6 +268,10 @@ The [independent loads](omni-optimizer-counterprobes-20261217.md#q16) matched th
 [Two Omni builds](omni-deleted-rows-20261220.md) reported 40,000, 0, 0, then 40,000 in `deleted_rows_scanned` at one fixed read timestamp while returning the same 100 visible rows and plan per path. The relevant writes varied by indexed columns and by ranges at compaction, and we have not repeated this sequence on managed Spanner.
 
 In the [logical delete controls](storage-probes-20261222.md#logical-deletes), both Omni builds counted 9,000 deleted rows on the null equality and `NULL_FILTERED` token paths before compaction and zero afterward. Restricting the time range to survivors avoided all deleted rows on the first path only. The [managed replay](managed-observe-20261222.md#replaying-the-storage-suite) matched these controls. The leading predicates still differ, and the fixed-time, two-compaction comparison above remains open.
+
+On [the 9,000-row `Entries` loads](group-access-20261224.md#joining-after-unnest), automatic final joins at versions 6 through 9 used point lookups on managed Spanner and a full scan on both tested Omni architectures. Forced paths matched across the three targets.
+
+In the December 24, 2026 [distinct active keys comparison](group-access-20261224.md#distinct-active-keys), managed Spanner and both Spanner Omni `2026.r5.2` architectures agreed across 128 read-only cases per target on `Items`. Ordinary `ItemsByDeletedRef(DeletedAt, RefKey)` used distinct-key seeks (`distinct + 1`) on several active-key distributions where `NULL_FILTERED` `ItemsByActiveRef(IsActive, RefKey)` scanned all active rows with `Seek Count` absent, and hard-deleting 800 extra active keys before `ANALYZE` added 800 deleted rows scanned only on the filtered path while soft delete-and-restore cycles matched the base counts. On managed Spanner and `amd64` Omni controls, `GROUPBY_SCAN_OPTIMIZATION=TRUE` forced 40 scanned rows and 41 seeks on both indexes regardless of inactive key count or namespace overlap, whereas `FALSE` scanned all 200 active rows on both.
 
 **Next test** — Compare fixed historical reads on managed Spanner across two compactions. On Omni, repeat the moves on disjoint ranges of the same table. Use a longer idle control and compare sampled and idle ranges. If deleted counts fall, check the old snapshots again.
 
