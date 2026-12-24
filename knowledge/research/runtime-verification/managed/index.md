@@ -117,6 +117,7 @@ observation date.
 | 2026-12-22 UTC, GoogleSQL | Follow-up | Managed Spanner reproduced four wrong `ADD` decisions in 24 attempts and 12 missing and 12 extra IDs in 48 signed-zero updates. | [Foreign keys and signed zero](../managed-integrity-20261222.md) |
 | 2026-12-22 UTC, GoogleSQL | Follow-up | Switching statistics packages on the same audit rows changed the index choice at v5 through v9. All 270 grouping cases matched both Omni builds on reduced plans and scans. | [Managed replay and read-only observation](../managed-observe-20261222.md) |
 | 2026-12-22 UTC, GoogleSQL | First coverage | Reordering the lower bounds changed which column supplied `Timestamp Condition`. All 942 condition projections, row counts and aggregate results matched both Omni builds. | [Multiple timestamp columns](../timestamp-columns-20261222.md) |
+| 2026-12-24 UTC, GoogleSQL | Follow-up | Without a database role, read-write transaction permission alone did not authorize DML `PLAN`. A named role used conditional access and column grants. | [DML plan minimum access](../managed-dml-plan-20261224.md) |
 
 ## Publication and source context
 

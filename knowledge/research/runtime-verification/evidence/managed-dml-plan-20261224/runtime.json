@@ -1,0 +1,685 @@
+{
+  "runtime": "Managed Spanner, GoogleSQL",
+  "client": "cloud.google.com/go/spanner v1.96.2",
+  "query_mode": "PLAN",
+  "requested_version": "9",
+  "requested_package": "analyze_20261224_02_13_41UTC",
+  "seed_rows": 10000,
+  "permissions": {
+    "C": "spanner.sessions.create",
+    "B": "spanner.databases.beginOrRollbackReadWriteTransaction",
+    "W": "spanner.databases.write",
+    "S": "spanner.databases.select",
+    "D": "spanner.sessions.delete",
+    "R": "spanner.databases.read",
+    "O": "spanner.databases.beginReadOnlyTransaction",
+    "G": "spanner.databases.get",
+    "A": "spanner.databases.useRoleBasedAccess",
+    "L": "spanner.sessions.list"
+  },
+  "rpc": {
+    "none": {
+      "Start": "2026-12-24T02:14:06Z",
+      "End": "2026-12-24T02:14:06Z",
+      "Group": "",
+      "Actual": null,
+      "Create": {
+        "multiplexed": "PermissionDenied",
+        "regular": "PermissionDenied"
+      },
+      "Delete": {},
+      "AdminCleanup": {}
+    },
+    "f01": {
+      "Start": "2026-12-24T02:19:07Z",
+      "End": "2026-12-24T02:19:11Z",
+      "Group": "CBWSD",
+      "Actual": [
+        "spanner.databases.beginOrRollbackReadWriteTransaction",
+        "spanner.databases.select",
+        "spanner.databases.write",
+        "spanner.sessions.create",
+        "spanner.sessions.delete"
+      ],
+      "Create": {
+        "multiplexed": "OK",
+        "regular": "OK"
+      },
+      "Delete": {
+        "multiplexed": "ServerManaged",
+        "regular": "OK"
+      },
+      "AdminCleanup": {}
+    },
+    "f02": {
+      "Start": "2026-12-24T02:20:52Z",
+      "End": "2026-12-24T02:20:57Z",
+      "Group": "CB",
+      "Actual": [
+        "spanner.databases.beginOrRollbackReadWriteTransaction",
+        "spanner.sessions.create"
+      ],
+      "Create": {
+        "multiplexed": "OK",
+        "regular": "OK"
+      },
+      "Delete": {
+        "multiplexed": "ServerManaged",
+        "regular": "PermissionDenied"
+      },
+      "AdminCleanup": {
+        "regular": "OK"
+      }
+    },
+    "f03": {
+      "Start": "2026-12-24T02:21:05Z",
+      "End": "2026-12-24T02:21:09Z",
+      "Group": "CBS",
+      "Actual": [
+        "spanner.databases.beginOrRollbackReadWriteTransaction",
+        "spanner.databases.select",
+        "spanner.sessions.create"
+      ],
+      "Create": {
+        "multiplexed": "OK",
+        "regular": "OK"
+      },
+      "Delete": {
+        "multiplexed": "ServerManaged",
+        "regular": "PermissionDenied"
+      },
+      "AdminCleanup": {
+        "regular": "OK"
+      }
+    },
+    "f04": {
+      "Start": "2026-12-24T02:21:16Z",
+      "End": "2026-12-24T02:21:20Z",
+      "Group": "CBWS",
+      "Actual": [
+        "spanner.databases.beginOrRollbackReadWriteTransaction",
+        "spanner.databases.select",
+        "spanner.databases.write",
+        "spanner.sessions.create"
+      ],
+      "Create": {
+        "multiplexed": "OK",
+        "regular": "OK"
+      },
+      "Delete": {
+        "multiplexed": "ServerManaged",
+        "regular": "PermissionDenied"
+      },
+      "AdminCleanup": {
+        "regular": "OK"
+      }
+    },
+    "f05": {
+      "Start": "2026-12-24T02:21:26Z",
+      "End": "2026-12-24T02:21:31Z",
+      "Group": "CBW",
+      "Actual": [
+        "spanner.databases.beginOrRollbackReadWriteTransaction",
+        "spanner.databases.write",
+        "spanner.sessions.create"
+      ],
+      "Create": {
+        "multiplexed": "OK",
+        "regular": "OK"
+      },
+      "Delete": {
+        "multiplexed": "ServerManaged",
+        "regular": "PermissionDenied"
+      },
+      "AdminCleanup": {
+        "regular": "OK"
+      }
+    },
+    "f06": {
+      "Start": "2026-12-24T02:21:37Z",
+      "End": "2026-12-24T02:21:41Z",
+      "Group": "CBWSD",
+      "Actual": [
+        "spanner.databases.beginOrRollbackReadWriteTransaction",
+        "spanner.databases.select",
+        "spanner.databases.write",
+        "spanner.sessions.create",
+        "spanner.sessions.delete"
+      ],
+      "Create": {
+        "multiplexed": "OK",
+        "regular": "OK"
+      },
+      "Delete": {
+        "multiplexed": "ServerManaged",
+        "regular": "OK"
+      },
+      "AdminCleanup": {}
+    },
+    "f07": {
+      "Start": "2026-12-24T02:22:50Z",
+      "End": "2026-12-24T02:22:52Z",
+      "Group": "CSW",
+      "Actual": [
+        "spanner.databases.select",
+        "spanner.databases.write",
+        "spanner.sessions.create"
+      ],
+      "Create": {
+        "multiplexed": "OK",
+        "regular": "OK"
+      },
+      "Delete": {
+        "multiplexed": "ServerManaged",
+        "regular": "PermissionDenied"
+      },
+      "AdminCleanup": {
+        "regular": "OK"
+      }
+    },
+    "f08": {
+      "Start": "2026-12-24T02:24:17Z",
+      "End": "2026-12-24T02:24:18Z",
+      "Group": "BSW",
+      "Actual": [
+        "spanner.databases.beginOrRollbackReadWriteTransaction",
+        "spanner.databases.select",
+        "spanner.databases.write"
+      ],
+      "Create": {
+        "multiplexed": "PermissionDenied",
+        "regular": "PermissionDenied"
+      },
+      "Delete": {},
+      "AdminCleanup": {}
+    },
+    "f09": {
+      "Start": "2026-12-24T02:25:27Z",
+      "End": "2026-12-24T02:25:31Z",
+      "Group": "CBSRODG",
+      "Actual": [
+        "spanner.databases.beginOrRollbackReadWriteTransaction",
+        "spanner.databases.beginReadOnlyTransaction",
+        "spanner.databases.get",
+        "spanner.databases.read",
+        "spanner.databases.select",
+        "spanner.sessions.create",
+        "spanner.sessions.delete"
+      ],
+      "Create": {
+        "multiplexed": "OK",
+        "regular": "OK"
+      },
+      "Delete": {
+        "multiplexed": "ServerManaged",
+        "regular": "OK"
+      },
+      "AdminCleanup": {}
+    },
+    "f10": {
+      "Start": "2026-12-24T02:26:55Z",
+      "End": "2026-12-24T02:26:59Z",
+      "Group": "CBWS",
+      "Actual": [
+        "spanner.databases.beginOrRollbackReadWriteTransaction",
+        "spanner.databases.select",
+        "spanner.databases.write",
+        "spanner.sessions.create"
+      ],
+      "Create": {
+        "multiplexed": "OK",
+        "regular": "OK"
+      },
+      "Delete": {
+        "multiplexed": "ServerManaged",
+        "regular": "PermissionDenied"
+      },
+      "AdminCleanup": {
+        "regular": "OK"
+      }
+    }
+  },
+  "go": {
+    "g01": {
+      "Start": "2026-12-24T02:27:18Z",
+      "End": "2026-12-24T02:27:19Z",
+      "Group": "CBWS",
+      "DBRole": "",
+      "Actual": [
+        "spanner.databases.beginOrRollbackReadWriteTransaction",
+        "spanner.databases.select",
+        "spanner.databases.write",
+        "spanner.sessions.create"
+      ],
+      "Other": null
+    },
+    "g02": {
+      "Start": "2026-12-24T02:28:45Z",
+      "End": "2026-12-24T02:28:47Z",
+      "Group": "CBS",
+      "DBRole": "",
+      "Actual": [
+        "spanner.databases.beginOrRollbackReadWriteTransaction",
+        "spanner.databases.select",
+        "spanner.sessions.create"
+      ],
+      "Other": null
+    },
+    "g03": {
+      "Start": "2026-12-24T02:30:13Z",
+      "End": "2026-12-24T02:30:14Z",
+      "Group": "CBW",
+      "DBRole": "",
+      "Actual": [
+        "spanner.databases.beginOrRollbackReadWriteTransaction",
+        "spanner.databases.write",
+        "spanner.sessions.create"
+      ],
+      "Other": null
+    },
+    "g04": {
+      "Start": "2026-12-24T02:31:39Z",
+      "End": "2026-12-24T02:31:41Z",
+      "Group": "CSW",
+      "DBRole": "",
+      "Actual": [
+        "spanner.databases.select",
+        "spanner.databases.write",
+        "spanner.sessions.create"
+      ],
+      "Other": null
+    },
+    "g05": {
+      "Start": "2026-12-24T02:32:51Z",
+      "End": "2026-12-24T02:32:52Z",
+      "Group": "CBW",
+      "DBRole": "",
+      "Actual": [
+        "spanner.databases.beginOrRollbackReadWriteTransaction",
+        "spanner.databases.write",
+        "spanner.sessions.create"
+      ],
+      "Other": null
+    },
+    "LedgerDeleteKey": {
+      "Start": "2026-12-24T02:37:02Z",
+      "End": "2026-12-24T02:37:03Z",
+      "Group": "A",
+      "DBRole": "LedgerDeleteKey",
+      "Actual": [
+        "spanner.databases.useRoleBasedAccess"
+      ],
+      "Other": null
+    },
+    "LedgerDeleteOnly": {
+      "Start": "2026-12-24T02:37:06Z",
+      "End": "2026-12-24T02:37:06Z",
+      "Group": "A",
+      "DBRole": "LedgerDeleteOnly",
+      "Actual": [
+        "spanner.databases.useRoleBasedAccess"
+      ],
+      "Other": null
+    },
+    "LedgerDeletePart": {
+      "Start": "2026-12-24T02:37:09Z",
+      "End": "2026-12-24T02:37:10Z",
+      "Group": "A",
+      "DBRole": "LedgerDeletePart",
+      "Actual": [
+        "spanner.databases.useRoleBasedAccess"
+      ],
+      "Other": null
+    },
+    "LedgerEditor": {
+      "Start": "2026-12-24T02:37:11Z",
+      "End": "2026-12-24T02:37:12Z",
+      "Group": "A",
+      "DBRole": "LedgerEditor",
+      "Actual": [
+        "spanner.databases.useRoleBasedAccess"
+      ],
+      "Other": null
+    },
+    "LedgerInsertAmount": {
+      "Start": "2026-12-24T02:37:14Z",
+      "End": "2026-12-24T02:37:14Z",
+      "Group": "A",
+      "DBRole": "LedgerInsertAmount",
+      "Actual": [
+        "spanner.databases.useRoleBasedAccess"
+      ],
+      "Other": null
+    },
+    "LedgerInsertOnly": {
+      "Start": "2026-12-24T02:37:16Z",
+      "End": "2026-12-24T02:37:16Z",
+      "Group": "A",
+      "DBRole": "LedgerInsertOnly",
+      "Actual": [
+        "spanner.databases.useRoleBasedAccess"
+      ],
+      "Other": null
+    },
+    "LedgerInsertPartial": {
+      "Start": "2026-12-24T02:37:18Z",
+      "End": "2026-12-24T02:37:19Z",
+      "Group": "A",
+      "DBRole": "LedgerInsertPartial",
+      "Actual": [
+        "spanner.databases.useRoleBasedAccess"
+      ],
+      "Other": null
+    },
+    "LedgerInserter": {
+      "Start": "2026-12-24T02:37:20Z",
+      "End": "2026-12-24T02:37:21Z",
+      "Group": "A",
+      "DBRole": "LedgerInserter",
+      "Actual": [
+        "spanner.databases.useRoleBasedAccess"
+      ],
+      "Other": null
+    },
+    "LedgerNobody": {
+      "Start": "2026-12-24T02:37:22Z",
+      "End": "2026-12-24T02:37:23Z",
+      "Group": "A",
+      "DBRole": "LedgerNobody",
+      "Actual": [
+        "spanner.databases.useRoleBasedAccess"
+      ],
+      "Other": null
+    },
+    "LedgerRemover": {
+      "Start": "2026-12-24T02:37:25Z",
+      "End": "2026-12-24T02:37:26Z",
+      "Group": "A",
+      "DBRole": "LedgerRemover",
+      "Actual": [
+        "spanner.databases.useRoleBasedAccess"
+      ],
+      "Other": null
+    },
+    "LedgerUpdateKey": {
+      "Start": "2026-12-24T02:37:27Z",
+      "End": "2026-12-24T02:37:28Z",
+      "Group": "A",
+      "DBRole": "LedgerUpdateKey",
+      "Actual": [
+        "spanner.databases.useRoleBasedAccess"
+      ],
+      "Other": null
+    },
+    "LedgerUpdateNoSelect": {
+      "Start": "2026-12-24T02:37:29Z",
+      "End": "2026-12-24T02:37:30Z",
+      "Group": "A",
+      "DBRole": "LedgerUpdateNoSelect",
+      "Actual": [
+        "spanner.databases.useRoleBasedAccess"
+      ],
+      "Other": null
+    },
+    "LedgerUpdateOnly": {
+      "Start": "2026-12-24T02:37:32Z",
+      "End": "2026-12-24T02:37:32Z",
+      "Group": "A",
+      "DBRole": "LedgerUpdateOnly",
+      "Actual": [
+        "spanner.databases.useRoleBasedAccess"
+      ],
+      "Other": null
+    },
+    "LedgerUpdatePart": {
+      "Start": "2026-12-24T02:37:34Z",
+      "End": "2026-12-24T02:37:34Z",
+      "Group": "A",
+      "DBRole": "LedgerUpdatePart",
+      "Actual": [
+        "spanner.databases.useRoleBasedAccess"
+      ],
+      "Other": null
+    },
+    "LedgerUpdateValue": {
+      "Start": "2026-12-24T02:37:36Z",
+      "End": "2026-12-24T02:37:36Z",
+      "Group": "A",
+      "DBRole": "LedgerUpdateValue",
+      "Actual": [
+        "spanner.databases.useRoleBasedAccess"
+      ],
+      "Other": null
+    },
+    "LedgerViewer": {
+      "Start": "2026-12-24T02:37:38Z",
+      "End": "2026-12-24T02:37:39Z",
+      "Group": "A",
+      "DBRole": "LedgerViewer",
+      "Actual": [
+        "spanner.databases.useRoleBasedAccess"
+      ],
+      "Other": null
+    },
+    "LedgerWriteOnly": {
+      "Start": "2026-12-24T02:37:40Z",
+      "End": "2026-12-24T02:37:41Z",
+      "Group": "A",
+      "DBRole": "LedgerWriteOnly",
+      "Actual": [
+        "spanner.databases.useRoleBasedAccess"
+      ],
+      "Other": null
+    },
+    "LedgerWriter": {
+      "Start": "2026-12-24T02:37:42Z",
+      "End": "2026-12-24T02:37:43Z",
+      "Group": "A",
+      "DBRole": "LedgerWriter",
+      "Actual": [
+        "spanner.databases.useRoleBasedAccess"
+      ],
+      "Other": null
+    },
+    "omit-SELECT-TenantId": {
+      "Start": "2026-12-24T02:39:51Z",
+      "End": "2026-12-24T02:39:52Z",
+      "Group": "A",
+      "DBRole": "LedgerNobody",
+      "Actual": [
+        "spanner.databases.useRoleBasedAccess"
+      ],
+      "Other": null
+    },
+    "omit-SELECT-ShardId": {
+      "Start": "2026-12-24T02:40:05Z",
+      "End": "2026-12-24T02:40:06Z",
+      "Group": "A",
+      "DBRole": "LedgerNobody",
+      "Actual": [
+        "spanner.databases.useRoleBasedAccess"
+      ],
+      "Other": null
+    },
+    "omit-SELECT-Seq": {
+      "Start": "2026-12-24T02:40:15Z",
+      "End": "2026-12-24T02:40:16Z",
+      "Group": "A",
+      "DBRole": "LedgerNobody",
+      "Actual": [
+        "spanner.databases.useRoleBasedAccess"
+      ],
+      "Other": null
+    },
+    "omit-SELECT-Bucket": {
+      "Start": "2026-12-24T02:40:25Z",
+      "End": "2026-12-24T02:40:26Z",
+      "Group": "A",
+      "DBRole": "LedgerNobody",
+      "Actual": [
+        "spanner.databases.useRoleBasedAccess"
+      ],
+      "Other": null
+    },
+    "omit-SELECT-Amount": {
+      "Start": "2026-12-24T02:39:40Z",
+      "End": "2026-12-24T02:39:41Z",
+      "Group": "A",
+      "DBRole": "LedgerNobody",
+      "Actual": [
+        "spanner.databases.useRoleBasedAccess"
+      ],
+      "Other": null
+    },
+    "omit-SELECT-all": {
+      "Start": "2026-12-24T02:40:38Z",
+      "End": "2026-12-24T02:40:39Z",
+      "Group": "A",
+      "DBRole": "LedgerNobody",
+      "Actual": [
+        "spanner.databases.useRoleBasedAccess"
+      ],
+      "Other": null
+    },
+    "omit-INSERT-TenantId": {
+      "Start": "2026-12-24T02:39:53Z",
+      "End": "2026-12-24T02:39:54Z",
+      "Group": "A",
+      "DBRole": "LedgerInsertPartial",
+      "Actual": [
+        "spanner.databases.useRoleBasedAccess"
+      ],
+      "Other": null
+    },
+    "omit-INSERT-ShardId": {
+      "Start": "2026-12-24T02:40:08Z",
+      "End": "2026-12-24T02:40:08Z",
+      "Group": "A",
+      "DBRole": "LedgerInsertPartial",
+      "Actual": [
+        "spanner.databases.useRoleBasedAccess"
+      ],
+      "Other": null
+    },
+    "omit-INSERT-Seq": {
+      "Start": "2026-12-24T02:40:18Z",
+      "End": "2026-12-24T02:40:19Z",
+      "Group": "A",
+      "DBRole": "LedgerInsertPartial",
+      "Actual": [
+        "spanner.databases.useRoleBasedAccess"
+      ],
+      "Other": null
+    },
+    "omit-INSERT-Bucket": {
+      "Start": "2026-12-24T02:40:28Z",
+      "End": "2026-12-24T02:40:29Z",
+      "Group": "A",
+      "DBRole": "LedgerInsertPartial",
+      "Actual": [
+        "spanner.databases.useRoleBasedAccess"
+      ],
+      "Other": null
+    },
+    "omit-INSERT-Amount": {
+      "Start": "2026-12-24T02:39:43Z",
+      "End": "2026-12-24T02:39:44Z",
+      "Group": "A",
+      "DBRole": "LedgerInsertPartial",
+      "Actual": [
+        "spanner.databases.useRoleBasedAccess"
+      ],
+      "Other": null
+    },
+    "omit-INSERT-all": {
+      "Start": "2026-12-24T02:40:41Z",
+      "End": "2026-12-24T02:40:42Z",
+      "Group": "A",
+      "DBRole": "LedgerInsertPartial",
+      "Actual": [
+        "spanner.databases.useRoleBasedAccess"
+      ],
+      "Other": null
+    }
+  },
+  "role_gates": {
+    "only-A": {
+      "UTC": "2026-12-24T02:35:03Z",
+      "Effective": [
+        "spanner.databases.useRoleBasedAccess"
+      ],
+      "Sessions": {
+        "": "PermissionDenied",
+        "LedgerDenied": "PermissionDenied",
+        "LedgerWriter": "PermissionDenied"
+      }
+    },
+    "combined": {
+      "UTC": "2026-12-24T02:36:58Z",
+      "Effective": [
+        "spanner.databases.useRoleBasedAccess"
+      ],
+      "Sessions": {
+        "": "PermissionDenied",
+        "LedgerDenied": "PermissionDenied",
+        "LedgerWriter": "OK"
+      }
+    },
+    "only-use": {
+      "UTC": "2026-12-24T02:42:16Z",
+      "Effective": null,
+      "Sessions": {
+        "": "PermissionDenied",
+        "LedgerDenied": "PermissionDenied",
+        "LedgerWriter": "PermissionDenied"
+      }
+    }
+  },
+  "initial_role_ddl": [
+    "CREATE ROLE LedgerDeleteKey",
+    "CREATE ROLE LedgerDeleteOnly",
+    "CREATE ROLE LedgerEditor",
+    "CREATE ROLE LedgerInsertOnly",
+    "CREATE ROLE LedgerInserter",
+    "CREATE ROLE LedgerNobody",
+    "CREATE ROLE LedgerRemover",
+    "CREATE ROLE LedgerUpdateKey",
+    "CREATE ROLE LedgerUpdateOnly",
+    "CREATE ROLE LedgerUpdatePart",
+    "CREATE ROLE LedgerUpdateValue",
+    "CREATE ROLE LedgerViewer",
+    "CREATE ROLE LedgerWriteOnly",
+    "CREATE ROLE LedgerWriter",
+    "CREATE ROLE LedgerInsertAmount",
+    "CREATE ROLE LedgerInsertPartial",
+    "CREATE ROLE LedgerDeletePart",
+    "CREATE ROLE LedgerUpdateNoSelect",
+    "CREATE ROLE LedgerDenied",
+    "GRANT SELECT (TenantId, ShardId, Seq), DELETE ON TABLE Ledger TO ROLE LedgerDeleteKey",
+    "GRANT DELETE ON TABLE Ledger TO ROLE LedgerDeleteOnly",
+    "GRANT SELECT, UPDATE ON TABLE Ledger TO ROLE LedgerEditor",
+    "GRANT INSERT ON TABLE Ledger TO ROLE LedgerInsertOnly",
+    "GRANT SELECT, INSERT ON TABLE Ledger TO ROLE LedgerInserter",
+    "GRANT SELECT, DELETE ON TABLE Ledger TO ROLE LedgerRemover",
+    "GRANT SELECT (TenantId, ShardId, Seq), UPDATE (Amount) ON TABLE Ledger TO ROLE LedgerUpdateKey",
+    "GRANT UPDATE ON TABLE Ledger TO ROLE LedgerUpdateOnly",
+    "GRANT SELECT (TenantId, ShardId), UPDATE (Amount) ON TABLE Ledger TO ROLE LedgerUpdatePart",
+    "GRANT SELECT (TenantId, ShardId, Seq, Amount), UPDATE (Amount) ON TABLE Ledger TO ROLE LedgerUpdateValue",
+    "GRANT SELECT ON TABLE Ledger TO ROLE LedgerViewer",
+    "GRANT INSERT, UPDATE, DELETE ON TABLE Ledger TO ROLE LedgerWriteOnly",
+    "GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE Ledger TO ROLE LedgerWriter",
+    "GRANT SELECT (Amount), INSERT ON TABLE Ledger TO ROLE LedgerInsertAmount",
+    "GRANT INSERT (TenantId, ShardId, Seq, Bucket) ON TABLE Ledger TO ROLE LedgerInsertPartial",
+    "GRANT SELECT (TenantId, ShardId), DELETE ON TABLE Ledger TO ROLE LedgerDeletePart",
+    "GRANT UPDATE (Amount) ON TABLE Ledger TO ROLE LedgerUpdateNoSelect"
+  ],
+  "role_binding": {
+    "role": "roles/spanner.databaseRoleUser",
+    "conditions": [
+      "resource.type == \"spanner.googleapis.com/DatabaseRole\" && (resource.name.endsWith(\"/LedgerDeleteKey\") || resource.name.endsWith(\"/LedgerDeleteOnly\") || resource.name.endsWith(\"/LedgerDeletePart\") || resource.name.endsWith(\"/LedgerEditor\") || resource.name.endsWith(\"/LedgerInsertAmount\"))",
+      "resource.type == \"spanner.googleapis.com/DatabaseRole\" && (resource.name.endsWith(\"/LedgerInsertOnly\") || resource.name.endsWith(\"/LedgerInsertPartial\") || resource.name.endsWith(\"/LedgerInserter\") || resource.name.endsWith(\"/LedgerNobody\") || resource.name.endsWith(\"/LedgerRemover\"))",
+      "resource.type == \"spanner.googleapis.com/DatabaseRole\" && (resource.name.endsWith(\"/LedgerUpdateKey\") || resource.name.endsWith(\"/LedgerUpdateNoSelect\") || resource.name.endsWith(\"/LedgerUpdateOnly\") || resource.name.endsWith(\"/LedgerUpdatePart\") || resource.name.endsWith(\"/LedgerUpdateValue\"))",
+      "resource.type == \"spanner.googleapis.com/DatabaseRole\" && (resource.name.endsWith(\"/LedgerViewer\") || resource.name.endsWith(\"/LedgerWriteOnly\") || resource.name.endsWith(\"/LedgerWriter\"))"
+    ]
+  }
+}

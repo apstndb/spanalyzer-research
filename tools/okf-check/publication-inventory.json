@@ -242,6 +242,12 @@
       "document_kind": "concept"
     },
     {
+      "entry_id": "research/runtime-verification/managed-dml-plan-20261224",
+      "path": "knowledge/research/runtime-verification/managed-dml-plan-20261224.md",
+      "parent_entry_id": "research/runtime-verification/index",
+      "document_kind": "concept"
+    },
+    {
       "entry_id": "research/runtime-verification/managed-documentation-delta-revalidation-20261029",
       "path": "knowledge/research/runtime-verification/managed-documentation-delta-revalidation-20261029.md",
       "parent_entry_id": "research/runtime-verification/index",

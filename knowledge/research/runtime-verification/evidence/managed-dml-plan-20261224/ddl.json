@@ -1,0 +1,4 @@
+[
+  "CREATE TABLE Ledger (TenantId INT64 NOT NULL, ShardId INT64 NOT NULL, Seq INT64 NOT NULL, Bucket INT64 NOT NULL, Amount INT64 NOT NULL) PRIMARY KEY (TenantId, ShardId DESC, Seq)",
+  "CREATE INDEX LedgerByBucket ON Ledger(TenantId, Bucket) STORING (Amount)"
+]
