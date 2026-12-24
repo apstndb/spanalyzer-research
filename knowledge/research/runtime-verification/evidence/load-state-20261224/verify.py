@@ -131,6 +131,88 @@ def joins(engine, data, tables, shapes):
                              ("TableScan", "Entries", 900 if hashed else 62, 0, None, 62)]
 
 
+def prefix_model(arm, *, positions):
+    # The equality term is constant in both indexes. Visit each (RefKey, Id)
+    # group until its first surviving row, or exhaust the group if none survived.
+    # This models a counter pattern, not the implementation of the storage layer.
+    rows = []
+    for i in range(1000):
+        pk, ref = i, i % 40
+        if positions:
+            ref *= 2
+            if i >= 200:
+                ref += {"C": 80, "D": 1, "E": 40}.get(arm, 0)
+                if arm == "B" or (arm == "F" and i < 600):
+                    pk -= 1000
+        elif arm in "BC" and i >= 200:
+            ref = i
+        rows.append((ref, pk))
+    assert len({pk for _, pk in rows}) == 1000
+    visited = set()
+    deleted = 0
+    for ref, pk in sorted(rows):
+        if ref in visited:
+            continue
+        if 0 <= pk < 200:
+            visited.add(ref)
+        else:
+            deleted += 1
+    assert len(visited) == 40
+    return deleted
+
+
+def check_cli(data, *, positions):
+    # The fixture and capture objects can be passed directly to the published CLI.
+    assert data["cli"] == "e0c358e537a03b9bd66e245f33baf15a31dabab4"
+    assert data["omni_tag"] == "2026.r5.2" and data["platform"] == "linux/arm64"
+    assert data["image"] == "sha256:7b8bcc80c16693536016fb75ea5d9a344119f3709364e06161ecbdd6f255bf21"
+    if positions:
+        fixture = "29e4d2a0b366796bca91501dac87d4c23d9931afd2a7cf9e97308cddf1d5a967"
+        seed = "da08ee116f5985ce5cccf185cca16dec12e26780b06f5cf81cb58a0af441868b"
+        capture = "69ce6f11125d72714a67a0c71c69ea36b9879a840e6405602db1d4548fc2296d"
+    else:
+        fixture = "57bddd4d75642a43654beab4d14ad90e92071a8511328cc15067c7956c9c37a8"
+        seed = "bca81cf54d2a8e801454eeacde292630f3989355476e61e50e8640e57d836d4c"
+        capture = "ef8712261b437ffff70eb7342f016e2405d4a2ba08a8a198a19e9a536fc3ae44"
+    assert digest(data["fixture"]) == fixture and digest(data["capture"]) == capture
+    check = data["seed_check"]
+    # Seed digests cover sorted, length-prefixed protobuf ListValues, unlike the input JSON.
+    assert check["rows_sha256"] == seed
+    assert check["sql_sha256"] == digest(data["fixture"]["seed_check"]["sql"])
+    assert check["rows"] == (6 if positions else 4) and check["expected_rows_matched"] is True
+    assert check["unchanged_after_workload"] is True
+    assert at(data["before"]) < at(data["frozen"])
+    assert (at(data["after"]) - at(data["frozen"])).total_seconds() >= 180
+    assert data["capture_after_freeze_us"] >= 180_000_000
+    assert re.fullmatch(r"analyze_\d{8}_\d\d_\d\d_\d\dUTC", data["requested"])
+    assert data["columns"] == [
+        "id", "sql_sha256", "before_rows", "before_multiset_match", "after_rows",
+        "after_multiset_match", "before_baseline", "before_candidate", "after_candidate"]
+    assert data["observations"] == [
+        "version", "package", "target", "rows_scanned", "deleted_rows_scanned",
+        "Seek Count", "stream_aggregate", "hash_aggregate"]
+    assert len(data["rows"]) == (30 if positions else 32)
+    for case, row in zip(data["capture"]["pairs"], data["rows"], strict=True):
+        assert case["baseline_sql"] == case["candidate_sql"]
+        assert row[:2] == [case["case_id"], digest(case["baseline_sql"])]
+        assert row[2] == row[4] == 40 and row[3] is True and row[5] is True
+        arm, path, hint = row[0].split("-")
+        for obs, package in zip(row[6:], (None, None, data["requested"]), strict=True):
+            assert obs[:2] == [9, package]
+            assert all(type(n) is int for n in obs[3:] if n is not None)
+            if path == "base":
+                assert obs[2:] == ["Rows" + arm, 200, 800, None, 0, 2]
+                continue
+            ordinary = path in ("ordinary", "auto")
+            assert obs[2] == ("Ord" if ordinary else "Active") + arm
+            if hint == "TRUE":
+                # Observations in the two named fixtures, not an optimizer rule.
+                deleted = prefix_model(arm, positions=positions)
+                assert obs[3:] == [40, deleted, 41, 2, 0]
+            else:
+                assert obs[3:] == [200, 800, 1 if ordinary else None, 2, 0]
+
+
 def validate(data):
     assert data["sample_columns"] == [
         "case", "issued", "sql_sha256", "version_requested", "version_reported",
@@ -175,8 +257,11 @@ if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with assertions enabled")
     validate(json.loads((HERE / "measurements.json").read_bytes(), object_pairs_hook=unique))
+    check_cli(json.loads((HERE / "paired.json").read_bytes(), object_pairs_hook=unique), positions=False)
+    check_cli(json.loads((HERE / "positions.json").read_bytes(), object_pairs_hook=unique), positions=True)
     writes.validate(json.loads((HERE / "writes.json").read_bytes(), object_pairs_hook=unique))
     participants.validate(json.loads((HERE / "participants.json").read_bytes(), object_pairs_hook=unique))
+    print("Validated 124 additional CLI phase comparisons across two deletion controls.")
     print("Validated 192 DISTINCT and 252 join PLAN/PROFILE pairs, 1440 standalone writes, "
           "228 overlaps with restorations, 90 single-row transaction statistics rows, "
           "and 960 additional participant-control commits")

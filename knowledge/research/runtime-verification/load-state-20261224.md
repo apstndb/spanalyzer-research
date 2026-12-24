@@ -14,6 +14,12 @@ sources:
   - id: load-verifier
     resource: evidence/load-state-20261224/verify.py
     title: Offline integrity and coverage checks
+  - id: repeated-and-disjoint
+    resource: evidence/load-state-20261224/paired.json
+    title: CLI inputs and observations for repeated and disjoint index values
+  - id: controlled-position
+    resource: evidence/load-state-20261224/positions.json
+    title: CLI inputs and observations for the position of deleted entries
   - id: group-access
     resource: group-access-20261224.md
     title: Earlier grouped and distinct access paths
@@ -27,7 +33,7 @@ In a second comparison, index scans after marking or deleting 800 rows reported 
 
 The fixture generator, compact measurement records and offline verifier live in [inputs.py](evidence/load-state-20261224/inputs.py), [measurements.json](evidence/load-state-20261224/measurements.json), and [verify.py](evidence/load-state-20261224/verify.py). Run `python3 -B verify.py` offline in that evidence directory to check both this dataset and the adjacent write dataset in [update-costs-20261224.md](update-costs-20261224.md).
 
-The local `linux/arm64` runs used local image ID `sha256:09fbca681b5185bb223cae2b0d87276b47b7541f2a4901c4f28522f7ff27ce05`, and the independent `linux/amd64` runs used registry digest `sha256:7cc850b9f6a1846df120e66e2bfa75eb7d85d47ba13a711e2c189b5bab69a7a2`. These runtime identifiers were recorded outside the compact SQL and JSON evidence files and are not checked by `verify.py`. The hosts, clients and database layouts also varied.
+In the two studies archived in `measurements.json`, the local `linux/arm64` runs used image ID `sha256:09fbca681b5185bb223cae2b0d87276b47b7541f2a4901c4f28522f7ff27ce05`, and the independent `linux/amd64` runs used registry digest `sha256:7cc850b9f6a1846df120e66e2bfa75eb7d85d47ba13a711e2c189b5bab69a7a2`. These runtime identifiers were recorded outside the compact SQL and JSON evidence files and are not checked by `verify.py`. The hosts, clients and database layouts also varied.
 
 ## Final join after UNNEST
 
@@ -57,9 +63,60 @@ Four histories per kind ran across 6 stages and `4` query paths at requested and
 - Base-table scans used two `Hash` aggregates and reported 1,000 rows scanned and 0 deleted rows scanned on soft-deleted `Events`, compared with 200 and 800 respectively on physically deleted `HardEvents`.
 - Every `PLAN`/`PROFILE` pair retained identical relational projections. Treat live and deleted row counts as separate metrics without inferring sums or assuming persistence or compaction behavior.
 
-In the earlier [purge control](group-access-20261224.md#distinct-active-keys), adding and then removing 800 extra active keys on an already mixed `Items` seed before `ANALYZE` left the ordinary index at 40 rows scanned, 41 seeks, and 0 deleted rows scanned. Here, starting with 1,000 active rows (840 distinct keys) and deleting 800 in `HardEvents` left the ordinary index at 200 rows scanned, 1 seek, and 800 deleted rows scanned for an equal count of 40 distinct active keys. These observations do not isolate which difference between the two setups accounts for the change.
+In the earlier [purge control](group-access-20261224.md#distinct-active-keys), adding and then removing 800 extra active rows on an already mixed `Items` seed before `ANALYZE` left the ordinary index at 40 rows scanned, 41 seeks, and 0 deleted rows scanned. Those 800 rows had new primary keys but reused the original 40 `RefKey` values. Here, the 1,000 active rows started with 840 distinct `RefKey` values. Deleting the 800 rows with values outside the surviving set in `HardEvents` left the ordinary index at 200 rows scanned, 1 seek, and 800 deleted rows scanned for an equal count of 40 distinct active keys. These observations do not isolate which difference between the two setups accounts for the change.
 
 For reproduction, create the tables in [inputs.py](evidence/load-state-20261224/inputs.py) and use `seed()` and the imported `ENTRIES` base seed. Apply `physical()` to the DDL and changes when the tables coexist. Use `queries()` for the joins and `distinct()` for the four read paths. Wait for the commit of `CHANGE` before sampling the modified rows. Pin named `ANALYZE` packages with `ALLOW_GC=false`, wait at least `180 s` after first visibility, and verify `optimizer_statistics_package` in `PROFILE`. For the `amd64` physical delete run, only the `allow_gc` value was retained, without its confirmation timestamp.
+
+## Deleted entries and the first surviving row
+
+### Deleted-key distribution on Omni `arm64`
+
+Separate from the 192 comparisons above, a local single-server `linux/arm64` Spanner Omni `2026.r5.2` control contrasted the two distributions. In one fresh database, each of `RowsA` through `RowsD` had the same index layout (`Ord` on `(DeletedAt, RefKey)` and `NULL_FILTERED` `Active` on `(IsActive, RefKey)`, each suffixed by the table letter) and 1,000 active rows. The second commit deleted IDs `200..999`, leaving the same 200 rows and 40 distinct `RefKey` values in each table. The deleted rows in `RowsA` and `RowsD` reused the 40 active `RefKey` values. Those in `RowsB` and `RowsC` held 800 distinct values outside the surviving set.
+
+Across 32 cases the CLI compared results twice, first with no package pinned, then reusing the first baseline against a new frozen `ANALYZE` package after a 180-second wait. All 64 multiset comparisons matched at 40 rows. The scan counters in each case were unchanged across the two phases.
+
+| Read path | Rows scanned | Deleted rows scanned | Seek Count |
+| --- | ---: | ---: | ---: |
+| Automatic (ordinary) or forced ordinary, group-by optimization omitted or `FALSE` on the forced path | 200 | 800 | 1 |
+| Forced filtered index, optimization omitted or `FALSE` | 200 | 800 | Absent |
+| Base table | 200 | 800 | Absent |
+| Either forced index with `GROUPBY_SCAN_OPTIMIZATION=TRUE`, A and D | 40 | 0 | 41 |
+| Either forced index with `GROUPBY_SCAN_OPTIMIZATION=TRUE`, B and C | 40 | 800 | 41 |
+
+Index paths had two `Stream` aggregates and base scans had two `Hash` aggregates. Overlap and the number of distinct deleted values varied together. These additional controls ran only on Omni.
+
+### Holding the number of distinct deleted values fixed
+
+In a separate fresh database on the same single-server Omni setup, each of `RowsA` through `RowsF` used the same indexes and started with 1,000 active rows. The second commit deleted 800 rows per table. All retained `Id` values `0..199` and `RefKey = 2 * MOD(Id, 40)` (40 distinct live values). The deleted rows also had exactly 40 distinct values per table.
+
+Across 30 cases (60 comparisons at optimizer version 9), each phase matched 40 rows by multiset with unchanged scan counters. Automatic ordinary-index and forced `GROUPBY_SCAN_OPTIMIZATION=FALSE` scans read 200 live and 800 deleted rows. With `GROUPBY_SCAN_OPTIMIZATION=TRUE` on either forced index, scans read 40 live rows across 41 seeks. Only the deleted-row counts below varied.
+
+| Table | Deleted `RefKey` values and `Id` positions | Deleted rows scanned |
+| --- | --- | ---: |
+| `RowsA` | Shared values, `Id` above survivors | 0 |
+| `RowsB` | Shared values, negative `Id` | 800 |
+| `RowsC` | Higher disjoint even values | 800 |
+| `RowsD` | Interleaved odd values | 800 |
+| `RowsE` | 20 shared (higher `Id`) + 20 higher disjoint | 400 |
+| `RowsF` | All shared (half negative `Id`, half higher) | 400 |
+
+Before inspecting these six results, we predicted the counts by sorting on `(RefKey, Id)` at a constant leading index key. Count deleted entries up to the first surviving row per `RefKey`, or all entries if none survives. The rule matched all six tables and both indexes. It does not establish storage internals, predict optimizer choices, prove compaction, or extend the findings to managed Spanner. [verify.py](evidence/load-state-20261224/verify.py) checks the rule against both CLI archives.
+
+### Replay the CLI controls
+
+The standalone [spanalyzer CLI](https://github.com/apstndb/spanalyzer/tree/e0c358e537a03b9bd66e245f33baf15a31dabab4/cmd/spanalyzer) reported the `linux/arm64` manifest `sha256:7b8bcc80c16693536016fb75ea5d9a344119f3709364e06161ecbdd6f255bf21`. Local Docker inspection showed the same nine filesystem layers and configuration as the image index `09fbca…` above.
+
+From `evidence/load-state-20261224/`, use [paired.json](evidence/load-state-20261224/paired.json) for the four-table control or [positions.json](evidence/load-state-20261224/positions.json) for the six-table control. Each invocation starts its own local runtime. Write the fixture and capture to fresh paths.
+
+```sh
+input=paired.json
+work=$(mktemp -d) || exit 1
+jq -e '.fixture' "$input" > "$work/fixture.json" &&
+jq -e '.capture' "$input" > "$work/reads.json" &&
+spanalyzer profile compare --compare-analyze \
+  --fixture "$work/fixture.json" --capture "$work/reads.json" \
+  --optimizer-version 9 --omni-tag 2026.r5.2 --fixture-timeout 20m
+```
 
 ## Capture schema and clock boundaries
 
