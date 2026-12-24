@@ -900,6 +900,8 @@
     "managed-dml-plan-20261224/shapes.json": "dc6a368eebe34558e11a29f7dbe3e6f72252ffbc5742e2406eba3d4bb44cbfed",
     "managed-dml-plan-20261224/statements.json": "189aa90844ce6f7e4d052fedac256790a03b9e32caf58b7a6744f8d681c745b0",
     "managed-dml-plan-20261224/verify.py": "6280c1d8e00565149ba10e2ea50c90dcef8be9ff0cc1a2c865f89e02780f2a46",
+    "managed-first-use-20261224/measurements.json": "3cd3c967281ca8586d3659ea57d1a9504d5dcafcfd0e1af3c851db3202b439c7",
+    "managed-first-use-20261224/verify.py": "5978bacf9856c54dc5c8bc3798ea2464001b57e1fa53af4056ac5c3de81f020b",
     "managed-generated-reads-20261215/measure.go.txt": "e029be9e2406ef55b4ac4ad4b7e1e290a5eb13f97e3ecd4e5e718fda2c7397a6",
     "managed-generated-reads-20261215/observations.json": "9e338bea1e172608f823884938706627cd4070dcae13bcbf5e6a8eef1658f09b",
     "managed-generated-reads-20261215/prepare.py": "08da037766085c4a333c4d48e619637f22f1ed0254aa5d5360a64d39778dfe12",
