@@ -1,5 +1,5 @@
 {
-  "recorded_on": "2026-12-23",
+  "recorded_on": "2026-12-24",
   "scope": "All regular retained evidence files below this directory, excluding this manifest; hashes are integrity checks, not execution attestations.",
   "files": {
     "auto-parameter-types-20261207/array-before-after.sql": "afb7e0ff623507daff61cc4463846a992db0695053e0a5f7193ef213f200c440",
@@ -882,6 +882,16 @@
     "major-compaction-20261216/timing.csv": "ba6741bd7d848577341c8e6c412c77b88a88be737d6d08d29f61baa309edaaa1",
     "major-compaction-20261216/variation.csv": "2509a167ef4448a828184be487f06d8797c9e6aab4bc51450a42d13f5e6e9edd",
     "major-compaction-20261216/verify.py": "a54e70758873d81643d8ce5ccd01cc9b65a3fefd1e92d0ad58005ed0d82a13e2",
+    "managed-dml-plan-20261224/cleanup.txt": "5d7e68e4c6fd60664dca2eb90032ad0487a91b08a84b4882f47881199630a02c",
+    "managed-dml-plan-20261224/columns.json": "796254b92fe72bdea6381a0cb3e272c121123cdaa5fdff627f08d62302e30af8",
+    "managed-dml-plan-20261224/ddl.json": "cb35bf0f68496f5ae65be2d1c5509e12b1d9583a1407588bf32fa41eb036b664",
+    "managed-dml-plan-20261224/go.csv": "7baff98a835e32218a63a551e85365557c9426debbc5b9659683c4368cc12f3d",
+    "managed-dml-plan-20261224/roles.json": "6c28c39bb02674715847acaef44605db930bb79671aa5f5b33a3b515868f7221",
+    "managed-dml-plan-20261224/rpc.csv": "bf124b32fff1d19ee9e93ca2f9943bf1dd9fc15d9f2cc157fcb3060d9de26792",
+    "managed-dml-plan-20261224/runtime.json": "d4a608f0314e75628aa0f45ed554350a16daca7dc9a03a9b5baa53b279683c93",
+    "managed-dml-plan-20261224/shapes.json": "dc6a368eebe34558e11a29f7dbe3e6f72252ffbc5742e2406eba3d4bb44cbfed",
+    "managed-dml-plan-20261224/statements.json": "189aa90844ce6f7e4d052fedac256790a03b9e32caf58b7a6744f8d681c745b0",
+    "managed-dml-plan-20261224/verify.py": "14e3244d8fdf7fbd696aac31bd206a36f36e0376bfb36a9191d034e38a64915f",
     "managed-generated-reads-20261215/measure.go.txt": "e029be9e2406ef55b4ac4ad4b7e1e290a5eb13f97e3ecd4e5e718fda2c7397a6",
     "managed-generated-reads-20261215/observations.json": "9e338bea1e172608f823884938706627cd4070dcae13bcbf5e6a8eef1658f09b",
     "managed-generated-reads-20261215/prepare.py": "08da037766085c4a333c4d48e619637f22f1ed0254aa5d5360a64d39778dfe12",

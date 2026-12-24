@@ -78,7 +78,7 @@ An additional Go 1.26.12 cross-check using `cloud.google.com/go/spanner` `v1.96.
 
 ## Scope and proposed follow-up
 
-These results remain local to Omni and do not extrapolate to other SQL forms, managed Spanner, or minimum custom IAM permissions. The standard `roles/spanner.databaseReader` role ([IAM roles](https://docs.cloud.google.com/spanner/docs/iam)) lacks `spanner.databases.beginOrRollbackReadWriteTransaction` and `spanner.databases.write`, and no managed IAM experiment was run here. Whether a custom managed IAM role without `write` suffices for DML `PLAN` remains a separate untested managed control. Never test DML privileges with production read-only credentials or broaden production roles.
+These results remain local to Omni and do not extrapolate to other SQL forms, managed Spanner, or minimum custom IAM permissions. The standard `roles/spanner.databaseReader` role ([IAM roles](https://docs.cloud.google.com/spanner/docs/iam)) lacks `spanner.databases.beginOrRollbackReadWriteTransaction` and `spanner.databases.write`, and no managed IAM experiment was run here. A [subsequent managed test](managed-dml-plan-20261224.md) checked a custom role without `write` and a separate named-role path. Never test DML privileges with production read-only credentials or broaden production roles.
 
 The offline checks reproduce the sorted result digests from the seed and test the recorded counts and shapes for consistency. They cannot establish behavior on a new build. Run them from the repository root with [verify.py](evidence/group-plan-20261222/verify.py) (no database required).
 

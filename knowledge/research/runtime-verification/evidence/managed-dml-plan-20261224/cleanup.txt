@@ -1,0 +1,10 @@
+Ledger control passed, 10000 expected rows, 0 changes.
+2026-12-24T02:42:42Z Restricted bindings u to off
+Policy matches off
+Current permissions [] local policy bindings 0
+GetDatabase=NOT_FOUND inventory_equal=true at=2026-12-24T02:43:11Z
+Operator-only expiring getAccessToken grant on test account: false
+Temporary account deleted
+Temporary custom role marked deleted
+Temporary custom role marked deleted
+No live test service account or role remains.

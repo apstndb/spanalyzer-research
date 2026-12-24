@@ -1,0 +1,14 @@
+{
+  "read": "SELECT Amount FROM Ledger WHERE TenantId=1 AND ShardId=1 AND Seq=1",
+  "insert": "INSERT INTO Ledger (TenantId, ShardId, Seq, Bucket, Amount) VALUES (1, 1, 51, 0, 1)",
+  "duplicate": "INSERT INTO Ledger (TenantId, ShardId, Seq, Bucket, Amount) VALUES (1, 1, 1, 0, 1)",
+  "update": "UPDATE Ledger SET Amount=999 WHERE TenantId=1 AND ShardId=1 AND Seq=1",
+  "returning": "UPDATE Ledger SET Amount=999 WHERE TenantId=1 AND ShardId=1 AND Seq=1 THEN RETURN Amount",
+  "delete": "DELETE FROM Ledger WHERE TenantId=1 AND ShardId=1 AND Seq=1",
+  "constant": "SELECT 1",
+  "update_all": "UPDATE Ledger SET Amount=999 WHERE TRUE",
+  "delete_all": "DELETE FROM Ledger WHERE TRUE",
+  "insert_query": "INSERT INTO Ledger (TenantId, ShardId, Seq, Bucket, Amount) SELECT TenantId, ShardId, 51, Bucket, Amount FROM Ledger WHERE TenantId=1 AND ShardId=1 AND Seq=1",
+  "update_self": "UPDATE Ledger SET Amount=Amount+1 WHERE TenantId=1 AND ShardId=1 AND Seq=1",
+  "insert_returning": "INSERT INTO Ledger (TenantId, ShardId, Seq, Bucket, Amount) VALUES (1, 1, 51, 0, 1) THEN RETURN Amount"
+}

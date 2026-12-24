@@ -30,6 +30,7 @@ preserve the baseline.
 
 ## Selected investigations
 
+- [Minimum access observed for GoogleSQL DML plans](managed-dml-plan-20261224.md) separates database-wide IAM permissions from named-role grants in 576 direct RPC attempts and 420 Go client checks.
 - [Index choice, grouping and read-only observation on managed Spanner](managed-observe-20261222.md) replays the storage and grouping fixtures, changes one stored column and checks the CLI against direct requests.
 - [Choosing a Timestamp Condition across multiple columns](timestamp-columns-20261222.md) compares predicate order on three engines, with separate insert-only NULL controls on two Omni builds.
 - [What a zero-match scan counts on Spanner Omni](omni-scan-rechecks-20261222.md) tests overlapping writes, omitted NULLs, timestamp bounds, covering indexes and repeated statistics packages.

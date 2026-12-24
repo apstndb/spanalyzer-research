@@ -1,0 +1,421 @@
+batch,rights,role,statement,status,nodes,callback,calls
+g01,CBWS,,read,OK,31,1,CreateSession-multi=true ExecuteStreamingSql-PLAN Rollback
+g01,CBWS,,insert,OK,27,1,ExecuteStreamingSql-PLAN Rollback
+g01,CBWS,,duplicate,OK,27,1,ExecuteStreamingSql-PLAN Rollback
+g01,CBWS,,update,OK,34,1,ExecuteStreamingSql-PLAN Rollback
+g01,CBWS,,returning,OK,35,1,ExecuteStreamingSql-PLAN Rollback
+g01,CBWS,,delete,OK,33,1,ExecuteStreamingSql-PLAN Rollback
+g01,CBWS,,constant,OK,4,1,ExecuteStreamingSql-PLAN Rollback
+g01,CBWS,,update_all,OK,13,1,ExecuteStreamingSql-PLAN Rollback
+g01,CBWS,,delete_all,OK,12,1,ExecuteStreamingSql-PLAN Rollback
+g01,CBWS,,insert_query,OK,37,1,ExecuteStreamingSql-PLAN Rollback
+g01,CBWS,,update_self,OK,37,1,ExecuteStreamingSql-PLAN Rollback
+g01,CBWS,,insert_returning,OK,28,1,ExecuteStreamingSql-PLAN Rollback
+g02,CBS,,read,OK,31,1,CreateSession-multi=true ExecuteStreamingSql-PLAN Rollback
+g02,CBS,,insert,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+g02,CBS,,duplicate,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+g02,CBS,,update,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+g02,CBS,,returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+g02,CBS,,delete,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+g02,CBS,,constant,OK,4,1,ExecuteStreamingSql-PLAN Rollback
+g02,CBS,,update_all,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+g02,CBS,,delete_all,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+g02,CBS,,insert_query,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+g02,CBS,,update_self,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+g02,CBS,,insert_returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+g03,CBW,,read,PermissionDenied,0,1,CreateSession-multi=true ExecuteStreamingSql-PLAN
+g03,CBW,,insert,OK,27,1,ExecuteStreamingSql-PLAN Rollback
+g03,CBW,,duplicate,OK,27,1,ExecuteStreamingSql-PLAN Rollback
+g03,CBW,,update,OK,34,1,ExecuteStreamingSql-PLAN Rollback
+g03,CBW,,returning,OK,35,1,ExecuteStreamingSql-PLAN Rollback
+g03,CBW,,delete,OK,33,1,ExecuteStreamingSql-PLAN Rollback
+g03,CBW,,constant,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+g03,CBW,,update_all,OK,13,1,ExecuteStreamingSql-PLAN Rollback
+g03,CBW,,delete_all,OK,12,1,ExecuteStreamingSql-PLAN Rollback
+g03,CBW,,insert_query,OK,37,1,ExecuteStreamingSql-PLAN Rollback
+g03,CBW,,update_self,OK,37,1,ExecuteStreamingSql-PLAN Rollback
+g03,CBW,,insert_returning,OK,28,1,ExecuteStreamingSql-PLAN Rollback
+g04,CSW,,read,PermissionDenied,0,1,CreateSession-multi=true ExecuteStreamingSql-PLAN
+g04,CSW,,insert,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+g04,CSW,,duplicate,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+g04,CSW,,update,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+g04,CSW,,returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+g04,CSW,,delete,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+g04,CSW,,constant,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+g04,CSW,,update_all,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+g04,CSW,,delete_all,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+g04,CSW,,insert_query,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+g04,CSW,,update_self,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+g04,CSW,,insert_returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+g05,CBW,,read,PermissionDenied,0,1,CreateSession-multi=true ExecuteStreamingSql-PLAN
+g05,CBW,,insert,OK,27,1,ExecuteStreamingSql-PLAN Rollback
+g05,CBW,,duplicate,OK,27,1,ExecuteStreamingSql-PLAN Rollback
+g05,CBW,,update,OK,34,1,ExecuteStreamingSql-PLAN Rollback
+g05,CBW,,returning,OK,35,1,ExecuteStreamingSql-PLAN Rollback
+g05,CBW,,delete,OK,33,1,ExecuteStreamingSql-PLAN Rollback
+g05,CBW,,constant,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+g05,CBW,,update_all,OK,13,1,ExecuteStreamingSql-PLAN Rollback
+g05,CBW,,delete_all,OK,12,1,ExecuteStreamingSql-PLAN Rollback
+g05,CBW,,insert_query,OK,37,1,ExecuteStreamingSql-PLAN Rollback
+g05,CBW,,update_self,OK,37,1,ExecuteStreamingSql-PLAN Rollback
+g05,CBW,,insert_returning,OK,28,1,ExecuteStreamingSql-PLAN Rollback
+LedgerDeleteKey,A,LedgerDeleteKey,read,PermissionDenied,0,1,CreateSession-multi=true ExecuteStreamingSql-PLAN
+LedgerDeleteKey,A,LedgerDeleteKey,insert,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerDeleteKey,A,LedgerDeleteKey,duplicate,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerDeleteKey,A,LedgerDeleteKey,update,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerDeleteKey,A,LedgerDeleteKey,returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerDeleteKey,A,LedgerDeleteKey,delete,OK,33,1,ExecuteStreamingSql-PLAN Rollback
+LedgerDeleteKey,A,LedgerDeleteKey,constant,OK,4,1,ExecuteStreamingSql-PLAN Rollback
+LedgerDeleteKey,A,LedgerDeleteKey,update_all,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerDeleteKey,A,LedgerDeleteKey,delete_all,OK,12,1,ExecuteStreamingSql-PLAN Rollback
+LedgerDeleteKey,A,LedgerDeleteKey,insert_query,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerDeleteKey,A,LedgerDeleteKey,update_self,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerDeleteKey,A,LedgerDeleteKey,insert_returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerDeleteOnly,A,LedgerDeleteOnly,read,PermissionDenied,0,1,CreateSession-multi=true ExecuteStreamingSql-PLAN
+LedgerDeleteOnly,A,LedgerDeleteOnly,insert,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerDeleteOnly,A,LedgerDeleteOnly,duplicate,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerDeleteOnly,A,LedgerDeleteOnly,update,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerDeleteOnly,A,LedgerDeleteOnly,returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerDeleteOnly,A,LedgerDeleteOnly,delete,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerDeleteOnly,A,LedgerDeleteOnly,constant,OK,4,1,ExecuteStreamingSql-PLAN Rollback
+LedgerDeleteOnly,A,LedgerDeleteOnly,update_all,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerDeleteOnly,A,LedgerDeleteOnly,delete_all,OK,12,1,ExecuteStreamingSql-PLAN Rollback
+LedgerDeleteOnly,A,LedgerDeleteOnly,insert_query,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerDeleteOnly,A,LedgerDeleteOnly,update_self,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerDeleteOnly,A,LedgerDeleteOnly,insert_returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerDeletePart,A,LedgerDeletePart,read,PermissionDenied,0,1,CreateSession-multi=true ExecuteStreamingSql-PLAN
+LedgerDeletePart,A,LedgerDeletePart,insert,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerDeletePart,A,LedgerDeletePart,duplicate,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerDeletePart,A,LedgerDeletePart,update,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerDeletePart,A,LedgerDeletePart,returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerDeletePart,A,LedgerDeletePart,delete,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerDeletePart,A,LedgerDeletePart,constant,OK,4,1,ExecuteStreamingSql-PLAN Rollback
+LedgerDeletePart,A,LedgerDeletePart,update_all,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerDeletePart,A,LedgerDeletePart,delete_all,OK,12,1,ExecuteStreamingSql-PLAN Rollback
+LedgerDeletePart,A,LedgerDeletePart,insert_query,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerDeletePart,A,LedgerDeletePart,update_self,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerDeletePart,A,LedgerDeletePart,insert_returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerEditor,A,LedgerEditor,read,OK,31,1,CreateSession-multi=true ExecuteStreamingSql-PLAN Rollback
+LedgerEditor,A,LedgerEditor,insert,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerEditor,A,LedgerEditor,duplicate,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerEditor,A,LedgerEditor,update,OK,34,1,ExecuteStreamingSql-PLAN Rollback
+LedgerEditor,A,LedgerEditor,returning,OK,35,1,ExecuteStreamingSql-PLAN Rollback
+LedgerEditor,A,LedgerEditor,delete,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerEditor,A,LedgerEditor,constant,OK,4,1,ExecuteStreamingSql-PLAN Rollback
+LedgerEditor,A,LedgerEditor,update_all,OK,13,1,ExecuteStreamingSql-PLAN Rollback
+LedgerEditor,A,LedgerEditor,delete_all,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerEditor,A,LedgerEditor,insert_query,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerEditor,A,LedgerEditor,update_self,OK,37,1,ExecuteStreamingSql-PLAN Rollback
+LedgerEditor,A,LedgerEditor,insert_returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerInsertAmount,A,LedgerInsertAmount,read,PermissionDenied,0,1,CreateSession-multi=true ExecuteStreamingSql-PLAN
+LedgerInsertAmount,A,LedgerInsertAmount,insert,OK,27,1,ExecuteStreamingSql-PLAN Rollback
+LedgerInsertAmount,A,LedgerInsertAmount,duplicate,OK,27,1,ExecuteStreamingSql-PLAN Rollback
+LedgerInsertAmount,A,LedgerInsertAmount,update,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerInsertAmount,A,LedgerInsertAmount,returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerInsertAmount,A,LedgerInsertAmount,delete,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerInsertAmount,A,LedgerInsertAmount,constant,OK,4,1,ExecuteStreamingSql-PLAN Rollback
+LedgerInsertAmount,A,LedgerInsertAmount,update_all,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerInsertAmount,A,LedgerInsertAmount,delete_all,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerInsertAmount,A,LedgerInsertAmount,insert_query,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerInsertAmount,A,LedgerInsertAmount,update_self,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerInsertAmount,A,LedgerInsertAmount,insert_returning,OK,28,1,ExecuteStreamingSql-PLAN Rollback
+LedgerInsertOnly,A,LedgerInsertOnly,read,PermissionDenied,0,1,CreateSession-multi=true ExecuteStreamingSql-PLAN
+LedgerInsertOnly,A,LedgerInsertOnly,insert,OK,27,1,ExecuteStreamingSql-PLAN Rollback
+LedgerInsertOnly,A,LedgerInsertOnly,duplicate,OK,27,1,ExecuteStreamingSql-PLAN Rollback
+LedgerInsertOnly,A,LedgerInsertOnly,update,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerInsertOnly,A,LedgerInsertOnly,returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerInsertOnly,A,LedgerInsertOnly,delete,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerInsertOnly,A,LedgerInsertOnly,constant,OK,4,1,ExecuteStreamingSql-PLAN Rollback
+LedgerInsertOnly,A,LedgerInsertOnly,update_all,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerInsertOnly,A,LedgerInsertOnly,delete_all,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerInsertOnly,A,LedgerInsertOnly,insert_query,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerInsertOnly,A,LedgerInsertOnly,update_self,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerInsertOnly,A,LedgerInsertOnly,insert_returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerInsertPartial,A,LedgerInsertPartial,read,PermissionDenied,0,1,CreateSession-multi=true ExecuteStreamingSql-PLAN
+LedgerInsertPartial,A,LedgerInsertPartial,insert,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerInsertPartial,A,LedgerInsertPartial,duplicate,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerInsertPartial,A,LedgerInsertPartial,update,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerInsertPartial,A,LedgerInsertPartial,returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerInsertPartial,A,LedgerInsertPartial,delete,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerInsertPartial,A,LedgerInsertPartial,constant,OK,4,1,ExecuteStreamingSql-PLAN Rollback
+LedgerInsertPartial,A,LedgerInsertPartial,update_all,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerInsertPartial,A,LedgerInsertPartial,delete_all,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerInsertPartial,A,LedgerInsertPartial,insert_query,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerInsertPartial,A,LedgerInsertPartial,update_self,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerInsertPartial,A,LedgerInsertPartial,insert_returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerInserter,A,LedgerInserter,read,OK,31,1,CreateSession-multi=true ExecuteStreamingSql-PLAN Rollback
+LedgerInserter,A,LedgerInserter,insert,OK,27,1,ExecuteStreamingSql-PLAN Rollback
+LedgerInserter,A,LedgerInserter,duplicate,OK,27,1,ExecuteStreamingSql-PLAN Rollback
+LedgerInserter,A,LedgerInserter,update,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerInserter,A,LedgerInserter,returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerInserter,A,LedgerInserter,delete,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerInserter,A,LedgerInserter,constant,OK,4,1,ExecuteStreamingSql-PLAN Rollback
+LedgerInserter,A,LedgerInserter,update_all,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerInserter,A,LedgerInserter,delete_all,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerInserter,A,LedgerInserter,insert_query,OK,37,1,ExecuteStreamingSql-PLAN Rollback
+LedgerInserter,A,LedgerInserter,update_self,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerInserter,A,LedgerInserter,insert_returning,OK,28,1,ExecuteStreamingSql-PLAN Rollback
+LedgerNobody,A,LedgerNobody,read,PermissionDenied,0,1,CreateSession-multi=true ExecuteStreamingSql-PLAN
+LedgerNobody,A,LedgerNobody,insert,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerNobody,A,LedgerNobody,duplicate,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerNobody,A,LedgerNobody,update,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerNobody,A,LedgerNobody,returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerNobody,A,LedgerNobody,delete,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerNobody,A,LedgerNobody,constant,OK,4,1,ExecuteStreamingSql-PLAN Rollback
+LedgerNobody,A,LedgerNobody,update_all,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerNobody,A,LedgerNobody,delete_all,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerNobody,A,LedgerNobody,insert_query,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerNobody,A,LedgerNobody,update_self,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerNobody,A,LedgerNobody,insert_returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerRemover,A,LedgerRemover,read,OK,31,1,CreateSession-multi=true ExecuteStreamingSql-PLAN Rollback
+LedgerRemover,A,LedgerRemover,insert,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerRemover,A,LedgerRemover,duplicate,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerRemover,A,LedgerRemover,update,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerRemover,A,LedgerRemover,returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerRemover,A,LedgerRemover,delete,OK,33,1,ExecuteStreamingSql-PLAN Rollback
+LedgerRemover,A,LedgerRemover,constant,OK,4,1,ExecuteStreamingSql-PLAN Rollback
+LedgerRemover,A,LedgerRemover,update_all,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerRemover,A,LedgerRemover,delete_all,OK,12,1,ExecuteStreamingSql-PLAN Rollback
+LedgerRemover,A,LedgerRemover,insert_query,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerRemover,A,LedgerRemover,update_self,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerRemover,A,LedgerRemover,insert_returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdateKey,A,LedgerUpdateKey,read,PermissionDenied,0,1,CreateSession-multi=true ExecuteStreamingSql-PLAN
+LedgerUpdateKey,A,LedgerUpdateKey,insert,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdateKey,A,LedgerUpdateKey,duplicate,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdateKey,A,LedgerUpdateKey,update,OK,34,1,ExecuteStreamingSql-PLAN Rollback
+LedgerUpdateKey,A,LedgerUpdateKey,returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdateKey,A,LedgerUpdateKey,delete,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdateKey,A,LedgerUpdateKey,constant,OK,4,1,ExecuteStreamingSql-PLAN Rollback
+LedgerUpdateKey,A,LedgerUpdateKey,update_all,OK,13,1,ExecuteStreamingSql-PLAN Rollback
+LedgerUpdateKey,A,LedgerUpdateKey,delete_all,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdateKey,A,LedgerUpdateKey,insert_query,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdateKey,A,LedgerUpdateKey,update_self,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdateKey,A,LedgerUpdateKey,insert_returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdateNoSelect,A,LedgerUpdateNoSelect,read,PermissionDenied,0,1,CreateSession-multi=true ExecuteStreamingSql-PLAN
+LedgerUpdateNoSelect,A,LedgerUpdateNoSelect,insert,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdateNoSelect,A,LedgerUpdateNoSelect,duplicate,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdateNoSelect,A,LedgerUpdateNoSelect,update,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdateNoSelect,A,LedgerUpdateNoSelect,returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdateNoSelect,A,LedgerUpdateNoSelect,delete,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdateNoSelect,A,LedgerUpdateNoSelect,constant,OK,4,1,ExecuteStreamingSql-PLAN Rollback
+LedgerUpdateNoSelect,A,LedgerUpdateNoSelect,update_all,OK,13,1,ExecuteStreamingSql-PLAN Rollback
+LedgerUpdateNoSelect,A,LedgerUpdateNoSelect,delete_all,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdateNoSelect,A,LedgerUpdateNoSelect,insert_query,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdateNoSelect,A,LedgerUpdateNoSelect,update_self,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdateNoSelect,A,LedgerUpdateNoSelect,insert_returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdateOnly,A,LedgerUpdateOnly,read,PermissionDenied,0,1,CreateSession-multi=true ExecuteStreamingSql-PLAN
+LedgerUpdateOnly,A,LedgerUpdateOnly,insert,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdateOnly,A,LedgerUpdateOnly,duplicate,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdateOnly,A,LedgerUpdateOnly,update,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdateOnly,A,LedgerUpdateOnly,returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdateOnly,A,LedgerUpdateOnly,delete,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdateOnly,A,LedgerUpdateOnly,constant,OK,4,1,ExecuteStreamingSql-PLAN Rollback
+LedgerUpdateOnly,A,LedgerUpdateOnly,update_all,OK,13,1,ExecuteStreamingSql-PLAN Rollback
+LedgerUpdateOnly,A,LedgerUpdateOnly,delete_all,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdateOnly,A,LedgerUpdateOnly,insert_query,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdateOnly,A,LedgerUpdateOnly,update_self,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdateOnly,A,LedgerUpdateOnly,insert_returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdatePart,A,LedgerUpdatePart,read,PermissionDenied,0,1,CreateSession-multi=true ExecuteStreamingSql-PLAN
+LedgerUpdatePart,A,LedgerUpdatePart,insert,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdatePart,A,LedgerUpdatePart,duplicate,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdatePart,A,LedgerUpdatePart,update,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdatePart,A,LedgerUpdatePart,returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdatePart,A,LedgerUpdatePart,delete,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdatePart,A,LedgerUpdatePart,constant,OK,4,1,ExecuteStreamingSql-PLAN Rollback
+LedgerUpdatePart,A,LedgerUpdatePart,update_all,OK,13,1,ExecuteStreamingSql-PLAN Rollback
+LedgerUpdatePart,A,LedgerUpdatePart,delete_all,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdatePart,A,LedgerUpdatePart,insert_query,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdatePart,A,LedgerUpdatePart,update_self,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdatePart,A,LedgerUpdatePart,insert_returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdateValue,A,LedgerUpdateValue,read,OK,31,1,CreateSession-multi=true ExecuteStreamingSql-PLAN Rollback
+LedgerUpdateValue,A,LedgerUpdateValue,insert,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdateValue,A,LedgerUpdateValue,duplicate,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdateValue,A,LedgerUpdateValue,update,OK,34,1,ExecuteStreamingSql-PLAN Rollback
+LedgerUpdateValue,A,LedgerUpdateValue,returning,OK,35,1,ExecuteStreamingSql-PLAN Rollback
+LedgerUpdateValue,A,LedgerUpdateValue,delete,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdateValue,A,LedgerUpdateValue,constant,OK,4,1,ExecuteStreamingSql-PLAN Rollback
+LedgerUpdateValue,A,LedgerUpdateValue,update_all,OK,13,1,ExecuteStreamingSql-PLAN Rollback
+LedgerUpdateValue,A,LedgerUpdateValue,delete_all,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdateValue,A,LedgerUpdateValue,insert_query,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerUpdateValue,A,LedgerUpdateValue,update_self,OK,37,1,ExecuteStreamingSql-PLAN Rollback
+LedgerUpdateValue,A,LedgerUpdateValue,insert_returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerViewer,A,LedgerViewer,read,OK,31,1,CreateSession-multi=true ExecuteStreamingSql-PLAN Rollback
+LedgerViewer,A,LedgerViewer,insert,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerViewer,A,LedgerViewer,duplicate,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerViewer,A,LedgerViewer,update,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerViewer,A,LedgerViewer,returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerViewer,A,LedgerViewer,delete,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerViewer,A,LedgerViewer,constant,OK,4,1,ExecuteStreamingSql-PLAN Rollback
+LedgerViewer,A,LedgerViewer,update_all,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerViewer,A,LedgerViewer,delete_all,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerViewer,A,LedgerViewer,insert_query,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerViewer,A,LedgerViewer,update_self,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerViewer,A,LedgerViewer,insert_returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerWriteOnly,A,LedgerWriteOnly,read,PermissionDenied,0,1,CreateSession-multi=true ExecuteStreamingSql-PLAN
+LedgerWriteOnly,A,LedgerWriteOnly,insert,OK,27,1,ExecuteStreamingSql-PLAN Rollback
+LedgerWriteOnly,A,LedgerWriteOnly,duplicate,OK,27,1,ExecuteStreamingSql-PLAN Rollback
+LedgerWriteOnly,A,LedgerWriteOnly,update,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerWriteOnly,A,LedgerWriteOnly,returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerWriteOnly,A,LedgerWriteOnly,delete,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerWriteOnly,A,LedgerWriteOnly,constant,OK,4,1,ExecuteStreamingSql-PLAN Rollback
+LedgerWriteOnly,A,LedgerWriteOnly,update_all,OK,13,1,ExecuteStreamingSql-PLAN Rollback
+LedgerWriteOnly,A,LedgerWriteOnly,delete_all,OK,12,1,ExecuteStreamingSql-PLAN Rollback
+LedgerWriteOnly,A,LedgerWriteOnly,insert_query,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerWriteOnly,A,LedgerWriteOnly,update_self,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerWriteOnly,A,LedgerWriteOnly,insert_returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+LedgerWriter,A,LedgerWriter,read,OK,31,1,CreateSession-multi=true ExecuteStreamingSql-PLAN Rollback
+LedgerWriter,A,LedgerWriter,insert,OK,27,1,ExecuteStreamingSql-PLAN Rollback
+LedgerWriter,A,LedgerWriter,duplicate,OK,27,1,ExecuteStreamingSql-PLAN Rollback
+LedgerWriter,A,LedgerWriter,update,OK,34,1,ExecuteStreamingSql-PLAN Rollback
+LedgerWriter,A,LedgerWriter,returning,OK,35,1,ExecuteStreamingSql-PLAN Rollback
+LedgerWriter,A,LedgerWriter,delete,OK,33,1,ExecuteStreamingSql-PLAN Rollback
+LedgerWriter,A,LedgerWriter,constant,OK,4,1,ExecuteStreamingSql-PLAN Rollback
+LedgerWriter,A,LedgerWriter,update_all,OK,13,1,ExecuteStreamingSql-PLAN Rollback
+LedgerWriter,A,LedgerWriter,delete_all,OK,12,1,ExecuteStreamingSql-PLAN Rollback
+LedgerWriter,A,LedgerWriter,insert_query,OK,37,1,ExecuteStreamingSql-PLAN Rollback
+LedgerWriter,A,LedgerWriter,update_self,OK,37,1,ExecuteStreamingSql-PLAN Rollback
+LedgerWriter,A,LedgerWriter,insert_returning,OK,28,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-TenantId,A,LedgerNobody,read,PermissionDenied,0,1,CreateSession-multi=true ExecuteStreamingSql-PLAN
+omit-SELECT-TenantId,A,LedgerNobody,insert,OK,27,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-TenantId,A,LedgerNobody,duplicate,OK,27,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-TenantId,A,LedgerNobody,update,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-SELECT-TenantId,A,LedgerNobody,returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-SELECT-TenantId,A,LedgerNobody,delete,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-SELECT-TenantId,A,LedgerNobody,constant,OK,4,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-TenantId,A,LedgerNobody,update_all,OK,13,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-TenantId,A,LedgerNobody,delete_all,OK,12,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-TenantId,A,LedgerNobody,insert_query,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-SELECT-TenantId,A,LedgerNobody,update_self,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-SELECT-TenantId,A,LedgerNobody,insert_returning,OK,28,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-ShardId,A,LedgerNobody,read,PermissionDenied,0,1,CreateSession-multi=true ExecuteStreamingSql-PLAN
+omit-SELECT-ShardId,A,LedgerNobody,insert,OK,27,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-ShardId,A,LedgerNobody,duplicate,OK,27,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-ShardId,A,LedgerNobody,update,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-SELECT-ShardId,A,LedgerNobody,returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-SELECT-ShardId,A,LedgerNobody,delete,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-SELECT-ShardId,A,LedgerNobody,constant,OK,4,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-ShardId,A,LedgerNobody,update_all,OK,13,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-ShardId,A,LedgerNobody,delete_all,OK,12,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-ShardId,A,LedgerNobody,insert_query,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-SELECT-ShardId,A,LedgerNobody,update_self,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-SELECT-ShardId,A,LedgerNobody,insert_returning,OK,28,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-Seq,A,LedgerNobody,read,PermissionDenied,0,1,CreateSession-multi=true ExecuteStreamingSql-PLAN
+omit-SELECT-Seq,A,LedgerNobody,insert,OK,27,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-Seq,A,LedgerNobody,duplicate,OK,27,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-Seq,A,LedgerNobody,update,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-SELECT-Seq,A,LedgerNobody,returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-SELECT-Seq,A,LedgerNobody,delete,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-SELECT-Seq,A,LedgerNobody,constant,OK,4,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-Seq,A,LedgerNobody,update_all,OK,13,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-Seq,A,LedgerNobody,delete_all,OK,12,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-Seq,A,LedgerNobody,insert_query,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-SELECT-Seq,A,LedgerNobody,update_self,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-SELECT-Seq,A,LedgerNobody,insert_returning,OK,28,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-Bucket,A,LedgerNobody,read,OK,31,1,CreateSession-multi=true ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-Bucket,A,LedgerNobody,insert,OK,27,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-Bucket,A,LedgerNobody,duplicate,OK,27,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-Bucket,A,LedgerNobody,update,OK,34,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-Bucket,A,LedgerNobody,returning,OK,35,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-Bucket,A,LedgerNobody,delete,OK,33,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-Bucket,A,LedgerNobody,constant,OK,4,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-Bucket,A,LedgerNobody,update_all,OK,13,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-Bucket,A,LedgerNobody,delete_all,OK,12,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-Bucket,A,LedgerNobody,insert_query,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-SELECT-Bucket,A,LedgerNobody,update_self,OK,37,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-Bucket,A,LedgerNobody,insert_returning,OK,28,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-Amount,A,LedgerNobody,read,PermissionDenied,0,1,CreateSession-multi=true ExecuteStreamingSql-PLAN
+omit-SELECT-Amount,A,LedgerNobody,insert,OK,27,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-Amount,A,LedgerNobody,duplicate,OK,27,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-Amount,A,LedgerNobody,update,OK,34,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-Amount,A,LedgerNobody,returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-SELECT-Amount,A,LedgerNobody,delete,OK,33,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-Amount,A,LedgerNobody,constant,OK,4,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-Amount,A,LedgerNobody,update_all,OK,13,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-Amount,A,LedgerNobody,delete_all,OK,12,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-Amount,A,LedgerNobody,insert_query,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-SELECT-Amount,A,LedgerNobody,update_self,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-SELECT-Amount,A,LedgerNobody,insert_returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-SELECT-all,A,LedgerNobody,read,OK,31,1,CreateSession-multi=true ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-all,A,LedgerNobody,insert,OK,27,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-all,A,LedgerNobody,duplicate,OK,27,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-all,A,LedgerNobody,update,OK,34,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-all,A,LedgerNobody,returning,OK,35,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-all,A,LedgerNobody,delete,OK,33,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-all,A,LedgerNobody,constant,OK,4,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-all,A,LedgerNobody,update_all,OK,13,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-all,A,LedgerNobody,delete_all,OK,12,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-all,A,LedgerNobody,insert_query,OK,37,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-all,A,LedgerNobody,update_self,OK,37,1,ExecuteStreamingSql-PLAN Rollback
+omit-SELECT-all,A,LedgerNobody,insert_returning,OK,28,1,ExecuteStreamingSql-PLAN Rollback
+omit-INSERT-TenantId,A,LedgerInsertPartial,read,PermissionDenied,0,1,CreateSession-multi=true ExecuteStreamingSql-PLAN
+omit-INSERT-TenantId,A,LedgerInsertPartial,insert,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-TenantId,A,LedgerInsertPartial,duplicate,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-TenantId,A,LedgerInsertPartial,update,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-TenantId,A,LedgerInsertPartial,returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-TenantId,A,LedgerInsertPartial,delete,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-TenantId,A,LedgerInsertPartial,constant,OK,4,1,ExecuteStreamingSql-PLAN Rollback
+omit-INSERT-TenantId,A,LedgerInsertPartial,update_all,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-TenantId,A,LedgerInsertPartial,delete_all,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-TenantId,A,LedgerInsertPartial,insert_query,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-TenantId,A,LedgerInsertPartial,update_self,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-TenantId,A,LedgerInsertPartial,insert_returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-ShardId,A,LedgerInsertPartial,read,PermissionDenied,0,1,CreateSession-multi=true ExecuteStreamingSql-PLAN
+omit-INSERT-ShardId,A,LedgerInsertPartial,insert,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-ShardId,A,LedgerInsertPartial,duplicate,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-ShardId,A,LedgerInsertPartial,update,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-ShardId,A,LedgerInsertPartial,returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-ShardId,A,LedgerInsertPartial,delete,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-ShardId,A,LedgerInsertPartial,constant,OK,4,1,ExecuteStreamingSql-PLAN Rollback
+omit-INSERT-ShardId,A,LedgerInsertPartial,update_all,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-ShardId,A,LedgerInsertPartial,delete_all,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-ShardId,A,LedgerInsertPartial,insert_query,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-ShardId,A,LedgerInsertPartial,update_self,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-ShardId,A,LedgerInsertPartial,insert_returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-Seq,A,LedgerInsertPartial,read,PermissionDenied,0,1,CreateSession-multi=true ExecuteStreamingSql-PLAN
+omit-INSERT-Seq,A,LedgerInsertPartial,insert,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-Seq,A,LedgerInsertPartial,duplicate,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-Seq,A,LedgerInsertPartial,update,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-Seq,A,LedgerInsertPartial,returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-Seq,A,LedgerInsertPartial,delete,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-Seq,A,LedgerInsertPartial,constant,OK,4,1,ExecuteStreamingSql-PLAN Rollback
+omit-INSERT-Seq,A,LedgerInsertPartial,update_all,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-Seq,A,LedgerInsertPartial,delete_all,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-Seq,A,LedgerInsertPartial,insert_query,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-Seq,A,LedgerInsertPartial,update_self,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-Seq,A,LedgerInsertPartial,insert_returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-Bucket,A,LedgerInsertPartial,read,PermissionDenied,0,1,CreateSession-multi=true ExecuteStreamingSql-PLAN
+omit-INSERT-Bucket,A,LedgerInsertPartial,insert,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-Bucket,A,LedgerInsertPartial,duplicate,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-Bucket,A,LedgerInsertPartial,update,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-Bucket,A,LedgerInsertPartial,returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-Bucket,A,LedgerInsertPartial,delete,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-Bucket,A,LedgerInsertPartial,constant,OK,4,1,ExecuteStreamingSql-PLAN Rollback
+omit-INSERT-Bucket,A,LedgerInsertPartial,update_all,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-Bucket,A,LedgerInsertPartial,delete_all,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-Bucket,A,LedgerInsertPartial,insert_query,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-Bucket,A,LedgerInsertPartial,update_self,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-Bucket,A,LedgerInsertPartial,insert_returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-Amount,A,LedgerInsertPartial,read,PermissionDenied,0,1,CreateSession-multi=true ExecuteStreamingSql-PLAN
+omit-INSERT-Amount,A,LedgerInsertPartial,insert,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-Amount,A,LedgerInsertPartial,duplicate,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-Amount,A,LedgerInsertPartial,update,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-Amount,A,LedgerInsertPartial,returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-Amount,A,LedgerInsertPartial,delete,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-Amount,A,LedgerInsertPartial,constant,OK,4,1,ExecuteStreamingSql-PLAN Rollback
+omit-INSERT-Amount,A,LedgerInsertPartial,update_all,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-Amount,A,LedgerInsertPartial,delete_all,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-Amount,A,LedgerInsertPartial,insert_query,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-Amount,A,LedgerInsertPartial,update_self,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-Amount,A,LedgerInsertPartial,insert_returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-all,A,LedgerInsertPartial,read,PermissionDenied,0,1,CreateSession-multi=true ExecuteStreamingSql-PLAN
+omit-INSERT-all,A,LedgerInsertPartial,insert,OK,27,1,ExecuteStreamingSql-PLAN Rollback
+omit-INSERT-all,A,LedgerInsertPartial,duplicate,OK,27,1,ExecuteStreamingSql-PLAN Rollback
+omit-INSERT-all,A,LedgerInsertPartial,update,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-all,A,LedgerInsertPartial,returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-all,A,LedgerInsertPartial,delete,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-all,A,LedgerInsertPartial,constant,OK,4,1,ExecuteStreamingSql-PLAN Rollback
+omit-INSERT-all,A,LedgerInsertPartial,update_all,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-all,A,LedgerInsertPartial,delete_all,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-all,A,LedgerInsertPartial,insert_query,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-all,A,LedgerInsertPartial,update_self,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
+omit-INSERT-all,A,LedgerInsertPartial,insert_returning,PermissionDenied,0,1,ExecuteStreamingSql-PLAN
