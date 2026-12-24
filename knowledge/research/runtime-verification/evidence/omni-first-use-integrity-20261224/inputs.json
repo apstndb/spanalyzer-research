@@ -1,0 +1,2143 @@
+{
+  "source_commit": "3c099a05073f038e4dc9e6396e8e0fc259fac2b2",
+  "platform": "linux/amd64",
+  "images": {
+    "2026.r4-lts.3": "sha256:d067a88c1ffa8dc5271d02fcf8e2ef7e2508804f32be6c0db8c0027d3401beab",
+    "2026.r5.2": "sha256:7cc850b9f6a1846df120e66e2bfa75eb7d85d47ba13a711e2c189b5bab69a7a2"
+  },
+  "experiments": {
+    "add": {
+      "image": "2026.r4-lts.3",
+      "packages": [
+        "auto_20261224_05_57_41UTC"
+      ],
+      "statements": {
+        "pk-f-l": [
+          "CREATE TABLE PPkFL (A INT64 NOT NULL, B INT64 NOT NULL, C INT64 NOT NULL, D INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (A, B, C, D)",
+          "CREATE TABLE CPkFL (CA INT64 NOT NULL, CB INT64 NOT NULL, CC INT64 NOT NULL, CD INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (CB, CC, CD, CA)",
+          "INSERT INTO PPkFL (A, B, C, D, Id) VALUES (1, 2, 3, 4, 100)",
+          "INSERT INTO CPkFL (CA, CB, CC, CD, Id) VALUES (2, 3, 4, 1, 101)",
+          "ALTER TABLE CPkFL ADD CONSTRAINT FPkFL FOREIGN KEY (CA, CB, CC, CD) REFERENCES PPkFL (B, C, D, A)",
+          "SELECT COUNT(*) AS matches FROM CPkFL AS c INNER JOIN PPkFL AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A",
+          "SELECT c.Id, p.Id FROM CPkFL AS c INNER JOIN PPkFL AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A"
+        ],
+        "pk-f-p": [
+          "CREATE TABLE PPkFP (A INT64 NOT NULL, B INT64 NOT NULL, C INT64 NOT NULL, D INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (A, B, C, D)",
+          "CREATE TABLE CPkFP (CA INT64 NOT NULL, CB INT64 NOT NULL, CC INT64 NOT NULL, CD INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (CB, CC, CD, CA)",
+          "INSERT INTO PPkFP (A, B, C, D, Id) VALUES (1, 2, 3, 4, 100)",
+          "INSERT INTO CPkFP (CA, CB, CC, CD, Id) VALUES (4, 1, 2, 3, 101)",
+          "ALTER TABLE CPkFP ADD CONSTRAINT FPkFP FOREIGN KEY (CA, CB, CC, CD) REFERENCES PPkFP (B, C, D, A)",
+          "SELECT COUNT(*) AS matches FROM CPkFP AS c INNER JOIN PPkFP AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A",
+          "SELECT c.Id, p.Id FROM CPkFP AS c INNER JOIN PPkFP AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A"
+        ],
+        "pk-f-d": [
+          "CREATE TABLE PPkFD (A INT64 NOT NULL, B INT64 NOT NULL, C INT64 NOT NULL, D INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (A, B, C, D)",
+          "CREATE TABLE CPkFD (CA INT64 NOT NULL, CB INT64 NOT NULL, CC INT64 NOT NULL, CD INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (CB, CC, CD, CA)",
+          "INSERT INTO PPkFD (A, B, C, D, Id) VALUES (1, 2, 3, 4, 100)",
+          "INSERT INTO CPkFD (CA, CB, CC, CD, Id) VALUES (3, 4, 1, 2, 101)",
+          "ALTER TABLE CPkFD ADD CONSTRAINT FPkFD FOREIGN KEY (CA, CB, CC, CD) REFERENCES PPkFD (B, C, D, A)",
+          "SELECT COUNT(*) AS matches FROM CPkFD AS c INNER JOIN PPkFD AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A",
+          "SELECT c.Id, p.Id FROM CPkFD AS c INNER JOIN PPkFD AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A"
+        ],
+        "pk-f-n": [
+          "CREATE TABLE PPkFN (A INT64 NOT NULL, B INT64 NOT NULL, C INT64 NOT NULL, D INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (A, B, C, D)",
+          "CREATE TABLE CPkFN (CA INT64 NOT NULL, CB INT64 NOT NULL, CC INT64 NOT NULL, CD INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (CB, CC, CD, CA)",
+          "INSERT INTO PPkFN (A, B, C, D, Id) VALUES (1, 2, 3, 4, 100)",
+          "INSERT INTO CPkFN (CA, CB, CC, CD, Id) VALUES (1, 2, 3, 4, 101)",
+          "ALTER TABLE CPkFN ADD CONSTRAINT FPkFN FOREIGN KEY (CA, CB, CC, CD) REFERENCES PPkFN (B, C, D, A)",
+          "SELECT COUNT(*) AS matches FROM CPkFN AS c INNER JOIN PPkFN AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A",
+          "SELECT c.Id, p.Id FROM CPkFN AS c INNER JOIN PPkFN AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A"
+        ],
+        "pk-p-l": [
+          "CREATE TABLE PPkPL (A INT64 NOT NULL, B INT64 NOT NULL, C INT64 NOT NULL, D INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (A, B, C, D)",
+          "CREATE TABLE CPkPL (CA INT64 NOT NULL, CB INT64 NOT NULL, CC INT64 NOT NULL, CD INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (CB, CC, CD, CA)",
+          "INSERT INTO PPkPL (A, B, C, D, Id) VALUES (1, 2, 3, 4, 100)",
+          "INSERT INTO CPkPL (CA, CB, CC, CD, Id) VALUES (2, 3, 4, 1, 101)",
+          "ALTER TABLE CPkPL ADD CONSTRAINT FPkPL FOREIGN KEY (CD, CA, CB, CC) REFERENCES PPkPL (A, B, C, D)",
+          "SELECT COUNT(*) AS matches FROM CPkPL AS c INNER JOIN PPkPL AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A",
+          "SELECT c.Id, p.Id FROM CPkPL AS c INNER JOIN PPkPL AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A"
+        ],
+        "pk-p-p": [
+          "CREATE TABLE PPkPP (A INT64 NOT NULL, B INT64 NOT NULL, C INT64 NOT NULL, D INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (A, B, C, D)",
+          "CREATE TABLE CPkPP (CA INT64 NOT NULL, CB INT64 NOT NULL, CC INT64 NOT NULL, CD INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (CB, CC, CD, CA)",
+          "INSERT INTO PPkPP (A, B, C, D, Id) VALUES (1, 2, 3, 4, 100)",
+          "INSERT INTO CPkPP (CA, CB, CC, CD, Id) VALUES (4, 1, 2, 3, 101)",
+          "ALTER TABLE CPkPP ADD CONSTRAINT FPkPP FOREIGN KEY (CD, CA, CB, CC) REFERENCES PPkPP (A, B, C, D)",
+          "SELECT COUNT(*) AS matches FROM CPkPP AS c INNER JOIN PPkPP AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A",
+          "SELECT c.Id, p.Id FROM CPkPP AS c INNER JOIN PPkPP AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A"
+        ],
+        "pk-p-d": [
+          "CREATE TABLE PPkPD (A INT64 NOT NULL, B INT64 NOT NULL, C INT64 NOT NULL, D INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (A, B, C, D)",
+          "CREATE TABLE CPkPD (CA INT64 NOT NULL, CB INT64 NOT NULL, CC INT64 NOT NULL, CD INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (CB, CC, CD, CA)",
+          "INSERT INTO PPkPD (A, B, C, D, Id) VALUES (1, 2, 3, 4, 100)",
+          "INSERT INTO CPkPD (CA, CB, CC, CD, Id) VALUES (3, 4, 1, 2, 101)",
+          "ALTER TABLE CPkPD ADD CONSTRAINT FPkPD FOREIGN KEY (CD, CA, CB, CC) REFERENCES PPkPD (A, B, C, D)",
+          "SELECT COUNT(*) AS matches FROM CPkPD AS c INNER JOIN PPkPD AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A",
+          "SELECT c.Id, p.Id FROM CPkPD AS c INNER JOIN PPkPD AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A"
+        ],
+        "pk-p-n": [
+          "CREATE TABLE PPkPN (A INT64 NOT NULL, B INT64 NOT NULL, C INT64 NOT NULL, D INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (A, B, C, D)",
+          "CREATE TABLE CPkPN (CA INT64 NOT NULL, CB INT64 NOT NULL, CC INT64 NOT NULL, CD INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (CB, CC, CD, CA)",
+          "INSERT INTO PPkPN (A, B, C, D, Id) VALUES (1, 2, 3, 4, 100)",
+          "INSERT INTO CPkPN (CA, CB, CC, CD, Id) VALUES (1, 2, 3, 4, 101)",
+          "ALTER TABLE CPkPN ADD CONSTRAINT FPkPN FOREIGN KEY (CD, CA, CB, CC) REFERENCES PPkPN (A, B, C, D)",
+          "SELECT COUNT(*) AS matches FROM CPkPN AS c INNER JOIN PPkPN AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A",
+          "SELECT c.Id, p.Id FROM CPkPN AS c INNER JOIN PPkPN AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A"
+        ],
+        "desc-f-l": [
+          "CREATE TABLE PDescFL (A INT64 NOT NULL, B INT64 NOT NULL, C INT64 NOT NULL, D INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (A, B, C, D)",
+          "CREATE TABLE CDescFL (CA INT64 NOT NULL, CB INT64 NOT NULL, CC INT64 NOT NULL, CD INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (CB DESC, CC, CD, CA)",
+          "INSERT INTO PDescFL (A, B, C, D, Id) VALUES (1, 2, 3, 4, 100)",
+          "INSERT INTO CDescFL (CA, CB, CC, CD, Id) VALUES (2, 3, 4, 1, 101)",
+          "ALTER TABLE CDescFL ADD CONSTRAINT FDescFL FOREIGN KEY (CA, CB, CC, CD) REFERENCES PDescFL (B, C, D, A)",
+          "SELECT COUNT(*) AS matches FROM CDescFL AS c INNER JOIN PDescFL AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A",
+          "SELECT c.Id, p.Id FROM CDescFL AS c INNER JOIN PDescFL AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A"
+        ],
+        "desc-f-p": [
+          "CREATE TABLE PDescFP (A INT64 NOT NULL, B INT64 NOT NULL, C INT64 NOT NULL, D INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (A, B, C, D)",
+          "CREATE TABLE CDescFP (CA INT64 NOT NULL, CB INT64 NOT NULL, CC INT64 NOT NULL, CD INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (CB DESC, CC, CD, CA)",
+          "INSERT INTO PDescFP (A, B, C, D, Id) VALUES (1, 2, 3, 4, 100)",
+          "INSERT INTO CDescFP (CA, CB, CC, CD, Id) VALUES (4, 1, 2, 3, 101)",
+          "ALTER TABLE CDescFP ADD CONSTRAINT FDescFP FOREIGN KEY (CA, CB, CC, CD) REFERENCES PDescFP (B, C, D, A)",
+          "SELECT COUNT(*) AS matches FROM CDescFP AS c INNER JOIN PDescFP AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A",
+          "SELECT c.Id, p.Id FROM CDescFP AS c INNER JOIN PDescFP AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A"
+        ],
+        "desc-f-d": [
+          "CREATE TABLE PDescFD (A INT64 NOT NULL, B INT64 NOT NULL, C INT64 NOT NULL, D INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (A, B, C, D)",
+          "CREATE TABLE CDescFD (CA INT64 NOT NULL, CB INT64 NOT NULL, CC INT64 NOT NULL, CD INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (CB DESC, CC, CD, CA)",
+          "INSERT INTO PDescFD (A, B, C, D, Id) VALUES (1, 2, 3, 4, 100)",
+          "INSERT INTO CDescFD (CA, CB, CC, CD, Id) VALUES (3, 4, 1, 2, 101)",
+          "ALTER TABLE CDescFD ADD CONSTRAINT FDescFD FOREIGN KEY (CA, CB, CC, CD) REFERENCES PDescFD (B, C, D, A)",
+          "SELECT COUNT(*) AS matches FROM CDescFD AS c INNER JOIN PDescFD AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A",
+          "SELECT c.Id, p.Id FROM CDescFD AS c INNER JOIN PDescFD AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A"
+        ],
+        "desc-f-n": [
+          "CREATE TABLE PDescFN (A INT64 NOT NULL, B INT64 NOT NULL, C INT64 NOT NULL, D INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (A, B, C, D)",
+          "CREATE TABLE CDescFN (CA INT64 NOT NULL, CB INT64 NOT NULL, CC INT64 NOT NULL, CD INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (CB DESC, CC, CD, CA)",
+          "INSERT INTO PDescFN (A, B, C, D, Id) VALUES (1, 2, 3, 4, 100)",
+          "INSERT INTO CDescFN (CA, CB, CC, CD, Id) VALUES (1, 2, 3, 4, 101)",
+          "ALTER TABLE CDescFN ADD CONSTRAINT FDescFN FOREIGN KEY (CA, CB, CC, CD) REFERENCES PDescFN (B, C, D, A)",
+          "SELECT COUNT(*) AS matches FROM CDescFN AS c INNER JOIN PDescFN AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A",
+          "SELECT c.Id, p.Id FROM CDescFN AS c INNER JOIN PDescFN AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A"
+        ],
+        "desc-p-l": [
+          "CREATE TABLE PDescPL (A INT64 NOT NULL, B INT64 NOT NULL, C INT64 NOT NULL, D INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (A, B, C, D)",
+          "CREATE TABLE CDescPL (CA INT64 NOT NULL, CB INT64 NOT NULL, CC INT64 NOT NULL, CD INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (CB DESC, CC, CD, CA)",
+          "INSERT INTO PDescPL (A, B, C, D, Id) VALUES (1, 2, 3, 4, 100)",
+          "INSERT INTO CDescPL (CA, CB, CC, CD, Id) VALUES (2, 3, 4, 1, 101)",
+          "ALTER TABLE CDescPL ADD CONSTRAINT FDescPL FOREIGN KEY (CD, CA, CB, CC) REFERENCES PDescPL (A, B, C, D)",
+          "SELECT COUNT(*) AS matches FROM CDescPL AS c INNER JOIN PDescPL AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A",
+          "SELECT c.Id, p.Id FROM CDescPL AS c INNER JOIN PDescPL AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A"
+        ],
+        "desc-p-p": [
+          "CREATE TABLE PDescPP (A INT64 NOT NULL, B INT64 NOT NULL, C INT64 NOT NULL, D INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (A, B, C, D)",
+          "CREATE TABLE CDescPP (CA INT64 NOT NULL, CB INT64 NOT NULL, CC INT64 NOT NULL, CD INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (CB DESC, CC, CD, CA)",
+          "INSERT INTO PDescPP (A, B, C, D, Id) VALUES (1, 2, 3, 4, 100)",
+          "INSERT INTO CDescPP (CA, CB, CC, CD, Id) VALUES (4, 1, 2, 3, 101)",
+          "ALTER TABLE CDescPP ADD CONSTRAINT FDescPP FOREIGN KEY (CD, CA, CB, CC) REFERENCES PDescPP (A, B, C, D)",
+          "SELECT COUNT(*) AS matches FROM CDescPP AS c INNER JOIN PDescPP AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A",
+          "SELECT c.Id, p.Id FROM CDescPP AS c INNER JOIN PDescPP AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A"
+        ],
+        "desc-p-d": [
+          "CREATE TABLE PDescPD (A INT64 NOT NULL, B INT64 NOT NULL, C INT64 NOT NULL, D INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (A, B, C, D)",
+          "CREATE TABLE CDescPD (CA INT64 NOT NULL, CB INT64 NOT NULL, CC INT64 NOT NULL, CD INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (CB DESC, CC, CD, CA)",
+          "INSERT INTO PDescPD (A, B, C, D, Id) VALUES (1, 2, 3, 4, 100)",
+          "INSERT INTO CDescPD (CA, CB, CC, CD, Id) VALUES (3, 4, 1, 2, 101)",
+          "ALTER TABLE CDescPD ADD CONSTRAINT FDescPD FOREIGN KEY (CD, CA, CB, CC) REFERENCES PDescPD (A, B, C, D)",
+          "SELECT COUNT(*) AS matches FROM CDescPD AS c INNER JOIN PDescPD AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A",
+          "SELECT c.Id, p.Id FROM CDescPD AS c INNER JOIN PDescPD AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A"
+        ],
+        "desc-p-n": [
+          "CREATE TABLE PDescPN (A INT64 NOT NULL, B INT64 NOT NULL, C INT64 NOT NULL, D INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (A, B, C, D)",
+          "CREATE TABLE CDescPN (CA INT64 NOT NULL, CB INT64 NOT NULL, CC INT64 NOT NULL, CD INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (CB DESC, CC, CD, CA)",
+          "INSERT INTO PDescPN (A, B, C, D, Id) VALUES (1, 2, 3, 4, 100)",
+          "INSERT INTO CDescPN (CA, CB, CC, CD, Id) VALUES (1, 2, 3, 4, 101)",
+          "ALTER TABLE CDescPN ADD CONSTRAINT FDescPN FOREIGN KEY (CD, CA, CB, CC) REFERENCES PDescPN (A, B, C, D)",
+          "SELECT COUNT(*) AS matches FROM CDescPN AS c INNER JOIN PDescPN AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A",
+          "SELECT c.Id, p.Id FROM CDescPN AS c INNER JOIN PDescPN AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A"
+        ],
+        "id-f-l": [
+          "CREATE TABLE PIdFL (A INT64 NOT NULL, B INT64 NOT NULL, C INT64 NOT NULL, D INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (A, B, C, D)",
+          "CREATE TABLE CIdFL (CA INT64 NOT NULL, CB INT64 NOT NULL, CC INT64 NOT NULL, CD INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (Id)",
+          "INSERT INTO PIdFL (A, B, C, D, Id) VALUES (1, 2, 3, 4, 100)",
+          "INSERT INTO CIdFL (CA, CB, CC, CD, Id) VALUES (2, 3, 4, 1, 101)",
+          "ALTER TABLE CIdFL ADD CONSTRAINT FIdFL FOREIGN KEY (CA, CB, CC, CD) REFERENCES PIdFL (B, C, D, A)",
+          "SELECT COUNT(*) AS matches FROM CIdFL AS c INNER JOIN PIdFL AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A",
+          "SELECT c.Id, p.Id FROM CIdFL AS c INNER JOIN PIdFL AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A"
+        ],
+        "id-f-p": [
+          "CREATE TABLE PIdFP (A INT64 NOT NULL, B INT64 NOT NULL, C INT64 NOT NULL, D INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (A, B, C, D)",
+          "CREATE TABLE CIdFP (CA INT64 NOT NULL, CB INT64 NOT NULL, CC INT64 NOT NULL, CD INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (Id)",
+          "INSERT INTO PIdFP (A, B, C, D, Id) VALUES (1, 2, 3, 4, 100)",
+          "INSERT INTO CIdFP (CA, CB, CC, CD, Id) VALUES (4, 1, 2, 3, 101)",
+          "ALTER TABLE CIdFP ADD CONSTRAINT FIdFP FOREIGN KEY (CA, CB, CC, CD) REFERENCES PIdFP (B, C, D, A)",
+          "SELECT COUNT(*) AS matches FROM CIdFP AS c INNER JOIN PIdFP AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A",
+          "SELECT c.Id, p.Id FROM CIdFP AS c INNER JOIN PIdFP AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A"
+        ],
+        "id-f-d": [
+          "CREATE TABLE PIdFD (A INT64 NOT NULL, B INT64 NOT NULL, C INT64 NOT NULL, D INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (A, B, C, D)",
+          "CREATE TABLE CIdFD (CA INT64 NOT NULL, CB INT64 NOT NULL, CC INT64 NOT NULL, CD INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (Id)",
+          "INSERT INTO PIdFD (A, B, C, D, Id) VALUES (1, 2, 3, 4, 100)",
+          "INSERT INTO CIdFD (CA, CB, CC, CD, Id) VALUES (3, 4, 1, 2, 101)",
+          "ALTER TABLE CIdFD ADD CONSTRAINT FIdFD FOREIGN KEY (CA, CB, CC, CD) REFERENCES PIdFD (B, C, D, A)",
+          "SELECT COUNT(*) AS matches FROM CIdFD AS c INNER JOIN PIdFD AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A",
+          "SELECT c.Id, p.Id FROM CIdFD AS c INNER JOIN PIdFD AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A"
+        ],
+        "id-f-n": [
+          "CREATE TABLE PIdFN (A INT64 NOT NULL, B INT64 NOT NULL, C INT64 NOT NULL, D INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (A, B, C, D)",
+          "CREATE TABLE CIdFN (CA INT64 NOT NULL, CB INT64 NOT NULL, CC INT64 NOT NULL, CD INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (Id)",
+          "INSERT INTO PIdFN (A, B, C, D, Id) VALUES (1, 2, 3, 4, 100)",
+          "INSERT INTO CIdFN (CA, CB, CC, CD, Id) VALUES (1, 2, 3, 4, 101)",
+          "ALTER TABLE CIdFN ADD CONSTRAINT FIdFN FOREIGN KEY (CA, CB, CC, CD) REFERENCES PIdFN (B, C, D, A)",
+          "SELECT COUNT(*) AS matches FROM CIdFN AS c INNER JOIN PIdFN AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A",
+          "SELECT c.Id, p.Id FROM CIdFN AS c INNER JOIN PIdFN AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A"
+        ],
+        "id-p-l": [
+          "CREATE TABLE PIdPL (A INT64 NOT NULL, B INT64 NOT NULL, C INT64 NOT NULL, D INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (A, B, C, D)",
+          "CREATE TABLE CIdPL (CA INT64 NOT NULL, CB INT64 NOT NULL, CC INT64 NOT NULL, CD INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (Id)",
+          "INSERT INTO PIdPL (A, B, C, D, Id) VALUES (1, 2, 3, 4, 100)",
+          "INSERT INTO CIdPL (CA, CB, CC, CD, Id) VALUES (2, 3, 4, 1, 101)",
+          "ALTER TABLE CIdPL ADD CONSTRAINT FIdPL FOREIGN KEY (CD, CA, CB, CC) REFERENCES PIdPL (A, B, C, D)",
+          "SELECT COUNT(*) AS matches FROM CIdPL AS c INNER JOIN PIdPL AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A",
+          "SELECT c.Id, p.Id FROM CIdPL AS c INNER JOIN PIdPL AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A"
+        ],
+        "id-p-p": [
+          "CREATE TABLE PIdPP (A INT64 NOT NULL, B INT64 NOT NULL, C INT64 NOT NULL, D INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (A, B, C, D)",
+          "CREATE TABLE CIdPP (CA INT64 NOT NULL, CB INT64 NOT NULL, CC INT64 NOT NULL, CD INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (Id)",
+          "INSERT INTO PIdPP (A, B, C, D, Id) VALUES (1, 2, 3, 4, 100)",
+          "INSERT INTO CIdPP (CA, CB, CC, CD, Id) VALUES (4, 1, 2, 3, 101)",
+          "ALTER TABLE CIdPP ADD CONSTRAINT FIdPP FOREIGN KEY (CD, CA, CB, CC) REFERENCES PIdPP (A, B, C, D)",
+          "SELECT COUNT(*) AS matches FROM CIdPP AS c INNER JOIN PIdPP AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A",
+          "SELECT c.Id, p.Id FROM CIdPP AS c INNER JOIN PIdPP AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A"
+        ],
+        "id-p-d": [
+          "CREATE TABLE PIdPD (A INT64 NOT NULL, B INT64 NOT NULL, C INT64 NOT NULL, D INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (A, B, C, D)",
+          "CREATE TABLE CIdPD (CA INT64 NOT NULL, CB INT64 NOT NULL, CC INT64 NOT NULL, CD INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (Id)",
+          "INSERT INTO PIdPD (A, B, C, D, Id) VALUES (1, 2, 3, 4, 100)",
+          "INSERT INTO CIdPD (CA, CB, CC, CD, Id) VALUES (3, 4, 1, 2, 101)",
+          "ALTER TABLE CIdPD ADD CONSTRAINT FIdPD FOREIGN KEY (CD, CA, CB, CC) REFERENCES PIdPD (A, B, C, D)",
+          "SELECT COUNT(*) AS matches FROM CIdPD AS c INNER JOIN PIdPD AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A",
+          "SELECT c.Id, p.Id FROM CIdPD AS c INNER JOIN PIdPD AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A"
+        ],
+        "id-p-n": [
+          "CREATE TABLE PIdPN (A INT64 NOT NULL, B INT64 NOT NULL, C INT64 NOT NULL, D INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (A, B, C, D)",
+          "CREATE TABLE CIdPN (CA INT64 NOT NULL, CB INT64 NOT NULL, CC INT64 NOT NULL, CD INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (Id)",
+          "INSERT INTO PIdPN (A, B, C, D, Id) VALUES (1, 2, 3, 4, 100)",
+          "INSERT INTO CIdPN (CA, CB, CC, CD, Id) VALUES (1, 2, 3, 4, 101)",
+          "ALTER TABLE CIdPN ADD CONSTRAINT FIdPN FOREIGN KEY (CD, CA, CB, CC) REFERENCES PIdPN (A, B, C, D)",
+          "SELECT COUNT(*) AS matches FROM CIdPN AS c INNER JOIN PIdPN AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A",
+          "SELECT c.Id, p.Id FROM CIdPN AS c INNER JOIN PIdPN AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A"
+        ],
+        "swap-f-l": [
+          "CREATE TABLE PSwapFL (A INT64 NOT NULL, B INT64 NOT NULL, C INT64 NOT NULL, D INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (A, B, C, D)",
+          "CREATE TABLE CSwapFL (CA INT64 NOT NULL, CB INT64 NOT NULL, CC INT64 NOT NULL, CD INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (CB, CA, CD, CC)",
+          "INSERT INTO PSwapFL (A, B, C, D, Id) VALUES (1, 2, 3, 4, 100)",
+          "INSERT INTO CSwapFL (CA, CB, CC, CD, Id) VALUES (2, 1, 4, 3, 101)",
+          "ALTER TABLE CSwapFL ADD CONSTRAINT FSwapFL FOREIGN KEY (CA, CB, CC, CD) REFERENCES PSwapFL (B, A, D, C)",
+          "SELECT COUNT(*) AS matches FROM CSwapFL AS c INNER JOIN PSwapFL AS p ON c.CA=p.B AND c.CB=p.A AND c.CC=p.D AND c.CD=p.C",
+          "SELECT c.Id, p.Id FROM CSwapFL AS c INNER JOIN PSwapFL AS p ON c.CA=p.B AND c.CB=p.A AND c.CC=p.D AND c.CD=p.C"
+        ],
+        "swap-f-n": [
+          "CREATE TABLE PSwapFN (A INT64 NOT NULL, B INT64 NOT NULL, C INT64 NOT NULL, D INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (A, B, C, D)",
+          "CREATE TABLE CSwapFN (CA INT64 NOT NULL, CB INT64 NOT NULL, CC INT64 NOT NULL, CD INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (CB, CA, CD, CC)",
+          "INSERT INTO PSwapFN (A, B, C, D, Id) VALUES (1, 2, 3, 4, 100)",
+          "INSERT INTO CSwapFN (CA, CB, CC, CD, Id) VALUES (1, 2, 3, 4, 101)",
+          "ALTER TABLE CSwapFN ADD CONSTRAINT FSwapFN FOREIGN KEY (CA, CB, CC, CD) REFERENCES PSwapFN (B, A, D, C)",
+          "SELECT COUNT(*) AS matches FROM CSwapFN AS c INNER JOIN PSwapFN AS p ON c.CA=p.B AND c.CB=p.A AND c.CC=p.D AND c.CD=p.C",
+          "SELECT c.Id, p.Id FROM CSwapFN AS c INNER JOIN PSwapFN AS p ON c.CA=p.B AND c.CB=p.A AND c.CC=p.D AND c.CD=p.C"
+        ],
+        "swap-p-l": [
+          "CREATE TABLE PSwapPL (A INT64 NOT NULL, B INT64 NOT NULL, C INT64 NOT NULL, D INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (A, B, C, D)",
+          "CREATE TABLE CSwapPL (CA INT64 NOT NULL, CB INT64 NOT NULL, CC INT64 NOT NULL, CD INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (CB, CA, CD, CC)",
+          "INSERT INTO PSwapPL (A, B, C, D, Id) VALUES (1, 2, 3, 4, 100)",
+          "INSERT INTO CSwapPL (CA, CB, CC, CD, Id) VALUES (2, 1, 4, 3, 101)",
+          "ALTER TABLE CSwapPL ADD CONSTRAINT FSwapPL FOREIGN KEY (CB, CA, CD, CC) REFERENCES PSwapPL (A, B, C, D)",
+          "SELECT COUNT(*) AS matches FROM CSwapPL AS c INNER JOIN PSwapPL AS p ON c.CA=p.B AND c.CB=p.A AND c.CC=p.D AND c.CD=p.C",
+          "SELECT c.Id, p.Id FROM CSwapPL AS c INNER JOIN PSwapPL AS p ON c.CA=p.B AND c.CB=p.A AND c.CC=p.D AND c.CD=p.C"
+        ],
+        "swap-p-n": [
+          "CREATE TABLE PSwapPN (A INT64 NOT NULL, B INT64 NOT NULL, C INT64 NOT NULL, D INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (A, B, C, D)",
+          "CREATE TABLE CSwapPN (CA INT64 NOT NULL, CB INT64 NOT NULL, CC INT64 NOT NULL, CD INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (CB, CA, CD, CC)",
+          "INSERT INTO PSwapPN (A, B, C, D, Id) VALUES (1, 2, 3, 4, 100)",
+          "INSERT INTO CSwapPN (CA, CB, CC, CD, Id) VALUES (1, 2, 3, 4, 101)",
+          "ALTER TABLE CSwapPN ADD CONSTRAINT FSwapPN FOREIGN KEY (CB, CA, CD, CC) REFERENCES PSwapPN (A, B, C, D)",
+          "SELECT COUNT(*) AS matches FROM CSwapPN AS c INNER JOIN PSwapPN AS p ON c.CA=p.B AND c.CB=p.A AND c.CC=p.D AND c.CD=p.C",
+          "SELECT c.Id, p.Id FROM CSwapPN AS c INNER JOIN PSwapPN AS p ON c.CA=p.B AND c.CB=p.A AND c.CC=p.D AND c.CD=p.C"
+        ],
+        "null-ca-f": [
+          "CREATE TABLE PNullCaF (A INT64 NOT NULL, B INT64 NOT NULL, C INT64 NOT NULL, D INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (A, B, C, D)",
+          "CREATE TABLE CNullCaF (CA INT64, CB INT64 NOT NULL, CC INT64 NOT NULL, CD INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (CB, CC, CD, CA)",
+          "INSERT INTO PNullCaF (A, B, C, D, Id) VALUES (1, 2, 3, 4, 100)",
+          "INSERT INTO CNullCaF (CA, CB, CC, CD, Id) VALUES (NULL, 2, 3, 4, 101)",
+          "ALTER TABLE CNullCaF ADD CONSTRAINT FNullCaF FOREIGN KEY (CA, CB, CC, CD) REFERENCES PNullCaF (B, C, D, A)",
+          "SELECT COUNT(*) AS matches FROM CNullCaF AS c INNER JOIN PNullCaF AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A",
+          "SELECT c.Id, p.Id FROM CNullCaF AS c INNER JOIN PNullCaF AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A"
+        ],
+        "null-ca-p": [
+          "CREATE TABLE PNullCaP (A INT64 NOT NULL, B INT64 NOT NULL, C INT64 NOT NULL, D INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (A, B, C, D)",
+          "CREATE TABLE CNullCaP (CA INT64, CB INT64 NOT NULL, CC INT64 NOT NULL, CD INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (CB, CC, CD, CA)",
+          "INSERT INTO PNullCaP (A, B, C, D, Id) VALUES (1, 2, 3, 4, 100)",
+          "INSERT INTO CNullCaP (CA, CB, CC, CD, Id) VALUES (NULL, 2, 3, 4, 101)",
+          "ALTER TABLE CNullCaP ADD CONSTRAINT FNullCaP FOREIGN KEY (CD, CA, CB, CC) REFERENCES PNullCaP (A, B, C, D)",
+          "SELECT COUNT(*) AS matches FROM CNullCaP AS c INNER JOIN PNullCaP AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A",
+          "SELECT c.Id, p.Id FROM CNullCaP AS c INNER JOIN PNullCaP AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A"
+        ],
+        "null-cb-f": [
+          "CREATE TABLE PNullCbF (A INT64 NOT NULL, B INT64 NOT NULL, C INT64 NOT NULL, D INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (A, B, C, D)",
+          "CREATE TABLE CNullCbF (CA INT64 NOT NULL, CB INT64, CC INT64 NOT NULL, CD INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (CB, CC, CD, CA)",
+          "INSERT INTO PNullCbF (A, B, C, D, Id) VALUES (1, 2, 3, 4, 100)",
+          "INSERT INTO CNullCbF (CA, CB, CC, CD, Id) VALUES (1, NULL, 3, 4, 101)",
+          "ALTER TABLE CNullCbF ADD CONSTRAINT FNullCbF FOREIGN KEY (CA, CB, CC, CD) REFERENCES PNullCbF (B, C, D, A)",
+          "SELECT COUNT(*) AS matches FROM CNullCbF AS c INNER JOIN PNullCbF AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A",
+          "SELECT c.Id, p.Id FROM CNullCbF AS c INNER JOIN PNullCbF AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A"
+        ],
+        "null-cb-p": [
+          "CREATE TABLE PNullCbP (A INT64 NOT NULL, B INT64 NOT NULL, C INT64 NOT NULL, D INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (A, B, C, D)",
+          "CREATE TABLE CNullCbP (CA INT64 NOT NULL, CB INT64, CC INT64 NOT NULL, CD INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (CB, CC, CD, CA)",
+          "INSERT INTO PNullCbP (A, B, C, D, Id) VALUES (1, 2, 3, 4, 100)",
+          "INSERT INTO CNullCbP (CA, CB, CC, CD, Id) VALUES (1, NULL, 3, 4, 101)",
+          "ALTER TABLE CNullCbP ADD CONSTRAINT FNullCbP FOREIGN KEY (CD, CA, CB, CC) REFERENCES PNullCbP (A, B, C, D)",
+          "SELECT COUNT(*) AS matches FROM CNullCbP AS c INNER JOIN PNullCbP AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A",
+          "SELECT c.Id, p.Id FROM CNullCbP AS c INNER JOIN PNullCbP AS p ON c.CA=p.B AND c.CB=p.C AND c.CC=p.D AND c.CD=p.A"
+        ]
+      }
+    },
+    "orphan": {
+      "image": "2026.r4-lts.3",
+      "ddl": "CREATE TABLE P (A INT64 NOT NULL, B INT64 NOT NULL, C INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (A, B, C);\nCREATE TABLE C (CA INT64 NOT NULL, CB INT64 NOT NULL, CC INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (CB, CC, CA);\n",
+      "sql": [
+        "@{USE_UNENFORCED_FOREIGN_KEY=FALSE} SELECT COUNT(*) FROM C t WHERE NOT EXISTS (SELECT 1 FROM P p WHERE t.CA=p.B AND t.CB=p.C AND t.CC=p.A)",
+        "@{USE_UNENFORCED_FOREIGN_KEY=FALSE} SELECT COUNT(*) FROM C t JOIN P p ON CAST(t.CA AS STRING)=CAST(p.B AS STRING) AND CAST(t.CB AS STRING)=CAST(p.C AS STRING) AND CAST(t.CC AS STRING)=CAST(p.A AS STRING)",
+        "@{USE_UNENFORCED_FOREIGN_KEY=FALSE} SELECT COUNT(*) FROM C t WHERE EXISTS (SELECT 1 FROM P p WHERE t.CA=p.B AND t.CB=p.C AND t.CC=p.A)",
+        "@{USE_UNENFORCED_FOREIGN_KEY=FALSE} SELECT CA, CB, CC, Id FROM C@{FORCE_INDEX=_BASE_TABLE}",
+        "@{USE_UNENFORCED_FOREIGN_KEY=FALSE} SELECT COUNT(*) FROM C t JOIN P p ON t.CA=p.B AND t.CB=p.C AND t.CC=p.A",
+        "@{USE_UNENFORCED_FOREIGN_KEY=FALSE} SELECT COUNT(*) FROM C t LEFT JOIN P p ON t.CA=p.B AND t.CB=p.C AND t.CC=p.A WHERE p.A IS NULL",
+        "@{USE_UNENFORCED_FOREIGN_KEY=FALSE} SELECT COUNT(*) FROM C t LEFT JOIN P p ON t.CA=p.B AND t.CB=p.C AND t.CC=p.A WHERE p.Id IS NULL",
+        "@{USE_UNENFORCED_FOREIGN_KEY=FALSE} SELECT t.Id, p.Id FROM C t JOIN P p ON t.CA=p.B AND t.CB=p.C AND t.CC=p.A",
+        "SELECT COUNT(*) FROM C t WHERE NOT EXISTS (SELECT 1 FROM P p WHERE t.CA=p.B AND t.CB=p.C AND t.CC=p.A)",
+        "SELECT COUNT(*) FROM C t JOIN P p ON CAST(t.CA AS STRING)=CAST(p.B AS STRING) AND CAST(t.CB AS STRING)=CAST(p.C AS STRING) AND CAST(t.CC AS STRING)=CAST(p.A AS STRING)",
+        "SELECT COUNT(*) FROM C t WHERE EXISTS (SELECT 1 FROM P p WHERE t.CA=p.B AND t.CB=p.C AND t.CC=p.A)",
+        "SELECT CA, CB, CC, Id FROM C@{FORCE_INDEX=_BASE_TABLE}",
+        "SELECT COUNT(*) FROM C t JOIN P p ON t.CA=p.B AND t.CB=p.C AND t.CC=p.A",
+        "SELECT COUNT(*) FROM C t LEFT JOIN P p ON t.CA=p.B AND t.CB=p.C AND t.CC=p.A WHERE p.A IS NULL",
+        "SELECT COUNT(*) FROM C t LEFT JOIN P p ON t.CA=p.B AND t.CB=p.C AND t.CC=p.A WHERE p.Id IS NULL",
+        "SELECT t.Id, p.Id FROM C t JOIN P p ON t.CA=p.B AND t.CB=p.C AND t.CC=p.A"
+      ],
+      "packages": [],
+      "alter": [
+        {
+          "kind": "e",
+          "sql": "ALTER TABLE C ADD CONSTRAINT F FOREIGN KEY (CA, CB, CC) REFERENCES P (B, C, A)"
+        },
+        {
+          "kind": "e",
+          "sql": "ALTER TABLE C DROP CONSTRAINT F"
+        },
+        {
+          "kind": "i",
+          "sql": "ALTER TABLE C ADD CONSTRAINT F FOREIGN KEY (CA, CB, CC) REFERENCES P (B, C, A) NOT ENFORCED"
+        },
+        {
+          "kind": "i",
+          "sql": "ALTER TABLE C DROP CONSTRAINT F"
+        }
+      ],
+      "seed": {
+        "base_parent": [
+          [
+            1,
+            2,
+            3,
+            100
+          ]
+        ],
+        "base_child": [
+          [
+            3,
+            1,
+            2,
+            101
+          ]
+        ]
+      }
+    },
+    "writes": {
+      "image": "2026.r4-lts.3",
+      "ddl": [
+        "CREATE TABLE ZStP (\n  Id INT64 NOT NULL,\n  K INT64 NOT NULL,\n  J INT64 NOT NULL,\n  V FLOAT64 NOT NULL,\n  W INT64 NOT NULL\n) PRIMARY KEY (Id)",
+        "CREATE INDEX IStP ON ZStP(K, J) STORING (V, W)",
+        "CREATE TABLE ZStU (\n  Id INT64 NOT NULL,\n  K INT64 NOT NULL,\n  J INT64 NOT NULL,\n  V FLOAT64 NOT NULL,\n  W INT64 NOT NULL\n) PRIMARY KEY (Id)",
+        "CREATE UNIQUE INDEX IStU ON ZStU(K, J) STORING (V, W)",
+        "CREATE TABLE ZKeyP (\n  Id INT64 NOT NULL,\n  K INT64 NOT NULL,\n  J INT64 NOT NULL,\n  V FLOAT64 NOT NULL,\n  W INT64 NOT NULL\n) PRIMARY KEY (Id)",
+        "CREATE INDEX IKeyP ON ZKeyP(K, J, V) STORING (W)",
+        "CREATE TABLE ZKeyU (\n  Id INT64 NOT NULL,\n  K INT64 NOT NULL,\n  J INT64 NOT NULL,\n  V FLOAT64 NOT NULL,\n  W INT64 NOT NULL\n) PRIMARY KEY (Id)",
+        "CREATE UNIQUE INDEX IKeyU ON ZKeyU(K, J, V) STORING (W)",
+        "CREATE TABLE ZDescP (\n  Id INT64 NOT NULL,\n  K INT64 NOT NULL,\n  J INT64 NOT NULL,\n  V FLOAT64 NOT NULL,\n  W INT64 NOT NULL\n) PRIMARY KEY (Id)",
+        "CREATE INDEX IDescP ON ZDescP(K, J, V DESC) STORING (W)",
+        "CREATE TABLE ZDescU (\n  Id INT64 NOT NULL,\n  K INT64 NOT NULL,\n  J INT64 NOT NULL,\n  V FLOAT64 NOT NULL,\n  W INT64 NOT NULL\n) PRIMARY KEY (Id)",
+        "CREATE UNIQUE INDEX IDescU ON ZDescU(K, J, V DESC) STORING (W)"
+      ],
+      "sql": [
+        "SELECT Id, V, IEEE_DIVIDE(1.0, V), W FROM ZDescP@{FORCE_INDEX=IDescP} WHERE K=@k",
+        "SELECT Id, V, IEEE_DIVIDE(1.0, V), W FROM ZDescU@{FORCE_INDEX=IDescU} WHERE K=@k",
+        "SELECT Id, V, IEEE_DIVIDE(1.0, V), W FROM ZKeyP@{FORCE_INDEX=IKeyP} WHERE K=@k",
+        "SELECT Id, V, IEEE_DIVIDE(1.0, V), W FROM ZKeyU@{FORCE_INDEX=IKeyU} WHERE K=@k",
+        "SELECT Id, V, IEEE_DIVIDE(1.0, V), W FROM ZStP@{FORCE_INDEX=IStP} WHERE K=@k",
+        "SELECT Id, V, IEEE_DIVIDE(1.0, V), W FROM ZStU@{FORCE_INDEX=IStU} WHERE K=@k"
+      ],
+      "packages": [],
+      "id": "one insert per id, then a sign flip",
+      "K": "10000 + Id",
+      "J": "20000 + Id",
+      "W": "zero, changed to one only for kw",
+      "op": {
+        "v": "update",
+        "k": "update",
+        "j": "update",
+        "kj": "update",
+        "kw": "update",
+        "upsert": "insert_or_update",
+        "replace": "replace",
+        "dml": "UPDATE {table} SET V=@z, K=@k, J=@j WHERE Id=@id"
+      },
+      "query": "Repeat the index read with _BASE_TABLE and compare SELECT Id with AND IEEE_DIVIDE(1.0,V)<0 appended to each WHERE K=@k."
+    },
+    "indexed": {
+      "image": "2026.r4-lts.3",
+      "ddl": [
+        "CREATE TABLE ZPre (\n  Id INT64 NOT NULL,\n  K INT64 NOT NULL,\n  V FLOAT64 NOT NULL\n) PRIMARY KEY (Id)",
+        "CREATE INDEX SIPre ON ZPre (K) STORING (V)",
+        "CREATE INDEX AIPre ON ZPre (K, V)",
+        "CREATE INDEX DIPre ON ZPre (K, V DESC)",
+        "CREATE TABLE ZPost (\n  Id INT64 NOT NULL,\n  K INT64 NOT NULL,\n  V FLOAT64 NOT NULL\n) PRIMARY KEY (Id)",
+        "CREATE INDEX SIPost ON ZPost (K) STORING (V)",
+        "CREATE INDEX AIPost ON ZPost (K, V)",
+        "CREATE INDEX DIPost ON ZPost (K, V DESC)",
+        "CREATE TABLE ZPk (\n  K INT64 NOT NULL,\n  V FLOAT64 NOT NULL,\n  Id INT64 NOT NULL\n) PRIMARY KEY (K, V, Id)"
+      ],
+      "sql": [
+        "SELECT Id FROM ZPost@{FORCE_INDEX=AIPost} WHERE K=@k AND IEEE_DIVIDE(1.0, V)<0",
+        "SELECT Id, V, IEEE_DIVIDE(1.0, V) FROM ZPost@{FORCE_INDEX=AIPost} WHERE K=@k",
+        "SELECT Id FROM ZPost@{FORCE_INDEX=AIPost} WHERE K=@k AND V=@zero AND IEEE_DIVIDE(1.0, V)<0",
+        "SELECT Id FROM ZPost@{FORCE_INDEX=AIPost} WHERE K=@k AND V=@zero",
+        "SELECT Id FROM ZPost@{FORCE_INDEX=_BASE_TABLE} WHERE K=@k AND IEEE_DIVIDE(1.0, V)<0",
+        "SELECT Id, V, IEEE_DIVIDE(1.0, V) FROM ZPost@{FORCE_INDEX=_BASE_TABLE} WHERE K=@k",
+        "SELECT Id FROM ZPost@{FORCE_INDEX=_BASE_TABLE} WHERE K=@k AND V=@zero AND IEEE_DIVIDE(1.0, V)<0",
+        "SELECT Id FROM ZPost@{FORCE_INDEX=_BASE_TABLE} WHERE K=@k AND V=@zero",
+        "SELECT Id FROM ZPost@{FORCE_INDEX=DIPost} WHERE K=@k AND IEEE_DIVIDE(1.0, V)<0",
+        "SELECT Id, V, IEEE_DIVIDE(1.0, V) FROM ZPost@{FORCE_INDEX=DIPost} WHERE K=@k",
+        "SELECT Id FROM ZPost@{FORCE_INDEX=DIPost} WHERE K=@k AND V=@zero AND IEEE_DIVIDE(1.0, V)<0",
+        "SELECT Id FROM ZPost@{FORCE_INDEX=DIPost} WHERE K=@k AND V=@zero",
+        "SELECT Id FROM ZPost@{FORCE_INDEX=SIPost} WHERE K=@k AND IEEE_DIVIDE(1.0, V)<0",
+        "SELECT Id, V, IEEE_DIVIDE(1.0, V) FROM ZPost@{FORCE_INDEX=SIPost} WHERE K=@k",
+        "SELECT Id FROM ZPost@{FORCE_INDEX=SIPost} WHERE K=@k AND V=@zero AND IEEE_DIVIDE(1.0, V)<0",
+        "SELECT Id FROM ZPost@{FORCE_INDEX=SIPost} WHERE K=@k AND V=@zero",
+        "SELECT Id FROM ZPost WHERE K=@k AND IEEE_DIVIDE(1.0, V)<0",
+        "SELECT Id, V, IEEE_DIVIDE(1.0, V) FROM ZPost WHERE K=@k",
+        "SELECT Id FROM ZPost WHERE K=@k AND V=@zero AND IEEE_DIVIDE(1.0, V)<0",
+        "SELECT Id FROM ZPost WHERE K=@k AND V=@zero",
+        "SELECT Id FROM ZPre@{FORCE_INDEX=AIPre} WHERE K=@k AND IEEE_DIVIDE(1.0, V)<0",
+        "SELECT Id, V, IEEE_DIVIDE(1.0, V) FROM ZPre@{FORCE_INDEX=AIPre} WHERE K=@k",
+        "SELECT Id FROM ZPre@{FORCE_INDEX=AIPre} WHERE K=@k AND V=@zero AND IEEE_DIVIDE(1.0, V)<0",
+        "SELECT Id FROM ZPre@{FORCE_INDEX=AIPre} WHERE K=@k AND V=@zero",
+        "SELECT Id FROM ZPre@{FORCE_INDEX=_BASE_TABLE} WHERE K=@k AND IEEE_DIVIDE(1.0, V)<0",
+        "SELECT Id, V, IEEE_DIVIDE(1.0, V) FROM ZPre@{FORCE_INDEX=_BASE_TABLE} WHERE K=@k",
+        "SELECT Id FROM ZPre@{FORCE_INDEX=_BASE_TABLE} WHERE K=@k AND V=@zero AND IEEE_DIVIDE(1.0, V)<0",
+        "SELECT Id FROM ZPre@{FORCE_INDEX=_BASE_TABLE} WHERE K=@k AND V=@zero",
+        "SELECT Id FROM ZPre@{FORCE_INDEX=DIPre} WHERE K=@k AND IEEE_DIVIDE(1.0, V)<0",
+        "SELECT Id, V, IEEE_DIVIDE(1.0, V) FROM ZPre@{FORCE_INDEX=DIPre} WHERE K=@k",
+        "SELECT Id FROM ZPre@{FORCE_INDEX=DIPre} WHERE K=@k AND V=@zero AND IEEE_DIVIDE(1.0, V)<0",
+        "SELECT Id FROM ZPre@{FORCE_INDEX=DIPre} WHERE K=@k AND V=@zero",
+        "SELECT Id FROM ZPre@{FORCE_INDEX=SIPre} WHERE K=@k AND IEEE_DIVIDE(1.0, V)<0",
+        "SELECT Id, V, IEEE_DIVIDE(1.0, V) FROM ZPre@{FORCE_INDEX=SIPre} WHERE K=@k",
+        "SELECT Id FROM ZPre@{FORCE_INDEX=SIPre} WHERE K=@k AND V=@zero AND IEEE_DIVIDE(1.0, V)<0",
+        "SELECT Id FROM ZPre@{FORCE_INDEX=SIPre} WHERE K=@k AND V=@zero",
+        "SELECT Id FROM ZPre WHERE K=@k AND IEEE_DIVIDE(1.0, V)<0",
+        "SELECT Id, V, IEEE_DIVIDE(1.0, V) FROM ZPre WHERE K=@k",
+        "SELECT Id FROM ZPre WHERE K=@k AND V=@zero AND IEEE_DIVIDE(1.0, V)<0",
+        "SELECT Id FROM ZPre WHERE K=@k AND V=@zero"
+      ],
+      "packages": [
+        "analyze_20261224_06_04_40UTC"
+      ],
+      "seed": {
+        "Id": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "V": [
+          "-0.0",
+          "+0.0",
+          "-2.0",
+          "+2.0",
+          "-0.0"
+        ],
+        "K": 77
+      },
+      "setup": "ZPre indexes before rows and ZPost indexes after rows"
+    },
+    "indexVersions": {
+      "image": "2026.r5.2",
+      "ddl": [
+        "CREATE TABLE Z (Id INT64 NOT NULL, K INT64 NOT NULL, V FLOAT64 NOT NULL) PRIMARY KEY (Id)",
+        "CREATE INDEX SI ON Z(K) STORING (V)",
+        "CREATE INDEX AI ON Z(K, V)",
+        "CREATE INDEX DI ON Z(K, V DESC)"
+      ],
+      "sql": [
+        "SELECT Id FROM Z@{FORCE_INDEX=AI} WHERE K=@k AND V=@z AND IEEE_DIVIDE(1.0,V)<0",
+        "SELECT Id FROM Z@{FORCE_INDEX=AI} WHERE K=@k AND IEEE_DIVIDE(1.0,V)<0",
+        "SELECT Id FROM Z@{FORCE_INDEX=_BASE_TABLE} WHERE K=@k AND V=@z AND IEEE_DIVIDE(1.0,V)<0",
+        "SELECT Id FROM Z@{FORCE_INDEX=_BASE_TABLE} WHERE K=@k AND IEEE_DIVIDE(1.0,V)<0",
+        "SELECT Id FROM Z@{FORCE_INDEX=DI} WHERE K=@k AND V=@z AND IEEE_DIVIDE(1.0,V)<0",
+        "SELECT Id FROM Z@{FORCE_INDEX=DI} WHERE K=@k AND IEEE_DIVIDE(1.0,V)<0",
+        "SELECT Id FROM Z@{FORCE_INDEX=SI} WHERE K=@k AND V=@z AND IEEE_DIVIDE(1.0,V)<0",
+        "SELECT Id FROM Z@{FORCE_INDEX=SI} WHERE K=@k AND IEEE_DIVIDE(1.0,V)<0",
+        "SELECT Id FROM Z WHERE K=@k AND V=@z AND IEEE_DIVIDE(1.0,V)<0",
+        "SELECT Id FROM Z WHERE K=@k AND IEEE_DIVIDE(1.0,V)<0"
+      ],
+      "packages": [
+        "analyze_20261224_06_20_35UTC"
+      ],
+      "seed": {
+        "Id": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "V": [
+          "-0.0",
+          "+0.0",
+          "-2.0",
+          "+2.0",
+          "-0.0"
+        ],
+        "K": 77
+      },
+      "readbacks": {
+        "scan-base": [
+          [
+            1,
+            "8000000000000000",
+            "fff0000000000000"
+          ],
+          [
+            2,
+            "0000000000000000",
+            "7ff0000000000000"
+          ],
+          [
+            3,
+            "c000000000000000",
+            "bfe0000000000000"
+          ],
+          [
+            4,
+            "4000000000000000",
+            "3fe0000000000000"
+          ],
+          [
+            5,
+            "8000000000000000",
+            "fff0000000000000"
+          ]
+        ],
+        "scan-SI": [
+          [
+            1,
+            "8000000000000000",
+            "fff0000000000000"
+          ],
+          [
+            2,
+            "0000000000000000",
+            "7ff0000000000000"
+          ],
+          [
+            3,
+            "c000000000000000",
+            "bfe0000000000000"
+          ],
+          [
+            4,
+            "4000000000000000",
+            "3fe0000000000000"
+          ],
+          [
+            5,
+            "8000000000000000",
+            "fff0000000000000"
+          ]
+        ],
+        "scan-AI": [
+          [
+            1,
+            "0000000000000000",
+            "7ff0000000000000"
+          ],
+          [
+            2,
+            "0000000000000000",
+            "7ff0000000000000"
+          ],
+          [
+            3,
+            "c000000000000000",
+            "bfe0000000000000"
+          ],
+          [
+            4,
+            "4000000000000000",
+            "3fe0000000000000"
+          ],
+          [
+            5,
+            "0000000000000000",
+            "7ff0000000000000"
+          ]
+        ],
+        "scan-DI": [
+          [
+            1,
+            "0000000000000000",
+            "7ff0000000000000"
+          ],
+          [
+            2,
+            "0000000000000000",
+            "7ff0000000000000"
+          ],
+          [
+            3,
+            "c000000000000000",
+            "bfe0000000000000"
+          ],
+          [
+            4,
+            "4000000000000000",
+            "3fe0000000000000"
+          ],
+          [
+            5,
+            "0000000000000000",
+            "7ff0000000000000"
+          ]
+        ]
+      },
+      "bind_div_bits": {
+        "+0": "7ff0000000000000",
+        "-0": "fff0000000000000"
+      }
+    },
+    "unindexed": {
+      "image": "2026.r4-lts.3",
+      "ddl": [
+        "CREATE TABLE Z (\n  Id INT64 NOT NULL,\n  V FLOAT64 NOT NULL\n) PRIMARY KEY (Id)"
+      ],
+      "sql": [
+        "SELECT Id FROM Z WHERE ABS(V)=@z AND IEEE_DIVIDE(1.0, V)<0",
+        "SELECT Id, V, IEEE_DIVIDE(1.0, V), V=@z, IEEE_DIVIDE(1.0, V)<0 FROM Z",
+        "SELECT Id FROM Z WHERE V=@z AND IEEE_DIVIDE(1.0, V)<0",
+        "SELECT Id FROM Z WHERE IF(V=@z, IEEE_DIVIDE(1.0, V)<0, FALSE)",
+        "SELECT Id FROM Z WHERE V=@z",
+        "SELECT Id FROM Z WHERE IEEE_DIVIDE(1.0, V)<0",
+        "SELECT Id, V, IEEE_DIVIDE(1.0, V) FROM Z WHERE V=@z",
+        "SELECT Id FROM Z WHERE IEEE_DIVIDE(1.0, V)<0 AND V=@z"
+      ],
+      "packages": [
+        "analyze_20261224_06_11_08UTC"
+      ],
+      "seed": {
+        "Id": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "V": [
+          "-0.0",
+          "+0.0",
+          "-2.0",
+          "+2.0",
+          "-0.0"
+        ]
+      },
+      "server_controls": [
+        {
+          "sign": "p",
+          "version": 1,
+          "bound": "+0.0",
+          "value": "Infinity",
+          "sql": "SELECT IEEE_DIVIDE(1.0, @z)"
+        },
+        {
+          "sign": "p",
+          "version": 4,
+          "bound": "+0.0",
+          "value": "Infinity",
+          "sql": "SELECT IEEE_DIVIDE(1.0, @z)"
+        },
+        {
+          "sign": "p",
+          "version": 5,
+          "bound": "+0.0",
+          "value": "Infinity",
+          "sql": "SELECT IEEE_DIVIDE(1.0, @z)"
+        },
+        {
+          "sign": "p",
+          "version": 9,
+          "bound": "+0.0",
+          "value": "Infinity",
+          "sql": "SELECT IEEE_DIVIDE(1.0, @z)"
+        },
+        {
+          "sign": "n",
+          "version": 1,
+          "bound": "-0.0",
+          "value": "-Infinity",
+          "sql": "SELECT IEEE_DIVIDE(1.0, @z)"
+        },
+        {
+          "sign": "n",
+          "version": 4,
+          "bound": "-0.0",
+          "value": "-Infinity",
+          "sql": "SELECT IEEE_DIVIDE(1.0, @z)"
+        },
+        {
+          "sign": "n",
+          "version": 5,
+          "bound": "-0.0",
+          "value": "-Infinity",
+          "sql": "SELECT IEEE_DIVIDE(1.0, @z)"
+        },
+        {
+          "sign": "n",
+          "version": 9,
+          "bound": "-0.0",
+          "value": "-Infinity",
+          "sql": "SELECT IEEE_DIVIDE(1.0, @z)"
+        }
+      ]
+    },
+    "stagger": {
+      "image": "2026.r4-lts.3",
+      "ddl": [
+        "CREATE TABLE SouthMap (Id INT64 NOT NULL, C00 INT64 NOT NULL, C01 INT64 NOT NULL, C02 INT64 NOT NULL, C03 INT64 NOT NULL, C04 INT64 NOT NULL, C05 INT64 NOT NULL, C06 INT64 NOT NULL, C07 INT64 NOT NULL, C08 INT64 NOT NULL, C09 INT64 NOT NULL, C10 INT64 NOT NULL) PRIMARY KEY (Id)",
+        "CREATE TABLE SouthRows (Pid INT64 NOT NULL, N INT64 NOT NULL, Cost INT64 NOT NULL) PRIMARY KEY (Pid, N)"
+      ],
+      "sql": [
+        "@{AUTO_PARAMETER='OFF',FORCE_JOIN_ORDER=TRUE} SELECT c.Pid,c.N FROM SouthRows c JOIN@{JOIN_METHOD=APPLY_JOIN,BATCH_MODE=TRUE} SouthMap p ON c.Pid=p.Id WHERE p.C00=@val ORDER BY c.Pid,c.N LIMIT @k",
+        "@{AUTO_PARAMETER='OFF'} SELECT COUNT(*) FROM SouthMap WHERE C00=@val",
+        "@{AUTO_PARAMETER='OFF',FORCE_JOIN_ORDER=TRUE} SELECT c.Pid,c.N FROM SouthRows c JOIN@{JOIN_METHOD=APPLY_JOIN,BATCH_MODE=TRUE} SouthMap p ON c.Pid=p.Id WHERE p.C01=@val ORDER BY c.Pid,c.N LIMIT @k",
+        "@{AUTO_PARAMETER='OFF'} SELECT COUNT(*) FROM SouthMap WHERE C01=@val",
+        "@{AUTO_PARAMETER='OFF',FORCE_JOIN_ORDER=TRUE} SELECT c.Pid,c.N FROM SouthRows c JOIN@{JOIN_METHOD=APPLY_JOIN,BATCH_MODE=TRUE} SouthMap p ON c.Pid=p.Id WHERE p.C02=@val ORDER BY c.Pid,c.N LIMIT @k",
+        "@{AUTO_PARAMETER='OFF'} SELECT COUNT(*) FROM SouthMap WHERE C02=@val",
+        "@{AUTO_PARAMETER='OFF',FORCE_JOIN_ORDER=TRUE} SELECT c.Pid,c.N FROM SouthRows c JOIN@{JOIN_METHOD=APPLY_JOIN,BATCH_MODE=TRUE} SouthMap p ON c.Pid=p.Id WHERE p.C03=@val ORDER BY c.Pid,c.N LIMIT @k",
+        "@{AUTO_PARAMETER='OFF'} SELECT COUNT(*) FROM SouthMap WHERE C03=@val",
+        "@{AUTO_PARAMETER='OFF',FORCE_JOIN_ORDER=TRUE} SELECT c.Pid,c.N FROM SouthRows c JOIN@{JOIN_METHOD=APPLY_JOIN,BATCH_MODE=TRUE} SouthMap p ON c.Pid=p.Id WHERE p.C04=@val ORDER BY c.Pid,c.N LIMIT @k",
+        "@{AUTO_PARAMETER='OFF'} SELECT COUNT(*) FROM SouthMap WHERE C04=@val",
+        "@{AUTO_PARAMETER='OFF',FORCE_JOIN_ORDER=TRUE} SELECT c.Pid,c.N FROM SouthRows c JOIN@{JOIN_METHOD=APPLY_JOIN,BATCH_MODE=TRUE} SouthMap p ON c.Pid=p.Id WHERE p.C05=@val ORDER BY c.Pid,c.N LIMIT @k",
+        "@{AUTO_PARAMETER='OFF'} SELECT COUNT(*) FROM SouthMap WHERE C05=@val",
+        "@{AUTO_PARAMETER='OFF',FORCE_JOIN_ORDER=TRUE} SELECT c.Pid,c.N FROM SouthRows c JOIN@{JOIN_METHOD=APPLY_JOIN,BATCH_MODE=TRUE} SouthMap p ON c.Pid=p.Id WHERE p.C06=@val ORDER BY c.Pid,c.N LIMIT @k",
+        "@{AUTO_PARAMETER='OFF'} SELECT COUNT(*) FROM SouthMap WHERE C06=@val",
+        "@{AUTO_PARAMETER='OFF',FORCE_JOIN_ORDER=TRUE} SELECT c.Pid,c.N FROM SouthRows c JOIN@{JOIN_METHOD=APPLY_JOIN,BATCH_MODE=TRUE} SouthMap p ON c.Pid=p.Id WHERE p.C07=@val ORDER BY c.Pid,c.N LIMIT @k",
+        "@{AUTO_PARAMETER='OFF'} SELECT COUNT(*) FROM SouthMap WHERE C07=@val",
+        "@{AUTO_PARAMETER='OFF',FORCE_JOIN_ORDER=TRUE} SELECT c.Pid,c.N FROM SouthRows c JOIN@{JOIN_METHOD=APPLY_JOIN,BATCH_MODE=TRUE} SouthMap p ON c.Pid=p.Id WHERE p.C08=@val ORDER BY c.Pid,c.N LIMIT @k",
+        "@{AUTO_PARAMETER='OFF'} SELECT COUNT(*) FROM SouthMap WHERE C08=@val",
+        "@{AUTO_PARAMETER='OFF',FORCE_JOIN_ORDER=TRUE} SELECT c.Pid,c.N FROM SouthRows c JOIN@{JOIN_METHOD=APPLY_JOIN,BATCH_MODE=TRUE} SouthMap p ON c.Pid=p.Id WHERE p.C09=@val ORDER BY c.Pid,c.N LIMIT @k",
+        "@{AUTO_PARAMETER='OFF'} SELECT COUNT(*) FROM SouthMap WHERE C09=@val",
+        "@{AUTO_PARAMETER='OFF',FORCE_JOIN_ORDER=TRUE} SELECT c.Pid,c.N FROM SouthRows c JOIN@{JOIN_METHOD=APPLY_JOIN,BATCH_MODE=TRUE} SouthMap p ON c.Pid=p.Id WHERE p.C10=@val ORDER BY c.Pid,c.N LIMIT @k",
+        "@{AUTO_PARAMETER='OFF'} SELECT COUNT(*) FROM SouthMap WHERE C10=@val"
+      ],
+      "packages": [
+        "analyze_20261224_05_56_41UTC",
+        "analyze_20261224_05_59_01UTC",
+        "analyze_20261224_05_59_26UTC"
+      ],
+      "seed": [
+        "INSERT INTO SouthMap (Id, C00, C01, C02, C03, C04, C05, C06, C07, C08, C09, C10) SELECT i, MOD(i, 25), MOD(i, 25), MOD(i, 25), MOD(i, 25), MOD(i, 25), MOD(i, 25), MOD(i, 25), MOD(i, 25), MOD(i, 25), MOD(i, 25), MOD(i, 25) FROM UNNEST(GENERATE_ARRAY(0, 799)) AS i",
+        "INSERT INTO SouthRows (Pid, N, Cost) SELECT DIV(j, 17), MOD(j, 17), j * 7 FROM UNNEST(GENERATE_ARRAY(0, 13599)) AS j"
+      ],
+      "bindings": {
+        "val": 0,
+        "k": 16
+      },
+      "timing": {
+        "a": {
+          "name": "analyze_20261224_05_56_41UTC",
+          "analyze_requested_utc": "2026-12-24T05:56:41.235629Z",
+          "visible_utc": "2026-12-24T05:58:41.623115Z",
+          "pinned_utc": "2026-12-24T05:58:44.126211Z",
+          "allow_gc": false
+        },
+        "b": {
+          "name": "analyze_20261224_05_59_01UTC",
+          "analyze_requested_utc": "2026-12-24T05:59:01.623170Z",
+          "visible_utc": "2026-12-24T05:59:06.260341Z",
+          "pinned_utc": "2026-12-24T05:59:08.768076Z",
+          "allow_gc": false
+        },
+        "c": {
+          "name": "analyze_20261224_05_59_26UTC",
+          "analyze_requested_utc": "2026-12-24T05:59:26.260418Z",
+          "visible_utc": "2026-12-24T05:59:31.122223Z",
+          "pinned_utc": "2026-12-24T05:59:33.426698Z",
+          "allow_gc": false
+        }
+      }
+    },
+    "freeze": {
+      "image": "2026.r4-lts.3",
+      "ddl": [
+        "CREATE TABLE SouthMap (Id INT64 NOT NULL, C00 INT64 NOT NULL, C01 INT64 NOT NULL, C02 INT64 NOT NULL, C03 INT64 NOT NULL, C04 INT64 NOT NULL, C05 INT64 NOT NULL, C06 INT64 NOT NULL, C07 INT64 NOT NULL, C08 INT64 NOT NULL, C09 INT64 NOT NULL, C10 INT64 NOT NULL) PRIMARY KEY (Id)",
+        "CREATE TABLE SouthRows (Pid INT64 NOT NULL, N INT64 NOT NULL, Cost INT64 NOT NULL) PRIMARY KEY (Pid, N)"
+      ],
+      "sql": [
+        "@{AUTO_PARAMETER='OFF',FORCE_JOIN_ORDER=TRUE} SELECT c.Pid,c.N FROM SouthRows c JOIN@{JOIN_METHOD=APPLY_JOIN,BATCH_MODE=TRUE} SouthMap p ON c.Pid=p.Id WHERE p.C00=@val ORDER BY c.Pid,c.N LIMIT @k",
+        "@{AUTO_PARAMETER='OFF'} SELECT COUNT(*) FROM SouthMap WHERE C00=@val",
+        "@{AUTO_PARAMETER='OFF',FORCE_JOIN_ORDER=TRUE} SELECT c.Pid,c.N FROM SouthRows c JOIN@{JOIN_METHOD=APPLY_JOIN,BATCH_MODE=TRUE} SouthMap p ON c.Pid=p.Id WHERE p.C01=@val ORDER BY c.Pid,c.N LIMIT @k",
+        "@{AUTO_PARAMETER='OFF'} SELECT COUNT(*) FROM SouthMap WHERE C01=@val",
+        "@{AUTO_PARAMETER='OFF',FORCE_JOIN_ORDER=TRUE} SELECT c.Pid,c.N FROM SouthRows c JOIN@{JOIN_METHOD=APPLY_JOIN,BATCH_MODE=TRUE} SouthMap p ON c.Pid=p.Id WHERE p.C02=@val ORDER BY c.Pid,c.N LIMIT @k",
+        "@{AUTO_PARAMETER='OFF'} SELECT COUNT(*) FROM SouthMap WHERE C02=@val",
+        "@{AUTO_PARAMETER='OFF',FORCE_JOIN_ORDER=TRUE} SELECT c.Pid,c.N FROM SouthRows c JOIN@{JOIN_METHOD=APPLY_JOIN,BATCH_MODE=TRUE} SouthMap p ON c.Pid=p.Id WHERE p.C03=@val ORDER BY c.Pid,c.N LIMIT @k",
+        "@{AUTO_PARAMETER='OFF'} SELECT COUNT(*) FROM SouthMap WHERE C03=@val",
+        "@{AUTO_PARAMETER='OFF',FORCE_JOIN_ORDER=TRUE} SELECT c.Pid,c.N FROM SouthRows c JOIN@{JOIN_METHOD=APPLY_JOIN,BATCH_MODE=TRUE} SouthMap p ON c.Pid=p.Id WHERE p.C04=@val ORDER BY c.Pid,c.N LIMIT @k",
+        "@{AUTO_PARAMETER='OFF'} SELECT COUNT(*) FROM SouthMap WHERE C04=@val",
+        "@{AUTO_PARAMETER='OFF',FORCE_JOIN_ORDER=TRUE} SELECT c.Pid,c.N FROM SouthRows c JOIN@{JOIN_METHOD=APPLY_JOIN,BATCH_MODE=TRUE} SouthMap p ON c.Pid=p.Id WHERE p.C05=@val ORDER BY c.Pid,c.N LIMIT @k",
+        "@{AUTO_PARAMETER='OFF'} SELECT COUNT(*) FROM SouthMap WHERE C05=@val",
+        "@{AUTO_PARAMETER='OFF',FORCE_JOIN_ORDER=TRUE} SELECT c.Pid,c.N FROM SouthRows c JOIN@{JOIN_METHOD=APPLY_JOIN,BATCH_MODE=TRUE} SouthMap p ON c.Pid=p.Id WHERE p.C06=@val ORDER BY c.Pid,c.N LIMIT @k",
+        "@{AUTO_PARAMETER='OFF'} SELECT COUNT(*) FROM SouthMap WHERE C06=@val",
+        "@{AUTO_PARAMETER='OFF',FORCE_JOIN_ORDER=TRUE} SELECT c.Pid,c.N FROM SouthRows c JOIN@{JOIN_METHOD=APPLY_JOIN,BATCH_MODE=TRUE} SouthMap p ON c.Pid=p.Id WHERE p.C07=@val ORDER BY c.Pid,c.N LIMIT @k",
+        "@{AUTO_PARAMETER='OFF'} SELECT COUNT(*) FROM SouthMap WHERE C07=@val",
+        "@{AUTO_PARAMETER='OFF',FORCE_JOIN_ORDER=TRUE} SELECT c.Pid,c.N FROM SouthRows c JOIN@{JOIN_METHOD=APPLY_JOIN,BATCH_MODE=TRUE} SouthMap p ON c.Pid=p.Id WHERE p.C08=@val ORDER BY c.Pid,c.N LIMIT @k",
+        "@{AUTO_PARAMETER='OFF'} SELECT COUNT(*) FROM SouthMap WHERE C08=@val",
+        "@{AUTO_PARAMETER='OFF',FORCE_JOIN_ORDER=TRUE} SELECT c.Pid,c.N FROM SouthRows c JOIN@{JOIN_METHOD=APPLY_JOIN,BATCH_MODE=TRUE} SouthMap p ON c.Pid=p.Id WHERE p.C09=@val ORDER BY c.Pid,c.N LIMIT @k",
+        "@{AUTO_PARAMETER='OFF'} SELECT COUNT(*) FROM SouthMap WHERE C09=@val",
+        "@{AUTO_PARAMETER='OFF',FORCE_JOIN_ORDER=TRUE} SELECT c.Pid,c.N FROM SouthRows c JOIN@{JOIN_METHOD=APPLY_JOIN,BATCH_MODE=TRUE} SouthMap p ON c.Pid=p.Id WHERE p.C10=@val ORDER BY c.Pid,c.N LIMIT @k"
+      ],
+      "packages": [
+        "analyze_20261224_06_09_34UTC",
+        "analyze_20261224_06_10_53UTC"
+      ],
+      "seed": [
+        "INSERT INTO SouthMap (Id, C00, C01, C02, C03, C04, C05, C06, C07, C08, C09, C10) SELECT i, MOD(i, 25), MOD(i, 25), MOD(i, 25), MOD(i, 25), MOD(i, 25), MOD(i, 25), MOD(i, 25), MOD(i, 25), MOD(i, 25), MOD(i, 25), MOD(i, 25) FROM UNNEST(GENERATE_ARRAY(0, 799)) AS i",
+        "INSERT INTO SouthRows (Pid, N, Cost) SELECT DIV(j, 17), MOD(j, 17), j * 7 FROM UNNEST(GENERATE_ARRAY(0, 13599)) AS j"
+      ],
+      "bindings": {
+        "val": 0,
+        "k": 16
+      },
+      "timing": {
+        "a": {
+          "name": "analyze_20261224_06_09_34UTC",
+          "analyze_requested_utc": "2026-12-24T06:09:34.488424Z",
+          "visible_utc": "2026-12-24T06:10:50.683662Z",
+          "pinned_utc": "2026-12-24T06:10:52.989438Z",
+          "allow_gc": false,
+          "pin_requested_utc": "2026-12-24T06:10:50.690522Z"
+        },
+        "b": {
+          "name": "analyze_20261224_06_10_53UTC",
+          "analyze_requested_utc": "2026-12-24T06:10:53.001128Z",
+          "visible_utc": "2026-12-24T06:11:37.615426Z",
+          "pinned_utc": "2026-12-24T06:12:09.925993Z",
+          "allow_gc": false,
+          "pin_requested_utc": "2026-12-24T06:12:07.615522Z"
+        }
+      }
+    },
+    "delayed": {
+      "image": "2026.r4-lts.3",
+      "sql": [
+        "SELECT EventId FROM AscAuditLogs@{FORCE_INDEX=_BASE_TABLE} WHERE TypeCode = @code AND TenantId = @tenant ORDER BY CreatedAt ASC, EventId LIMIT 1",
+        "SELECT EventId FROM AscAuditLogs@{FORCE_INDEX=IDX_AscAuditLogs_TypeCode_63E4FEFCFE10F750} WHERE TypeCode = @code AND TenantId = @tenant ORDER BY CreatedAt ASC, EventId LIMIT 1",
+        "SELECT EventId FROM AscAuditLogs WHERE TypeCode = @code AND TenantId = @tenant ORDER BY CreatedAt ASC, EventId LIMIT 1",
+        "SELECT EventId FROM AscAuditLogs@{FORCE_INDEX=_BASE_TABLE} WHERE TypeCode = @code AND TenantId = @tenant ORDER BY CreatedAt DESC, EventId LIMIT 1",
+        "SELECT EventId FROM AscAuditLogs@{FORCE_INDEX=IDX_AscAuditLogs_TypeCode_63E4FEFCFE10F750} WHERE TypeCode = @code AND TenantId = @tenant ORDER BY CreatedAt DESC, EventId LIMIT 1",
+        "SELECT EventId FROM AscAuditLogs WHERE TypeCode = @code AND TenantId = @tenant ORDER BY CreatedAt DESC, EventId LIMIT 1",
+        "SELECT EventId FROM DescAuditLogs@{FORCE_INDEX=_BASE_TABLE} WHERE TypeCode = @code AND TenantId = @tenant ORDER BY CreatedAt ASC, EventId LIMIT 1",
+        "SELECT EventId FROM DescAuditLogs@{FORCE_INDEX=IDX_DescAuditLogs_TypeCode_6888F09168A48F9D} WHERE TypeCode = @code AND TenantId = @tenant ORDER BY CreatedAt ASC, EventId LIMIT 1",
+        "SELECT EventId FROM DescAuditLogs WHERE TypeCode = @code AND TenantId = @tenant ORDER BY CreatedAt ASC, EventId LIMIT 1",
+        "SELECT EventId FROM DescAuditLogs@{FORCE_INDEX=_BASE_TABLE} WHERE TypeCode = @code AND TenantId = @tenant ORDER BY CreatedAt DESC, EventId LIMIT 1",
+        "SELECT EventId FROM DescAuditLogs@{FORCE_INDEX=IDX_DescAuditLogs_TypeCode_6888F09168A48F9D} WHERE TypeCode = @code AND TenantId = @tenant ORDER BY CreatedAt DESC, EventId LIMIT 1",
+        "SELECT EventId FROM DescAuditLogs WHERE TypeCode = @code AND TenantId = @tenant ORDER BY CreatedAt DESC, EventId LIMIT 1"
+      ],
+      "packages": [
+        "analyze_20261224_06_16_33UTC",
+        "analyze_20261224_06_19_08UTC",
+        "analyze_20261224_06_18_28UTC",
+        "analyze_20261224_06_18_38UTC",
+        "analyze_20261224_06_18_48UTC",
+        "analyze_20261224_06_18_58UTC"
+      ],
+      "fixture": "storage-probes-20261222",
+      "sha256": {
+        "schema.sql": "57cdc11c10f34f8fd66fcd40bc85003e6228b2e0c3d1f149c299c9ac104a960c",
+        "fixture.py": "cd24d4c752ca8649d70267032c4c6de2e43898d41cb77859ff913270f8fabbd9",
+        "queries.json": "1a97c393631f88489d5c56b35cb8c613cedd990d487d62c260775461148fb6e6"
+      },
+      "params": {
+        "tenant": "0",
+        "code": "red"
+      },
+      "access": {
+        "AscAuditLogs": {
+          "index": "IDX_AscAuditLogs_TypeCode_63E4FEFCFE10F750",
+          "columns": [
+            {
+              "name": "TypeCode",
+              "direction": "ASC",
+              "ordinal": "1"
+            }
+          ],
+          "managed": true
+        },
+        "DescAuditLogs": {
+          "index": "IDX_DescAuditLogs_TypeCode_6888F09168A48F9D",
+          "columns": [
+            {
+              "name": "TypeCode",
+              "direction": "ASC",
+              "ordinal": "1"
+            }
+          ],
+          "managed": true
+        }
+      },
+      "timing": {
+        "p1": {
+          "name": "analyze_20261224_06_16_33UTC",
+          "first_visible": "2026-12-24T06:18:22.970009Z",
+          "pinned": "2026-12-24T06:18:26.040878Z",
+          "allow_gc": false
+        },
+        "p2": {
+          "name": "analyze_20261224_06_18_28UTC",
+          "first_visible": "2026-12-24T06:18:33.128605Z",
+          "pinned": "2026-12-24T06:18:36.203383Z",
+          "allow_gc": false
+        },
+        "p3": {
+          "name": "analyze_20261224_06_18_38UTC",
+          "first_visible": "2026-12-24T06:18:43.317751Z",
+          "pinned": "2026-12-24T06:18:46.401685Z",
+          "allow_gc": false
+        },
+        "p4": {
+          "name": "analyze_20261224_06_18_48UTC",
+          "first_visible": "2026-12-24T06:18:53.518630Z",
+          "pinned": "2026-12-24T06:18:56.605530Z",
+          "allow_gc": false
+        },
+        "p5": {
+          "name": "analyze_20261224_06_18_58UTC",
+          "first_visible": "2026-12-24T06:19:03.711325Z",
+          "pinned": "2026-12-24T06:19:06.799337Z",
+          "allow_gc": false
+        },
+        "p6": {
+          "name": "analyze_20261224_06_19_08UTC",
+          "first_visible": "2026-12-24T06:19:14.933471Z",
+          "pinned": "2026-12-24T06:19:18.032122Z",
+          "allow_gc": false
+        }
+      }
+    },
+    "cross": {
+      "image": "2026.r4-lts.3",
+      "sql": [
+        "SELECT EventId FROM AscAuditLogs@{FORCE_INDEX=_BASE_TABLE} WHERE TypeCode = @code AND TenantId = @tenant ORDER BY CreatedAt ASC, EventId LIMIT 1",
+        "SELECT EventId FROM AscAuditLogs@{FORCE_INDEX=IDX_AscAuditLogs_TypeCode_63E4FEFCFE10F750} WHERE TypeCode = @code AND TenantId = @tenant ORDER BY CreatedAt ASC, EventId LIMIT 1",
+        "SELECT EventId FROM AscAuditLogs WHERE TypeCode = @code AND TenantId = @tenant ORDER BY CreatedAt ASC, EventId LIMIT 1",
+        "SELECT EventId FROM AscAuditLogs@{FORCE_INDEX=_BASE_TABLE} WHERE TypeCode = @code AND TenantId = @tenant ORDER BY CreatedAt DESC, EventId LIMIT 1",
+        "SELECT EventId FROM AscAuditLogs@{FORCE_INDEX=IDX_AscAuditLogs_TypeCode_63E4FEFCFE10F750} WHERE TypeCode = @code AND TenantId = @tenant ORDER BY CreatedAt DESC, EventId LIMIT 1",
+        "SELECT EventId FROM AscAuditLogs WHERE TypeCode = @code AND TenantId = @tenant ORDER BY CreatedAt DESC, EventId LIMIT 1",
+        "SELECT EventId FROM DescAuditLogs@{FORCE_INDEX=_BASE_TABLE} WHERE TypeCode = @code AND TenantId = @tenant ORDER BY CreatedAt ASC, EventId LIMIT 1",
+        "SELECT EventId FROM DescAuditLogs@{FORCE_INDEX=IDX_DescAuditLogs_TypeCode_6888F09168A48F9D} WHERE TypeCode = @code AND TenantId = @tenant ORDER BY CreatedAt ASC, EventId LIMIT 1",
+        "SELECT EventId FROM DescAuditLogs WHERE TypeCode = @code AND TenantId = @tenant ORDER BY CreatedAt ASC, EventId LIMIT 1",
+        "SELECT EventId FROM DescAuditLogs@{FORCE_INDEX=_BASE_TABLE} WHERE TypeCode = @code AND TenantId = @tenant ORDER BY CreatedAt DESC, EventId LIMIT 1",
+        "SELECT EventId FROM DescAuditLogs@{FORCE_INDEX=IDX_DescAuditLogs_TypeCode_6888F09168A48F9D} WHERE TypeCode = @code AND TenantId = @tenant ORDER BY CreatedAt DESC, EventId LIMIT 1",
+        "SELECT EventId FROM DescAuditLogs WHERE TypeCode = @code AND TenantId = @tenant ORDER BY CreatedAt DESC, EventId LIMIT 1"
+      ],
+      "packages": [
+        "analyze_20261224_06_29_53UTC",
+        "analyze_20261224_06_31_09UTC",
+        "analyze_20261224_06_31_43UTC",
+        "analyze_20261224_06_31_20UTC"
+      ],
+      "fixture": "storage-probes-20261222",
+      "sha256": {
+        "schema.sql": "57cdc11c10f34f8fd66fcd40bc85003e6228b2e0c3d1f149c299c9ac104a960c",
+        "fixture.py": "cd24d4c752ca8649d70267032c4c6de2e43898d41cb77859ff913270f8fabbd9",
+        "queries.json": "1a97c393631f88489d5c56b35cb8c613cedd990d487d62c260775461148fb6e6"
+      },
+      "params": {
+        "tenant": "0",
+        "code": "red"
+      },
+      "access": {
+        "a": {
+          "AscAuditLogs": {
+            "index": "IDX_AscAuditLogs_TypeCode_63E4FEFCFE10F750",
+            "columns": [
+              {
+                "name": "TypeCode",
+                "direction": "ASC",
+                "ordinal": "1"
+              }
+            ],
+            "managed": true
+          },
+          "DescAuditLogs": {
+            "index": "IDX_DescAuditLogs_TypeCode_6888F09168A48F9D",
+            "columns": [
+              {
+                "name": "TypeCode",
+                "direction": "ASC",
+                "ordinal": "1"
+              }
+            ],
+            "managed": true
+          }
+        },
+        "b": {
+          "AscAuditLogs": {
+            "index": "IDX_AscAuditLogs_TypeCode_63E4FEFCFE10F750",
+            "columns": [
+              {
+                "name": "TypeCode",
+                "direction": "ASC",
+                "ordinal": "1"
+              }
+            ],
+            "managed": true
+          },
+          "DescAuditLogs": {
+            "index": "IDX_DescAuditLogs_TypeCode_6888F09168A48F9D",
+            "columns": [
+              {
+                "name": "TypeCode",
+                "direction": "ASC",
+                "ordinal": "1"
+              }
+            ],
+            "managed": true
+          }
+        }
+      },
+      "timing": {
+        "a": {
+          "p1": {
+            "name": "analyze_20261224_06_29_53UTC",
+            "first_visible": "2026-12-24T06:31:06.360002Z",
+            "pinned": "2026-12-24T06:31:09.436454Z",
+            "allow_gc": false
+          },
+          "p2": {
+            "name": "analyze_20261224_06_31_09UTC",
+            "first_visible": "2026-12-24T06:31:14.533109Z",
+            "pinned": "2026-12-24T06:31:17.607801Z",
+            "allow_gc": false
+          }
+        },
+        "b": {
+          "p1": {
+            "name": "analyze_20261224_06_31_20UTC",
+            "first_visible": "2026-12-24T06:31:40.675319Z",
+            "pinned": "2026-12-24T06:31:43.755327Z",
+            "allow_gc": false
+          },
+          "p2": {
+            "name": "analyze_20261224_06_31_43UTC",
+            "first_visible": "2026-12-24T06:31:48.851839Z",
+            "pinned": "2026-12-24T06:31:51.932930Z",
+            "allow_gc": false
+          }
+        }
+      }
+    },
+    "age": {
+      "image": "2026.r5.2",
+      "sql": [
+        "SELECT latest.TenantId, latest.GroupId, latest.Payload FROM (\n  SELECT ANY_VALUE(STRUCT(TenantId, GroupId, Payload, EndAt, DeletedAt) HAVING MAX CreatedAt) AS latest FROM Versions WHERE StartAt <= CURRENT_TIMESTAMP() AND CreatedAt IS NOT NULL\n  GROUP BY TenantId, GroupId)\nWHERE latest.EndAt > CURRENT_TIMESTAMP() AND latest.DeletedAt IS NULL",
+        "SELECT o.OrderId, d.ItemCode\nFROM Orders@{FORCE_INDEX=OrdersByFlags} AS o LEFT JOIN@{JOIN_METHOD=APPLY_JOIN} Details AS d\nON d.TenantId = o.TenantId AND d.GroupId = o.GroupId AND d.StartAt = @start_at\nAND ((d.Scheme = @s1 AND o.FlagA = '1') OR (d.Scheme = @s2 AND o.FlagB = '1'))\nWHERE o.FlagA = '1' AND o.FlagB = '1' AND o.Done = '0'",
+        "WITH TopKeys AS (SELECT OrderId, CreatedAt FROM Orders@{FORCE_INDEX=OrdersByFlags} WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' ORDER BY CreatedAt, OrderId LIMIT @lim) SELECT o.OrderId FROM TopKeys AS t JOIN@{JOIN_METHOD=APPLY_JOIN} Orders AS o ON o.OrderId = t.OrderId WHERE o.FlagA = '1'",
+        "SELECT o.OrderId, (SELECT AS STRUCT v.StartAt, v.Payload FROM Versions AS v\n    WHERE v.TenantId = o.TenantId AND v.GroupId = o.GroupId\n      AND v.StartAt <= CURRENT_TIMESTAMP() AND v.CreatedAt IS NOT NULL ORDER BY v.CreatedAt DESC LIMIT 1).Payload AS LatestPayload\n        FROM Orders@{FORCE_INDEX=OrdersByFlags} AS o WHERE o.FlagA = '1' AND o.FlagB = '1' AND o.Done = '0'"
+      ],
+      "packages": [
+        "analyze_20261224_06_36_44UTC",
+        "analyze_20261224_06_37_42UTC",
+        "analyze_20261224_06_31_05UTC",
+        "analyze_20261224_06_32_04UTC",
+        "analyze_20261224_06_25_32UTC",
+        "analyze_20261224_06_26_25UTC"
+      ],
+      "fixture": "optimizer-paths-20261224/cases.py",
+      "sha256": "c4674350b3407a35327d6bbc275b6388972564c4a8af1801f22ea5374b293988",
+      "loads": [
+        "s32",
+        "s16",
+        "many"
+      ]
+    },
+    "scheme": {
+      "image": "2026.r5.2",
+      "sql": [
+        "SELECT o.OrderId, d.ItemCode\nFROM Orders@{FORCE_INDEX=OrdersByFlags} AS o LEFT JOIN@{JOIN_METHOD=APPLY_JOIN} Details AS d\nON d.TenantId = o.TenantId AND d.GroupId = o.GroupId AND d.StartAt = @start_at\nAND d.Scheme IN (@s1)\nWHERE o.FlagA = '1' AND o.FlagB = '1' AND o.Done = '0'",
+        "SELECT o.OrderId, d.ItemCode\nFROM Orders@{FORCE_INDEX=OrdersByFlags} AS o LEFT JOIN@{JOIN_METHOD=APPLY_JOIN} Details AS d\nON d.TenantId = o.TenantId AND d.GroupId = o.GroupId AND d.StartAt = @start_at\nAND d.Scheme IN (@s1, @s2)\nWHERE o.FlagA = '1' AND o.FlagB = '1' AND o.Done = '0'",
+        "SELECT o.OrderId, d.ItemCode\nFROM Orders@{FORCE_INDEX=OrdersByFlags} AS o LEFT JOIN@{JOIN_METHOD=APPLY_JOIN} Details AS d\nON d.TenantId = o.TenantId AND d.GroupId = o.GroupId AND d.StartAt = @start_at\nAND d.Scheme IN (@s1, @s2, @s3, @s4)\nWHERE o.FlagA = '1' AND o.FlagB = '1' AND o.Done = '0'",
+        "SELECT o.OrderId, d.ItemCode\nFROM Orders@{FORCE_INDEX=OrdersByFlags} AS o LEFT JOIN@{JOIN_METHOD=APPLY_JOIN} Details AS d\nON d.TenantId = o.TenantId AND d.GroupId = o.GroupId AND d.StartAt = @start_at\nAND d.Scheme IN (@s1, @s2, @s3, @s4, @s5, @s6, @s7, @s8)\nWHERE o.FlagA = '1' AND o.FlagB = '1' AND o.Done = '0'",
+        "SELECT o.OrderId, d.ItemCode\nFROM Orders@{FORCE_INDEX=OrdersByFlags} AS o LEFT JOIN@{JOIN_METHOD=APPLY_JOIN} Details AS d\nON d.TenantId = o.TenantId AND d.GroupId = o.GroupId AND d.StartAt = @start_at\nAND ((d.Scheme = @s1 AND o.FlagA = '1') OR (d.Scheme = @s2 AND o.FlagB = '1'))\nWHERE o.FlagA = '1' AND o.FlagB = '1' AND o.Done = '0'",
+        "SELECT o.OrderId, d.ItemCode\nFROM Orders@{FORCE_INDEX=OrdersByFlags} AS o LEFT JOIN@{JOIN_METHOD=APPLY_JOIN} Details@{FORCE_INDEX=_BASE_TABLE} AS d\nON d.TenantId = o.TenantId AND d.GroupId = o.GroupId AND d.StartAt = @start_at\nAND d.Scheme IN (@s1, @s2)\nWHERE o.FlagA = '1' AND o.FlagB = '1' AND o.Done = '0'",
+        "SELECT o.OrderId, d.ItemCode\nFROM Orders@{FORCE_INDEX=OrdersByFlags} AS o LEFT JOIN@{JOIN_METHOD=APPLY_JOIN} Details@{FORCE_INDEX=_BASE_TABLE,SEEKABLE_KEY_SIZE=5} AS d\nON d.TenantId = o.TenantId AND d.GroupId = o.GroupId AND d.StartAt = @start_at\nAND d.Scheme IN (@s1, @s2)\nWHERE o.FlagA = '1' AND o.FlagB = '1' AND o.Done = '0'"
+      ],
+      "packages": [
+        "analyze_20261224_06_55_55UTC",
+        "analyze_20261224_06_12_33UTC",
+        "analyze_20261224_06_43_29UTC",
+        "analyze_20261224_06_00_08UTC",
+        "analyze_20261224_06_46_00UTC",
+        "analyze_20261224_06_02_26UTC",
+        "analyze_20261224_06_48_24UTC",
+        "analyze_20261224_06_05_00UTC",
+        "analyze_20261224_06_51_02UTC",
+        "analyze_20261224_06_07_37UTC",
+        "analyze_20261224_06_53_22UTC",
+        "analyze_20261224_06_10_13UTC"
+      ],
+      "fixture": "optimizer-paths-20261224/cases.py",
+      "sha256": "c4674350b3407a35327d6bbc275b6388972564c4a8af1801f22ea5374b293988",
+      "loads": {
+        "s16": [
+          8,
+          32,
+          64,
+          16
+        ],
+        "s24": [
+          8,
+          32,
+          64,
+          24
+        ],
+        "s32": [
+          8,
+          32,
+          64,
+          32
+        ],
+        "s64": [
+          8,
+          32,
+          64,
+          64
+        ],
+        "small": [
+          8,
+          32,
+          8,
+          32
+        ],
+        "big": [
+          8,
+          32,
+          256,
+          32
+        ]
+      },
+      "controls": [
+        "s16-i2-9-base",
+        "s16-i2-9-base-seek5"
+      ],
+      "samples": {
+        "s16-i1-9": [
+          {
+            "scanned_rows": {
+              "total": "5120",
+              "unit": "rows"
+            }
+          },
+          {
+            "scanned_rows": {
+              "total": "5120",
+              "unit": "rows"
+            }
+          }
+        ],
+        "s16-i2-9": [
+          {
+            "scanned_rows": {
+              "total": "5120",
+              "unit": "rows"
+            }
+          },
+          {
+            "scanned_rows": {
+              "unit": "rows",
+              "total": "5120"
+            }
+          }
+        ],
+        "s32-or-6": [
+          {
+            "scanned_rows": {
+              "total": "10240",
+              "unit": "rows"
+            }
+          },
+          {
+            "scanned_rows": {
+              "total": "10240",
+              "unit": "rows"
+            }
+          }
+        ],
+        "s32-or-7": [
+          {
+            "scanned_rows": {
+              "total": "640",
+              "unit": "rows"
+            },
+            "Seek Count": {
+              "total": "965",
+              "unit": "times"
+            }
+          },
+          {
+            "scanned_rows": {
+              "unit": "rows",
+              "total": "640"
+            },
+            "Seek Count": {
+              "unit": "times",
+              "total": "965"
+            }
+          }
+        ],
+        "s32-i2-9": [
+          {
+            "scanned_rows": {
+              "total": "640",
+              "unit": "rows"
+            },
+            "Seek Count": {
+              "total": "965",
+              "unit": "times"
+            }
+          },
+          {
+            "scanned_rows": {
+              "unit": "rows",
+              "total": "640"
+            },
+            "Seek Count": {
+              "total": "965",
+              "unit": "times"
+            }
+          }
+        ],
+        "s32-i4-9": [
+          {
+            "scanned_rows": {
+              "total": "1280",
+              "unit": "rows"
+            },
+            "Seek Count": {
+              "total": "1605",
+              "unit": "times"
+            }
+          },
+          {
+            "scanned_rows": {
+              "unit": "rows",
+              "total": "1280"
+            },
+            "Seek Count": {
+              "unit": "times",
+              "total": "1605"
+            }
+          }
+        ],
+        "small-i2-9": [
+          {
+            "scanned_rows": {
+              "total": "80",
+              "unit": "rows"
+            },
+            "Seek Count": {
+              "total": "125",
+              "unit": "times"
+            }
+          },
+          {
+            "scanned_rows": {
+              "unit": "rows",
+              "total": "80"
+            },
+            "Seek Count": {
+              "unit": "times",
+              "total": "125"
+            }
+          }
+        ],
+        "big-i2-9": [
+          {
+            "scanned_rows": {
+              "total": "2560",
+              "unit": "rows"
+            },
+            "Seek Count": {
+              "total": "3845",
+              "unit": "times"
+            }
+          },
+          {
+            "scanned_rows": {
+              "unit": "rows",
+              "total": "2560"
+            },
+            "Seek Count": {
+              "total": "3845",
+              "unit": "times"
+            }
+          }
+        ]
+      }
+    },
+    "fallback": {
+      "image": "2026.r4-lts.3",
+      "ddl": [
+        "CREATE TABLE P1 (Id INT64 NOT NULL, K INT64 NOT NULL) PRIMARY KEY (Id)",
+        "CREATE TABLE P2 (Id INT64 NOT NULL, K INT64 NOT NULL) PRIMARY KEY (Id)",
+        "CREATE TABLE P3 (Id INT64 NOT NULL, K INT64 NOT NULL) PRIMARY KEY (Id)",
+        "CREATE TABLE P4 (Id INT64 NOT NULL, K INT64 NOT NULL) PRIMARY KEY (Id)",
+        "CREATE TABLE P5 (Id INT64 NOT NULL, K INT64 NOT NULL) PRIMARY KEY (Id)",
+        "CREATE TABLE P6 (Id INT64 NOT NULL, K INT64 NOT NULL) PRIMARY KEY (Id)"
+      ],
+      "sql": [
+        "WITH A AS (SELECT 1 AS K) SELECT MIN(K) FROM A",
+        "@{OPTIMIZER_VERSION=5} WITH A AS (SELECT 1 AS K) SELECT MIN(K) FROM A",
+        "WITH A AS (SELECT 1 AS K), B AS (SELECT 2 AS K) SELECT MIN(m) FROM (SELECT MIN(K) AS m FROM P1 UNION ALL SELECT MIN(K) AS m FROM P2)",
+        "@{OPTIMIZER_VERSION=5} WITH A AS (SELECT 1 AS K), B AS (SELECT 2 AS K) SELECT MIN(m) FROM (SELECT MIN(K) AS m FROM P1 UNION ALL SELECT MIN(K) AS m FROM P2)",
+        "WITH A AS (SELECT 1 AS K), B AS (SELECT 2 AS K) SELECT MIN(m) FROM (SELECT MIN(K) AS m FROM P1 UNION ALL SELECT MIN(K) AS m FROM P2 UNION ALL SELECT MIN(K) AS m FROM P3)",
+        "@{OPTIMIZER_VERSION=5} WITH A AS (SELECT 1 AS K), B AS (SELECT 2 AS K) SELECT MIN(m) FROM (SELECT MIN(K) AS m FROM P1 UNION ALL SELECT MIN(K) AS m FROM P2 UNION ALL SELECT MIN(K) AS m FROM P3)",
+        "WITH A AS (SELECT 1 AS K), B AS (SELECT 2 AS K) SELECT MIN(m) FROM (SELECT MIN(K) AS m FROM P1 UNION ALL SELECT MIN(K) AS m FROM P2 UNION ALL SELECT MIN(K) AS m FROM P3 UNION ALL SELECT MIN(K) AS m FROM P4)",
+        "@{OPTIMIZER_VERSION=5} WITH A AS (SELECT 1 AS K), B AS (SELECT 2 AS K) SELECT MIN(m) FROM (SELECT MIN(K) AS m FROM P1 UNION ALL SELECT MIN(K) AS m FROM P2 UNION ALL SELECT MIN(K) AS m FROM P3 UNION ALL SELECT MIN(K) AS m FROM P4)",
+        "WITH A AS (SELECT 1 AS K), B AS (SELECT 2 AS K) SELECT MIN(m) FROM (SELECT MIN(K) AS m FROM P1 UNION ALL SELECT MIN(K) AS m FROM P2 UNION ALL SELECT MIN(K) AS m FROM P3 UNION ALL SELECT MIN(K) AS m FROM P4 UNION ALL SELECT MIN(K) AS m FROM P5)",
+        "@{OPTIMIZER_VERSION=5} WITH A AS (SELECT 1 AS K), B AS (SELECT 2 AS K) SELECT MIN(m) FROM (SELECT MIN(K) AS m FROM P1 UNION ALL SELECT MIN(K) AS m FROM P2 UNION ALL SELECT MIN(K) AS m FROM P3 UNION ALL SELECT MIN(K) AS m FROM P4 UNION ALL SELECT MIN(K) AS m FROM P5)",
+        "SELECT MIN(t1.K) FROM P1 t1 JOIN P2 t2 ON t1.Id=t2.Id",
+        "@{OPTIMIZER_VERSION=5} SELECT MIN(t1.K) FROM P1 t1 JOIN P2 t2 ON t1.Id=t2.Id",
+        "SELECT MIN(t1.K) FROM P1 t1 JOIN P2 t2 ON t1.Id=t2.Id JOIN P3 t3 ON t1.Id=t3.Id",
+        "@{OPTIMIZER_VERSION=5} SELECT MIN(t1.K) FROM P1 t1 JOIN P2 t2 ON t1.Id=t2.Id JOIN P3 t3 ON t1.Id=t3.Id",
+        "SELECT MIN(t1.K) FROM P1 t1 JOIN P2 t2 ON t1.Id=t2.Id JOIN P3 t3 ON t1.Id=t3.Id JOIN P4 t4 ON t1.Id=t4.Id",
+        "@{OPTIMIZER_VERSION=5} SELECT MIN(t1.K) FROM P1 t1 JOIN P2 t2 ON t1.Id=t2.Id JOIN P3 t3 ON t1.Id=t3.Id JOIN P4 t4 ON t1.Id=t4.Id",
+        "SELECT MIN(t1.K) FROM P1 t1 JOIN P2 t2 ON t1.Id=t2.Id JOIN P3 t3 ON t1.Id=t3.Id JOIN P4 t4 ON t1.Id=t4.Id JOIN P5 t5 ON t1.Id=t5.Id",
+        "@{OPTIMIZER_VERSION=5} SELECT MIN(t1.K) FROM P1 t1 JOIN P2 t2 ON t1.Id=t2.Id JOIN P3 t3 ON t1.Id=t3.Id JOIN P4 t4 ON t1.Id=t4.Id JOIN P5 t5 ON t1.Id=t5.Id",
+        "WITH A AS (SELECT K FROM P6), B AS (SELECT K FROM P6) SELECT MIN(m) FROM (SELECT MIN(K) AS m FROM P1 UNION ALL SELECT MIN(K) AS m FROM P2)",
+        "@{OPTIMIZER_VERSION=5} WITH A AS (SELECT K FROM P6), B AS (SELECT K FROM P6) SELECT MIN(m) FROM (SELECT MIN(K) AS m FROM P1 UNION ALL SELECT MIN(K) AS m FROM P2)",
+        "WITH A AS (SELECT K FROM P6), B AS (SELECT K FROM P6) SELECT MIN(m) FROM (SELECT MIN(K) AS m FROM P1 UNION ALL SELECT MIN(K) AS m FROM P2 UNION ALL SELECT MIN(K) AS m FROM P3)",
+        "@{OPTIMIZER_VERSION=5} WITH A AS (SELECT K FROM P6), B AS (SELECT K FROM P6) SELECT MIN(m) FROM (SELECT MIN(K) AS m FROM P1 UNION ALL SELECT MIN(K) AS m FROM P2 UNION ALL SELECT MIN(K) AS m FROM P3)",
+        "WITH A AS (SELECT K FROM P6), B AS (SELECT K FROM P6) SELECT MIN(m) FROM (SELECT MIN(K) AS m FROM P1 UNION ALL SELECT MIN(K) AS m FROM P2 UNION ALL SELECT MIN(K) AS m FROM P3 UNION ALL SELECT MIN(K) AS m FROM P4)",
+        "@{OPTIMIZER_VERSION=5} WITH A AS (SELECT K FROM P6), B AS (SELECT K FROM P6) SELECT MIN(m) FROM (SELECT MIN(K) AS m FROM P1 UNION ALL SELECT MIN(K) AS m FROM P2 UNION ALL SELECT MIN(K) AS m FROM P3 UNION ALL SELECT MIN(K) AS m FROM P4)",
+        "WITH A AS (SELECT K FROM P6), B AS (SELECT K FROM P6) SELECT MIN(m) FROM (SELECT MIN(K) AS m FROM P1 UNION ALL SELECT MIN(K) AS m FROM P2 UNION ALL SELECT MIN(K) AS m FROM P3 UNION ALL SELECT MIN(K) AS m FROM P4 UNION ALL SELECT MIN(K) AS m FROM P5)",
+        "@{OPTIMIZER_VERSION=5} WITH A AS (SELECT K FROM P6), B AS (SELECT K FROM P6) SELECT MIN(m) FROM (SELECT MIN(K) AS m FROM P1 UNION ALL SELECT MIN(K) AS m FROM P2 UNION ALL SELECT MIN(K) AS m FROM P3 UNION ALL SELECT MIN(K) AS m FROM P4 UNION ALL SELECT MIN(K) AS m FROM P5)",
+        "WITH A AS (SELECT K FROM P5 UNION ALL SELECT K FROM P6) SELECT MIN(m) FROM (SELECT MIN(K) AS m FROM P1 UNION ALL SELECT MIN(K) AS m FROM P2)",
+        "@{OPTIMIZER_VERSION=5} WITH A AS (SELECT K FROM P5 UNION ALL SELECT K FROM P6) SELECT MIN(m) FROM (SELECT MIN(K) AS m FROM P1 UNION ALL SELECT MIN(K) AS m FROM P2)",
+        "WITH A AS (SELECT K FROM P5 UNION ALL SELECT K FROM P6) SELECT MIN(m) FROM (SELECT MIN(K) AS m FROM P1 UNION ALL SELECT MIN(K) AS m FROM P2 UNION ALL SELECT MIN(K) AS m FROM P3)",
+        "@{OPTIMIZER_VERSION=5} WITH A AS (SELECT K FROM P5 UNION ALL SELECT K FROM P6) SELECT MIN(m) FROM (SELECT MIN(K) AS m FROM P1 UNION ALL SELECT MIN(K) AS m FROM P2 UNION ALL SELECT MIN(K) AS m FROM P3)",
+        "WITH A AS (SELECT K FROM P5 UNION ALL SELECT K FROM P6) SELECT MIN(m) FROM (SELECT MIN(K) AS m FROM P1 UNION ALL SELECT MIN(K) AS m FROM P2 UNION ALL SELECT MIN(K) AS m FROM P3 UNION ALL SELECT MIN(K) AS m FROM P4)",
+        "@{OPTIMIZER_VERSION=5} WITH A AS (SELECT K FROM P5 UNION ALL SELECT K FROM P6) SELECT MIN(m) FROM (SELECT MIN(K) AS m FROM P1 UNION ALL SELECT MIN(K) AS m FROM P2 UNION ALL SELECT MIN(K) AS m FROM P3 UNION ALL SELECT MIN(K) AS m FROM P4)",
+        "WITH A AS (SELECT K FROM P5 UNION ALL SELECT K FROM P6) SELECT MIN(m) FROM (SELECT MIN(K) AS m FROM P1 UNION ALL SELECT MIN(K) AS m FROM P2 UNION ALL SELECT MIN(K) AS m FROM P3 UNION ALL SELECT MIN(K) AS m FROM P4 UNION ALL SELECT MIN(K) AS m FROM P5)",
+        "@{OPTIMIZER_VERSION=5} WITH A AS (SELECT K FROM P5 UNION ALL SELECT K FROM P6) SELECT MIN(m) FROM (SELECT MIN(K) AS m FROM P1 UNION ALL SELECT MIN(K) AS m FROM P2 UNION ALL SELECT MIN(K) AS m FROM P3 UNION ALL SELECT MIN(K) AS m FROM P4 UNION ALL SELECT MIN(K) AS m FROM P5)",
+        "SELECT MIN(m) FROM (SELECT MIN(K) AS m FROM P1 UNION ALL SELECT MIN(K) AS m FROM P2)",
+        "@{OPTIMIZER_VERSION=5} SELECT MIN(m) FROM (SELECT MIN(K) AS m FROM P1 UNION ALL SELECT MIN(K) AS m FROM P2)",
+        "SELECT MIN(m) FROM (SELECT MIN(K) AS m FROM P1 UNION ALL SELECT MIN(K) AS m FROM P2 UNION ALL SELECT MIN(K) AS m FROM P3)",
+        "@{OPTIMIZER_VERSION=5} SELECT MIN(m) FROM (SELECT MIN(K) AS m FROM P1 UNION ALL SELECT MIN(K) AS m FROM P2 UNION ALL SELECT MIN(K) AS m FROM P3)",
+        "SELECT MIN(m) FROM (SELECT MIN(K) AS m FROM P1 UNION ALL SELECT MIN(K) AS m FROM P2 UNION ALL SELECT MIN(K) AS m FROM P3 UNION ALL SELECT MIN(K) AS m FROM P4)",
+        "@{OPTIMIZER_VERSION=5} SELECT MIN(m) FROM (SELECT MIN(K) AS m FROM P1 UNION ALL SELECT MIN(K) AS m FROM P2 UNION ALL SELECT MIN(K) AS m FROM P3 UNION ALL SELECT MIN(K) AS m FROM P4)",
+        "SELECT MIN(m) FROM (SELECT MIN(K) AS m FROM P1 UNION ALL SELECT MIN(K) AS m FROM P2 UNION ALL SELECT MIN(K) AS m FROM P3 UNION ALL SELECT MIN(K) AS m FROM P4 UNION ALL SELECT MIN(K) AS m FROM P5)",
+        "@{OPTIMIZER_VERSION=5} SELECT MIN(m) FROM (SELECT MIN(K) AS m FROM P1 UNION ALL SELECT MIN(K) AS m FROM P2 UNION ALL SELECT MIN(K) AS m FROM P3 UNION ALL SELECT MIN(K) AS m FROM P4 UNION ALL SELECT MIN(K) AS m FROM P5)",
+        "WITH A AS (SELECT K FROM P5), B AS (SELECT K FROM P6) SELECT MIN(m) FROM (SELECT MIN(K) AS m FROM P1 UNION ALL SELECT MIN(K) AS m FROM P2)",
+        "@{OPTIMIZER_VERSION=5} WITH A AS (SELECT K FROM P5), B AS (SELECT K FROM P6) SELECT MIN(m) FROM (SELECT MIN(K) AS m FROM P1 UNION ALL SELECT MIN(K) AS m FROM P2)",
+        "WITH A AS (SELECT K FROM P5), B AS (SELECT K FROM P6) SELECT MIN(m) FROM (SELECT MIN(K) AS m FROM P1 UNION ALL SELECT MIN(K) AS m FROM P2 UNION ALL SELECT MIN(K) AS m FROM P3)",
+        "@{OPTIMIZER_VERSION=5} WITH A AS (SELECT K FROM P5), B AS (SELECT K FROM P6) SELECT MIN(m) FROM (SELECT MIN(K) AS m FROM P1 UNION ALL SELECT MIN(K) AS m FROM P2 UNION ALL SELECT MIN(K) AS m FROM P3)",
+        "WITH A AS (SELECT K FROM P5), B AS (SELECT K FROM P6) SELECT MIN(m) FROM (SELECT MIN(K) AS m FROM P1 UNION ALL SELECT MIN(K) AS m FROM P2 UNION ALL SELECT MIN(K) AS m FROM P3 UNION ALL SELECT MIN(K) AS m FROM P4)",
+        "@{OPTIMIZER_VERSION=5} WITH A AS (SELECT K FROM P5), B AS (SELECT K FROM P6) SELECT MIN(m) FROM (SELECT MIN(K) AS m FROM P1 UNION ALL SELECT MIN(K) AS m FROM P2 UNION ALL SELECT MIN(K) AS m FROM P3 UNION ALL SELECT MIN(K) AS m FROM P4)",
+        "WITH A AS (SELECT K FROM P5), B AS (SELECT K FROM P6) SELECT MIN(m) FROM (SELECT MIN(K) AS m FROM P1 UNION ALL SELECT MIN(K) AS m FROM P2 UNION ALL SELECT MIN(K) AS m FROM P3 UNION ALL SELECT MIN(K) AS m FROM P4 UNION ALL SELECT MIN(K) AS m FROM P5)",
+        "@{OPTIMIZER_VERSION=5} WITH A AS (SELECT K FROM P5), B AS (SELECT K FROM P6) SELECT MIN(m) FROM (SELECT MIN(K) AS m FROM P1 UNION ALL SELECT MIN(K) AS m FROM P2 UNION ALL SELECT MIN(K) AS m FROM P3 UNION ALL SELECT MIN(K) AS m FROM P4 UNION ALL SELECT MIN(K) AS m FROM P5)",
+        "WITH A AS (SELECT K FROM UNNEST([1,2]) AS K) SELECT MIN(K) FROM A",
+        "@{OPTIMIZER_VERSION=5} WITH A AS (SELECT K FROM UNNEST([1,2]) AS K) SELECT MIN(K) FROM A"
+      ],
+      "packages": [
+        "analyze_20261224_06_00_18UTC"
+      ],
+      "seed": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "requested": 5
+    },
+    "syntax": {
+      "image": "2026.r5.2",
+      "sql": [
+        "@{AUTO_PARAMETER='AUTO'} FROM Orders@{FORCE_INDEX=OrdersByFlags} |> WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' |> SELECT OrderId",
+        "@{AUTO_PARAMETER='OFF'} FROM Orders@{FORCE_INDEX=OrdersByFlags} |> WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' |> SELECT OrderId",
+        "@{AUTO_PARAMETER='ON'} FROM Orders@{FORCE_INDEX=OrdersByFlags} |> WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' |> SELECT OrderId",
+        "@{AUTO_PARAMETER='AUTO'} FROM Orders@{FORCE_INDEX=OrdersByFlags} |> WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' |> LIMIT @lim |> SELECT OrderId",
+        "@{AUTO_PARAMETER='OFF'} FROM Orders@{FORCE_INDEX=OrdersByFlags} |> WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' |> LIMIT @lim |> SELECT OrderId",
+        "@{AUTO_PARAMETER='ON'} FROM Orders@{FORCE_INDEX=OrdersByFlags} |> WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' |> LIMIT @lim |> SELECT OrderId",
+        "@{AUTO_PARAMETER='AUTO'} FROM Orders@{FORCE_INDEX=OrdersByFlags} |> WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' |> SELECT OrderId, CreatedAt |> SELECT OrderId",
+        "@{AUTO_PARAMETER='OFF'} FROM Orders@{FORCE_INDEX=OrdersByFlags} |> WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' |> SELECT OrderId, CreatedAt |> SELECT OrderId",
+        "@{AUTO_PARAMETER='ON'} FROM Orders@{FORCE_INDEX=OrdersByFlags} |> WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' |> SELECT OrderId, CreatedAt |> SELECT OrderId",
+        "@{AUTO_PARAMETER='AUTO'} FROM Orders@{FORCE_INDEX=OrdersByFlags} |> WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' |> LIMIT @lim |> SELECT OrderId, CreatedAt |> SELECT OrderId",
+        "@{AUTO_PARAMETER='OFF'} FROM Orders@{FORCE_INDEX=OrdersByFlags} |> WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' |> LIMIT @lim |> SELECT OrderId, CreatedAt |> SELECT OrderId",
+        "@{AUTO_PARAMETER='ON'} FROM Orders@{FORCE_INDEX=OrdersByFlags} |> WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' |> LIMIT @lim |> SELECT OrderId, CreatedAt |> SELECT OrderId",
+        "@{AUTO_PARAMETER='AUTO'} FROM Orders@{FORCE_INDEX=OrdersByFlags} |> WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' |> ORDER BY CreatedAt, OrderId |> SELECT OrderId",
+        "@{AUTO_PARAMETER='OFF'} FROM Orders@{FORCE_INDEX=OrdersByFlags} |> WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' |> ORDER BY CreatedAt, OrderId |> SELECT OrderId",
+        "@{AUTO_PARAMETER='ON'} FROM Orders@{FORCE_INDEX=OrdersByFlags} |> WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' |> ORDER BY CreatedAt, OrderId |> SELECT OrderId",
+        "@{AUTO_PARAMETER='AUTO'} FROM Orders@{FORCE_INDEX=OrdersByFlags} |> WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' |> ORDER BY CreatedAt, OrderId |> LIMIT @lim |> SELECT OrderId",
+        "@{AUTO_PARAMETER='OFF'} FROM Orders@{FORCE_INDEX=OrdersByFlags} |> WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' |> ORDER BY CreatedAt, OrderId |> LIMIT @lim |> SELECT OrderId",
+        "@{AUTO_PARAMETER='ON'} FROM Orders@{FORCE_INDEX=OrdersByFlags} |> WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' |> ORDER BY CreatedAt, OrderId |> LIMIT @lim |> SELECT OrderId",
+        "@{AUTO_PARAMETER='AUTO'} FROM Orders@{FORCE_INDEX=OrdersByFlags} |> WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' |> ORDER BY CreatedAt, OrderId |> SELECT OrderId, CreatedAt |> SELECT OrderId",
+        "@{AUTO_PARAMETER='OFF'} FROM Orders@{FORCE_INDEX=OrdersByFlags} |> WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' |> ORDER BY CreatedAt, OrderId |> SELECT OrderId, CreatedAt |> SELECT OrderId",
+        "@{AUTO_PARAMETER='ON'} FROM Orders@{FORCE_INDEX=OrdersByFlags} |> WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' |> ORDER BY CreatedAt, OrderId |> SELECT OrderId, CreatedAt |> SELECT OrderId",
+        "@{AUTO_PARAMETER='AUTO'} FROM Orders@{FORCE_INDEX=OrdersByFlags} |> WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' |> ORDER BY CreatedAt, OrderId |> LIMIT @lim |> SELECT OrderId, CreatedAt |> SELECT OrderId",
+        "@{AUTO_PARAMETER='OFF'} FROM Orders@{FORCE_INDEX=OrdersByFlags} |> WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' |> ORDER BY CreatedAt, OrderId |> LIMIT @lim |> SELECT OrderId, CreatedAt |> SELECT OrderId",
+        "@{AUTO_PARAMETER='ON'} FROM Orders@{FORCE_INDEX=OrdersByFlags} |> WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' |> ORDER BY CreatedAt, OrderId |> LIMIT @lim |> SELECT OrderId, CreatedAt |> SELECT OrderId",
+        "@{AUTO_PARAMETER='AUTO'} SELECT OrderId FROM Orders@{FORCE_INDEX=OrdersByFlags} WHERE FlagA = '1' AND FlagB = '1' AND Done = '0'",
+        "@{AUTO_PARAMETER='OFF'} SELECT OrderId FROM Orders@{FORCE_INDEX=OrdersByFlags} WHERE FlagA = '1' AND FlagB = '1' AND Done = '0'",
+        "@{AUTO_PARAMETER='ON'} SELECT OrderId FROM Orders@{FORCE_INDEX=OrdersByFlags} WHERE FlagA = '1' AND FlagB = '1' AND Done = '0'",
+        "@{AUTO_PARAMETER='AUTO'} SELECT OrderId FROM Orders@{FORCE_INDEX=OrdersByFlags} WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' LIMIT @lim",
+        "@{AUTO_PARAMETER='OFF'} SELECT OrderId FROM Orders@{FORCE_INDEX=OrdersByFlags} WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' LIMIT @lim",
+        "@{AUTO_PARAMETER='ON'} SELECT OrderId FROM Orders@{FORCE_INDEX=OrdersByFlags} WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' LIMIT @lim",
+        "@{AUTO_PARAMETER='AUTO'} SELECT OrderId FROM (SELECT OrderId, CreatedAt FROM Orders@{FORCE_INDEX=OrdersByFlags} WHERE FlagA = '1' AND FlagB = '1' AND Done = '0')",
+        "@{AUTO_PARAMETER='OFF'} SELECT OrderId FROM (SELECT OrderId, CreatedAt FROM Orders@{FORCE_INDEX=OrdersByFlags} WHERE FlagA = '1' AND FlagB = '1' AND Done = '0')",
+        "@{AUTO_PARAMETER='ON'} SELECT OrderId FROM (SELECT OrderId, CreatedAt FROM Orders@{FORCE_INDEX=OrdersByFlags} WHERE FlagA = '1' AND FlagB = '1' AND Done = '0')",
+        "@{AUTO_PARAMETER='AUTO'} SELECT OrderId FROM (SELECT OrderId, CreatedAt FROM Orders@{FORCE_INDEX=OrdersByFlags} WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' LIMIT @lim)",
+        "@{AUTO_PARAMETER='OFF'} SELECT OrderId FROM (SELECT OrderId, CreatedAt FROM Orders@{FORCE_INDEX=OrdersByFlags} WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' LIMIT @lim)",
+        "@{AUTO_PARAMETER='ON'} SELECT OrderId FROM (SELECT OrderId, CreatedAt FROM Orders@{FORCE_INDEX=OrdersByFlags} WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' LIMIT @lim)",
+        "@{AUTO_PARAMETER='AUTO'} SELECT OrderId FROM Orders@{FORCE_INDEX=OrdersByFlags} WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' ORDER BY CreatedAt, OrderId",
+        "@{AUTO_PARAMETER='OFF'} SELECT OrderId FROM Orders@{FORCE_INDEX=OrdersByFlags} WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' ORDER BY CreatedAt, OrderId",
+        "@{AUTO_PARAMETER='ON'} SELECT OrderId FROM Orders@{FORCE_INDEX=OrdersByFlags} WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' ORDER BY CreatedAt, OrderId",
+        "@{AUTO_PARAMETER='AUTO'} SELECT OrderId FROM Orders@{FORCE_INDEX=OrdersByFlags} WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' ORDER BY CreatedAt, OrderId LIMIT @lim",
+        "@{AUTO_PARAMETER='OFF'} SELECT OrderId FROM Orders@{FORCE_INDEX=OrdersByFlags} WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' ORDER BY CreatedAt, OrderId LIMIT @lim",
+        "@{AUTO_PARAMETER='ON'} SELECT OrderId FROM Orders@{FORCE_INDEX=OrdersByFlags} WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' ORDER BY CreatedAt, OrderId LIMIT @lim",
+        "@{AUTO_PARAMETER='AUTO'} SELECT OrderId FROM (SELECT OrderId, CreatedAt FROM Orders@{FORCE_INDEX=OrdersByFlags} WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' ORDER BY CreatedAt, OrderId)",
+        "@{AUTO_PARAMETER='OFF'} SELECT OrderId FROM (SELECT OrderId, CreatedAt FROM Orders@{FORCE_INDEX=OrdersByFlags} WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' ORDER BY CreatedAt, OrderId)",
+        "@{AUTO_PARAMETER='ON'} SELECT OrderId FROM (SELECT OrderId, CreatedAt FROM Orders@{FORCE_INDEX=OrdersByFlags} WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' ORDER BY CreatedAt, OrderId)",
+        "@{AUTO_PARAMETER='AUTO'} SELECT OrderId FROM (SELECT OrderId, CreatedAt FROM Orders@{FORCE_INDEX=OrdersByFlags} WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' ORDER BY CreatedAt, OrderId LIMIT @lim)",
+        "@{AUTO_PARAMETER='OFF'} SELECT OrderId FROM (SELECT OrderId, CreatedAt FROM Orders@{FORCE_INDEX=OrdersByFlags} WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' ORDER BY CreatedAt, OrderId LIMIT @lim)",
+        "@{AUTO_PARAMETER='ON'} SELECT OrderId FROM (SELECT OrderId, CreatedAt FROM Orders@{FORCE_INDEX=OrdersByFlags} WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' ORDER BY CreatedAt, OrderId LIMIT @lim)",
+        "WITH TopKeys AS (SELECT OrderId, CreatedAt FROM Orders@{FORCE_INDEX=OrdersByFlags} WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' ORDER BY CreatedAt, OrderId LIMIT @lim) SELECT o.OrderId FROM Orders AS o\n        JOIN@{JOIN_METHOD=APPLY_JOIN} TopKeys AS t ON o.OrderId=t.OrderId WHERE o.FlagA='1'",
+        "WITH TopKeys AS (SELECT OrderId, CreatedAt FROM Orders@{FORCE_INDEX=OrdersByFlags} WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' ORDER BY CreatedAt, OrderId LIMIT @lim) SELECT o.OrderId FROM Orders AS o\n        JOIN@{JOIN_METHOD=HASH_JOIN} TopKeys AS t ON o.OrderId=t.OrderId WHERE o.FlagA='1'",
+        "WITH TopKeys AS (SELECT OrderId, CreatedAt FROM Orders@{FORCE_INDEX=OrdersByFlags} WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' ORDER BY CreatedAt, OrderId LIMIT @lim) SELECT o.OrderId FROM Orders AS o\n        JOIN TopKeys AS t ON o.OrderId=t.OrderId WHERE o.FlagA='1'",
+        "SELECT o.OrderId FROM Orders AS o\n        JOIN@{JOIN_METHOD=APPLY_JOIN} (SELECT OrderId, CreatedAt FROM Orders@{FORCE_INDEX=OrdersByFlags} WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' ORDER BY CreatedAt, OrderId LIMIT @lim) AS t ON o.OrderId=t.OrderId WHERE o.FlagA='1'",
+        "SELECT o.OrderId FROM Orders AS o\n        JOIN@{JOIN_METHOD=HASH_JOIN} (SELECT OrderId, CreatedAt FROM Orders@{FORCE_INDEX=OrdersByFlags} WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' ORDER BY CreatedAt, OrderId LIMIT @lim) AS t ON o.OrderId=t.OrderId WHERE o.FlagA='1'",
+        "SELECT o.OrderId FROM Orders AS o\n        JOIN (SELECT OrderId, CreatedAt FROM Orders@{FORCE_INDEX=OrdersByFlags} WHERE FlagA = '1' AND FlagB = '1' AND Done = '0' ORDER BY CreatedAt, OrderId LIMIT @lim) AS t ON o.OrderId=t.OrderId WHERE o.FlagA='1'"
+      ],
+      "packages": [
+        "analyze_20261224_06_09_22UTC"
+      ],
+      "fixture": "optimizer-paths-20261224/cases.py",
+      "sha256": "c4674350b3407a35327d6bbc275b6388972564c4a8af1801f22ea5374b293988",
+      "load": "s32"
+    },
+    "special": {
+      "image": "2026.r4-lts.3",
+      "ddl": [
+        "CREATE TABLE Probe (G INT64 NOT NULL, V FLOAT64, Id INT64 NOT NULL) PRIMARY KEY (G, V, Id)",
+        "CREATE TABLE Plain (G INT64 NOT NULL, V FLOAT64, Id INT64 NOT NULL) PRIMARY KEY (G, Id)",
+        "CREATE TABLE E (G INT64 NOT NULL, V FLOAT64, Id INT64 NOT NULL) PRIMARY KEY (G, V, Id)",
+        "CREATE TABLE D (G INT64 NOT NULL, V FLOAT64, Id INT64 NOT NULL) PRIMARY KEY (G, V DESC, Id)",
+        "CREATE TABLE R (G INT64 NOT NULL, V FLOAT64, Id INT64 NOT NULL) PRIMARY KEY (G, Id)"
+      ],
+      "sql": [
+        "SELECT G, MIN(V), MAX(V) FROM E@{GROUPBY_SCAN_OPTIMIZATION=FALSE} GROUP BY G",
+        "SELECT G, MIN(V), MAX(V) FROM E@{GROUPBY_SCAN_OPTIMIZATION=TRUE} GROUP BY G",
+        "SELECT G, MIN(V), MAX(V) FROM E GROUP BY G",
+        "SELECT G, MAX(V) FROM E@{GROUPBY_SCAN_OPTIMIZATION=FALSE} GROUP BY G",
+        "SELECT G, MAX(V) FROM E@{GROUPBY_SCAN_OPTIMIZATION=TRUE} GROUP BY G",
+        "SELECT G, MAX(V) FROM E GROUP BY G",
+        "SELECT G, MIN(V) FROM E@{GROUPBY_SCAN_OPTIMIZATION=FALSE} GROUP BY G",
+        "SELECT G, MIN(V) FROM E@{GROUPBY_SCAN_OPTIMIZATION=TRUE} GROUP BY G",
+        "SELECT G, MIN(V) FROM E GROUP BY G",
+        "SELECT G, MIN(V), MAX(V) FROM D@{GROUPBY_SCAN_OPTIMIZATION=FALSE} GROUP BY G",
+        "SELECT G, MIN(V), MAX(V) FROM D@{GROUPBY_SCAN_OPTIMIZATION=TRUE} GROUP BY G",
+        "SELECT G, MIN(V), MAX(V) FROM D GROUP BY G",
+        "SELECT G, MAX(V) FROM D@{GROUPBY_SCAN_OPTIMIZATION=FALSE} GROUP BY G",
+        "SELECT G, MAX(V) FROM D@{GROUPBY_SCAN_OPTIMIZATION=TRUE} GROUP BY G",
+        "SELECT G, MAX(V) FROM D GROUP BY G",
+        "SELECT G, MIN(V) FROM D@{GROUPBY_SCAN_OPTIMIZATION=FALSE} GROUP BY G",
+        "SELECT G, MIN(V) FROM D@{GROUPBY_SCAN_OPTIMIZATION=TRUE} GROUP BY G",
+        "SELECT G, MIN(V) FROM D GROUP BY G",
+        "SELECT G, MIN(V), MAX(V) FROM R@{GROUPBY_SCAN_OPTIMIZATION=FALSE} GROUP BY G",
+        "SELECT G, MIN(V), MAX(V) FROM R@{GROUPBY_SCAN_OPTIMIZATION=TRUE} GROUP BY G",
+        "SELECT G, MIN(V), MAX(V) FROM R GROUP BY G",
+        "SELECT G, MAX(V) FROM R@{GROUPBY_SCAN_OPTIMIZATION=FALSE} GROUP BY G",
+        "SELECT G, MAX(V) FROM R@{GROUPBY_SCAN_OPTIMIZATION=TRUE} GROUP BY G",
+        "SELECT G, MAX(V) FROM R GROUP BY G",
+        "SELECT G, MIN(V) FROM R@{GROUPBY_SCAN_OPTIMIZATION=FALSE} GROUP BY G",
+        "SELECT G, MIN(V) FROM R@{GROUPBY_SCAN_OPTIMIZATION=TRUE} GROUP BY G",
+        "SELECT G, MIN(V) FROM R GROUP BY G"
+      ],
+      "packages": [
+        "analyze_20261224_06_20_35UTC"
+      ],
+      "group_cycles": [
+        [
+          null,
+          1,
+          2
+        ],
+        [
+          null
+        ],
+        [
+          -2,
+          1,
+          2
+        ],
+        [
+          null,
+          -3,
+          1
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "seed": "For G=1..5 and Id=0..499 cycle V within each group starting at Id=0.",
+      "key_probes": {
+        "probes": [
+          {
+            "table": "Probe",
+            "label": "null",
+            "g": 1,
+            "id": 0,
+            "wire": {
+              "kind": "null_value",
+              "null_value": true
+            },
+            "status": "OK",
+            "readback": {
+              "value": null,
+              "is_nan": null,
+              "is_inf": null
+            }
+          },
+          {
+            "table": "Probe",
+            "label": "nan",
+            "g": 1,
+            "id": 1,
+            "wire": {
+              "kind": "string_value",
+              "string_value": "NaN"
+            },
+            "status": "FAILED_PRECONDITION",
+            "readback": null
+          },
+          {
+            "table": "Probe",
+            "label": "pinf",
+            "g": 1,
+            "id": 2,
+            "wire": {
+              "kind": "string_value",
+              "string_value": "Infinity"
+            },
+            "status": "OK",
+            "readback": {
+              "value": "Infinity",
+              "is_nan": false,
+              "is_inf": true
+            }
+          },
+          {
+            "table": "Probe",
+            "label": "ninf",
+            "g": 1,
+            "id": 3,
+            "wire": {
+              "kind": "string_value",
+              "string_value": "-Infinity"
+            },
+            "status": "OK",
+            "readback": {
+              "value": "-Infinity",
+              "is_nan": false,
+              "is_inf": true
+            }
+          },
+          {
+            "table": "Probe",
+            "label": "nzero",
+            "g": 1,
+            "id": 4,
+            "wire": {
+              "kind": "number_value",
+              "number_value": "-0"
+            },
+            "status": "OK",
+            "readback": {
+              "value": "+0",
+              "is_nan": false,
+              "is_inf": false
+            }
+          },
+          {
+            "table": "Probe",
+            "label": "pzero",
+            "g": 1,
+            "id": 5,
+            "wire": {
+              "kind": "number_value",
+              "number_value": "+0"
+            },
+            "status": "OK",
+            "readback": {
+              "value": "+0",
+              "is_nan": false,
+              "is_inf": false
+            }
+          },
+          {
+            "table": "Probe",
+            "label": "two",
+            "g": 1,
+            "id": 6,
+            "wire": {
+              "kind": "number_value",
+              "number_value": 2
+            },
+            "status": "OK",
+            "readback": {
+              "value": 2,
+              "is_nan": false,
+              "is_inf": false
+            }
+          },
+          {
+            "table": "Plain",
+            "label": "null",
+            "g": 1,
+            "id": 7,
+            "wire": {
+              "kind": "null_value",
+              "null_value": true
+            },
+            "status": "OK",
+            "readback": {
+              "value": null,
+              "is_nan": null,
+              "is_inf": null
+            }
+          },
+          {
+            "table": "Plain",
+            "label": "nan",
+            "g": 1,
+            "id": 8,
+            "wire": {
+              "kind": "string_value",
+              "string_value": "NaN"
+            },
+            "status": "OK",
+            "readback": {
+              "value": "NaN",
+              "is_nan": true,
+              "is_inf": false
+            }
+          },
+          {
+            "table": "Plain",
+            "label": "pinf",
+            "g": 1,
+            "id": 9,
+            "wire": {
+              "kind": "string_value",
+              "string_value": "Infinity"
+            },
+            "status": "OK",
+            "readback": {
+              "value": "Infinity",
+              "is_nan": false,
+              "is_inf": true
+            }
+          },
+          {
+            "table": "Plain",
+            "label": "ninf",
+            "g": 1,
+            "id": 10,
+            "wire": {
+              "kind": "string_value",
+              "string_value": "-Infinity"
+            },
+            "status": "OK",
+            "readback": {
+              "value": "-Infinity",
+              "is_nan": false,
+              "is_inf": true
+            }
+          },
+          {
+            "table": "Plain",
+            "label": "nzero",
+            "g": 1,
+            "id": 11,
+            "wire": {
+              "kind": "number_value",
+              "number_value": "-0"
+            },
+            "status": "OK",
+            "readback": {
+              "value": "-0",
+              "is_nan": false,
+              "is_inf": false
+            }
+          },
+          {
+            "table": "Plain",
+            "label": "pzero",
+            "g": 1,
+            "id": 12,
+            "wire": {
+              "kind": "number_value",
+              "number_value": "+0"
+            },
+            "status": "OK",
+            "readback": {
+              "value": "+0",
+              "is_nan": false,
+              "is_inf": false
+            }
+          },
+          {
+            "table": "Plain",
+            "label": "two",
+            "g": 1,
+            "id": 13,
+            "wire": {
+              "kind": "number_value",
+              "number_value": 2
+            },
+            "status": "OK",
+            "readback": {
+              "value": 2,
+              "is_nan": false,
+              "is_inf": false
+            }
+          }
+        ],
+        "dml_controls": [
+          {
+            "table": "Probe",
+            "label": "nan",
+            "sql": "INSERT INTO Probe (G, V, Id) VALUES (@g, @v, @id)",
+            "params": {
+              "g": 1,
+              "v": "NaN",
+              "id": 100
+            },
+            "status": "FAILED_PRECONDITION",
+            "readback": null
+          },
+          {
+            "table": "Probe",
+            "label": "pinf",
+            "sql": "INSERT INTO Probe (G, V, Id) VALUES (@g, @v, @id)",
+            "params": {
+              "g": 1,
+              "v": "Infinity",
+              "id": 101
+            },
+            "status": "OK",
+            "readback": {
+              "value": "Infinity",
+              "is_nan": false,
+              "is_inf": true
+            }
+          },
+          {
+            "table": "Probe",
+            "label": "ninf",
+            "sql": "INSERT INTO Probe (G, V, Id) VALUES (@g, @v, @id)",
+            "params": {
+              "g": 1,
+              "v": "-Infinity",
+              "id": 102
+            },
+            "status": "OK",
+            "readback": {
+              "value": "-Infinity",
+              "is_nan": false,
+              "is_inf": true
+            }
+          },
+          {
+            "table": "Plain",
+            "label": "nan",
+            "sql": "INSERT INTO Plain (G, V, Id) VALUES (@g, @v, @id)",
+            "params": {
+              "g": 1,
+              "v": "NaN",
+              "id": 103
+            },
+            "status": "OK",
+            "readback": {
+              "value": "NaN",
+              "is_nan": true,
+              "is_inf": false
+            }
+          },
+          {
+            "table": "Plain",
+            "label": "pinf",
+            "sql": "INSERT INTO Plain (G, V, Id) VALUES (@g, @v, @id)",
+            "params": {
+              "g": 1,
+              "v": "Infinity",
+              "id": 104
+            },
+            "status": "OK",
+            "readback": {
+              "value": "Infinity",
+              "is_nan": false,
+              "is_inf": true
+            }
+          },
+          {
+            "table": "Plain",
+            "label": "ninf",
+            "sql": "INSERT INTO Plain (G, V, Id) VALUES (@g, @v, @id)",
+            "params": {
+              "g": 1,
+              "v": "-Infinity",
+              "id": 105
+            },
+            "status": "OK",
+            "readback": {
+              "value": "-Infinity",
+              "is_nan": false,
+              "is_inf": true
+            }
+          }
+        ]
+      }
+    },
+    "extrema": {
+      "image": "2026.r4-lts.3",
+      "ddl": [
+        "CREATE TABLE Tfna (G INT64 NOT NULL, V FLOAT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (G, V, Id)",
+        "CREATE TABLE Tfnd (G INT64 NOT NULL, V FLOAT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (G, V DESC, Id)",
+        "CREATE TABLE Tfba (G INT64 NOT NULL, V FLOAT64, Id INT64 NOT NULL) PRIMARY KEY (G, V, Id)",
+        "CREATE TABLE Tfbd (G INT64 NOT NULL, V FLOAT64, Id INT64 NOT NULL) PRIMARY KEY (G, V DESC, Id)",
+        "CREATE TABLE Tfma (G INT64 NOT NULL, V FLOAT64, Id INT64 NOT NULL) PRIMARY KEY (G, V, Id)",
+        "CREATE TABLE Tfmd (G INT64 NOT NULL, V FLOAT64, Id INT64 NOT NULL) PRIMARY KEY (G, V DESC, Id)",
+        "CREATE TABLE Tina (G INT64 NOT NULL, V INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (G, V, Id)",
+        "CREATE TABLE Tind (G INT64 NOT NULL, V INT64 NOT NULL, Id INT64 NOT NULL) PRIMARY KEY (G, V DESC, Id)",
+        "CREATE TABLE Tiba (G INT64 NOT NULL, V INT64, Id INT64 NOT NULL) PRIMARY KEY (G, V, Id)",
+        "CREATE TABLE Tibd (G INT64 NOT NULL, V INT64, Id INT64 NOT NULL) PRIMARY KEY (G, V DESC, Id)",
+        "CREATE TABLE Tima (G INT64 NOT NULL, V INT64, Id INT64 NOT NULL) PRIMARY KEY (G, V, Id)",
+        "CREATE TABLE Timd (G INT64 NOT NULL, V INT64, Id INT64 NOT NULL) PRIMARY KEY (G, V DESC, Id)"
+      ],
+      "sql": [
+        "SELECT G, MAX(V) FROM Tfba@{GROUPBY_SCAN_OPTIMIZATION=FALSE} GROUP BY G",
+        "SELECT G, MAX(V) FROM Tfba@{GROUPBY_SCAN_OPTIMIZATION=TRUE} GROUP BY G",
+        "SELECT G, MAX(V) FROM Tfba GROUP BY G",
+        "SELECT G, MIN(V) FROM Tfba@{GROUPBY_SCAN_OPTIMIZATION=FALSE} GROUP BY G",
+        "SELECT G, MIN(V) FROM Tfba@{GROUPBY_SCAN_OPTIMIZATION=TRUE} GROUP BY G",
+        "SELECT G, MIN(V) FROM Tfba GROUP BY G",
+        "SELECT G, MAX(V) FROM Tfbd@{GROUPBY_SCAN_OPTIMIZATION=FALSE} GROUP BY G",
+        "SELECT G, MAX(V) FROM Tfbd@{GROUPBY_SCAN_OPTIMIZATION=TRUE} GROUP BY G",
+        "SELECT G, MAX(V) FROM Tfbd GROUP BY G",
+        "SELECT G, MIN(V) FROM Tfbd@{GROUPBY_SCAN_OPTIMIZATION=FALSE} GROUP BY G",
+        "SELECT G, MIN(V) FROM Tfbd@{GROUPBY_SCAN_OPTIMIZATION=TRUE} GROUP BY G",
+        "SELECT G, MIN(V) FROM Tfbd GROUP BY G",
+        "SELECT G, MAX(V) FROM Tfma@{GROUPBY_SCAN_OPTIMIZATION=FALSE} GROUP BY G",
+        "SELECT G, MAX(V) FROM Tfma@{GROUPBY_SCAN_OPTIMIZATION=TRUE} GROUP BY G",
+        "SELECT G, MAX(V) FROM Tfma GROUP BY G",
+        "SELECT G, MIN(V) FROM Tfma@{GROUPBY_SCAN_OPTIMIZATION=FALSE} GROUP BY G",
+        "SELECT G, MIN(V) FROM Tfma@{GROUPBY_SCAN_OPTIMIZATION=TRUE} GROUP BY G",
+        "SELECT G, MIN(V) FROM Tfma GROUP BY G",
+        "SELECT G, MAX(V) FROM Tfmd@{GROUPBY_SCAN_OPTIMIZATION=FALSE} GROUP BY G",
+        "SELECT G, MAX(V) FROM Tfmd@{GROUPBY_SCAN_OPTIMIZATION=TRUE} GROUP BY G",
+        "SELECT G, MAX(V) FROM Tfmd GROUP BY G",
+        "SELECT G, MIN(V) FROM Tfmd@{GROUPBY_SCAN_OPTIMIZATION=FALSE} GROUP BY G",
+        "SELECT G, MIN(V) FROM Tfmd@{GROUPBY_SCAN_OPTIMIZATION=TRUE} GROUP BY G",
+        "SELECT G, MIN(V) FROM Tfmd GROUP BY G",
+        "SELECT G, MAX(V) FROM Tfna@{GROUPBY_SCAN_OPTIMIZATION=FALSE} GROUP BY G",
+        "SELECT G, MAX(V) FROM Tfna@{GROUPBY_SCAN_OPTIMIZATION=TRUE} GROUP BY G",
+        "SELECT G, MAX(V) FROM Tfna GROUP BY G",
+        "SELECT G, MIN(V) FROM Tfna@{GROUPBY_SCAN_OPTIMIZATION=FALSE} GROUP BY G",
+        "SELECT G, MIN(V) FROM Tfna@{GROUPBY_SCAN_OPTIMIZATION=TRUE} GROUP BY G",
+        "SELECT G, MIN(V) FROM Tfna GROUP BY G",
+        "SELECT G, MAX(V) FROM Tfnd@{GROUPBY_SCAN_OPTIMIZATION=FALSE} GROUP BY G",
+        "SELECT G, MAX(V) FROM Tfnd@{GROUPBY_SCAN_OPTIMIZATION=TRUE} GROUP BY G",
+        "SELECT G, MAX(V) FROM Tfnd GROUP BY G",
+        "SELECT G, MIN(V) FROM Tfnd@{GROUPBY_SCAN_OPTIMIZATION=FALSE} GROUP BY G",
+        "SELECT G, MIN(V) FROM Tfnd@{GROUPBY_SCAN_OPTIMIZATION=TRUE} GROUP BY G",
+        "SELECT G, MIN(V) FROM Tfnd GROUP BY G",
+        "SELECT G, MAX(V) FROM Tiba@{GROUPBY_SCAN_OPTIMIZATION=FALSE} GROUP BY G",
+        "SELECT G, MAX(V) FROM Tiba@{GROUPBY_SCAN_OPTIMIZATION=TRUE} GROUP BY G",
+        "SELECT G, MAX(V) FROM Tiba GROUP BY G",
+        "SELECT G, MIN(V) FROM Tiba@{GROUPBY_SCAN_OPTIMIZATION=FALSE} GROUP BY G",
+        "SELECT G, MIN(V) FROM Tiba@{GROUPBY_SCAN_OPTIMIZATION=TRUE} GROUP BY G",
+        "SELECT G, MIN(V) FROM Tiba GROUP BY G",
+        "SELECT G, MAX(V) FROM Tibd@{GROUPBY_SCAN_OPTIMIZATION=FALSE} GROUP BY G",
+        "SELECT G, MAX(V) FROM Tibd@{GROUPBY_SCAN_OPTIMIZATION=TRUE} GROUP BY G",
+        "SELECT G, MAX(V) FROM Tibd GROUP BY G",
+        "SELECT G, MIN(V) FROM Tibd@{GROUPBY_SCAN_OPTIMIZATION=FALSE} GROUP BY G",
+        "SELECT G, MIN(V) FROM Tibd@{GROUPBY_SCAN_OPTIMIZATION=TRUE} GROUP BY G",
+        "SELECT G, MIN(V) FROM Tibd GROUP BY G",
+        "SELECT G, MAX(V) FROM Tima@{GROUPBY_SCAN_OPTIMIZATION=FALSE} GROUP BY G",
+        "SELECT G, MAX(V) FROM Tima@{GROUPBY_SCAN_OPTIMIZATION=TRUE} GROUP BY G",
+        "SELECT G, MAX(V) FROM Tima GROUP BY G",
+        "SELECT G, MIN(V) FROM Tima@{GROUPBY_SCAN_OPTIMIZATION=FALSE} GROUP BY G",
+        "SELECT G, MIN(V) FROM Tima@{GROUPBY_SCAN_OPTIMIZATION=TRUE} GROUP BY G",
+        "SELECT G, MIN(V) FROM Tima GROUP BY G",
+        "SELECT G, MAX(V) FROM Timd@{GROUPBY_SCAN_OPTIMIZATION=FALSE} GROUP BY G",
+        "SELECT G, MAX(V) FROM Timd@{GROUPBY_SCAN_OPTIMIZATION=TRUE} GROUP BY G",
+        "SELECT G, MAX(V) FROM Timd GROUP BY G",
+        "SELECT G, MIN(V) FROM Timd@{GROUPBY_SCAN_OPTIMIZATION=FALSE} GROUP BY G",
+        "SELECT G, MIN(V) FROM Timd@{GROUPBY_SCAN_OPTIMIZATION=TRUE} GROUP BY G",
+        "SELECT G, MIN(V) FROM Timd GROUP BY G",
+        "SELECT G, MAX(V) FROM Tina@{GROUPBY_SCAN_OPTIMIZATION=FALSE} GROUP BY G",
+        "SELECT G, MAX(V) FROM Tina@{GROUPBY_SCAN_OPTIMIZATION=TRUE} GROUP BY G",
+        "SELECT G, MAX(V) FROM Tina GROUP BY G",
+        "SELECT G, MIN(V) FROM Tina@{GROUPBY_SCAN_OPTIMIZATION=FALSE} GROUP BY G",
+        "SELECT G, MIN(V) FROM Tina@{GROUPBY_SCAN_OPTIMIZATION=TRUE} GROUP BY G",
+        "SELECT G, MIN(V) FROM Tina GROUP BY G",
+        "SELECT G, MAX(V) FROM Tind@{GROUPBY_SCAN_OPTIMIZATION=FALSE} GROUP BY G",
+        "SELECT G, MAX(V) FROM Tind@{GROUPBY_SCAN_OPTIMIZATION=TRUE} GROUP BY G",
+        "SELECT G, MAX(V) FROM Tind GROUP BY G",
+        "SELECT G, MIN(V) FROM Tind@{GROUPBY_SCAN_OPTIMIZATION=FALSE} GROUP BY G",
+        "SELECT G, MIN(V) FROM Tind@{GROUPBY_SCAN_OPTIMIZATION=TRUE} GROUP BY G",
+        "SELECT G, MIN(V) FROM Tind GROUP BY G"
+      ],
+      "packages": [
+        "analyze_20261224_06_26_36UTC"
+      ],
+      "seed": "G=1..8. V=Id for Id=0..499. The mixed tables use NULL when G=2 or Id=0.",
+      "counts": {
+        "Tfna": {
+          "rows": 4000,
+          "nulls": 0
+        },
+        "Tfnd": {
+          "rows": 4000,
+          "nulls": 0
+        },
+        "Tfba": {
+          "rows": 4000,
+          "nulls": 0
+        },
+        "Tfbd": {
+          "rows": 4000,
+          "nulls": 0
+        },
+        "Tfma": {
+          "rows": 4000,
+          "nulls": 507
+        },
+        "Tfmd": {
+          "rows": 4000,
+          "nulls": 507
+        },
+        "Tina": {
+          "rows": 4000,
+          "nulls": 0
+        },
+        "Tind": {
+          "rows": 4000,
+          "nulls": 0
+        },
+        "Tiba": {
+          "rows": 4000,
+          "nulls": 0
+        },
+        "Tibd": {
+          "rows": 4000,
+          "nulls": 0
+        },
+        "Tima": {
+          "rows": 4000,
+          "nulls": 507
+        },
+        "Timd": {
+          "rows": 4000,
+          "nulls": 507
+        }
+      }
+    },
+    "joins": {
+      "image": "2026.r4-lts.3",
+      "ddl": [
+        "CREATE TABLE EdgeP (F FLOAT64, G INT64 NOT NULL, X INT64) PRIMARY KEY (F, G)",
+        "CREATE TABLE EdgeC (F FLOAT64, G INT64 NOT NULL, I INT64 NOT NULL) PRIMARY KEY (F, G, I), INTERLEAVE IN PARENT EdgeP ON DELETE CASCADE",
+        "CREATE TABLE PlainP (F FLOAT64, G INT64 NOT NULL, X INT64) PRIMARY KEY (F, G)",
+        "CREATE TABLE PlainC (F FLOAT64, G INT64 NOT NULL, I INT64 NOT NULL) PRIMARY KEY (F, G, I)",
+        "CREATE TABLE NnP (F FLOAT64 NOT NULL, G INT64 NOT NULL, X INT64) PRIMARY KEY (F, G)",
+        "CREATE TABLE NnC (F FLOAT64 NOT NULL, G INT64 NOT NULL, I INT64 NOT NULL) PRIMARY KEY (F, G, I), INTERLEAVE IN PARENT NnP ON DELETE CASCADE",
+        "CREATE TABLE FiniteP (F FLOAT64 NOT NULL, G INT64 NOT NULL, X INT64) PRIMARY KEY (F, G)",
+        "CREATE TABLE FiniteC (F FLOAT64 NOT NULL, G INT64 NOT NULL, I INT64 NOT NULL) PRIMARY KEY (F, G, I), INTERLEAVE IN PARENT FiniteP ON DELETE CASCADE"
+      ],
+      "sql": [
+        "SELECT c.G, p.X FROM EdgeC c JOIN EdgeP p ON c.F=p.F AND CAST(c.G AS STRING)=CAST(p.G AS STRING)",
+        "SELECT COUNT(*) FROM EdgeC c JOIN EdgeP p ON c.F=p.F AND c.G=p.G",
+        "SELECT c.G FROM EdgeC c JOIN EdgeP p ON c.F=p.F AND c.G=p.G",
+        "SELECT c.G, p.X FROM EdgeC c JOIN EdgeP p ON c.F=p.F AND c.G=p.G",
+        "SELECT COUNT(*) FROM EdgeC c JOIN EdgeC p ON c.F=p.F AND c.G=p.G AND c.I=p.I",
+        "SELECT c.G FROM EdgeC c JOIN EdgeC p ON c.F=p.F AND c.G=p.G AND c.I=p.I",
+        "SELECT c.G, p.X FROM FiniteC c JOIN FiniteP p ON c.F=p.F AND CAST(c.G AS STRING)=CAST(p.G AS STRING)",
+        "SELECT COUNT(*) FROM FiniteC c JOIN FiniteP p ON c.F=p.F AND c.G=p.G",
+        "SELECT c.G FROM FiniteC c JOIN FiniteP p ON c.F=p.F AND c.G=p.G",
+        "SELECT c.G, p.X FROM FiniteC c JOIN FiniteP p ON c.F=p.F AND c.G=p.G",
+        "SELECT COUNT(*) FROM FiniteC c JOIN FiniteC p ON c.F=p.F AND c.G=p.G AND c.I=p.I",
+        "SELECT c.G FROM FiniteC c JOIN FiniteC p ON c.F=p.F AND c.G=p.G AND c.I=p.I",
+        "SELECT c.G, p.X FROM NnC c JOIN NnP p ON c.F=p.F AND CAST(c.G AS STRING)=CAST(p.G AS STRING)",
+        "SELECT COUNT(*) FROM NnC c JOIN NnP p ON c.F=p.F AND c.G=p.G",
+        "SELECT c.G FROM NnC c JOIN NnP p ON c.F=p.F AND c.G=p.G",
+        "SELECT c.G, p.X FROM NnC c JOIN NnP p ON c.F=p.F AND c.G=p.G",
+        "SELECT COUNT(*) FROM NnC c JOIN NnC p ON c.F=p.F AND c.G=p.G AND c.I=p.I",
+        "SELECT c.G FROM NnC c JOIN NnC p ON c.F=p.F AND c.G=p.G AND c.I=p.I",
+        "SELECT c.G, p.X FROM PlainC c JOIN PlainP p ON c.F=p.F AND CAST(c.G AS STRING)=CAST(p.G AS STRING)",
+        "SELECT COUNT(*) FROM PlainC c JOIN PlainP p ON c.F=p.F AND c.G=p.G",
+        "SELECT c.G FROM PlainC c JOIN PlainP p ON c.F=p.F AND c.G=p.G",
+        "SELECT c.G, p.X FROM PlainC c JOIN PlainP p ON c.F=p.F AND c.G=p.G",
+        "SELECT COUNT(*) FROM PlainC c JOIN PlainC p ON c.F=p.F AND c.G=p.G AND c.I=p.I",
+        "SELECT c.G FROM PlainC c JOIN PlainC p ON c.F=p.F AND c.G=p.G AND c.I=p.I"
+      ],
+      "packages": [
+        "analyze_20261224_06_10_31UTC"
+      ],
+      "seed": {
+        "G": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "F": [
+          "1.0",
+          "NaN",
+          null,
+          "+0",
+          "-0"
+        ],
+        "X": "G",
+        "I": 1,
+        "skip": {
+          "nn": [
+            3
+          ],
+          "finite": [
+            2,
+            3
+          ]
+        }
+      },
+      "rejected_nan": [
+        "EdgeP",
+        "PlainP",
+        "NnP"
+      ],
+      "observed": {
+        "edge": [
+          [
+            1.0,
+            1
+          ],
+          [
+            null,
+            3
+          ],
+          [
+            "+0",
+            4
+          ],
+          [
+            "+0",
+            5
+          ]
+        ],
+        "plain": [
+          [
+            1.0,
+            1
+          ],
+          [
+            null,
+            3
+          ],
+          [
+            "+0",
+            4
+          ],
+          [
+            "+0",
+            5
+          ]
+        ],
+        "nn": [
+          [
+            1.0,
+            1
+          ],
+          [
+            "+0",
+            4
+          ],
+          [
+            "+0",
+            5
+          ]
+        ],
+        "finite": [
+          [
+            1.0,
+            1
+          ],
+          [
+            "+0",
+            4
+          ],
+          [
+            "+0",
+            5
+          ]
+        ]
+      }
+    }
+  }
+}
