@@ -27,6 +27,7 @@ LOCAL = [
     "join-matrix-20260916/verify.py",
     "json-cross-engine-20261010/verify.py",
     "latest-index-20261224/verify.py",
+    "load-state-20261224/verify.py",
     "major-compaction-20261216/verify.py",
     "managed-dml-plan-20261224/verify.py",
     "managed-first-use-20261224/verify.py",

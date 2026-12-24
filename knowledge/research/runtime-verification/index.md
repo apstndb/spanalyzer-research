@@ -30,6 +30,8 @@ preserve the baseline.
 
 ## Selected investigations
 
+- [Join predicates and statistics before and after deleting active rows](load-state-20261224.md) — The same 62 results with different joins, and separate live and deleted scan counters over six statistics stages.
+- [Single-row updates, index maintenance and commit waits on managed Spanner and Spanner Omni](update-costs-20261224.md) — DML and Mutation API counts, overlapping reads and writes, and tagged transaction statistics.
 - [Grouped access paths after UNNEST and distinct active keys on managed Spanner and Spanner Omni](group-access-20261224.md) — Managed Spanner versus Spanner Omni `2026.r5.2` (`arm64` and `amd64`) comparison of final-join selection after `UNNEST`, API version 5 effective reporting, and ordinary versus `NULL_FILTERED` distinct-key scans.
 - [Managed replay of foreign key validation, signed-zero projections and statistics first use](managed-first-use-20261224.md) compares the four-column validation reversals, sign-sensitive reads and early statistics use with Omni. It includes fixed-timestamp joins and a separate first-use test on three data distributions.
 - [Foreign key validation, signed zero, package first use, and optimizer controls on Spanner Omni](omni-first-use-integrity-20261224.md) tests four-column composite foreign keys, signed-zero index keys and unindexed predicates, statistics first-use timing across packages, `APPLY_JOIN` seek pushdown, `v5` version fallbacks, automatic parameters, right-side CTE spools, and grouped extrema on two Omni builds.

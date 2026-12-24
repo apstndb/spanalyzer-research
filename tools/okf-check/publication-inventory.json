@@ -242,6 +242,12 @@
       "document_kind": "concept"
     },
     {
+      "entry_id": "research/runtime-verification/load-state-20261224",
+      "path": "knowledge/research/runtime-verification/load-state-20261224.md",
+      "parent_entry_id": "research/runtime-verification/index",
+      "document_kind": "concept"
+    },
+    {
       "entry_id": "research/runtime-verification/major-compaction-20261216",
       "path": "knowledge/research/runtime-verification/major-compaction-20261216.md",
       "parent_entry_id": "research/runtime-verification/index",
@@ -850,6 +856,12 @@
     {
       "entry_id": "research/runtime-verification/unnamed-generated-reads-20261203",
       "path": "knowledge/research/runtime-verification/unnamed-generated-reads-20261203.md",
+      "parent_entry_id": "research/runtime-verification/index",
+      "document_kind": "concept"
+    },
+    {
+      "entry_id": "research/runtime-verification/update-costs-20261224",
+      "path": "knowledge/research/runtime-verification/update-costs-20261224.md",
       "parent_entry_id": "research/runtime-verification/index",
       "document_kind": "concept"
     },
