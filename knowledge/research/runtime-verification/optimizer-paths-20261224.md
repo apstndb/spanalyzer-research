@@ -52,7 +52,7 @@ For each distribution, the runner uses [cases.py](evidence/optimizer-paths-20261
 
 The main sweep records `sample 0` for all `19 × 9 × 9 = 1,539` pairs per engine. After the sweep on each load, the runner collects `samples 1..5` (`PROFILE`-only) at `v9`, rotating five statements (`225` runs per engine). Reported `v9` CPU medians exclude `sample 0`. Neither environment was isolated for timing comparisons.
 
-[matrix.csv](evidence/optimizer-paths-20261224/matrix.csv) references zero-based IDs in [plans.json](evidence/optimizer-paths-20261224/plans.json) and [results.json](evidence/optimizer-paths-20261224/results.json) (sorted row JSON SHA-256 digests including duplicates). Each projected plan retains operator names, selected metadata, and typed child links to relational ordinals or `Seek Condition`, `Residual Condition`, and `Split Range` text. A blank `Details` seek count (`-` below) means the counter was unavailable. Matching projections do not claim full raw plan identity.
+[matrix.csv](evidence/optimizer-paths-20261224/matrix.csv) references zero-based IDs in [plans.json](evidence/optimizer-paths-20261224/plans.json) and [results.json](evidence/optimizer-paths-20261224/results.json) (sorted row JSON SHA-256 digests including duplicates). Each projected plan retains operator names, selected metadata, and typed child links to relational ordinals or `Seek Condition`, `Residual Condition`, and `Split Range` text. When `details_scanned` is present, a blank `details_seeks` (`-` below) means the counter was unavailable. Both fields are blank for queries without a `Details` scan. Matching projections do not claim full raw plan identity.
 
 ## Cross-engine agreement, CTE spools, and pipe queries
 
@@ -116,15 +116,15 @@ Each load tuple `(groups, versions/group, items, schemes)` defines the seeded ta
 
 ## Latest-row formulations at `v9`
 
-`array`, `any`, and `correlated` returned identical filtered results on every load with a unique eligible maximum `CreatedAt` per `(TenantId, GroupId)` (no ties), `CreatedAt IS NOT NULL`, and validity/deletion predicates (`EndAt > CURRENT_TIMESTAMP()` and `DeletedAt IS NULL`) applied after selecting the latest row.
+`array`, `any`, and `correlated` returned identical filtered results on every load with a unique eligible maximum `CreatedAt` per `(TenantId, GroupId)` (no ties), `CreatedAt IS NOT NULL`, and validity/deletion predicates (`EndAt > CURRENT_TIMESTAMP()` and `DeletedAt IS NULL`) applied after selecting the latest row. The seed supplies exactly one `Orders` row per `Versions` group. Only `OrderId` is a key in `Orders`. The correlated form starts from `Orders`, so a missing order can omit a group and duplicate orders can repeat its result.
 
 - `array` (shape `20`) uses `Aggregate (Stream)` with `Sort Limit (Global)` over `Array Unnest` after scanning `VersionsByStartAt` and back-joining `Versions`.
 - `any` removes that `Sort Limit (Global)` (shape `21`), while on `deep` (shape `24`) it retains an extra `Sort` and `Aggregate (Local, Stream)`.
-- `correlated` (shape `13`) runs a full `TableScan` of `Orders` (`Full scan: true`) with `Cross Apply` seeking `Versions` per `(TenantId, GroupId)`. No `Hash Join` was observed at `v9`, and total scanned rows were smaller than both `array` and `any` on all nine loads.
-- CPU medians reversed ranking across samples and distributions, so scan counts did not imply a uniform latency or CPU winner.
+- `correlated` (shape `13`) runs a full `TableScan` of `Orders` (`Full scan: true`) with `Cross Apply` seeking `Versions` per `(TenantId, GroupId)`. No `Hash Join` was observed at `v9`, and total scanned rows were smaller than both `array` and `any` on all nine loads with one order per group.
+- Of these three, `correlated` had the lowest CPU median on all nine Omni loads. On managed Spanner the lowest median varied by load (`correlated` on five, `any` on two, `array` on two). The runs were not isolated, so these medians do not support a general ranking.
 - `subset` filters `Orders` via `OrdersByFlags` and omits the validity/deletion predicates. It is a separate, non-equivalent workload.
 
-Retest with `CreatedAt` ties, skewed group distributions, non-forced controls, and future optimizer versions before generalizing these shapes.
+Retest with duplicate and missing orders, `CreatedAt` ties, skewed group distributions, non-forced controls, and future optimizer versions before generalizing these shapes.
 
 ## Offline verification and retained artifacts
 

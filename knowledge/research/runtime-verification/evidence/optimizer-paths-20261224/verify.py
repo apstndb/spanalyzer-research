@@ -83,6 +83,10 @@ def check_graph(sql, load, version, graph, row):
             if sql == "array":
                 assert any(n == "Sort Limit" and m.get("call_type") == "Global" for n, m, _ in graph)
                 assert any(n == "Aggregate" and m.get("iterator_type") == "Stream" for n, m, _ in graph)
+        if sql == "any" and load == "deep":
+            assert names["Sort"] > 0
+            assert any(n == "Aggregate" and m.get("iterator_type") == "Stream"
+                       and m.get("call_type") == "Local" for n, m, _ in graph)
         if sql == "correlated":
             assert not names["Hash Join"]
             assert any(m.get("scan_target") == "Orders" and m.get("Full scan") == "true" for _, m, _ in graph)
@@ -95,7 +99,12 @@ def verify():
     assert len(loads) == len(ENGINES) * len(LOADS) == 18 and len(SQL) == 19
     assert {(r["engine"], r["load"]) for r in loads} == {(e, l) for e in ENGINES for l in LOADS}
     for r in loads:
-        assert r["counts"] == {k: len(v) for k, v in seed(r["load"]).items()}
+        data = seed(r["load"])
+        assert r["counts"] == {k: len(v) for k, v in data.items()}
+        # Orders is keyed by OrderId, so the one-driver-per-group property
+        # needed by the correlated form is a fixture condition only.
+        groups = {(tenant, key) for tenant, key, *_ in data["Versions"]}
+        assert Counter((row[1], row[2]) for row in data["Orders"]) == Counter(groups)
         assert r["package"].startswith("analyze_") and datetime.fromisoformat(r["first"]) < datetime.fromisoformat(r["last"])
     with (HERE / "matrix.csv").open() as f:
         raw = list(csv.DictReader(f))
