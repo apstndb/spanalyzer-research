@@ -85,6 +85,8 @@ Across 32 cases the CLI compared results twice, first with no package pinned, th
 
 Index paths had two `Stream` aggregates and base scans had two `Hash` aggregates. Overlap and the number of distinct deleted values varied together. These additional controls ran only on Omni.
 
+Even though `RowsA` and `RowsD` reused the surviving `RefKey` values, their automatic ordinary-index path still reported 200 live rows scanned, 800 deleted rows scanned, and 1 seek. Value reuse alone did not reproduce the 41 seeks from the earlier purge control. These runs do not isolate why.
+
 ### Holding the number of distinct deleted values fixed
 
 In a separate fresh database on the same single-server Omni setup, each of `RowsA` through `RowsF` used the same indexes and started with 1,000 active rows. The second commit deleted 800 rows per table. All retained `Id` values `0..199` and `RefKey = 2 * MOD(Id, 40)` (40 distinct live values). The deleted rows also had exactly 40 distinct values per table.
@@ -104,7 +106,7 @@ Before inspecting these six results, we predicted the counts by sorting on `(Ref
 
 ### Replay the CLI controls
 
-The standalone [spanalyzer CLI](https://github.com/apstndb/spanalyzer/tree/e0c358e537a03b9bd66e245f33baf15a31dabab4/cmd/spanalyzer) reported the `linux/arm64` manifest `sha256:7b8bcc80c16693536016fb75ea5d9a344119f3709364e06161ecbdd6f255bf21`. Local Docker inspection showed the same nine filesystem layers and configuration as the image index `09fbca…` above.
+The standalone [spanalyzer CLI](https://github.com/apstndb/spanalyzer/tree/e0c358e537a03b9bd66e245f33baf15a31dabab4/cmd/spanalyzer) reported the `linux/arm64` platform manifest `sha256:7b8bcc80c16693536016fb75ea5d9a344119f3709364e06161ecbdd6f255bf21`, which matched the configuration and nine filesystem layers of the image index digest `09fbca…` reported by Docker as its local image ID above. Both that image check and the time the positional predictions were recorded are external to `verify.py`.
 
 From `evidence/load-state-20261224/`, use [paired.json](evidence/load-state-20261224/paired.json) for the four-table control or [positions.json](evidence/load-state-20261224/positions.json) for the six-table control. Each invocation starts its own local runtime. Write the fixture and capture to fresh paths.
 
