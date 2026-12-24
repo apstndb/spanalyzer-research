@@ -53,6 +53,7 @@ LOCAL = [
     "omni-split-compaction-20261216/verify.py",
     "optimizer-open-questions-20261215/verify.py",
     "optimizer-paths-20261224/verify.py",
+    "optimizer-paths-20261224/cli_matrix.py",
     "queues-20260918/verify-catalog.py",
     "queues-20260918/verify-plan.py",
     "queues-20260918/verify.py",

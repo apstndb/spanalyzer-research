@@ -30,7 +30,7 @@ preserve the baseline.
 
 ## Selected investigations
 
-- [Optimizer paths, CTE spools, pipe queries, and latest-row plans](optimizer-paths-20261224.md) compares 1,539 `PLAN`/`PROFILE` pairs plus 225 `v9` `PROFILE`-only samples per engine across 9 distributions on managed Spanner and Omni `2026.r5.2`.
+- [Optimizer paths, CTE spools, pipe queries, and latest-row plans](optimizer-paths-20261224.md) compares 1,539 `PLAN`/`PROFILE` pairs plus 225 `v9` `PROFILE`-only samples per engine across 9 distributions on managed Spanner and Omni `2026.r5.2`. The [`s32` CLI replay](optimizer-paths-20261224.md#replaying-s32-with-the-cli) checks 252 `PROFILE` cells per engine with explicit statistics packages and 171 managed snapshot controls.
 - [Minimum access observed for GoogleSQL DML plans](managed-dml-plan-20261224.md) separates database-wide IAM permissions from named-role grants in 576 direct RPC attempts and 420 Go client checks.
 - [Index choice, grouping and read-only observation on managed Spanner](managed-observe-20261222.md) replays the storage and grouping fixtures, changes one stored column and checks the CLI against direct requests.
 - [Choosing a Timestamp Condition across multiple columns](timestamp-columns-20261222.md) compares predicate order on three engines, with separate insert-only NULL controls on two Omni builds.
