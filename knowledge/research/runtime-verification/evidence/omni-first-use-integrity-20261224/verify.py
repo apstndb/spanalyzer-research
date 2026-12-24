@@ -72,7 +72,10 @@ def foreign_keys():
             counts.add(key)
     assert errors == {"pk-f-l", "pk-f-p", "desc-f-l", "desc-f-p"}
     assert counts == {"pk-f-p", "desc-f-p"}
-    assert data["add"]["id-f-l"]["backing"] == [["CD", "CA", "CB", "CC"]]
+    for key in ("id-f-l", "id-p-l", "pk-p-l", "desc-p-l"):
+        assert data["add"][key]["backing"] == [["CD", "CA", "CB", "CC"]]
+    for key in counts:
+        assert data["add"][key]["backing"] == []
     checks = ["join", "independent", "anti", "left", "leftid", "exists", "pair", "cast"]
     for kind, stage, query in product("ei", ("pre", "on", "hint", "off"), checks):
         p = data["orphan"][f"{kind}-{stage}-{query}"]
@@ -111,17 +114,27 @@ def signed_writes():
 
 def signed_reads():
     zeros, negatives = [[1], [2], [5]], [[1], [3], [5]]
+    signed = [[1, "-0.0", "-Infinity"], [2, "+0.0", "Infinity"], [3, "-2.0", "-0.5"],
+              [4, "2.0", "0.5"], [5, "-0.0", "-Infinity"]]
+    positive = [[row[0], "+0.0", "Infinity"] if row[0] in (1, 5) else row for row in signed]
+    projections = 0
+    snapshots = {}
     for series in ("indexed", "indexVersions"):
         for key, p in data[series].items():
             *timing, path, test, version = key.split("-")
+            assert snapshots.setdefault(tuple(timing), p["snapshot"]) == p["snapshot"]
             assert p["version"] == int(version)
             expected = {"a": "AI", "s": "SI", "b": "Z", "d": "DI",
                         "u": "SI" if timing and version == "4" and test in ("neg", "proj") else "AI"}[path]
             assert p["target"] == expected + "".join(timing).title(), key
+            if test == "proj":
+                assert sorted(p["out"]) == (positive if expected in ("AI", "DI") else signed), key
+                projections += 1
             if test == "neg":
                 assert p["out"] == ([[3]] if expected in ("AI", "DI") else negatives)
             if test in ("zero", "minus", "pos", "recip"):
                 assert p["out"] == ([] if test in ("pos", "recip") else zeros)
+    assert projections == 20 and snapshots[("pre",)] != snapshots[("post",)]
     controls = inputs["unindexed"]["server_controls"]
     assert len(controls) == 8
     for p in controls:
@@ -132,7 +145,13 @@ def signed_reads():
         reads = {test: unindexed[f"{sign}-{test}-{version}"] for test in
                  ("all", "neg", "eq", "both", "swap", "abs", "case", "project")}
         assert reads["neg"]["out"] == negatives and reads["eq"]["out"] == zeros
-        both = [[row[0]] for row in reads["all"]["out"] if row[3] and row[4]]
+        assert sorted(row[:3] for row in reads["all"]["out"]) == signed
+        # The equality projection itself can repeat the sign of the parameter.
+        bound, reciprocal = ("+0.0", "Infinity") if sign == "p" else ("-0.0", "-Infinity")
+        projection = reads["project"]
+        assert projection["params"]["z"] == bound and projection["target"] == "Z"
+        assert sorted(projection["out"]) == [[i, bound, reciprocal] for i in (1, 2, 5)]
+        both = sorted([row[0]] for row in reads["all"]["out"] if row[3] and row[4])
         assert both == reads["abs"]["out"] == reads["case"]["out"] == [[1], [5]]
         for test in ("both", "swap"):
             p = reads[test]
@@ -141,6 +160,7 @@ def signed_reads():
             assert p["scanned"] == (0 if sign == "p" else 5)
             assert "IEEE_DIVIDE(1, @z)" in dict(p["conditions"])["Seek Condition"]
     print("Q21: 22/32 stored-column differences, 32/64 index-key differences before and after")
+    print("Checked 20 indexed projections and 8 unindexed equality projections against unfiltered signs")
     print("Unindexed conjunction: +0 gives [], -0 gives [1,2,5], predicate intersection [1,5]")
 
 

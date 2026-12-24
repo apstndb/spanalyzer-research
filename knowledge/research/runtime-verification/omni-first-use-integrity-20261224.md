@@ -29,7 +29,7 @@ Across 32 DDL cases on populated tables, parent `P` held `(A, B, C, D) = (1, 2, 
 | Child layout or declaration change | Validation outcome on populated tables |
 | --- | --- |
 | Original four-cycle on `PRIMARY KEY (CB, CC, CD, CA)` (`ASC` or `DESC` lead) | Rejected `(2, 3, 4, 1)`, accepted `(4, 1, 2, 3)`, rejected `(3, 4, 1, 2)` |
-| Reordered lists `(CD, CA, CB, CC) REFERENCES P (A, B, C, D)` | No mismatch |
+| Reordered lists `(CD, CA, CB, CC) REFERENCES P (A, B, C, D)` | No mismatch (created a separate managed child index `(CD, CA, CB, CC)` for both `ASC` and `DESC` primary-key leads) |
 | `PRIMARY KEY (Id)` with separate managed child index `(CD, CA, CB, CC)` | No mismatch |
 | Self-inverse swap and `NULL` controls | Agreed with independent base checks |
 
@@ -63,7 +63,12 @@ In the unindexed table `Z(Id, V)` at one snapshot on `2026.r4-lts.3`, the client
 SELECT Id FROM Z WHERE V=@z AND IEEE_DIVIDE(1.0, V)<0
 ```
 
-The separate predicates intersect at IDs `1, 5`. The conjunction returned a different set for each sign. Check both projected values and selected IDs on a single snapshot before attributing a discrepancy to an index update.
+The separate predicates intersect at IDs `1, 5`, while the conjunction returned a different set for each bind sign. The projected signs also depended on query shape and access path.
+
+- In eight unindexed `2026.r4-lts.3` checks (two bind signs at `v1`, `v4`, `v5`, and `v9`), `SELECT Id, V, IEEE_DIVIDE(1.0, V) FROM Z WHERE V = @z` returned IDs `1, 2, 5` all with the bind sign. An unfiltered base scan at the same snapshot returned signs `-`, `+`, `-` for those IDs.
+- In 20 indexed projections with `K = 77` and no equality on `V`, the base and `STORING` paths preserved the seeded signs. The `(K, V)` and `(K, V DESC)` paths returned `+0.0` for IDs `1` and `5`. Each of the two index creation schedules used its own snapshot.
+
+Audit stored zero signs with an unfiltered base-table read at the same snapshot before attributing a discrepancy to an index update. An equality predicate on `V` can mask the sign in the projection itself.
 
 ## Q7
 
@@ -75,7 +80,7 @@ First-use timing also tracked the unhinted audit-table drift seen earlier in [ze
 
 ## Access paths
 
-On `2026.r5.2`, 72 measurements reused four queries from the [optimizer paths study](optimizer-paths-20261224.md) across `s16`, `s32`, and `many` at `v6` and `v9` in early, repeat, and late-first passes. All 72 reads matched the earlier row counts, scan totals, and available `Details` seeks. On `many`, `apply` moved `Distributed Union` relative to `Serialize Result` only in the late-first pass compared with early reads in both versions.
+On `2026.r5.2` (`linux/amd64`), 72 measurements reused four queries from the [optimizer paths study](optimizer-paths-20261224.md) (originally run on `linux/arm64`) across `s16`, `s32`, and `many` at `v6` and `v9` in early, repeat, and late-first passes. All 72 reads matched the earlier row counts, scan totals, and available `Details` seeks. On `many`, `apply` moved `Distributed Union` relative to `Serialize Result` only in the late-first pass compared with early reads in both versions.
 
 Across 90 scheme-cardinality tests on `2026.r5.2`, `v7` and `v9` pushed `Scheme` into `Seek Condition` at `24`, `32`, and `64` schemes (not at `16`) over `64` items for two-way `OR` and `IN` lists with `1`, `2`, `4`, or `8` values, and the sweep also varied item counts across `8` and `256` at `32` schemes. Optimizer `v6` never pushed `Scheme` into `Seek Condition`. On `s16` at `v9` with `IN` of two schemes, forcing the base table alone scanned `5,120` `Details` rows, whereas adding `SEEKABLE_KEY_SIZE=5` cut `Details` rows scanned to `640`. These cases establish no universal threshold and no timing claim.
 

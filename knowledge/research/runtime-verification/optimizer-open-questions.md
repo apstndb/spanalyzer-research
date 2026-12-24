@@ -401,4 +401,6 @@ Supplying unchanged `K` while flipping `V` left the old sign visible through bot
 
 In [December 24 Omni controls](omni-first-use-integrity-20261224.md#q21), 22 of 32 after-write ID sets differed for `(K, J) STORING (V, W)`. Differences included updates supplying unchanged `K`, `J`, or both. Updating `V` alone and `REPLACE` agreed. Putting `V` in the index key produced 32 of 64 mismatches on the initial read before any update, and without indexes `V = @z AND IEEE_DIVIDE(1.0, V) < 0` returned no rows for `@z = +0.0` and rows `1, 2, 5` for `@z = -0.0` across `v1`, `v4`, `v5`, and `v9` while `ABS(V) = @z` and an `IF` guard returned `1, 5` for both signs.
 
+In unindexed projection controls on `2026.r4-lts.3`, `SELECT Id, V, IEEE_DIVIDE(1.0, V) FROM Z WHERE V = @z` returned IDs `1, 2, 5` with the bind sign across all four tested versions. An unfiltered base scan at the same snapshot returned `-`, `+`, `-`. For `K = 77` without an equality on `V`, base and `STORING` paths preserved the signs while both key indexes returned `+0.0` for IDs `1` and `5`. Use an unfiltered base-table read as the sign control.
+
 **Next test** — Replay the initial index-key read and unindexed `V = @z AND IEEE_DIVIDE(1.0, V) < 0` controls on managed Spanner, and test `FLOAT32` and `UNIQUE` index-key signed-zero collisions in one snapshot.
