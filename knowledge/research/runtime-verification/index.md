@@ -30,6 +30,7 @@ preserve the baseline.
 
 ## Selected investigations
 
+- [Grouped access paths after UNNEST and distinct active keys on managed Spanner and Spanner Omni](group-access-20261224.md) — Managed Spanner versus Spanner Omni `2026.r5.2` (`arm64` and `amd64`) comparison of final-join selection after `UNNEST`, API version 5 effective reporting, and ordinary versus `NULL_FILTERED` distinct-key scans.
 - [Managed replay of foreign key validation, signed-zero projections and statistics first use](managed-first-use-20261224.md) compares the four-column validation reversals, sign-sensitive reads and early statistics use with Omni. It includes fixed-timestamp joins and a separate first-use test on three data distributions.
 - [Foreign key validation, signed zero, package first use, and optimizer controls on Spanner Omni](omni-first-use-integrity-20261224.md) tests four-column composite foreign keys, signed-zero index keys and unindexed predicates, statistics first-use timing across packages, `APPLY_JOIN` seek pushdown, `v5` version fallbacks, automatic parameters, right-side CTE spools, and grouped extrema on two Omni builds.
 - [Descending latest-row indexes, scheme lookups, and batched apply joins on managed Spanner and Omni](latest-index-20261224.md) compares 348 `PLAN`/`PROFILE` pairs per engine across 8 loads at optimizer `v9` on managed Spanner and Omni `2026.r5.2`, covering `NULL_FILTERED` descending latest-row scans, future-dated rows, `APPLY_JOIN` fan-out, `STREAM_GROUP` sort placement, and `BATCH_MODE` defaults.
