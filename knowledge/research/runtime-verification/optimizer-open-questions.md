@@ -5,6 +5,9 @@ description: What the current evidence leaves unresolved about Spanner optimizer
 tags: [spanner-omni, managed-spanner, query-plan, profile, optimizer, research-questions]
 status: draft
 sources:
+  - id: managed-signed-join
+    resource: managed-signed-join-20261225.md
+    title: Signed zero in join predicates and anti-join deletes on managed Spanner and Spanner Omni
   - id: managed-fk-writes
     resource: managed-fk-writes-20261225.md
     title: Writes and join counts after adding a composite foreign key on managed Spanner
@@ -443,7 +446,7 @@ On managed Spanner the original layout had identical rows at all three checkpoin
 
 ### Q21
 
-**Which signed-zero updates change query results through a covering index?**
+**When do updates, projections and joins change results for signed zero?**
 
 [Managed Spanner and Omni](managed-integrity-20261222.md#q21) returned different IDs through the table and covering index after 24 of 48 sign changes. Each comparison ran in a single read-only transaction. The index missed 12 IDs after flips to negative zero and returned 12 extra after flips to positive zero. The back join filtered on the index and returned the same IDs as the covering query.
 
@@ -457,4 +460,8 @@ In unindexed projection controls on `2026.r4-lts.3`, `SELECT Id, V, IEEE_DIVIDE(
 
 The [managed projection controls](managed-first-use-20261224.md#q21) reproduced the unindexed case for both bind signs and both predicate orders at v1, v4, v5 and v9. Testing the predicates separately and intersecting the IDs gave `1, 5`. Their conjunction gave none for positive zero and `1, 2, 5` for negative zero. This happens without writes after seeding. Keep equality-based substitution, sign changes visible on index-key reads and post-update stored-column discrepancies separate. The unchanged-key hypothesis above addresses only the last case.
 
-**Next test** — Repeat at one read timestamp with typed `FLOAT32` parameters, comparisons wrapped in casts, and a `UNIQUE` index where the signs collide on the entire key. Check both the raw cells and their reciprocals. Compare DML and Mutation API updates separately.
+[Joins on a floating-point column](managed-signed-join-20261225.md) exposed a separate problem on freshly inserted rows without secondary indexes. On each target, 33 pairs of queries tested opposite sides of an equality. Both queries in each pair had identical plan nodes apart from execution statistics and returned the same rows, although the expected ID pairs differed. At v4 the unhinted inner join tested only the left sign. At v5 it tested both. A forced apply join still changed at this boundary. Trace the sign expression to the input variable, even when it appears in a seek on the other table.
+
+In 16 of 30 `PROFILE` deletes, the sign test on the right column removed the positive-zero match before the anti-join. ID 2 was then deleted along with ID 4, leaving `1, 3, 5` instead of `1, 2, 3, 5`. Managed Spanner and both Omni builds agreed. This fits substitution across equal join columns but does not explain the post-update differences above.
+
+**Next test** — Repeat at one read timestamp with typed `FLOAT32` parameters, comparisons wrapped in casts, and a `UNIQUE` index where the signs collide on the entire key. Check both the raw cells and their reciprocals. Compare DML and Mutation API updates separately. For joins, repeat the sign test on each side with larger tables, a secondary index on the join column and composite join keys.

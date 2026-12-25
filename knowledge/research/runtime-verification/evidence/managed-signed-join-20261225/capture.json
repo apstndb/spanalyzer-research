@@ -1,0 +1,83 @@
+{
+ "targets": {
+  "managed": {
+   "runtime": {
+    "service": "managed Spanner"
+   },
+   "runs": {
+    "signed.py": {
+     "started": "2026-12-25T19:41:00.970+00:00",
+     "finished": "2026-12-25T19:43:06.842+00:00",
+     "source_sha256": "660ee705b68eab2d883cb26d1cae3cb3cb9f37109ac7b3d7bd9633b8da200d06"
+    },
+    "normal.py": {
+     "started": "2026-12-25T19:43:38.442+00:00",
+     "finished": "2026-12-25T19:43:59.361+00:00",
+     "source_sha256": "9876efd92d0acab156d785e662e56bf78eee838faa9e14e8ba6ddbafd6606858"
+    },
+    "right.py": {
+     "started": "2026-12-25T19:44:08.298+00:00",
+     "finished": "2026-12-25T19:44:15.565+00:00",
+     "source_sha256": "9c591732064a14bf1b174dd81d019ba73ed9b73476f6cea58688ea1c23777cf9"
+    }
+   },
+   "output_sha256": "f528d9cf62bdd41d8e15148d52096970dff7e404b3b52c4e9861b311e060f74a"
+  },
+  "omni-6.3": {
+   "runtime": {
+    "image": "us-docker.pkg.dev/spanner-omni/images/spanner-omni:2026.r6.3",
+    "image_id": "sha256:18672908b28dda72e3361e69d66df5fbbd98e556713993a81cddf879818b19f1",
+    "repo_digests": [
+     "us-docker.pkg.dev/spanner-omni/images/spanner-omni@sha256:18672908b28dda72e3361e69d66df5fbbd98e556713993a81cddf879818b19f1"
+    ],
+    "platform": "linux/arm64"
+   },
+   "runs": {
+    "signed.py": {
+     "started": "2026-12-25T19:35:12.585+00:00",
+     "finished": "2026-12-25T19:37:15.127+00:00",
+     "source_sha256": "660ee705b68eab2d883cb26d1cae3cb3cb9f37109ac7b3d7bd9633b8da200d06"
+    },
+    "normal.py": {
+     "started": "2026-12-25T19:39:44.715+00:00",
+     "finished": "2026-12-25T19:40:33.355+00:00",
+     "source_sha256": "9876efd92d0acab156d785e662e56bf78eee838faa9e14e8ba6ddbafd6606858"
+    },
+    "right.py": {
+     "started": "2026-12-25T19:43:33.873+00:00",
+     "finished": "2026-12-25T19:44:12.011+00:00",
+     "source_sha256": "9c591732064a14bf1b174dd81d019ba73ed9b73476f6cea58688ea1c23777cf9"
+    }
+   },
+   "output_sha256": "3be98c93a80c8dd71cd683b1c0a01b608f44dbc865e1fcd60c8e9e96baf8e474"
+  },
+  "omni-5.2": {
+   "runtime": {
+    "image": "us-docker.pkg.dev/spanner-omni/images/spanner-omni:2026.r5.2",
+    "image_id": "sha256:09fbca681b5185bb223cae2b0d87276b47b7541f2a4901c4f28522f7ff27ce05",
+    "repo_digests": [
+     "us-docker.pkg.dev/spanner-omni/images/spanner-omni@sha256:09fbca681b5185bb223cae2b0d87276b47b7541f2a4901c4f28522f7ff27ce05"
+    ],
+    "platform": "linux/arm64"
+   },
+   "runs": {
+    "signed.py": {
+     "started": "2026-12-25T19:35:12.585+00:00",
+     "finished": "2026-12-25T19:37:15.250+00:00",
+     "source_sha256": "660ee705b68eab2d883cb26d1cae3cb3cb9f37109ac7b3d7bd9633b8da200d06"
+    },
+    "normal.py": {
+     "started": "2026-12-25T19:39:44.718+00:00",
+     "finished": "2026-12-25T19:40:37.072+00:00",
+     "source_sha256": "9876efd92d0acab156d785e662e56bf78eee838faa9e14e8ba6ddbafd6606858"
+    },
+    "right.py": {
+     "started": "2026-12-25T19:43:33.874+00:00",
+     "finished": "2026-12-25T19:44:15.577+00:00",
+     "source_sha256": "9c591732064a14bf1b174dd81d019ba73ed9b73476f6cea58688ea1c23777cf9"
+    }
+   },
+   "output_sha256": "3be98c93a80c8dd71cd683b1c0a01b608f44dbc865e1fcd60c8e9e96baf8e474"
+  }
+ }
+}
