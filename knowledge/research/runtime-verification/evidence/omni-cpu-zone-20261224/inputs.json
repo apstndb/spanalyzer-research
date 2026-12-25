@@ -1,0 +1,367 @@
+{
+  "binds": {
+    "g": 7,
+    "pk": 1337
+  },
+  "date_utc": "2026-12-24",
+  "ddl": [
+    "CREATE TABLE Ranked (K INT64 NOT NULL, G INT64 NOT NULL, V INT64 NOT NULL, P STRING(256) NOT NULL) PRIMARY KEY(K)",
+    "CREATE INDEX RankedByG ON Ranked(G) STORING (V)"
+  ],
+  "guest_kib": 8114268,
+  "image_id": "sha256:09fbca681b5185bb223cae2b0d87276b47b7541f2a4901c4f28522f7ff27ce05",
+  "manual_keys": [
+    4096,
+    8192,
+    12288,
+    16384,
+    20480,
+    24576,
+    28672
+  ],
+  "optimizer_version_requested": 9,
+  "package_requested": "",
+  "platform": "linux/arm64",
+  "runtime": "2026.r5.2",
+  "sql": {
+    "all": "SELECT COUNT(*), SUM(K), SUM(V) FROM Ranked@{FORCE_INDEX=_BASE_TABLE}",
+    "base": "SELECT COUNT(*), SUM(K), SUM(V) FROM Ranked@{FORCE_INDEX=_BASE_TABLE} WHERE G=@g",
+    "cover": "SELECT COUNT(*), SUM(K), SUM(V) FROM Ranked@{FORCE_INDEX=RankedByG} WHERE G=@g",
+    "cut": "SELECT COUNT(*) FROM SPANNER_SYS.USER_SPLIT_POINTS WHERE TABLE_NAME='Ranked'",
+    "paroff": "@{USE_ADDITIONAL_PARALLELISM=FALSE} SELECT COUNT(*), SUM(K), SUM(V) FROM Ranked@{FORCE_INDEX=_BASE_TABLE}",
+    "paron": "@{USE_ADDITIONAL_PARALLELISM=TRUE} SELECT COUNT(*), SUM(K), SUM(V) FROM Ranked@{FORCE_INDEX=_BASE_TABLE}",
+    "payload": "SELECT K,P FROM Ranked@{FORCE_INDEX=_BASE_TABLE}",
+    "ping": "SELECT 1",
+    "point": "SELECT K,V FROM Ranked WHERE K=@pk",
+    "top": "SELECT K,V FROM Ranked@{FORCE_INDEX=_BASE_TABLE} ORDER BY V DESC,K LIMIT 5",
+    "upper": "SELECT SUM(LENGTH(UPPER(CONCAT(P,CAST(K AS STRING))))) FROM Ranked@{FORCE_INDEX=_BASE_TABLE}"
+  },
+  "startup": [
+    {
+      "attempts": 5,
+      "cap_MiB": 2750,
+      "db_t": 13512916,
+      "launch": 231302,
+      "milli": 3250,
+      "mode": "pure",
+      "oom_kill_delta": 0,
+      "servers": {
+        "A": {
+          "oom_killed": false,
+          "restarts": 0
+        }
+      },
+      "sql_t": 13678602,
+      "zone_single": "true",
+      "zone_t": 3499831
+    },
+    {
+      "attempts": 7,
+      "cap_MiB": 2750,
+      "db_t": 8922393,
+      "launch": 202181,
+      "milli": 1000,
+      "mode": "pure",
+      "oom_kill_delta": 0,
+      "servers": {
+        "A": {
+          "oom_killed": false,
+          "restarts": 0
+        }
+      },
+      "sql_t": 9100722,
+      "zone_single": "true",
+      "zone_t": 5225129
+    },
+    {
+      "attempts": 16,
+      "cap_MiB": 2750,
+      "db_t": 39317199,
+      "launch": 182736,
+      "milli": 500,
+      "mode": "pure",
+      "oom_kill_delta": 0,
+      "servers": {
+        "A": {
+          "oom_killed": false,
+          "restarts": 0
+        }
+      },
+      "sql_t": 40100306,
+      "zone_single": "true",
+      "zone_t": 30017937
+    },
+    {
+      "attempts": 8,
+      "cap_MiB": 2750,
+      "db_t": 10917050,
+      "launch": 347517,
+      "milli": 1000,
+      "mode": "pure",
+      "oom_kill_delta": 0,
+      "servers": {
+        "A": {
+          "oom_killed": false,
+          "restarts": 0
+        }
+      },
+      "sql_t": 11330573,
+      "zone_single": "true",
+      "zone_t": 7652257
+    },
+    {
+      "attempts": 15,
+      "cap_MiB": 2750,
+      "db_t": 40771345,
+      "launch": 177866,
+      "milli": 500,
+      "mode": "pure",
+      "oom_kill_delta": 0,
+      "servers": {
+        "A": {
+          "oom_killed": false,
+          "restarts": 0
+        }
+      },
+      "sql_t": 42250647,
+      "zone_single": "true",
+      "zone_t": 32050071
+    },
+    {
+      "attempts": 5,
+      "cap_MiB": 2750,
+      "db_t": 4288034,
+      "launch": 179069,
+      "milli": 3250,
+      "mode": "pure",
+      "oom_kill_delta": 0,
+      "servers": {
+        "A": {
+          "oom_killed": false,
+          "restarts": 0
+        }
+      },
+      "sql_t": 4415284,
+      "zone_single": "true",
+      "zone_t": 3612829
+    },
+    {
+      "attempts": 15,
+      "cap_MiB": 2750,
+      "db_t": 32750924,
+      "launch": 216235,
+      "milli": 500,
+      "mode": "pure",
+      "oom_kill_delta": 0,
+      "servers": {
+        "A": {
+          "oom_killed": false,
+          "restarts": 0
+        }
+      },
+      "sql_t": 34342534,
+      "zone_single": "true",
+      "zone_t": 23849324
+    },
+    {
+      "attempts": 5,
+      "cap_MiB": 2750,
+      "db_t": 7731855,
+      "launch": 176642,
+      "milli": 3250,
+      "mode": "pure",
+      "oom_kill_delta": 0,
+      "servers": {
+        "A": {
+          "oom_killed": false,
+          "restarts": 0
+        }
+      },
+      "sql_t": 7982398,
+      "zone_single": "true",
+      "zone_t": 2811577
+    },
+    {
+      "attempts": 7,
+      "cap_MiB": 2750,
+      "db_t": 8536481,
+      "launch": 196333,
+      "milli": 1000,
+      "mode": "pure",
+      "oom_kill_delta": 0,
+      "servers": {
+        "A": {
+          "oom_killed": false,
+          "restarts": 0
+        }
+      },
+      "sql_t": 8928008,
+      "zone_single": "true",
+      "zone_t": 5831604
+    }
+  ],
+  "swap_kib": 0,
+  "trials": {
+    "masks": {
+      "attempts": 1,
+      "cap_MiB": 2750,
+      "db_t": 57877548,
+      "launch": 213324,
+      "milli": 3250,
+      "min_available_mib": 4007.26171875,
+      "mode": "zone",
+      "oom_kill_delta": 0,
+      "peak_mib": {
+        "client": 39.88,
+        "omni-a": 1170.29,
+        "omni-b": 0.0
+      },
+      "servers": {
+        "A": {
+          "oom_killed": false,
+          "restarts": 0
+        }
+      },
+      "sql_t": 58024025,
+      "zone_single": "true",
+      "zone_t": 57360593
+    },
+    "measured": {
+      "attempts": 5,
+      "cap_MiB": 2750,
+      "db_t": 13855873,
+      "launch": 244615,
+      "milli": 3250,
+      "min_available_mib": 4046.6328125,
+      "mode": "pure",
+      "oom_kill_delta": 0,
+      "peak_mib": {
+        "client": 21.19,
+        "omni-a": 1133.27,
+        "omni-b": 0.0
+      },
+      "servers": {
+        "A": {
+          "oom_killed": false,
+          "restarts": 0
+        }
+      },
+      "sql_t": 14006251,
+      "zone_single": "true",
+      "zone_t": 3150636
+    },
+    "paired": {
+      "attempts": 1,
+      "cap_MiB": 2304,
+      "db_t": 82439114,
+      "join_s": 2.90530545799993,
+      "launch": 445742,
+      "milli": 3250,
+      "min_available_mib": 2600.96875,
+      "mode": "root",
+      "oom_kill_delta": 0,
+      "peak_mib": {
+        "client": 48.89,
+        "omni-a": 1884.96,
+        "omni-b": 698.07
+      },
+      "prejoin_available_kib": [
+        3428812,
+        3418920
+      ],
+      "prejoin_headroom_kib": {
+        "client": 162288,
+        "omni-a": 513336
+      },
+      "reserve_kib": 908288,
+      "servers": {
+        "A": {
+          "oom_killed": false,
+          "restarts": 0
+        },
+        "B": {
+          "oom_killed": false,
+          "restarts": 0
+        }
+      },
+      "sql_t": 82660956,
+      "to_caps_kib": 2510632,
+      "zone_single": "false",
+      "zone_t": 80179149
+    },
+    "periods": {
+      "attempts": 5,
+      "cap_MiB": 2750,
+      "db_t": 8214702,
+      "launch": 265410,
+      "milli": 3250,
+      "min_available_mib": 4050.76953125,
+      "mode": "pure",
+      "oom_kill_delta": 0,
+      "peak_mib": {
+        "client": 20.74,
+        "omni-a": 1132.25,
+        "omni-b": 0.0
+      },
+      "servers": {
+        "A": {
+          "oom_killed": false,
+          "restarts": 0
+        }
+      },
+      "sql_t": 8539981,
+      "zone_single": "true",
+      "zone_t": 3240156
+    },
+    "pressure": {
+      "attempts": 5,
+      "cap_MiB": 2750,
+      "db_t": 11022168,
+      "launch": 228985,
+      "milli": 3250,
+      "min_available_mib": 4044.3671875,
+      "mode": "pure",
+      "oom_kill_delta": 0,
+      "peak_mib": {
+        "client": 20.45,
+        "omni-a": 1131.01,
+        "omni-b": 0.0
+      },
+      "servers": {
+        "A": {
+          "oom_killed": false,
+          "restarts": 0
+        }
+      },
+      "sql_t": 12131756,
+      "zone_single": "true",
+      "zone_t": 3270495
+    },
+    "roots": {
+      "attempts": 1,
+      "cap_MiB": 2750,
+      "db_t": 64614415,
+      "launch": 299980,
+      "milli": 3250,
+      "min_available_mib": 3336.37109375,
+      "mode": "root",
+      "oom_kill_delta": 0,
+      "peak_mib": {
+        "client": 42.46,
+        "omni-a": 1877.41,
+        "omni-b": 0.0
+      },
+      "prejoin_available_kib": 3408068,
+      "servers": {
+        "A": {
+          "oom_killed": false,
+          "restarts": 0
+        }
+      },
+      "sql_t": 64805557,
+      "zone_single": "false",
+      "zone_t": 61668835
+    }
+  },
+  "vcpus": 4
+}

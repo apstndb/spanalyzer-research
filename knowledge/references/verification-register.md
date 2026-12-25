@@ -225,6 +225,8 @@ Turn live descriptor checks into regression tests. Separate command-owned pins f
 
 Require fresh versus aged data, physical layout controls and repeated sessions before attributing effects to compaction, block boundaries or locks.
 
+- [CPU limits and adding a server to a single Spanner Omni zone](../research/runtime-verification/omni-cpu-zone-20261224.md). Recheck a new scheduler, image or deployment mode with a fixed period, CPU eligibility and split layout. Confirm both server roles and compare endpoint traffic before inferring a route.
+
 - [Managed Spanner replay of ORDER BY LIMIT, commit waits, and request tags](../research/runtime-verification/managed-order-limit-20261206.md)
 - [ORDER BY LIMIT scans, commit contention, and request tags in Spanner Omni](../research/runtime-verification/omni-order-limit-replay-20261206.md)
 - [Major compaction, index history and timestamp boundaries](../research/runtime-verification/major-compaction-20261216.md). Vary the write size and time between an update and compaction. Record deleted entries separately for each projection and confirm historical reads by their returned timestamps.

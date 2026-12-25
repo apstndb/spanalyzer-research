@@ -121,6 +121,8 @@ In [270 more profiles](omni-open-review-20261222.md#q4-to-q6) with one caller, t
 
 In [two single-zone Spanner Omni `2026.r5.2` `arm64` deployments](update-costs-20261224.md#single-zone-participant-controls), the same aggregate changed from `0/0` to `8/8` with seven manual split points while only the root server was running. After a second server joined, both endpoints still reported `8/8`. A separate full-payload read added roughly 4.8 MB at the second server's network interface and at most 149 bytes at the root's interface. The counter alone cannot establish a physical RPC count or a cross-server route.
 
+In a [separate CPU and topology trial](omni-cpu-zone-20261224.md#single-zone-controls), the same `8/8` appeared in the single-server command, a fixed zone and a joinable root. In six windows per endpoint, each with four `PROFILE` calls on one lane, the batch mean was near 4.8 MB received per read at the non-root and below 6 KB at the root. Those bytes can include execution statistics and background traffic. The traffic direction was repeatable under the tested quotas. Which physical requests ran or were cancelled remains open.
+
 **Regression trigger** — Recheck both sums for a new caller shape or a changed counter format. Distinguishing started and cancelled ranges requires a trace.
 
 ### Q5
