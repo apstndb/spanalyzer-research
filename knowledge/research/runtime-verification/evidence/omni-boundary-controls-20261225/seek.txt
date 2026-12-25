@@ -1,0 +1,74 @@
+seek None 2 range base=8/8/1/a32bddb8 p35=9/8/1/a32bddb8 p285=9/8/1/a32bddb8 both=10/8/1/a32bddb8
+seek None 2 point base=8/8/1/a32bddb8 p35=9/8/1/a32bddb8 p285=9/8/1/a32bddb8 both=10/8/1/a32bddb8
+seek None 2.9 range base=16/16/1/f62d4c3c p35=18/16/1/f62d4c3c p285=18/16/1/f62d4c3c both=20/16/1/f62d4c3c
+seek None 2.9 point base=16/16/1/f62d4c3c p35=18/16/1/f62d4c3c p285=18/16/1/f62d4c3c both=20/16/1/f62d4c3c
+seek None 2.4 range base=16/8/1/a32bddb8 p35=18/8/1/a32bddb8 p285=18/8/1/a32bddb8 both=20/8/1/a32bddb8
+seek None 2.4 point base=16/8/1/a32bddb8 p35=18/8/1/a32bddb8 p285=18/8/1/a32bddb8 both=20/8/1/a32bddb8
+seek Miss35Mid 2 range base=8/8/2/a32bddb8 p35=10/8/2/a32bddb8 p285=9/8/2/a32bddb8 both=11/8/2/a32bddb8
+seek Miss35Mid 2 point base=8/8/2/a32bddb8 p35=9/8/2/a32bddb8 p285=9/8/2/a32bddb8 both=10/8/2/a32bddb8
+seek Miss35Mid 2.9 range base=16/16/2/f62d4c3c p35=19/16/2/f62d4c3c p285=18/16/2/f62d4c3c both=21/16/2/f62d4c3c
+seek Miss35Mid 2.9 point base=16/16/2/f62d4c3c p35=18/16/2/f62d4c3c p285=18/16/2/f62d4c3c both=20/16/2/f62d4c3c
+seek Miss35Mid 2.4 range base=16/8/2/a32bddb8 p35=19/8/2/a32bddb8 p285=18/8/2/a32bddb8 both=21/8/2/a32bddb8
+seek Miss35Mid 2.4 point base=16/8/2/a32bddb8 p35=18/8/2/a32bddb8 p285=18/8/2/a32bddb8 both=20/8/2/a32bddb8
+seek Miss35Min 2 range base=8/8/2/a32bddb8 p35=9/8/2/a32bddb8 p285=9/8/2/a32bddb8 both=10/8/2/a32bddb8
+seek Miss35Min 2 point base=8/8/2/a32bddb8 p35=9/8/2/a32bddb8 p285=9/8/2/a32bddb8 both=10/8/2/a32bddb8
+seek Miss35Min 2.9 range base=16/16/2/f62d4c3c p35=18/16/2/f62d4c3c p285=18/16/2/f62d4c3c both=20/16/2/f62d4c3c
+seek Miss35Min 2.9 point base=16/16/2/f62d4c3c p35=18/16/2/f62d4c3c p285=18/16/2/f62d4c3c both=20/16/2/f62d4c3c
+seek Miss35Min 2.4 range base=16/8/2/a32bddb8 p35=18/8/2/a32bddb8 p285=18/8/2/a32bddb8 both=20/8/2/a32bddb8
+seek Miss35Min 2.4 point base=16/8/2/a32bddb8 p35=18/8/2/a32bddb8 p285=18/8/2/a32bddb8 both=20/8/2/a32bddb8
+seek Have30Mid 2 range base=9/8/2/a32bddb8 p35=10/8/2/a32bddb8 p285=10/8/2/a32bddb8 both=11/8/2/a32bddb8
+seek Have30Mid 2 point base=8/8/2/a32bddb8 p35=9/8/2/a32bddb8 p285=9/8/2/a32bddb8 both=10/8/2/a32bddb8
+seek Have30Mid 2.9 range base=17/16/2/f62d4c3c p35=19/16/2/f62d4c3c p285=19/16/2/f62d4c3c both=21/16/2/f62d4c3c
+seek Have30Mid 2.9 point base=16/16/2/f62d4c3c p35=18/16/2/f62d4c3c p285=18/16/2/f62d4c3c both=20/16/2/f62d4c3c
+seek Have30Mid 2.4 range base=17/8/2/a32bddb8 p35=19/8/2/a32bddb8 p285=19/8/2/a32bddb8 both=21/8/2/a32bddb8
+seek Have30Mid 2.4 point base=16/8/2/a32bddb8 p35=18/8/2/a32bddb8 p285=18/8/2/a32bddb8 both=20/8/2/a32bddb8
+seek Have30Min 2 range base=8/8/2/a32bddb8 p35=9/8/2/a32bddb8 p285=9/8/2/a32bddb8 both=10/8/2/a32bddb8
+seek Have30Min 2 point base=8/8/2/a32bddb8 p35=9/8/2/a32bddb8 p285=9/8/2/a32bddb8 both=10/8/2/a32bddb8
+seek Have30Min 2.9 range base=16/16/2/f62d4c3c p35=18/16/2/f62d4c3c p285=18/16/2/f62d4c3c both=20/16/2/f62d4c3c
+seek Have30Min 2.9 point base=16/16/2/f62d4c3c p35=18/16/2/f62d4c3c p285=18/16/2/f62d4c3c both=20/16/2/f62d4c3c
+seek Have30Min 2.4 range base=16/8/2/a32bddb8 p35=18/8/2/a32bddb8 p285=18/8/2/a32bddb8 both=20/8/2/a32bddb8
+seek Have30Min 2.4 point base=16/8/2/a32bddb8 p35=18/8/2/a32bddb8 p285=18/8/2/a32bddb8 both=20/8/2/a32bddb8
+seek Have30After 2 range base=9/8/2/a32bddb8 p35=10/8/2/a32bddb8 p285=10/8/2/a32bddb8 both=11/8/2/a32bddb8
+seek Have30After 2 point base=8/8/2/a32bddb8 p35=9/8/2/a32bddb8 p285=9/8/2/a32bddb8 both=10/8/2/a32bddb8
+seek Have30After 2.9 range base=17/16/2/f62d4c3c p35=19/16/2/f62d4c3c p285=19/16/2/f62d4c3c both=21/16/2/f62d4c3c
+seek Have30After 2.9 point base=16/16/2/f62d4c3c p35=18/16/2/f62d4c3c p285=18/16/2/f62d4c3c both=20/16/2/f62d4c3c
+seek Have30After 2.4 range base=17/8/2/a32bddb8 p35=19/8/2/a32bddb8 p285=19/8/2/a32bddb8 both=21/8/2/a32bddb8
+seek Have30After 2.4 point base=16/8/2/a32bddb8 p35=18/8/2/a32bddb8 p285=18/8/2/a32bddb8 both=20/8/2/a32bddb8
+seek TwoMiss 2 range base=8/8/3/a32bddb8 p35=10/8/3/a32bddb8 p285=10/8/3/a32bddb8 both=12/8/3/a32bddb8
+seek TwoMiss 2 point base=8/8/3/a32bddb8 p35=9/8/3/a32bddb8 p285=9/8/3/a32bddb8 both=10/8/3/a32bddb8
+seek TwoMiss 2.9 range base=16/16/3/f62d4c3c p35=19/16/3/f62d4c3c p285=19/16/3/f62d4c3c both=22/16/3/f62d4c3c
+seek TwoMiss 2.9 point base=16/16/3/f62d4c3c p35=18/16/3/f62d4c3c p285=18/16/3/f62d4c3c both=20/16/3/f62d4c3c
+seek TwoMiss 2.4 range base=16/8/3/a32bddb8 p35=19/8/3/a32bddb8 p285=19/8/3/a32bddb8 both=22/8/3/a32bddb8
+seek TwoMiss 2.4 point base=16/8/3/a32bddb8 p35=18/8/3/a32bddb8 p285=18/8/3/a32bddb8 both=20/8/3/a32bddb8
+seek TwoInside 2 range base=8/8/2/a32bddb8 p35=11/8/3/a32bddb8 p285=9/8/2/a32bddb8 both=12/8/3/a32bddb8
+seek TwoInside 2 point base=8/8/2/a32bddb8 p35=9/8/2/a32bddb8 p285=9/8/2/a32bddb8 both=10/8/2/a32bddb8
+seek TwoInside 2.9 range base=16/16/2/f62d4c3c p35=20/16/3/f62d4c3c p285=18/16/2/f62d4c3c both=22/16/3/f62d4c3c
+seek TwoInside 2.9 point base=16/16/2/f62d4c3c p35=18/16/2/f62d4c3c p285=18/16/2/f62d4c3c both=20/16/2/f62d4c3c
+seek TwoInside 2.4 range base=16/8/2/a32bddb8 p35=20/8/3/a32bddb8 p285=18/8/2/a32bddb8 both=22/8/3/a32bddb8
+seek TwoInside 2.4 point base=16/8/2/a32bddb8 p35=18/8/2/a32bddb8 p285=18/8/2/a32bddb8 both=20/8/2/a32bddb8
+seek Across 2 range base=8/8/2/a32bddb8 p35=10/8/2/a32bddb8 p285=9/8/2/a32bddb8 both=11/8/2/a32bddb8
+seek Across 2 point base=8/8/2/a32bddb8 p35=9/8/2/a32bddb8 p285=9/8/2/a32bddb8 both=10/8/2/a32bddb8
+seek Across 2.9 range base=16/16/3/f62d4c3c p35=20/16/3/f62d4c3c p285=18/16/3/f62d4c3c both=22/16/3/f62d4c3c
+seek Across 2.9 point base=16/16/3/f62d4c3c p35=18/16/3/f62d4c3c p285=18/16/3/f62d4c3c both=20/16/3/f62d4c3c
+seek Across 2.4 range base=16/8/2/a32bddb8 p35=19/8/2/a32bddb8 p285=18/8/2/a32bddb8 both=21/8/2/a32bddb8
+seek Across 2.4 point base=16/8/2/a32bddb8 p35=18/8/2/a32bddb8 p285=18/8/2/a32bddb8 both=20/8/2/a32bddb8
+seek Empty 2 range base=8/8/1/a32bddb8 p35=9/8/1/a32bddb8 p285=9/8/1/a32bddb8 both=10/8/1/a32bddb8
+seek Empty 2 point base=8/8/1/a32bddb8 p35=9/8/1/a32bddb8 p285=9/8/1/a32bddb8 both=10/8/1/a32bddb8
+seek Empty 2.9 range base=16/16/2/f62d4c3c p35=18/16/2/f62d4c3c p285=18/16/2/f62d4c3c both=20/16/2/f62d4c3c
+seek Empty 2.9 point base=16/16/2/f62d4c3c p35=18/16/2/f62d4c3c p285=18/16/2/f62d4c3c both=20/16/2/f62d4c3c
+seek Empty 2.4 range base=16/8/2/a32bddb8 p35=19/8/2/a32bddb8 p285=18/8/2/a32bddb8 both=21/8/2/a32bddb8
+seek Empty 2.4 point base=16/8/2/a32bddb8 p35=18/8/2/a32bddb8 p285=18/8/2/a32bddb8 both=20/8/2/a32bddb8
+seek MissHave 2 range base=9/8/3/a32bddb8 p35=11/8/3/a32bddb8 p285=10/8/3/a32bddb8 both=12/8/3/a32bddb8
+seek MissHave 2 point base=8/8/3/a32bddb8 p35=9/8/3/a32bddb8 p285=9/8/3/a32bddb8 both=10/8/3/a32bddb8
+seek MissHave 2.9 range base=17/16/3/f62d4c3c p35=20/16/3/f62d4c3c p285=19/16/3/f62d4c3c both=22/16/3/f62d4c3c
+seek MissHave 2.9 point base=16/16/3/f62d4c3c p35=18/16/3/f62d4c3c p285=18/16/3/f62d4c3c both=20/16/3/f62d4c3c
+seek MissHave 2.4 range base=17/8/3/a32bddb8 p35=20/8/3/a32bddb8 p285=19/8/3/a32bddb8 both=22/8/3/a32bddb8
+seek MissHave 2.4 point base=16/8/3/a32bddb8 p35=18/8/3/a32bddb8 p285=18/8/3/a32bddb8 both=20/8/3/a32bddb8
+clip None open=-/104/1/75b3d770 bound=-/104/1/75b3d770
+clip Gap open=-/8/2/75b3d770 bound=-/8/2/75b3d770
+clip StartMin open=-/8/2/75b3d770 bound=-/8/2/75b3d770
+clip StartRow open=-/104/2/75b3d770 bound=-/8/2/75b3d770
+clip StartAfter open=-/104/2/75b3d770 bound=-/104/2/75b3d770
+clip EndRow open=-/104/2/75b3d770 bound=-/104/2/75b3d770
+clip EndAfter open=-/104/2/75b3d770 bound=-/8/2/75b3d770
+clip Next open=-/8/2/75b3d770 bound=-/8/2/75b3d770
