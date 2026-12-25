@@ -1,5 +1,5 @@
 {
-  "recorded_on": "2026-12-25",
+  "recorded_on": "2026-12-26",
   "scope": "All regular retained evidence files below this directory, excluding this manifest; hashes are integrity checks, not execution attestations.",
   "files": {
     "auto-parameter-types-20261207/array-before-after.sql": "afb7e0ff623507daff61cc4463846a992db0695053e0a5f7193ef213f200c440",
@@ -915,6 +915,14 @@
     "managed-dml-plan-20261224/verify.py": "6280c1d8e00565149ba10e2ea50c90dcef8be9ff0cc1a2c865f89e02780f2a46",
     "managed-first-use-20261224/measurements.json": "3cd3c967281ca8586d3659ea57d1a9504d5dcafcfd0e1af3c851db3202b439c7",
     "managed-first-use-20261224/verify.py": "5978bacf9856c54dc5c8bc3798ea2464001b57e1fa53af4056ac5c3de81f020b",
+    "managed-fk-writes-20261225/capture.json": "1cc9b42430aa5000edb677203fd2e27092cce49b37c86a2fab17ef051b722cb4",
+    "managed-fk-writes-20261225/errors.txt": "42e363fbac3556ca49645265287ebfb9f3e431d1fc2c40b153a7c165a8251d41",
+    "managed-fk-writes-20261225/fk-pilot.txt": "1d4ed5ce43f15c465c8f6a6332709a3ac6f808195f5d6862cfab606e0135a6cf",
+    "managed-fk-writes-20261225/fk.txt": "d01f7961d34f9cfbc123c6986716ac225b2797c8e340ee38ef28f79a2185b073",
+    "managed-fk-writes-20261225/managed.py": "4753a3067bbc10ada441b3fdceb16e5d5602b94a20a33c9924cef50dd7556de1",
+    "managed-fk-writes-20261225/normalize.py": "1d146636542a6d167e44de07eea7a7a6f84b828d8b3bcb1fd5fa0850519d363f",
+    "managed-fk-writes-20261225/plans.txt": "475f7c1f9ebf2287be1575de4bb290949de6a74abbe1b351b2d250ba40c0c3b3",
+    "managed-fk-writes-20261225/verify.py": "c2dad0e2d9c6b0a53db2a587165ccc4bcffc8ac0fc4541aebdd58d00065a55ac",
     "managed-generated-reads-20261215/measure.go.txt": "e029be9e2406ef55b4ac4ad4b7e1e290a5eb13f97e3ecd4e5e718fda2c7397a6",
     "managed-generated-reads-20261215/observations.json": "9e338bea1e172608f823884938706627cd4070dcae13bcbf5e6a8eef1658f09b",
     "managed-generated-reads-20261215/prepare.py": "08da037766085c4a333c4d48e619637f22f1ed0254aa5d5360a64d39778dfe12",

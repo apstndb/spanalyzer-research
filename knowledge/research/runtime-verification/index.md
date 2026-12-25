@@ -30,6 +30,7 @@ preserve the baseline.
 
 ## Selected investigations
 
+- [Writes and join counts after adding a composite foreign key on managed Spanner](managed-fk-writes-20261225.md) replays the Omni write sequence on managed Spanner, with the RPC that returned each error and join counts over identical rows before `ADD`, after it and after `DROP`.
 - [Split boundaries inside key ranges, timestamp accounting, version fallback and writes after a composite foreign key on Spanner Omni](omni-boundary-controls-20261225.md) separates explanations for extra seeks, clipped scans, deleted counts, v5 requests that run as v4 and `INTERNAL` errors on five open questions.
 - [CPU limits and adding a server to a single Spanner Omni zone](omni-cpu-zone-20261224.md) compares post-seed quotas, period and affinity, and the same split table before and after a non-root joins.
 - [Join predicates and statistics before and after deleting active rows](load-state-20261224.md) — The same 62 results with different joins, and separate live and deleted scan counters over six statistics stages.

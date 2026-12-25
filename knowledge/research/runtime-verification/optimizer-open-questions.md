@@ -5,6 +5,9 @@ description: What the current evidence leaves unresolved about Spanner optimizer
 tags: [spanner-omni, managed-spanner, query-plan, profile, optimizer, research-questions]
 status: draft
 sources:
+  - id: managed-fk-writes
+    resource: managed-fk-writes-20261225.md
+    title: Writes and join counts after adding a composite foreign key on managed Spanner
   - id: boundary-controls
     resource: omni-boundary-controls-20261225.md
     title: Split boundaries inside key ranges, timestamp accounting, version fallback and writes after a composite foreign key on Spanner Omni
@@ -432,7 +435,11 @@ The [managed four-column comparison](managed-first-use-20261224.md#q20) reproduc
 
 In [December 25 Omni controls](omni-boundary-controls-20261225.md#q20), adding the original declaration made the tested child inserts and replacements and parent inserts and deletes fail with `INTERNAL`, including a matching insert and the deletion of an unreferenced parent. Non-key parent updates and DML child deletes succeeded. The paired declaration and the `PRIMARY KEY (Id)` child enforced the declared pairs. After dropping the constraint, the four tested writes succeeded. With the unmatched child stored, the join count again rose from 0 to 1 after `ADD` while a projection of both IDs returned no rows.
 
-**Next test** — Replay the write sequence on an authorized disposable managed database. Then vary the child key order across the remaining four-column permutations to predict which declarations fail.
+The [managed write replay](managed-fk-writes-20261225.md) matched Omni on 256 of 258 write transaction outcomes and on all seven recorded fields of 74 pilot trials. The same standalone DML delete of the stored unmatched child returned `INTERNAL` from `ExecuteSql` on managed Spanner in both repeats and succeeded on Omni. The retained child explains all 18 post-write row differences. Reordering both column lists together without changing the declared pairs, or using `PRIMARY KEY (Id)` on the child, enforced the constraint in every tested write.
+
+On managed Spanner the original layout had identical rows at all three checkpoints before `ADD`, after `ADD` and after `DROP`. The join count went from 0 to 1 and back to 0 while projecting both IDs always returned no rows. These were separate strong reads. On Omni the child had already been deleted by the third checkpoint. Both engines also returned a count of 1 with no projected rows in two pilot trials.
+
+**Next test** — On both engines, use a fresh pair of tables for each delete under the original constraint, with no earlier write after `ADD`, and compare DML and mutation deletes of both the stored unmatched child and an absent child. A discrepancy on the first delete would rule out prior failed writes as a requirement. Then vary the child primary key order across the remaining four-column permutations to identify which declarations fail.
 
 ### Q21
 
