@@ -150,6 +150,52 @@ When given a wave file, `assess` requires its policy and rejects the pre-reserva
 
 Store `usage-AGENT-RUN.json` for each scoped SDK usage response. An absent amount stays unknown even if another run reports zero. The [usage endpoint](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints#get-agent-usage) reports model cost and charges separately in cents. Provider usage can arrive late. Only explicitly listed turns contribute to totals. Include each coordinator follow-up once. Keep rejected trials in the ledger when computing the cost of a retry. Recheck usage against the same saved assessment.
 
+### Compare captured values with a separate contract
+
+A capture can pass structural intake with a wrong value. `tools/result_oracle.py` compares its rows with expectations you write separately. It reads paired-capture fields (`case`, optional `load`, `sql`, `args`, `data` and `profile`) offline and needs only the Python 3.10 standard library.
+
+```sh
+python3 -B tools/result_oracle.py contract.json --runtime runtime.json captures/*.json
+```
+
+Store the runtime receipt with the captures, as in `{"engine": "omni", "build": "sha256:..."}`. Use the image digest for Omni and the observation window for managed Spanner. The contract names the same runtime. The tool cannot prove where a capture ran.
+
+```json
+{
+  "format": "result-contract-v0",
+  "runtime": {"engine": "managed", "build": "2026-12-24 UTC"},
+  "cases": [
+    {
+      "case": "stored-zero",
+      "sql": "SELECT Id, V FROM Z WHERE V=@z",
+      "params": {"z": {"type": "FLOAT64", "value": "-0.0"}},
+      "basis": "Seed rows read from the base table before this query",
+      "columns": [
+        {"name": "Id", "type": "INT64"},
+        {"name": "V", "type": "FLOAT64", "compare": "bits"}
+      ],
+      "ordered": false,
+      "rows": [[1, "-0.0"], [2, "+0.0"]],
+      "metrics": {"rows_scanned": 2, "planNodes.3.Seek Count": null}
+    }
+  ]
+}
+```
+
+- Derive `rows` from the seed, a logical key mapping or a separate read, and record that source in `basis`. Expectations copied from the capture verify nothing.
+- Supported types are `INT64`, `FLOAT64`, `BOOL` and `STRING`. Without `profile.metadata.rowType` the report says `values-only`, because the values fit the expected types but the returned types are unknown.
+- Bound `FLOAT64` values always compare by bits. Result columns compare as numbers unless `compare` is `bits`. NaN payloads are not compared.
+- Unordered comparison keeps multiplicity. Set `ordered` to `true` only when the query guarantees an order.
+- `load` and `case` identify a case together. A `case` without a `load` is separate from every loaded one.
+- A capture with an error, a `code` or `status` other than OK, or `complete: false` stays `unchecked` even if its rows match.
+- `FLOAT64` literals must fit the type. Write infinities as `"Infinity"` or `"-Infinity"`.
+- A metric is `measured` (including zero), `unknown` (null), `missing`, `skipped` or `invalid`. Counts range from 0 through the `INT64` maximum. An integer in the contract requires that measured value. A capture may write it as a JSON number or a decimal string. `null` accepts every state except `invalid`.
+- Name a metric `rows_scanned` or `queryStats.rows_scanned` for query statistics, and `planNodes.3.Seek Count` for a node. The prefix `queryStats.` is optional in the contract and in the capture's `skipped` object, which gives the reason for each skipped metric.
+- A metric is `invalid` if its container or counter has the wrong JSON type, if a count is out of range, if it is both skipped and present, or if `skipped` lists it under both names. Node counters are also `invalid` when any node index differs from its position. Only the first node may omit its index. An invalid metric fails the case, and its rows are still compared.
+- For a case with no expected rows yet, replace `basis`, `columns`, `ordered` and `rows` with an `unchecked` reason. Its inputs are still compared.
+
+Each case reports `values` as `verified`, `mismatch`, `unchecked` or `missing`, with issue names such as `input.args.z`, `column[1].V.bits` and `tuple.reordered`. The search for reordered columns is bounded, so a missing `tuple.reordered` does not rule one out. The exit status is `0` only if every case is `verified` without issues and no capture lacks a contract. That means the captured inputs, rows and required metrics agree with your contract. It does not show that the server or the contract is correct, and it says nothing about other queries or plans. Keep structural intake and scientific review as separate steps. The [regression tests](tools/test_result_oracle.py) apply the comparison to saved foreign-key and signed-zero observations.
+
 ### Control a disposable Omni database
 
 Use `tools/omni_probe.py` with a separately provisioned, seeded local GoogleSQL database. The caller owns the container and cleanup. The helper connects only to a loopback port and uses `google-cloud-spanner==3.72.3`.
