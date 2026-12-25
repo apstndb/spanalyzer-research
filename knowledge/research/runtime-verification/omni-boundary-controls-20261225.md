@@ -25,7 +25,7 @@ On 2026-12-25 UTC, five questions from the [open list](optimizer-open-questions.
 
 - An added seek comes from a cut inside the range of a requested key prefix. The key need not be missing. ([Q1](#q1))
 - Clipping follows the bounds written in the query, including unconstrained trailing key columns. It does not follow the stored rows. ([Q3](#q3))
-- The deleted-row count with a Timestamp Condition differed when the split preceded seed compaction and both updates. Adding the split after both updates left the count unchanged. ([Q9](#q9))
+- The deleted-row count with a Timestamp Condition differed when a split between or inside the updated key sets preceded seed compaction and both updates. Neither the early split beyond both sets at 3000 nor the split at 1024 added after both updates changed the count. ([Q9](#q9))
 - An API request for v5 ran as v4 from five table references in eight query forms. Nesting over one table and seven `UNNEST` inputs alone did not trigger the change. ([Q8](#q8))
 - After `ADD CONSTRAINT` with the original column order, child inserts and parent key writes failed with `INTERNAL`, even when they satisfied the constraint. The paired order enforced the declared pairs. The four operations tested after `DROP CONSTRAINT` succeeded. ([Q20](#q20))
 
