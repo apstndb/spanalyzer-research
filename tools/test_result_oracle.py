@@ -235,6 +235,18 @@ class Contract(unittest.TestCase):
             self.assertEqual(self.result([["Infinity"]], [["Infinity"]], column), [])
             self.assertEqual(self.result([["5e-324"], ["0e-9999"]], [[5e-324], [0.0]], column), [])
 
+    def test_float_strings_use_ascii_digits(self):
+        # float() accepts Unicode decimal digits even in a nonzero significand
+        # that would underflow to zero and escape the ASCII range check.
+        for compare in ({}, {"compare": "bits"}):
+            column = ({"name": "x", "type": "FLOAT64", **compare},)
+            for want, bad in (("0", "\u0661e-400"), ("1", "\uff11.0"), ("1", "1e\u0660")):
+                with self.subTest(compare=compare, value=bad):
+                    self.assertEqual(self.result([[want]], [[bad]], column), ["rows.type"])
+                    with self.assertRaises(oracle.Invalid):
+                        self.result([[bad]], [[want]], column)
+            self.assertEqual(self.result([["-0e-400"], ["+1.0"]], [["-0.0"], [1.0]], column), [])
+
     def test_failed_captures_never_pass(self):
         for fields, issue in (({"error": "aborted"}, "error"), ({"error": {"code": 10}}, "error"),
                               ({"code": "ABORTED", "error": ""}, "status"), ({"status": "rejected"}, "status"),

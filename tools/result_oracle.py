@@ -11,7 +11,7 @@ import sys
 
 TYPES = ("INT64", "FLOAT64", "BOOL", "STRING")
 REORDER_ATTEMPTS = 8  # full row comparisons spent on naming a column reordering
-NUMBER = re.compile(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?")
+NUMBER = re.compile(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?", re.ASCII)
 
 
 class Invalid(ValueError):
