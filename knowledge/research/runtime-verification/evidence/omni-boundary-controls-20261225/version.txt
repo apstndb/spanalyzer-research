@@ -1,0 +1,60 @@
+version union api5 1=5/1/e2861083 2=5/2/e2861083 3=5/3/e2861083 4=5/4/e2861083 5=4/5/e2861083 6=4/6/e2861083 7=4/7/e2861083
+version union hint5 1=5/1/e2861083 2=5/2/e2861083 3=5/3/e2861083 4=5/4/e2861083 5=5/5/e2861083 6=5/6/e2861083 7=5/7/e2861083
+version join api5 1=5/1/2b74f9c0 2=5/3/2b74f9c0 3=5/5/2b74f9c0 4=5/7/2b74f9c0 5=4/9/2b74f9c0 6=4/11/2b74f9c0 7=4/13/2b74f9c0
+version join hint5 1=5/1/2b74f9c0 2=5/3/2b74f9c0 3=5/5/2b74f9c0 4=5/7/2b74f9c0 5=5/9/2b74f9c0 6=5/11/2b74f9c0 7=5/13/2b74f9c0
+version scalar api5 1=5/1/e2861083 2=5/2/72cb573c 3=5/3/13abdcec 4=5/4/acc7ad66 5=4/5/2b74f9c0 6=4/6/014afbc8 7=4/7/9e0edf6a
+version scalar hint5 1=5/1/e2861083 2=5/2/72cb573c 3=5/3/13abdcec 4=5/4/acc7ad66 5=5/5/2b74f9c0 6=5/6/014afbc8 7=5/7/9e0edf6a
+version scalar_same api5 1=5/1/e2861083 2=5/2/72cb573c 3=5/3/13abdcec 4=5/4/acc7ad66 5=4/5/2b74f9c0 6=4/6/014afbc8 7=4/7/9e0edf6a
+version scalar_same hint5 1=5/1/e2861083 2=5/2/72cb573c 3=5/3/13abdcec 4=5/4/acc7ad66 5=5/5/2b74f9c0 6=5/6/014afbc8 7=5/7/9e0edf6a
+version scalar_unnest api5 1=5/0/e2861083 2=5/0/13abdcec 3=5/0/014afbc8 4=5/0/6415f06b 5=5/0/bec4973a 6=5/0/2275d372 7=5/0/0be3fa21
+version scalar_unnest hint5 1=5/0/e2861083 2=5/0/13abdcec 3=5/0/014afbc8 4=5/0/6415f06b 5=5/0/bec4973a 6=5/0/2275d372 7=5/0/0be3fa21
+version array api5 1=5/1/2b74f9c0 2=5/2/6415f06b 3=5/3/bec4973a 4=5/4/1675c080 5=4/5/8fd0687f 6=4/6/ae08f8e8 7=4/7/2fdaca98
+version array hint5 1=5/1/2b74f9c0 2=5/2/6415f06b 3=5/3/bec4973a 4=5/4/1675c080 5=5/5/8fd0687f 6=5/6/ae08f8e8 7=5/7/2fdaca98
+version exists api5 1=5/1/2b74f9c0 2=5/3/2b74f9c0 3=5/5/2b74f9c0 4=5/7/2b74f9c0 5=4/9/2b74f9c0 6=4/11/2b74f9c0 7=4/13/2b74f9c0
+version exists hint5 1=5/1/2b74f9c0 2=5/3/2b74f9c0 3=5/5/2b74f9c0 4=5/7/2b74f9c0 5=5/9/2b74f9c0 6=5/11/2b74f9c0 7=5/13/2b74f9c0
+version in_nested api5 1=5/1/2b74f9c0 2=5/2/2b74f9c0 3=5/3/2b74f9c0 4=5/4/2b74f9c0 5=4/5/2b74f9c0 6=4/6/2b74f9c0 7=4/7/2b74f9c0
+version in_nested hint5 1=5/1/2b74f9c0 2=5/2/2b74f9c0 3=5/3/2b74f9c0 4=5/4/2b74f9c0 5=5/5/2b74f9c0 6=5/6/2b74f9c0 7=5/7/2b74f9c0
+version derived_depth api5 1=5/1/2b74f9c0 2=5/1/2b74f9c0 3=5/1/2b74f9c0 4=5/1/2b74f9c0 5=5/1/2b74f9c0 6=5/1/2b74f9c0 7=5/1/2b74f9c0
+version derived_depth hint5 1=5/1/2b74f9c0 2=5/1/2b74f9c0 3=5/1/2b74f9c0 4=5/1/2b74f9c0 5=5/1/2b74f9c0 6=5/1/2b74f9c0 7=5/1/2b74f9c0
+version mixed api5 3=5/4/014afbc8 4=5/5/9e0edf6a 5=4/6/cf709dd7 6=4/7/6b35c0d0 7=4/8/6415f06b
+version mixed hint5 3=5/4/014afbc8 4=5/5/9e0edf6a 5=5/6/cf709dd7 6=5/7/6b35c0d0 7=5/8/6415f06b
+version union api4 4=4/4/e2861083 5=4/5/e2861083 6=4/6/e2861083
+version union api6 4=6/4/e2861083 5=6/5/e2861083 6=6/6/e2861083
+version union api7 4=7/4/e2861083 5=7/5/e2861083 6=7/6/e2861083
+version union api9 4=9/4/e2861083 5=9/5/e2861083 6=9/6/e2861083
+version join api4 4=4/7/2b74f9c0 5=4/9/2b74f9c0 6=4/11/2b74f9c0
+version join api6 4=6/7/2b74f9c0 5=6/9/2b74f9c0 6=6/11/2b74f9c0
+version join api7 4=7/7/2b74f9c0 5=7/9/2b74f9c0 6=7/11/2b74f9c0
+version join api9 4=9/7/2b74f9c0 5=9/9/2b74f9c0 6=9/11/2b74f9c0
+version scalar api4 4=4/4/acc7ad66 5=4/5/2b74f9c0 6=4/6/014afbc8
+version scalar api6 4=6/4/acc7ad66 5=6/5/2b74f9c0 6=6/6/014afbc8
+version scalar api7 4=7/4/acc7ad66 5=7/5/2b74f9c0 6=7/6/014afbc8
+version scalar api9 4=9/4/acc7ad66 5=9/5/2b74f9c0 6=9/6/014afbc8
+version scalar_same api4 4=4/4/acc7ad66 5=4/5/2b74f9c0 6=4/6/014afbc8
+version scalar_same api6 4=6/4/acc7ad66 5=6/5/2b74f9c0 6=6/6/014afbc8
+version scalar_same api7 4=7/4/acc7ad66 5=7/5/2b74f9c0 6=7/6/014afbc8
+version scalar_same api9 4=9/4/acc7ad66 5=9/5/2b74f9c0 6=9/6/014afbc8
+version scalar_unnest api4 4=4/0/6415f06b 5=4/0/bec4973a 6=4/0/2275d372
+version scalar_unnest api6 4=6/0/6415f06b 5=6/0/bec4973a 6=6/0/2275d372
+version scalar_unnest api7 4=7/0/6415f06b 5=7/0/bec4973a 6=7/0/2275d372
+version scalar_unnest api9 4=9/0/6415f06b 5=9/0/bec4973a 6=9/0/2275d372
+version array api4 4=4/4/1675c080 5=4/5/8fd0687f 6=4/6/ae08f8e8
+version array api6 4=6/4/1675c080 5=6/5/8fd0687f 6=6/6/ae08f8e8
+version array api7 4=7/4/1675c080 5=7/5/8fd0687f 6=7/6/ae08f8e8
+version array api9 4=9/4/1675c080 5=9/5/8fd0687f 6=9/6/ae08f8e8
+version exists api4 4=4/7/2b74f9c0 5=4/9/2b74f9c0 6=4/11/2b74f9c0
+version exists api6 4=6/7/2b74f9c0 5=6/9/2b74f9c0 6=6/11/2b74f9c0
+version exists api7 4=7/7/2b74f9c0 5=7/9/2b74f9c0 6=7/11/2b74f9c0
+version exists api9 4=9/7/2b74f9c0 5=9/9/2b74f9c0 6=9/11/2b74f9c0
+version in_nested api4 4=4/4/2b74f9c0 5=4/5/2b74f9c0 6=4/6/2b74f9c0
+version in_nested api6 4=6/4/2b74f9c0 5=6/5/2b74f9c0 6=6/6/2b74f9c0
+version in_nested api7 4=7/4/2b74f9c0 5=7/5/2b74f9c0 6=7/6/2b74f9c0
+version in_nested api9 4=9/4/2b74f9c0 5=9/5/2b74f9c0 6=9/6/2b74f9c0
+version derived_depth api4 4=4/1/2b74f9c0 5=4/1/2b74f9c0 6=4/1/2b74f9c0
+version derived_depth api6 4=6/1/2b74f9c0 5=6/1/2b74f9c0 6=6/1/2b74f9c0
+version derived_depth api7 4=7/1/2b74f9c0 5=7/1/2b74f9c0 6=7/1/2b74f9c0
+version derived_depth api9 4=9/1/2b74f9c0 5=9/1/2b74f9c0 6=9/1/2b74f9c0
+version mixed api4 4=4/5/9e0edf6a 5=4/6/cf709dd7 6=4/7/6b35c0d0
+version mixed api6 4=6/5/9e0edf6a 5=6/6/cf709dd7 6=6/7/6b35c0d0
+version mixed api7 4=7/5/9e0edf6a 5=7/6/cf709dd7 6=7/7/6b35c0d0
+version mixed api9 4=9/5/9e0edf6a 5=9/6/cf709dd7 6=9/7/6b35c0d0

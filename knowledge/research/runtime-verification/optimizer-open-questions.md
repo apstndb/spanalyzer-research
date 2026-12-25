@@ -5,6 +5,9 @@ description: What the current evidence leaves unresolved about Spanner optimizer
 tags: [spanner-omni, managed-spanner, query-plan, profile, optimizer, research-questions]
 status: draft
 sources:
+  - id: boundary-controls
+    resource: omni-boundary-controls-20261225.md
+    title: Split boundaries inside key ranges, timestamp accounting, version fallback and writes after a composite foreign key on Spanner Omni
   - id: load-state
     resource: load-state-20261224.md
     title: Join predicates and statistics before and after deleting active rows
@@ -100,8 +103,8 @@ Each question appears in one row. Follow its link for the supporting results and
 | Status | What to do | Questions |
 | --- | --- | --- |
 | Open | Run a comparison that can distinguish two explanations. | [Q6 local sorts](#q6), [Q13 index advice](#q13) |
-| Partially explained | Find the limits of a model that fits the measurements so far. | [Q1 missing keys](#q1), [Q3 clipping](#q3), [Q5 union rows](#q5), [Q7 batching](#q7), [Q8 effective version](#q8), [Q9 timestamps](#q9), [Q12 automatic parameters](#q12), [Q14 mutations](#q14), [Q16 engine comparisons](#q16), [Q17 histogram samples](#q17), [Q18 child end times](#q18), [Q20 foreign key enforcement](#q20), [Q21 signed zero](#q21) |
-| Operationally resolved | Use the scoped rule. Reopen on a counterexample or a change of scope. | [Q2 hint limits](#q2), [Q11 bindings](#q11), [Q15 foreign key indexes](#q15) |
+| Partially explained | Find the limits of a model that fits the measurements so far. | [Q5 union rows](#q5), [Q7 batching](#q7), [Q8 effective version](#q8), [Q9 timestamps](#q9), [Q12 automatic parameters](#q12), [Q14 mutations](#q14), [Q16 engine comparisons](#q16), [Q17 histogram samples](#q17), [Q18 child end times](#q18), [Q20 foreign key enforcement](#q20), [Q21 signed zero](#q21) |
+| Operationally resolved | Use the scoped rule. Reopen on a counterexample or a change of scope. | [Q1 missing keys](#q1), [Q2 hint limits](#q2), [Q3 clipping](#q3), [Q11 bindings](#q11), [Q15 foreign key indexes](#q15) |
 | Requires upstream evidence | Obtain placement data, traces or an implementation contract. | [Q10 hash join memory](#q10), [Q19 cumulative latency](#q19) |
 | Regression watch | Recheck the accounting on a new build or plan shape. | [Q4 dispatch](#q4) |
 
@@ -235,7 +238,9 @@ In the December 24, 2026 [effective version check](group-access-20261224.md#effe
 
 In the [900-row join comparison](load-state-20261224.md#final-join-after-unnest) the API request for v5 also reported v4 on managed Spanner and `arm64` Spanner Omni. A different boundary appeared at v6. With either named statistics package, `item.UpdatedAt < d.max_upd` kept Apply Join at 186 scanned rows, while `<>` selected Hash Join at 1,024 for v6 through v9. Both predicates returned the same 62 rows.
 
-**Next test** — Compare scalar subqueries on Omni and replay the four-way and five-way joins and referenced constant-only CTE on managed Spanner to test whether the threshold applies across general query forms.
+In [December 25 Omni controls](omni-boundary-controls-20261225.md#q8), joins, unions, scalar, `ARRAY` and `EXISTS` subqueries, nested `IN` and a mixed form all changed at five table references. Seven nested derived tables over one table and seven standalone `UNNEST` inputs stayed at v5. This series did not mix tables with `UNNEST`.
+
+**Next test** — Combine a table-reading CTE with joins and scalar subqueries to find why it lowers the threshold. Replay the four-way and five-way joins and the referenced constant-only CTE on managed Spanner.
 
 ### Q11
 
@@ -301,7 +306,9 @@ Requesting eight existing keys and one missing key (35) gave 9, 10 and 9 seeks w
 
 In [90 position lists](omni-open-review-20261222.md#q1), seeks equaled the number of requested positions times the number of prefixes, plus one when a missing position matched the cut. Three empty prefixes did not multiply that extra seek.
 
-**Next test** — Put two missing positions on two cuts in the same [leading prefix](seek-count-prefix-units-20261129.md). Then distribute those cuts across different prefixes to test whether the increments add.
+**Answer on Omni** — The key does not have to be missing. In [December 25 controls](omni-boundary-controls-20261225.md#q1), each cut strictly inside the range of a requested [prefix](seek-count-prefix-units-20261129.md) added one seek, for existing and missing positions alike. A cut on the lower edge added none. This fit all 132 prefix requests, including cuts within one position, across positions and across prefixes. None of the 132 full-key controls had an extra seek. The experiment checked the range count, not the precise cut locations.
+
+**Reopen if** — A request with confirmed split placement breaks that count, or managed Spanner gives a different one.
 
 ### Q2
 
@@ -323,7 +330,9 @@ At width 0 or 1, a cut inside the gap reduced reads from 230 to 8 for `OR` and `
 
 [Moving the gap](omni-open-review-20261222.md#q3) exposed an endpoint exception. A cut at the start of the second interval gave eight reads on a two-column key and 104 with a third key, including when the third key column's value equaled the cut's last component.
 
-**Next test** — Constrain the trailing column explicitly, then move its value across the fixed cut. Check whether the difference follows the specified bound or the actual key.
+**Answer on Omni** — Clipping follows the specified bound. In [December 25 controls](omni-boundary-controls-20261225.md#q3), a cut after the last matching row of the first interval still read 104 rows with a free trailing column and eight with that column fixed. All 16 cases fit one contiguous span per split between the first and last bounds that intersect it, assuming the requested cut locations.
+
+**Reopen if** — A test with independently confirmed split placement, a managed Spanner run or another predicate shape or `SEEKABLE_KEY_SIZE` contradicts the rule.
 
 ### Q9
 
@@ -349,9 +358,9 @@ On managed Spanner and both Omni builds, [three commit-timestamp columns](timest
 
 [Updating two other columns](omni-scan-rechecks-20261222.md#which-writes-count) narrowed the question. For a strict cutoff at the first update, the deleted counter matched the union of keys touched by either update (96 or 128), even when reading only the first column. Compacting between updates reduced this to zero for that column and 64 for the second. No timestamp value changed.
 
-**Next test** — Place a manual split between the two disjoint sets of keys before compacting the seed. Keep the two sets, column projections and cutoffs fixed. If this separates the writes for scan accounting, reading just the first updated column should no longer count all 128 keys. Check the split placement and Scan executions before interpreting the counts.
+A [split between the two sets](omni-boundary-controls-20261225.md#q9) preceded both seed compaction and the updates. Reading either column then counted 64 keys instead of 128. A cut through the second set gave 96 for the first column. Adding the cut after both updates raised Scan executions but left the count at 128. This order does not separate the effect of the split at compaction from its effect at the writes.
 
-A separate test can isolate commit boundaries. Divide the late rows into two commits, compact between them in only one copy, and move the bound between their timestamps. Compare both copies with a single late commit at the same positions.
+**Next test** — Compact the seed, then split at 1024 before the updates and check for 64 versus 128. Separately, isolate commit boundaries. Divide the late rows into two commits, compact between them in only one copy, and move the bound between their timestamps. Compare both copies with a single late commit at the same positions.
 
 ### Q10
 
@@ -421,7 +430,9 @@ In [December 24 Omni controls](omni-first-use-integrity-20261224.md#q20), the 32
 
 The [managed four-column comparison](managed-first-use-20261224.md#q20) reproduced all 32 validation outcomes. In both cases where validation admitted an unmatched child, the join count was one and a projection of both payload IDs returned no rows in the same snapshot. The 64 three-column controls also agreed across services. The informational-constraint hint left the enforced case unchanged. Check key pairs directly before relying on an eliminated join.
 
-**Next test** — On separate fresh pairs, compare the original and paired declarations for a matching insert, a child key update and a parent delete after validation. Retain the base tuples, DDL status and count and payload plans at each stage.
+In [December 25 Omni controls](omni-boundary-controls-20261225.md#q20), adding the original declaration made the tested child inserts and replacements and parent inserts and deletes fail with `INTERNAL`, including a matching insert and the deletion of an unreferenced parent. Non-key parent updates and DML child deletes succeeded. The paired declaration and the `PRIMARY KEY (Id)` child enforced the declared pairs. After dropping the constraint, the four tested writes succeeded. With the unmatched child stored, the join count again rose from 0 to 1 after `ADD` while a projection of both IDs returned no rows.
+
+**Next test** — Replay the write sequence on an authorized disposable managed database. Then vary the child key order across the remaining four-column permutations to predict which declarations fail.
 
 ### Q21
 

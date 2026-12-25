@@ -1,0 +1,173 @@
+{
+ "runs": [
+  {
+   "series": "seek",
+   "image": "2026.r6.3",
+   "image_digest": "sha256:18672908b28dda72e3361e69d66df5fbbd98e556713993a81cddf879818b19f1",
+   "platform": "linux/arm64",
+   "date": "2026-12-25",
+   "probe_sha256": "f81c86a7b3fbb9c4942d5bea95404e1ae6636d0587938292ddd7bbc0db24fb35",
+   "exit": 0,
+   "removed": true,
+   "output_sha256": "7c089fc8f3ba5caad7230c695492ed6af8501cf18d4eb2f14dc1145dfd18a1c6",
+   "output": "regenerated"
+  },
+  {
+   "series": "version",
+   "image": "2026.r6.3",
+   "image_digest": "sha256:18672908b28dda72e3361e69d66df5fbbd98e556713993a81cddf879818b19f1",
+   "platform": "linux/arm64",
+   "date": "2026-12-25",
+   "probe_sha256": "a0d0a7e8fe8357858ff8e2b7d6dc37cce207ef9be8df7fa3ea0766c103293f8e",
+   "exit": 0,
+   "removed": true,
+   "output_sha256": "b7970e3607c078184f0c28adf967beafebd8449a90857d2f38f870ab00859718",
+   "output": "regenerated"
+  },
+  {
+   "series": "version",
+   "image": "2026.r6.3",
+   "image_digest": "sha256:18672908b28dda72e3361e69d66df5fbbd98e556713993a81cddf879818b19f1",
+   "platform": "linux/arm64",
+   "date": "2026-12-25",
+   "probe_sha256": "2881885a40dbff9987c48190b5fc8ccab0dc9b5793a390aa3ea275a410ceab19",
+   "exit": 0,
+   "removed": true,
+   "output_sha256": "b7970e3607c078184f0c28adf967beafebd8449a90857d2f38f870ab00859718",
+   "output": "printed"
+  },
+  {
+   "series": "stamp",
+   "image": "2026.r6.3",
+   "image_digest": "sha256:18672908b28dda72e3361e69d66df5fbbd98e556713993a81cddf879818b19f1",
+   "platform": "linux/arm64",
+   "date": "2026-12-25",
+   "probe_sha256": "f81c86a7b3fbb9c4942d5bea95404e1ae6636d0587938292ddd7bbc0db24fb35",
+   "exit": 0,
+   "removed": true,
+   "output_sha256": "fc927de94787e497da78f0280d131431a9b30951151b49c26c22225374914491",
+   "output": "regenerated"
+  },
+  {
+   "series": "seek",
+   "image": "2026.r6.3",
+   "image_digest": "sha256:18672908b28dda72e3361e69d66df5fbbd98e556713993a81cddf879818b19f1",
+   "platform": "linux/amd64",
+   "date": "2026-12-25",
+   "probe_sha256": "2881885a40dbff9987c48190b5fc8ccab0dc9b5793a390aa3ea275a410ceab19",
+   "exit": 0,
+   "removed": true,
+   "output_sha256": "7c089fc8f3ba5caad7230c695492ed6af8501cf18d4eb2f14dc1145dfd18a1c6",
+   "output": "printed"
+  },
+  {
+   "series": "seek",
+   "image": "2026.r5.2",
+   "image_digest": "sha256:09fbca681b5185bb223cae2b0d87276b47b7541f2a4901c4f28522f7ff27ce05",
+   "platform": "linux/amd64",
+   "date": "2026-12-25",
+   "probe_sha256": "2881885a40dbff9987c48190b5fc8ccab0dc9b5793a390aa3ea275a410ceab19",
+   "exit": 0,
+   "removed": true,
+   "output_sha256": "7c089fc8f3ba5caad7230c695492ed6af8501cf18d4eb2f14dc1145dfd18a1c6",
+   "output": "printed"
+  },
+  {
+   "series": "version",
+   "image": "2026.r6.3",
+   "image_digest": "sha256:18672908b28dda72e3361e69d66df5fbbd98e556713993a81cddf879818b19f1",
+   "platform": "linux/amd64",
+   "date": "2026-12-25",
+   "probe_sha256": "2881885a40dbff9987c48190b5fc8ccab0dc9b5793a390aa3ea275a410ceab19",
+   "exit": 0,
+   "removed": true,
+   "output_sha256": "b7970e3607c078184f0c28adf967beafebd8449a90857d2f38f870ab00859718",
+   "output": "printed"
+  },
+  {
+   "series": "version",
+   "image": "2026.r5.2",
+   "image_digest": "sha256:09fbca681b5185bb223cae2b0d87276b47b7541f2a4901c4f28522f7ff27ce05",
+   "platform": "linux/amd64",
+   "date": "2026-12-25",
+   "probe_sha256": "2881885a40dbff9987c48190b5fc8ccab0dc9b5793a390aa3ea275a410ceab19",
+   "exit": 0,
+   "removed": true,
+   "output_sha256": "b7970e3607c078184f0c28adf967beafebd8449a90857d2f38f870ab00859718",
+   "output": "printed"
+  },
+  {
+   "series": "stamp",
+   "image": "2026.r6.3",
+   "image_digest": "sha256:18672908b28dda72e3361e69d66df5fbbd98e556713993a81cddf879818b19f1",
+   "platform": "linux/amd64",
+   "date": "2026-12-25",
+   "probe_sha256": "2881885a40dbff9987c48190b5fc8ccab0dc9b5793a390aa3ea275a410ceab19",
+   "exit": 0,
+   "removed": true,
+   "output_sha256": "fc927de94787e497da78f0280d131431a9b30951151b49c26c22225374914491",
+   "output": "printed"
+  },
+  {
+   "series": "stamp",
+   "image": "2026.r5.2",
+   "image_digest": "sha256:09fbca681b5185bb223cae2b0d87276b47b7541f2a4901c4f28522f7ff27ce05",
+   "platform": "linux/amd64",
+   "date": "2026-12-25",
+   "probe_sha256": "2881885a40dbff9987c48190b5fc8ccab0dc9b5793a390aa3ea275a410ceab19",
+   "exit": 0,
+   "removed": true,
+   "output_sha256": "fc927de94787e497da78f0280d131431a9b30951151b49c26c22225374914491",
+   "output": "printed"
+  },
+  {
+   "series": "fk",
+   "image": "2026.r6.3",
+   "image_digest": "sha256:18672908b28dda72e3361e69d66df5fbbd98e556713993a81cddf879818b19f1",
+   "platform": "linux/arm64",
+   "date": "2026-12-25",
+   "probe_sha256": "713d834fb02c4d33ef5cb4a1a3949db530155eb515632cd3c141b9e19617d5d5",
+   "exit": 0,
+   "removed": true,
+   "output_sha256": "74a255a82e3d75690fbd1595846d20c9eca13c42489bf29619ad4c8ad83bb41a",
+   "output": "relabeled",
+   "printed_sha256": "5b9a32b6a70306a68224137373a6fead78a83262c0961fb47a1de4708c410d3f"
+  },
+  {
+   "series": "fk",
+   "image": "2026.r6.3",
+   "image_digest": "sha256:18672908b28dda72e3361e69d66df5fbbd98e556713993a81cddf879818b19f1",
+   "platform": "linux/amd64",
+   "date": "2026-12-25",
+   "probe_sha256": "f4dcbabda0008607c7228c36539a2e152046a5724a4f43bbfc9267009aa139d1",
+   "exit": 0,
+   "removed": true,
+   "output_sha256": "74a255a82e3d75690fbd1595846d20c9eca13c42489bf29619ad4c8ad83bb41a",
+   "output": "printed"
+  },
+  {
+   "series": "fk",
+   "image": "2026.r5.2",
+   "image_digest": "sha256:09fbca681b5185bb223cae2b0d87276b47b7541f2a4901c4f28522f7ff27ce05",
+   "platform": "linux/amd64",
+   "date": "2026-12-25",
+   "probe_sha256": "f4dcbabda0008607c7228c36539a2e152046a5724a4f43bbfc9267009aa139d1",
+   "exit": 0,
+   "removed": true,
+   "output_sha256": "74a255a82e3d75690fbd1595846d20c9eca13c42489bf29619ad4c8ad83bb41a",
+   "output": "printed"
+  },
+  {
+   "series": "fk-pilot",
+   "image": "2026.r6.3",
+   "image_digest": "sha256:18672908b28dda72e3361e69d66df5fbbd98e556713993a81cddf879818b19f1",
+   "platform": "linux/arm64",
+   "date": "2026-12-25",
+   "probe_sha256": "f81c86a7b3fbb9c4942d5bea95404e1ae6636d0587938292ddd7bbc0db24fb35",
+   "exit": 0,
+   "removed": true,
+   "output_sha256": "1d4ed5ce43f15c465c8f6a6332709a3ac6f808195f5d6862cfab606e0135a6cf",
+   "output": "regenerated"
+  }
+ ]
+}
