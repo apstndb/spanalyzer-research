@@ -1,0 +1,50 @@
+{
+ "service": "managed Spanner",
+ "dialect": "GoogleSQL",
+ "series": {
+  "main": {
+   "started": "2026-12-25T05:34:40.199+00:00",
+   "finished": "2026-12-25T05:48:01.800+00:00",
+   "cases": 18,
+   "operations": {
+    "commit": 156,
+    "ddl": 49,
+    "dml": 132,
+    "query": 732
+   },
+   "stopped": 0,
+   "sent_again": 0,
+   "source_sha256": {
+    "fk.py": "f4dcbabda0008607c7228c36539a2e152046a5724a4f43bbfc9267009aa139d1",
+    "probe.py": "2881885a40dbff9987c48190b5fc8ccab0dc9b5793a390aa3ea275a410ceab19",
+    "managed.py": "4753a3067bbc10ada441b3fdceb16e5d5602b94a20a33c9924cef50dd7556de1"
+   },
+   "output_sha256": "e98c8072aa9ff83f3ac2e323437a014c1421fe78987268c91e8117b47f079dc6"
+  },
+  "pilot": {
+   "started": "2026-12-25T05:48:05.208+00:00",
+   "finished": "2026-12-25T09:07:58.978+00:00",
+   "cases": 74,
+   "operations": {
+    "commit": 115,
+    "ddl": 149,
+    "dml": 45,
+    "query": 338
+   },
+   "stopped": 0,
+   "sent_again": 0,
+   "source_sha256": {
+    "fk.py": "f4dcbabda0008607c7228c36539a2e152046a5724a4f43bbfc9267009aa139d1",
+    "probe.py": "2881885a40dbff9987c48190b5fc8ccab0dc9b5793a390aa3ea275a410ceab19",
+    "managed.py": "4753a3067bbc10ada441b3fdceb16e5d5602b94a20a33c9924cef50dd7556de1"
+   },
+   "output_sha256": "1d4ed5ce43f15c465c8f6a6332709a3ac6f808195f5d6862cfab606e0135a6cf"
+  }
+ },
+ "files": {
+  "errors.txt": "42e363fbac3556ca49645265287ebfb9f3e431d1fc2c40b153a7c165a8251d41",
+  "fk-pilot.txt": "1d4ed5ce43f15c465c8f6a6332709a3ac6f808195f5d6862cfab606e0135a6cf",
+  "fk.txt": "d01f7961d34f9cfbc123c6986716ac225b2797c8e340ee38ef28f79a2185b073",
+  "plans.txt": "475f7c1f9ebf2287be1575de4bb290949de6a74abbe1b351b2d250ba40c0c3b3"
+ }
+}

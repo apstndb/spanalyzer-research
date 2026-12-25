@@ -284,6 +284,12 @@
       "document_kind": "concept"
     },
     {
+      "entry_id": "research/runtime-verification/managed-fk-writes-20261225",
+      "path": "knowledge/research/runtime-verification/managed-fk-writes-20261225.md",
+      "parent_entry_id": "research/runtime-verification/index",
+      "document_kind": "concept"
+    },
+    {
       "entry_id": "research/runtime-verification/managed-generated-reads-20261215",
       "path": "knowledge/research/runtime-verification/managed-generated-reads-20261215.md",
       "parent_entry_id": "research/runtime-verification/index",

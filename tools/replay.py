@@ -31,6 +31,7 @@ LOCAL = [
     "major-compaction-20261216/verify.py",
     "managed-dml-plan-20261224/verify.py",
     "managed-first-use-20261224/verify.py",
+    "managed-fk-writes-20261225/verify.py",
     "managed-generated-reads-20261215/verify.py",
     "managed-index-shapes-20261217/verify.py",
     "managed-index-shapes-20261217/verify_keys.py",

@@ -1,0 +1,127 @@
+orig-none steps 1 insert_child dml INTERNAL ExecuteSql1
+orig-none steps 2 insert_child dml INTERNAL ExecuteSql1
+orig-none steps 3 insert_child mutation INTERNAL Commit
+orig-none steps 4 insert_child mutation INTERNAL Commit
+orig-none steps 5 insert_child dml INTERNAL ExecuteSql1
+orig-none steps 6 delete_child mutation INTERNAL Commit
+orig-none steps 7 insert_child mutation INTERNAL Commit
+orig-none steps 10 delete_parent dml INTERNAL ExecuteSql1
+orig-none steps 11 delete_parent mutation INTERNAL Commit
+orig-none steps 12 replace_child dml INTERNAL ExecuteSql2
+orig-none steps 13 replace_child mutation INTERNAL Commit
+orig-none steps 15 delete_parent mutation INTERNAL Commit
+orig-none steps 16 insert_parent dml INTERNAL ExecuteSql1
+orig-none steps 17 delete_parent dml INTERNAL ExecuteSql1
+orig-none steps 18 insert_parent mutation INTERNAL Commit
+orig-good add FAILED_PRECONDITION operation
+orig-shifted steps 1 insert_child dml INTERNAL ExecuteSql1
+orig-shifted steps 2 insert_child mutation INTERNAL Commit
+orig-shifted steps 5 delete_parent dml INTERNAL ExecuteSql1
+orig-shifted steps 6 delete_parent mutation INTERNAL Commit
+orig-shifted steps 7 replace_child dml INTERNAL ExecuteSql1
+orig-shifted steps 8 replace_child mutation INTERNAL Commit
+orig-shifted steps 9 delete_child dml INTERNAL ExecuteSql1
+orig-shifted steps 10 delete_parent mutation INTERNAL Commit
+orig-shifted steps 11 insert_parent dml INTERNAL ExecuteSql1
+orig-shifted steps 12 delete_parent dml INTERNAL ExecuteSql1
+orig-shifted steps 13 insert_parent mutation INTERNAL Commit
+pair-none steps 1 insert_child dml FAILED_PRECONDITION ExecuteSql1
+pair-none steps 2 insert_child dml FAILED_PRECONDITION ExecuteSql1
+pair-none steps 3 insert_child mutation FAILED_PRECONDITION Commit
+pair-none steps 4 insert_child mutation FAILED_PRECONDITION Commit
+pair-none steps 10 delete_parent dml FAILED_PRECONDITION ExecuteSql1
+pair-none steps 11 delete_parent mutation FAILED_PRECONDITION Commit
+pair-none steps 12 replace_child dml FAILED_PRECONDITION ExecuteSql2
+pair-none steps 13 replace_child mutation FAILED_PRECONDITION Commit
+pair-good steps 1 insert_child dml FAILED_PRECONDITION ExecuteSql1
+pair-good steps 2 insert_child mutation FAILED_PRECONDITION Commit
+pair-good steps 5 delete_parent dml FAILED_PRECONDITION ExecuteSql1
+pair-good steps 6 delete_parent mutation FAILED_PRECONDITION Commit
+pair-good steps 7 replace_child dml FAILED_PRECONDITION ExecuteSql2
+pair-good steps 8 replace_child mutation FAILED_PRECONDITION Commit
+pair-shifted add FAILED_PRECONDITION operation
+idpk-none steps 1 insert_child dml FAILED_PRECONDITION ExecuteSql1
+idpk-none steps 2 insert_child dml FAILED_PRECONDITION ExecuteSql1
+idpk-none steps 3 insert_child mutation FAILED_PRECONDITION Commit
+idpk-none steps 4 insert_child mutation FAILED_PRECONDITION Commit
+idpk-none steps 10 delete_parent dml FAILED_PRECONDITION ExecuteSql1
+idpk-none steps 11 delete_parent mutation FAILED_PRECONDITION Commit
+idpk-none steps 12 replace_child dml FAILED_PRECONDITION ExecuteSql2
+idpk-none steps 13 replace_child mutation FAILED_PRECONDITION Commit
+idpk-good steps 1 insert_child dml FAILED_PRECONDITION ExecuteSql1
+idpk-good steps 2 insert_child mutation FAILED_PRECONDITION Commit
+idpk-good steps 5 delete_parent dml FAILED_PRECONDITION ExecuteSql1
+idpk-good steps 6 delete_parent mutation FAILED_PRECONDITION Commit
+idpk-good steps 7 replace_child dml FAILED_PRECONDITION ExecuteSql2
+idpk-good steps 8 replace_child mutation FAILED_PRECONDITION Commit
+idpk-shifted add FAILED_PRECONDITION operation
+pilot orig insert empty good dml parent_insert INTERNAL ExecuteSql1
+pilot orig insert empty good dml outcome INTERNAL ExecuteSql1
+pilot orig insert empty good mutation parent_insert INTERNAL Commit
+pilot orig insert empty good mutation outcome INTERNAL Commit
+pilot orig insert empty shifted dml parent_insert INTERNAL ExecuteSql1
+pilot orig insert empty shifted dml outcome INTERNAL ExecuteSql1
+pilot orig insert empty shifted mutation parent_insert INTERNAL Commit
+pilot orig insert empty shifted mutation outcome INTERNAL Commit
+pilot orig insert empty inverse dml parent_insert INTERNAL ExecuteSql1
+pilot orig insert empty inverse dml outcome INTERNAL ExecuteSql1
+pilot orig insert empty inverse mutation parent_insert INTERNAL Commit
+pilot orig insert empty inverse mutation outcome INTERNAL Commit
+pilot orig insert empty absent dml parent_insert INTERNAL ExecuteSql1
+pilot orig insert empty absent dml outcome INTERNAL ExecuteSql1
+pilot orig insert empty absent mutation parent_insert INTERNAL Commit
+pilot orig insert empty absent mutation outcome INTERNAL Commit
+pilot orig insert seeded good dml outcome INTERNAL ExecuteSql1
+pilot orig insert seeded good mutation outcome INTERNAL Commit
+pilot orig insert seeded shifted dml outcome INTERNAL ExecuteSql1
+pilot orig insert seeded shifted mutation outcome INTERNAL Commit
+pilot orig insert seeded inverse dml outcome INTERNAL ExecuteSql1
+pilot orig insert seeded inverse mutation outcome INTERNAL Commit
+pilot orig insert seeded absent dml outcome INTERNAL ExecuteSql1
+pilot orig insert seeded absent mutation outcome INTERNAL Commit
+pilot orig delete_unreferenced seeded none dml outcome INTERNAL ExecuteSql1
+pilot orig delete_parent seeded good dml add FAILED_PRECONDITION operation
+pilot orig delete_parent seeded shifted dml outcome INTERNAL ExecuteSql1
+pilot orig replace_child seeded shifted dml add FAILED_PRECONDITION operation
+pilot orig delete_unreferenced seeded none mutation outcome INTERNAL Commit
+pilot orig delete_parent seeded good mutation add FAILED_PRECONDITION operation
+pilot orig delete_parent seeded shifted mutation outcome INTERNAL Commit
+pilot orig replace_child seeded shifted mutation add FAILED_PRECONDITION operation
+pilot pair insert empty shifted dml outcome FAILED_PRECONDITION ExecuteSql1
+pilot pair insert empty shifted mutation outcome FAILED_PRECONDITION Commit
+pilot pair insert empty inverse dml outcome FAILED_PRECONDITION ExecuteSql1
+pilot pair insert empty inverse mutation outcome FAILED_PRECONDITION Commit
+pilot pair insert empty absent dml outcome FAILED_PRECONDITION ExecuteSql1
+pilot pair insert empty absent mutation outcome FAILED_PRECONDITION Commit
+pilot pair insert seeded shifted dml outcome FAILED_PRECONDITION ExecuteSql1
+pilot pair insert seeded shifted mutation outcome FAILED_PRECONDITION Commit
+pilot pair insert seeded inverse dml outcome FAILED_PRECONDITION ExecuteSql1
+pilot pair insert seeded inverse mutation outcome FAILED_PRECONDITION Commit
+pilot pair insert seeded absent dml outcome FAILED_PRECONDITION ExecuteSql1
+pilot pair insert seeded absent mutation outcome FAILED_PRECONDITION Commit
+pilot pair delete_parent seeded good dml outcome FAILED_PRECONDITION ExecuteSql1
+pilot pair delete_parent seeded shifted dml add FAILED_PRECONDITION operation
+pilot pair replace_child seeded shifted dml outcome FAILED_PRECONDITION ExecuteSql2
+pilot pair delete_parent seeded good mutation outcome FAILED_PRECONDITION Commit
+pilot pair delete_parent seeded shifted mutation add FAILED_PRECONDITION operation
+pilot pair replace_child seeded shifted mutation outcome FAILED_PRECONDITION Commit
+pilot idpk insert empty shifted dml outcome FAILED_PRECONDITION ExecuteSql1
+pilot idpk insert empty shifted mutation outcome FAILED_PRECONDITION Commit
+pilot idpk insert empty inverse dml outcome FAILED_PRECONDITION ExecuteSql1
+pilot idpk insert empty inverse mutation outcome FAILED_PRECONDITION Commit
+pilot idpk insert empty absent dml outcome FAILED_PRECONDITION ExecuteSql1
+pilot idpk insert empty absent mutation outcome FAILED_PRECONDITION Commit
+pilot idpk insert seeded shifted dml outcome FAILED_PRECONDITION ExecuteSql1
+pilot idpk insert seeded shifted mutation outcome FAILED_PRECONDITION Commit
+pilot idpk insert seeded inverse dml outcome FAILED_PRECONDITION ExecuteSql1
+pilot idpk insert seeded inverse mutation outcome FAILED_PRECONDITION Commit
+pilot idpk insert seeded absent dml outcome FAILED_PRECONDITION ExecuteSql1
+pilot idpk insert seeded absent mutation outcome FAILED_PRECONDITION Commit
+pilot idpk delete_parent seeded good dml outcome FAILED_PRECONDITION ExecuteSql1
+pilot idpk delete_parent seeded shifted dml add FAILED_PRECONDITION operation
+pilot idpk replace_child seeded shifted dml outcome FAILED_PRECONDITION ExecuteSql2
+pilot idpk delete_parent seeded good mutation outcome FAILED_PRECONDITION Commit
+pilot idpk delete_parent seeded shifted mutation add FAILED_PRECONDITION operation
+pilot idpk replace_child seeded shifted mutation outcome FAILED_PRECONDITION Commit
+pilot idpk update_child seeded shifted dml outcome FAILED_PRECONDITION ExecuteSql1
+pilot idpk update_child seeded shifted mutation outcome FAILED_PRECONDITION Commit
