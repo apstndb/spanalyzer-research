@@ -30,6 +30,7 @@ preserve the baseline.
 
 ## Selected investigations
 
+- [CPU limits and adding a server to a single Spanner Omni zone](omni-cpu-zone-20261224.md) compares post-seed quotas, period and affinity, and the same split table before and after a non-root joins.
 - [Join predicates and statistics before and after deleting active rows](load-state-20261224.md) — The same 62 results with different joins, and separate live and deleted scan counters over six statistics stages.
 - [Single-row updates, index maintenance and commit waits on managed Spanner and Spanner Omni](update-costs-20261224.md) — DML and Mutation API counts, overlapping reads and writes, and tagged transaction statistics.
 - [Grouped access paths after UNNEST and distinct active keys on managed Spanner and Spanner Omni](group-access-20261224.md) — Managed Spanner versus Spanner Omni `2026.r5.2` (`arm64` and `amd64`) comparison of final-join selection after `UNNEST`, API version 5 effective reporting, and ordinary versus `NULL_FILTERED` distinct-key scans.

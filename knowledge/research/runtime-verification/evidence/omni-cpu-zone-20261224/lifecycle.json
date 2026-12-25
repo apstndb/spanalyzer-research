@@ -1,0 +1,2407 @@
+{
+  "date_utc": "2026-12-24",
+  "platform": "linux/arm64",
+  "engine": "Docker 29.2.1",
+  "client": "Go 1.27.5 darwin/arm64, testcontainers-go v0.42.0",
+  "image_ids": {
+    "2026.r4-lts.5": "sha256:50cb4ab55dccfb4e01e910284af321cf7f385c99b3dd14e7d705deac46d216d0",
+    "2026.r5.2": "sha256:09fbca681b5185bb223cae2b0d87276b47b7541f2a4901c4f28522f7ff27ce05",
+    "2026.r6.3": "sha256:18672908b28dda72e3361e69d66df5fbbd98e556713993a81cddf879818b19f1"
+  },
+  "spanemuboost_base": "594aa4c31c393fb255d9768a656e9fe4dc5694ae",
+  "source": "Local experimental builds",
+  "row_ddl": "CREATE TABLE T (K INT64 NOT NULL, V STRING(32)) PRIMARY KEY (K)",
+  "row_seed": "INSERT INTO T (K, V) VALUES (7, 'before')",
+  "limits": [
+    {
+      "runtime": "2026.r4-lts.5",
+      "mode": "default",
+      "period_us": 100000,
+      "initial_milli": null,
+      "steps": [
+        {
+          "milli": 1000,
+          "cpu_max": "100000 100000",
+          "cpu_quota": 100000,
+          "nano_cpus": 0
+        },
+        {
+          "milli": 500,
+          "cpu_max": "50000 100000",
+          "cpu_quota": 50000,
+          "nano_cpus": 0
+        },
+        {
+          "milli": 1000,
+          "cpu_max": "100000 100000",
+          "cpu_quota": 100000,
+          "nano_cpus": 0
+        },
+        {
+          "milli": 0,
+          "cpu_max": "max 100000",
+          "cpu_quota": -1,
+          "nano_cpus": 0
+        }
+      ],
+      "same_container_and_row": true,
+      "source_id": "earlier_unpinned"
+    },
+    {
+      "runtime": "2026.r5.2",
+      "mode": "default",
+      "period_us": 100000,
+      "initial_milli": null,
+      "steps": [
+        {
+          "milli": 1000,
+          "cpu_max": "100000 100000",
+          "cpu_quota": 100000,
+          "nano_cpus": 0
+        },
+        {
+          "milli": 500,
+          "cpu_max": "50000 100000",
+          "cpu_quota": 50000,
+          "nano_cpus": 0
+        },
+        {
+          "milli": 1000,
+          "cpu_max": "100000 100000",
+          "cpu_quota": 100000,
+          "nano_cpus": 0
+        },
+        {
+          "milli": 0,
+          "cpu_max": "max 100000",
+          "cpu_quota": -1,
+          "nano_cpus": 0
+        }
+      ],
+      "same_container_and_row": true,
+      "source_id": "earlier_unpinned"
+    },
+    {
+      "runtime": "2026.r6.3",
+      "mode": "default",
+      "period_us": 100000,
+      "initial_milli": null,
+      "steps": [
+        {
+          "milli": 1000,
+          "cpu_max": "100000 100000",
+          "cpu_quota": 100000,
+          "nano_cpus": 0
+        },
+        {
+          "milli": 500,
+          "cpu_max": "50000 100000",
+          "cpu_quota": 50000,
+          "nano_cpus": 0
+        },
+        {
+          "milli": 1000,
+          "cpu_max": "100000 100000",
+          "cpu_quota": 100000,
+          "nano_cpus": 0
+        },
+        {
+          "milli": 0,
+          "cpu_max": "max 100000",
+          "cpu_quota": -1,
+          "nano_cpus": 0
+        }
+      ],
+      "same_container_and_row": true,
+      "source_id": "earlier_unpinned"
+    },
+    {
+      "runtime": "2026.r6.3",
+      "mode": "docker-cpus",
+      "period_us": 100000,
+      "initial_milli": 1000,
+      "steps": [
+        {
+          "milli": 500,
+          "cpu_max": "50000 100000",
+          "cpu_quota": 0,
+          "nano_cpus": 500000000
+        },
+        {
+          "milli": 1000,
+          "cpu_max": "100000 100000",
+          "cpu_quota": 0,
+          "nano_cpus": 1000000000
+        }
+      ],
+      "same_container_and_row": true,
+      "clear_rejected": true,
+      "source_id": "earlier_unpinned"
+    },
+    {
+      "runtime": "2026.r6.3",
+      "mode": "custom-period",
+      "period_us": 25000,
+      "initial_milli": 2000,
+      "steps": [
+        {
+          "milli": 1000,
+          "cpu_max": "25000 25000",
+          "cpu_quota": 25000,
+          "nano_cpus": 0
+        },
+        {
+          "milli": 500,
+          "cpu_max": "12500 25000",
+          "cpu_quota": 12500,
+          "nano_cpus": 0
+        },
+        {
+          "milli": 1000,
+          "cpu_max": "25000 25000",
+          "cpu_quota": 25000,
+          "nano_cpus": 0
+        },
+        {
+          "milli": 0,
+          "cpu_max": "max 25000",
+          "cpu_quota": -1,
+          "nano_cpus": 0
+        }
+      ],
+      "same_container_and_row": true,
+      "source_id": "earlier_unpinned"
+    }
+  ],
+  "joins": [
+    {
+      "runtime": "2026.r4-lts.5",
+      "memory_mib": [
+        2750,
+        1536
+      ],
+      "milli_per_server": 3250,
+      "root_and_data_s": 53.950992,
+      "join_s": 12.455871,
+      "members_before": [
+        [
+          "omni-a",
+          "true",
+          "READY"
+        ]
+      ],
+      "members_after": [
+        [
+          "omni-a",
+          "true",
+          "READY"
+        ],
+        [
+          "omni-b",
+          "false",
+          "READY"
+        ]
+      ],
+      "peer_read": "before",
+      "peer_update": "after",
+      "readback": [
+        "after",
+        "after"
+      ],
+      "root_restarted": false,
+      "endpoints_distinct": true,
+      "loopback": true,
+      "cleanup_checked": true,
+      "source_id": "earlier_unpinned"
+    },
+    {
+      "runtime": "2026.r5.2",
+      "memory_mib": [
+        2304,
+        1792
+      ],
+      "milli_per_server": 3250,
+      "root_and_data_s": 72.380164,
+      "join_s": 7.90135,
+      "members_before": [
+        [
+          "omni-a",
+          "true",
+          "READY"
+        ]
+      ],
+      "members_after": [
+        [
+          "omni-a",
+          "true",
+          "READY"
+        ],
+        [
+          "omni-b",
+          "false",
+          "READY"
+        ]
+      ],
+      "peer_read": "before",
+      "peer_update": "after",
+      "readback": [
+        "after",
+        "after"
+      ],
+      "root_restarted": false,
+      "endpoints_distinct": true,
+      "loopback": true,
+      "cleanup_checked": true,
+      "source_id": "earlier_unpinned"
+    },
+    {
+      "runtime": "2026.r6.3",
+      "memory_mib": [
+        2304,
+        1792
+      ],
+      "milli_per_server": null,
+      "root_and_data_s": 22.408717,
+      "join_s": 7.378034,
+      "members_before": [
+        [
+          "omni-a",
+          "true",
+          "READY"
+        ]
+      ],
+      "members_after": [
+        [
+          "omni-a",
+          "true",
+          "READY"
+        ],
+        [
+          "omni-b",
+          "false",
+          "READY"
+        ]
+      ],
+      "peer_read": "before",
+      "peer_update": "after",
+      "readback": [
+        "after",
+        "after"
+      ],
+      "root_restarted": false,
+      "endpoints_distinct": true,
+      "loopback": true,
+      "cleanup_checked": true,
+      "source_id": "earlier_unpinned"
+    }
+  ],
+  "combined": [
+    {
+      "cleanup_checked": true,
+      "image_id": "sha256:09fbca681b5185bb223cae2b0d87276b47b7541f2a4901c4f28522f7ff27ce05",
+      "profiles": [
+        {
+          "Stage": "plain",
+          "Endpoint": "A",
+          "Path": "_BASE_TABLE",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "32768",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        },
+        {
+          "Stage": "plain",
+          "Endpoint": "A",
+          "Path": "RankedByG",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "1130",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        },
+        {
+          "Stage": "split",
+          "Endpoint": "A",
+          "Path": "_BASE_TABLE",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "32768",
+          "Calls": "8/8",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "8"
+          ]
+        },
+        {
+          "Stage": "split",
+          "Endpoint": "A",
+          "Path": "RankedByG",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "1130",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        },
+        {
+          "Stage": "capped",
+          "Endpoint": "A",
+          "Path": "_BASE_TABLE",
+          "Limit": "100000 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "32768",
+          "Calls": "8/8",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "8"
+          ]
+        },
+        {
+          "Stage": "capped",
+          "Endpoint": "A",
+          "Path": "RankedByG",
+          "Limit": "100000 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "1130",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        },
+        {
+          "Stage": "joined",
+          "Endpoint": "A",
+          "Path": "_BASE_TABLE",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "32768",
+          "Calls": "8/8",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "8"
+          ]
+        },
+        {
+          "Stage": "joined",
+          "Endpoint": "A",
+          "Path": "RankedByG",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "1130",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        },
+        {
+          "Stage": "joined",
+          "Endpoint": "B",
+          "Path": "_BASE_TABLE",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "32768",
+          "Calls": "8/8",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "8"
+          ]
+        },
+        {
+          "Stage": "joined",
+          "Endpoint": "B",
+          "Path": "RankedByG",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "1130",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        },
+        {
+          "Stage": "peer-limited",
+          "Endpoint": "A",
+          "Path": "_BASE_TABLE",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "32768",
+          "Calls": "8/8",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "8"
+          ]
+        },
+        {
+          "Stage": "peer-limited",
+          "Endpoint": "A",
+          "Path": "RankedByG",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "1130",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        },
+        {
+          "Stage": "peer-limited",
+          "Endpoint": "B",
+          "Path": "_BASE_TABLE",
+          "Limit": "50000 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "32768",
+          "Calls": "8/8",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "8"
+          ]
+        },
+        {
+          "Stage": "peer-limited",
+          "Endpoint": "B",
+          "Path": "RankedByG",
+          "Limit": "50000 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "1130",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        },
+        {
+          "Stage": "both-limited",
+          "Endpoint": "A",
+          "Path": "_BASE_TABLE",
+          "Limit": "100000 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "32768",
+          "Calls": "8/8",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "8"
+          ]
+        },
+        {
+          "Stage": "both-limited",
+          "Endpoint": "A",
+          "Path": "RankedByG",
+          "Limit": "100000 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "1130",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        },
+        {
+          "Stage": "both-limited",
+          "Endpoint": "B",
+          "Path": "_BASE_TABLE",
+          "Limit": "50000 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "32768",
+          "Calls": "8/8",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "8"
+          ]
+        },
+        {
+          "Stage": "both-limited",
+          "Endpoint": "B",
+          "Path": "RankedByG",
+          "Limit": "50000 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "1130",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        },
+        {
+          "Stage": "root-limited",
+          "Endpoint": "A",
+          "Path": "_BASE_TABLE",
+          "Limit": "100000 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "32768",
+          "Calls": "8/8",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "8"
+          ]
+        },
+        {
+          "Stage": "root-limited",
+          "Endpoint": "A",
+          "Path": "RankedByG",
+          "Limit": "100000 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "1130",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        },
+        {
+          "Stage": "root-limited",
+          "Endpoint": "B",
+          "Path": "_BASE_TABLE",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "32768",
+          "Calls": "8/8",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "8"
+          ]
+        },
+        {
+          "Stage": "root-limited",
+          "Endpoint": "B",
+          "Path": "RankedByG",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "1130",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        },
+        {
+          "Stage": "restored",
+          "Endpoint": "A",
+          "Path": "_BASE_TABLE",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "32768",
+          "Calls": "8/8",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "8"
+          ]
+        },
+        {
+          "Stage": "restored",
+          "Endpoint": "A",
+          "Path": "RankedByG",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "1130",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        },
+        {
+          "Stage": "restored",
+          "Endpoint": "B",
+          "Path": "_BASE_TABLE",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "32768",
+          "Calls": "8/8",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "8"
+          ]
+        },
+        {
+          "Stage": "restored",
+          "Endpoint": "B",
+          "Path": "RankedByG",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "1130",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        }
+      ],
+      "root_restarted": false,
+      "split_points": 7,
+      "tag": "us-docker.pkg.dev/spanner-omni/images/spanner-omni:2026.r5.2",
+      "source_id": "build_3",
+      "overlay_sha256": "83981e6da2c5943b0eea7a943efda5ec6397c2dbbb9b0d8c13f52f1f1f91d523"
+    },
+    {
+      "cleanup_checked": true,
+      "image_id": "sha256:18672908b28dda72e3361e69d66df5fbbd98e556713993a81cddf879818b19f1",
+      "profiles": [
+        {
+          "Stage": "plain",
+          "Endpoint": "A",
+          "Path": "_BASE_TABLE",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "32768",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        },
+        {
+          "Stage": "plain",
+          "Endpoint": "A",
+          "Path": "RankedByG",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "1130",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        },
+        {
+          "Stage": "split",
+          "Endpoint": "A",
+          "Path": "_BASE_TABLE",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "32768",
+          "Calls": "8/8",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "8"
+          ]
+        },
+        {
+          "Stage": "split",
+          "Endpoint": "A",
+          "Path": "RankedByG",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "1130",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        },
+        {
+          "Stage": "capped",
+          "Endpoint": "A",
+          "Path": "_BASE_TABLE",
+          "Limit": "100000 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "32768",
+          "Calls": "8/8",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "8"
+          ]
+        },
+        {
+          "Stage": "capped",
+          "Endpoint": "A",
+          "Path": "RankedByG",
+          "Limit": "100000 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "1130",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        },
+        {
+          "Stage": "joined",
+          "Endpoint": "A",
+          "Path": "_BASE_TABLE",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "32768",
+          "Calls": "8/8",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "8"
+          ]
+        },
+        {
+          "Stage": "joined",
+          "Endpoint": "A",
+          "Path": "RankedByG",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "1130",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        },
+        {
+          "Stage": "joined",
+          "Endpoint": "B",
+          "Path": "_BASE_TABLE",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "32768",
+          "Calls": "8/8",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "8"
+          ]
+        },
+        {
+          "Stage": "joined",
+          "Endpoint": "B",
+          "Path": "RankedByG",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "1130",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        },
+        {
+          "Stage": "peer-limited",
+          "Endpoint": "A",
+          "Path": "_BASE_TABLE",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "32768",
+          "Calls": "8/8",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "8"
+          ]
+        },
+        {
+          "Stage": "peer-limited",
+          "Endpoint": "A",
+          "Path": "RankedByG",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "1130",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        },
+        {
+          "Stage": "peer-limited",
+          "Endpoint": "B",
+          "Path": "_BASE_TABLE",
+          "Limit": "50000 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "32768",
+          "Calls": "8/8",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "8"
+          ]
+        },
+        {
+          "Stage": "peer-limited",
+          "Endpoint": "B",
+          "Path": "RankedByG",
+          "Limit": "50000 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "1130",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        },
+        {
+          "Stage": "both-limited",
+          "Endpoint": "A",
+          "Path": "_BASE_TABLE",
+          "Limit": "100000 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "32768",
+          "Calls": "8/8",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "8"
+          ]
+        },
+        {
+          "Stage": "both-limited",
+          "Endpoint": "A",
+          "Path": "RankedByG",
+          "Limit": "100000 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "1130",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        },
+        {
+          "Stage": "both-limited",
+          "Endpoint": "B",
+          "Path": "_BASE_TABLE",
+          "Limit": "50000 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "32768",
+          "Calls": "8/8",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "8"
+          ]
+        },
+        {
+          "Stage": "both-limited",
+          "Endpoint": "B",
+          "Path": "RankedByG",
+          "Limit": "50000 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "1130",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        },
+        {
+          "Stage": "root-limited",
+          "Endpoint": "A",
+          "Path": "_BASE_TABLE",
+          "Limit": "100000 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "32768",
+          "Calls": "8/8",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "8"
+          ]
+        },
+        {
+          "Stage": "root-limited",
+          "Endpoint": "A",
+          "Path": "RankedByG",
+          "Limit": "100000 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "1130",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        },
+        {
+          "Stage": "root-limited",
+          "Endpoint": "B",
+          "Path": "_BASE_TABLE",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "32768",
+          "Calls": "8/8",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "8"
+          ]
+        },
+        {
+          "Stage": "root-limited",
+          "Endpoint": "B",
+          "Path": "RankedByG",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "1130",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        },
+        {
+          "Stage": "restored",
+          "Endpoint": "A",
+          "Path": "_BASE_TABLE",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "32768",
+          "Calls": "8/8",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "8"
+          ]
+        },
+        {
+          "Stage": "restored",
+          "Endpoint": "A",
+          "Path": "RankedByG",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "1130",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        },
+        {
+          "Stage": "restored",
+          "Endpoint": "B",
+          "Path": "_BASE_TABLE",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "32768",
+          "Calls": "8/8",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "8"
+          ]
+        },
+        {
+          "Stage": "restored",
+          "Endpoint": "B",
+          "Path": "RankedByG",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "1130",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        }
+      ],
+      "root_restarted": false,
+      "split_points": 7,
+      "tag": "us-docker.pkg.dev/spanner-omni/images/spanner-omni:2026.r6.3",
+      "source_id": "build_3",
+      "overlay_sha256": "83981e6da2c5943b0eea7a943efda5ec6397c2dbbb9b0d8c13f52f1f1f91d523"
+    },
+    {
+      "cleanup_checked": true,
+      "image_id": "sha256:50cb4ab55dccfb4e01e910284af321cf7f385c99b3dd14e7d705deac46d216d0",
+      "profiles": [
+        {
+          "Stage": "plain",
+          "Endpoint": "A",
+          "Path": "_BASE_TABLE",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "32768",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        },
+        {
+          "Stage": "plain",
+          "Endpoint": "A",
+          "Path": "RankedByG",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "1130",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        },
+        {
+          "Stage": "split",
+          "Endpoint": "A",
+          "Path": "_BASE_TABLE",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "32768",
+          "Calls": "8/8",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "8"
+          ]
+        },
+        {
+          "Stage": "split",
+          "Endpoint": "A",
+          "Path": "RankedByG",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "1130",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        },
+        {
+          "Stage": "capped",
+          "Endpoint": "A",
+          "Path": "_BASE_TABLE",
+          "Limit": "100000 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "32768",
+          "Calls": "8/8",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "8"
+          ]
+        },
+        {
+          "Stage": "capped",
+          "Endpoint": "A",
+          "Path": "RankedByG",
+          "Limit": "100000 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "1130",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        },
+        {
+          "Stage": "joined",
+          "Endpoint": "A",
+          "Path": "_BASE_TABLE",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "32768",
+          "Calls": "8/8",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "8"
+          ]
+        },
+        {
+          "Stage": "joined",
+          "Endpoint": "A",
+          "Path": "RankedByG",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "1130",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        },
+        {
+          "Stage": "joined",
+          "Endpoint": "B",
+          "Path": "_BASE_TABLE",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "32768",
+          "Calls": "8/8",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "8"
+          ]
+        },
+        {
+          "Stage": "joined",
+          "Endpoint": "B",
+          "Path": "RankedByG",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "1130",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        },
+        {
+          "Stage": "peer-limited",
+          "Endpoint": "A",
+          "Path": "_BASE_TABLE",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "32768",
+          "Calls": "8/8",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "8"
+          ]
+        },
+        {
+          "Stage": "peer-limited",
+          "Endpoint": "A",
+          "Path": "RankedByG",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "1130",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        },
+        {
+          "Stage": "peer-limited",
+          "Endpoint": "B",
+          "Path": "_BASE_TABLE",
+          "Limit": "50000 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "32768",
+          "Calls": "8/8",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "8"
+          ]
+        },
+        {
+          "Stage": "peer-limited",
+          "Endpoint": "B",
+          "Path": "RankedByG",
+          "Limit": "50000 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "1130",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        },
+        {
+          "Stage": "both-limited",
+          "Endpoint": "A",
+          "Path": "_BASE_TABLE",
+          "Limit": "100000 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "32768",
+          "Calls": "8/8",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "8"
+          ]
+        },
+        {
+          "Stage": "both-limited",
+          "Endpoint": "A",
+          "Path": "RankedByG",
+          "Limit": "100000 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "1130",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        },
+        {
+          "Stage": "both-limited",
+          "Endpoint": "B",
+          "Path": "_BASE_TABLE",
+          "Limit": "50000 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "32768",
+          "Calls": "8/8",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "8"
+          ]
+        },
+        {
+          "Stage": "both-limited",
+          "Endpoint": "B",
+          "Path": "RankedByG",
+          "Limit": "50000 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "1130",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        },
+        {
+          "Stage": "root-limited",
+          "Endpoint": "A",
+          "Path": "_BASE_TABLE",
+          "Limit": "100000 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "32768",
+          "Calls": "8/8",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "8"
+          ]
+        },
+        {
+          "Stage": "root-limited",
+          "Endpoint": "A",
+          "Path": "RankedByG",
+          "Limit": "100000 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "1130",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        },
+        {
+          "Stage": "root-limited",
+          "Endpoint": "B",
+          "Path": "_BASE_TABLE",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "32768",
+          "Calls": "8/8",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "8"
+          ]
+        },
+        {
+          "Stage": "root-limited",
+          "Endpoint": "B",
+          "Path": "RankedByG",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "1130",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        },
+        {
+          "Stage": "restored",
+          "Endpoint": "A",
+          "Path": "_BASE_TABLE",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "32768",
+          "Calls": "8/8",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "8"
+          ]
+        },
+        {
+          "Stage": "restored",
+          "Endpoint": "A",
+          "Path": "RankedByG",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "1130",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        },
+        {
+          "Stage": "restored",
+          "Endpoint": "B",
+          "Path": "_BASE_TABLE",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "32768",
+          "Calls": "8/8",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "8"
+          ]
+        },
+        {
+          "Stage": "restored",
+          "Endpoint": "B",
+          "Path": "RankedByG",
+          "Limit": "max 100000",
+          "Result": [
+            1130,
+            18506575,
+            55999867
+          ],
+          "Scanned": "1130",
+          "Calls": "0/0",
+          "Optimizer": "9",
+          "Package": "",
+          "ScanExecutions": [
+            "1"
+          ]
+        }
+      ],
+      "root_restarted": false,
+      "split_points": 7,
+      "tag": "us-docker.pkg.dev/spanner-omni/images/spanner-omni:2026.r4-lts.5",
+      "source_id": "build_4",
+      "overlay_sha256": "83981e6da2c5943b0eea7a943efda5ec6397c2dbbb9b0d8c13f52f1f1f91d523"
+    }
+  ],
+  "incomplete": [
+    {
+      "runtime": "2026.r4-lts.5",
+      "phase": "deployment create",
+      "root_memory_mib": 2304,
+      "root_milli": null,
+      "deadline_s": 300,
+      "observed_server_faults": 5,
+      "failure": "deadline",
+      "source_id": "earlier_unpinned"
+    },
+    {
+      "runtime": "2026.r5.2",
+      "phase": "deployment create",
+      "root_memory_mib": 2304,
+      "root_milli": null,
+      "deadline_s": 300,
+      "failure": "deadline",
+      "source_id": "earlier_unpinned"
+    },
+    {
+      "runtime": "2026.r4-lts.5",
+      "phase": "deployment create",
+      "root_memory_mib": 2304,
+      "root_milli": 3250,
+      "deadline_s": 115,
+      "failure": "deadline",
+      "source_id": "earlier_unpinned"
+    },
+    {
+      "runtime": "2026.r6.3",
+      "phase": "database bootstrap before zone readiness check was added",
+      "root_memory_mib": 2304,
+      "root_milli": null,
+      "failure": "Unavailable, EOF",
+      "source_id": "earlier_unpinned"
+    },
+    {
+      "runtime": "2026.r6.3",
+      "phase": "splits add after completing both plain reads",
+      "root_memory_mib": 2304,
+      "root_milli": null,
+      "failure": "deadline",
+      "source_id": "earlier_unpinned"
+    },
+    {
+      "runtime": "2026.r5.2",
+      "phase": "AddSplitPoints before joining the peer",
+      "root_memory_mib": 2750,
+      "launch_milli": 3250,
+      "deadline_s": 180,
+      "failure": "context deadline exceeded",
+      "plain_reads_verified": 2,
+      "source_id": "build_6",
+      "overlay_sha256": "a40eb0ee33056cec7bcd9ccacdab705865f5b948c9c1f2a34942e4688a7d2d2b"
+    },
+    {
+      "runtime": "2026.r4-lts.5",
+      "phase": "AddSplitPoints before joining the peer",
+      "root_memory_mib": 2750,
+      "launch_milli": 3250,
+      "deadline_s": 180,
+      "failure": "context deadline exceeded",
+      "plain_reads_verified": 2,
+      "source_id": "build_6",
+      "overlay_sha256": "a40eb0ee33056cec7bcd9ccacdab705865f5b948c9c1f2a34942e4688a7d2d2b"
+    },
+    {
+      "runtime": "2026.r4-lts.5",
+      "phase": "AddSplitPoints before joining the peer",
+      "root_memory_mib": 2750,
+      "launch_milli": 3250,
+      "deadline_s": 420,
+      "failure": "Docker ExecInspect deadline exceeded",
+      "plain_reads_verified": 2,
+      "elapsed_s": 420.226,
+      "source_id": "build_6",
+      "overlay_sha256": "4b7cba2b150eddbda25a25d200851f4c5fe31de913a5b810c0f4319ca70765c8"
+    }
+  ],
+  "canceled_join": {
+    "runtime": "2026.r6.3",
+    "phase": "PostStarts",
+    "peer_removed": true,
+    "root_running": true,
+    "cleanup_checked": true,
+    "source_id": "earlier_unpinned"
+  },
+  "combined_setup": {
+    "memory_mib": [
+      2750,
+      1536
+    ],
+    "launch_milli": 3250,
+    "period_us": 100000,
+    "split_expiry_hours": 3,
+    "preflight": "SELECT COUNT(*) FROM Ranked",
+    "optimizer_version_requested": 9
+  },
+  "readiness_control": {
+    "2026.r5.2": {
+      "runtime": "2026.r5.2",
+      "executable": "spanner databases execute-sql",
+      "zone_state": "READY",
+      "timeout_s": 5,
+      "stage": "database bootstrap before the Go harness started seeding",
+      "independent_cli_probes": [
+        {
+          "sql": "SELECT 12345",
+          "value": 12345
+        },
+        {
+          "sql": "SELECT COUNT(*) FROM Ranked",
+          "error": "context deadline exceeded"
+        },
+        {
+          "sql": "SELECT 12345",
+          "value": 12345
+        },
+        {
+          "sql": "SELECT COUNT(*) FROM Ranked",
+          "value": 0
+        },
+        {
+          "sql": "SELECT 12345",
+          "value": 12345
+        }
+      ],
+      "source_id": "earlier_unpinned"
+    },
+    "2026.r4-lts.5": {
+      "runtime": "2026.r4-lts.5",
+      "zone_state": "READY",
+      "root_state": "READY",
+      "create_database_done": true,
+      "timeout_s": 5,
+      "independent_cli_probes": [
+        {
+          "sql": "SELECT 12345",
+          "value": 12345
+        },
+        {
+          "sql": "SELECT COUNT(*) FROM Ranked",
+          "error": "context deadline exceeded"
+        },
+        {
+          "sql": "SELECT 12345",
+          "value": 12345
+        }
+      ],
+      "sequence_starts_utc": [
+        "16:45:22",
+        "16:46:43"
+      ],
+      "after_seeding_utc": "16:47:21",
+      "after_seeding": [
+        {
+          "sql": "SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME='Ranked'",
+          "value": "Ranked"
+        },
+        {
+          "sql": "SELECT K FROM Ranked WHERE K=1",
+          "value": 1
+        },
+        {
+          "sql": "SELECT COUNT(*) FROM Ranked",
+          "value": 32768
+        }
+      ],
+      "executable": "spanner databases execute-sql",
+      "stage": "database bootstrap before the Go harness started seeding",
+      "fresh_deployment": {
+        "zone_state": "READY",
+        "root_state": "READY",
+        "create_database_done": true,
+        "timeout_s": 5,
+        "sequence_starts_utc": [
+          "17:03:34",
+          "17:04:15"
+        ],
+        "independent_cli_probes": [
+          [
+            {
+              "sql": "SELECT 12345",
+              "value": 12345
+            },
+            {
+              "sql": "SELECT COUNT(*) FROM Ranked",
+              "error": "failed to generate output for select query",
+              "exit": 1
+            },
+            {
+              "sql": "SELECT 12345",
+              "value": 12345
+            }
+          ],
+          [
+            {
+              "sql": "SELECT 12345",
+              "value": 12345
+            },
+            {
+              "sql": "SELECT K FROM Ranked LIMIT 0",
+              "exit": 0
+            },
+            {
+              "sql": "SELECT K FROM Ranked WHERE K = 1",
+              "error": "context deadline exceeded",
+              "exit": 1
+            },
+            {
+              "sql": "SELECT COUNT(*) FROM Ranked",
+              "error": "context deadline exceeded",
+              "exit": 1
+            },
+            {
+              "sql": "SELECT 12345",
+              "value": 12345
+            }
+          ]
+        ]
+      },
+      "source_id": "earlier_unpinned"
+    }
+  },
+  "replays": [
+    {
+      "runtime": "2026.r6.3",
+      "image_id": "sha256:18672908b28dda72e3361e69d66df5fbbd98e556713993a81cddf879818b19f1",
+      "observed_platform_manifests": {
+        "peer": [
+          "linux/arm64",
+          "sha256:a6eaaac5f64e46a23ed1bf4c00b6e2ce7c17a994900a68e319b31b60edd66d2f"
+        ],
+        "root": [
+          "linux/arm64",
+          "sha256:a6eaaac5f64e46a23ed1bf4c00b6e2ce7c17a994900a68e319b31b60edd66d2f"
+        ]
+      },
+      "observations": 26,
+      "profiles_sha256": "23c9c4923cb45505d1392521ca755fbfea38002b5df6f875701c395fcf538948",
+      "root_restarted": false,
+      "cleanup_checked": true,
+      "split_deadline_s": 180,
+      "source_id": "build_6",
+      "overlay_sha256": "a40eb0ee33056cec7bcd9ccacdab705865f5b948c9c1f2a34942e4688a7d2d2b"
+    },
+    {
+      "runtime": "2026.r5.2",
+      "image_id": "sha256:09fbca681b5185bb223cae2b0d87276b47b7541f2a4901c4f28522f7ff27ce05",
+      "observed_platform_manifests": {
+        "peer": [
+          "linux/arm64",
+          "sha256:7b8bcc80c16693536016fb75ea5d9a344119f3709364e06161ecbdd6f255bf21"
+        ],
+        "root": [
+          "linux/arm64",
+          "sha256:7b8bcc80c16693536016fb75ea5d9a344119f3709364e06161ecbdd6f255bf21"
+        ]
+      },
+      "observations": 26,
+      "profiles_sha256": "23c9c4923cb45505d1392521ca755fbfea38002b5df6f875701c395fcf538948",
+      "root_restarted": false,
+      "cleanup_checked": true,
+      "split_deadline_s": 180,
+      "source_id": "build_6",
+      "overlay_sha256": "a40eb0ee33056cec7bcd9ccacdab705865f5b948c9c1f2a34942e4688a7d2d2b"
+    }
+  ],
+  "go_spanner_client": "v1.82.0",
+  "oci_index_digests": {
+    "2026.r4-lts.5": "sha256:50cb4ab55dccfb4e01e910284af321cf7f385c99b3dd14e7d705deac46d216d0",
+    "2026.r5.2": "sha256:09fbca681b5185bb223cae2b0d87276b47b7541f2a4901c4f28522f7ff27ce05",
+    "2026.r6.3": "sha256:18672908b28dda72e3361e69d66df5fbbd98e556713993a81cddf879818b19f1"
+  },
+  "index_source": "Local Docker image descriptor for each tag, matched to the recorded image ID for each completed trial",
+  "remote_controls": {
+    "source": "Independent worker reports from the bundled CLI and Docker on separate VMs. The requested repository revision was not checked out. These commands did not use the Go changes.",
+    "requested_revision": "2f59fb601b1903ca51a06aeaa091e386be059035",
+    "checkout": "6c0d7f4fadb8f10486889ddc021eb231be31e0d8",
+    "date_utc": "2026-12-24",
+    "platform": "linux/amd64",
+    "engine": "Docker 29.1.3",
+    "root_servers": 1,
+    "memory_mib": 2750,
+    "cpu_period_us": 100000,
+    "startup_quota_us": 325000,
+    "observed_descriptors": {
+      "2026.r4-lts.5": "index",
+      "2026.r5.2": "platform manifest",
+      "2026.r6.3": "index"
+    },
+    "registry_platform_manifests": {
+      "2026.r4-lts.5": "sha256:ba4b34b89b04d24b8c0e56a366e9fa4082f1a7a7a2b9a87b83ff5c1903a2e1ab",
+      "2026.r5.2": "sha256:7cc850b9f6a1846df120e66e2bfa75eb7d85d47ba13a711e2c189b5bab69a7a2",
+      "2026.r6.3": "sha256:75acd371baf9cafb324978de3f6189ead76def5ed8da6270f9958b64dc660541"
+    },
+    "reported_cleanup": true,
+    "empty_reads": {
+      "runtime": "2026.r4-lts.5",
+      "sql": [
+        "SELECT 12345",
+        "SELECT K FROM Ranked LIMIT 0",
+        "SELECT K FROM Ranked WHERE K=1",
+        "SELECT COUNT(*) FROM Ranked",
+        "SELECT 12345"
+      ],
+      "answers": [
+        "12345",
+        "",
+        "",
+        "0",
+        "12345"
+      ],
+      "host_timeout_s": 5,
+      "server_timeout": "CLI default",
+      "starts_utc": [
+        "2026-12-24T17:13:13.219098Z",
+        "2026-12-24T17:13:13.817603Z",
+        "2026-12-24T17:14:33.219160Z"
+      ],
+      "elapsed_ms": [
+        [
+          137,
+          110,
+          121,
+          115,
+          114
+        ],
+        [
+          109,
+          105,
+          111,
+          125,
+          114
+        ],
+        [
+          126,
+          111,
+          112,
+          115,
+          114
+        ]
+      ]
+    },
+    "split_checks": {
+      "cpu_max_before_add": "max 100000",
+      "ddl": [
+        "CREATE TABLE Ranked (K INT64 NOT NULL, G INT64 NOT NULL, V INT64 NOT NULL, P STRING(256) NOT NULL) PRIMARY KEY(K)",
+        "CREATE INDEX RankedByG ON Ranked(G) STORING (V)"
+      ],
+      "points": [
+        "TABLE Ranked ('4096')",
+        "TABLE Ranked ('8192')",
+        "TABLE Ranked ('12288')",
+        "TABLE Ranked ('16384')",
+        "TABLE Ranked ('20480')",
+        "TABLE Ranked ('24576')",
+        "TABLE Ranked ('28672')"
+      ],
+      "expiry": "now+3h",
+      "seed": "32 batches: INSERT INTO Ranked(K,G,V,P) SELECT k, MOD(k,29), MOD(k*37,99991), REPEAT('s',128) FROM UNNEST(GENERATE_ARRAY(s,s+1023)) AS k; s=0,1024,...,31744; last key 32767",
+      "columns": [
+        "image",
+        "indexed",
+        "rows_before",
+        "rows_after",
+        "base",
+        "cover",
+        "points_before",
+        "points_after",
+        "index_s",
+        "add_s",
+        "add_timeout_s"
+      ],
+      "results": [
+        [
+          "2026.r5.2",
+          false,
+          0,
+          0,
+          null,
+          null,
+          0,
+          7,
+          null,
+          1.83,
+          240
+        ],
+        [
+          "2026.r4-lts.5",
+          true,
+          0,
+          0,
+          [
+            0,
+            null,
+            null
+          ],
+          [
+            0,
+            null,
+            null
+          ],
+          0,
+          7,
+          52.45,
+          2.882,
+          180
+        ],
+        [
+          "2026.r4-lts.5",
+          true,
+          32768,
+          32768,
+          [
+            1130,
+            18506575,
+            55999867
+          ],
+          [
+            1130,
+            18506575,
+            55999867
+          ],
+          0,
+          7,
+          44.677,
+          2.682,
+          180
+        ]
+      ],
+      "incomplete": [
+        [
+          "2026.r5.2",
+          "copy deployment config",
+          127
+        ],
+        [
+          "2026.r4-lts.5",
+          "create index under a 70 s host deadline",
+          124
+        ]
+      ],
+      "other_failures": [
+        [
+          "2026.r5.2",
+          "final servers list omitted the zone, after an earlier successful readiness check",
+          1
+        ]
+      ]
+    },
+    "quota": {
+      "runtime": "2026.r6.3",
+      "insert": "INSERT INTO Ranked (K, G, V, P) VALUES (7, 7, 42, 'seed')",
+      "id_and_start_unchanged": true,
+      "restart_count": 0,
+      "memory_max_bytes": 2883584000,
+      "columns": [
+        "quota_us",
+        "cpu.max",
+        "value_before",
+        "value_after",
+        "rows_after"
+      ],
+      "steps": [
+        [
+          100000,
+          "100000 100000",
+          42,
+          42,
+          1
+        ],
+        [
+          50000,
+          "50000 100000",
+          42,
+          42,
+          1
+        ],
+        [
+          100000,
+          "100000 100000",
+          42,
+          42,
+          1
+        ],
+        [
+          -1,
+          "max 100000",
+          42,
+          42,
+          1
+        ]
+      ]
+    }
+  },
+  "local_sources": {
+    "method": "SHA-256 of sorted sha256sum lines for production Go files at the module root plus go.mod and go.sum. Source snapshots reconstructed from retained worktrees and overlays. Executables were not hashed.",
+    "source_sha256": {
+      "build_3": "dea75752dbfef1408816d7603f670bb7eb72c79cba227e784c70c26ef7ca5a16",
+      "build_4": "847bce2b1c2084ac91e1b177bd9d601e1759b961c9c5c5e10f2c53c96984cff1",
+      "build_6": "0d47af4577b1e7147e4609422ca67cb74cfad1c8f2f753b81b51774e64a80370",
+      "reviewed": "0729450dde1267f335ce800f8ff38a7538206fa1026ddcf45d58ffa792bc8807",
+      "cpu_only": "81ed2e7821324336dce35059b9465a044ba8ae554499be2e0bdb0ffab51a4cd8",
+      "zone_only": "6207cf768fee44299a95e490aab7cb589683c9f3fee49e6619ee6a8dbb5b4761"
+    },
+    "earlier_unpinned": "Earlier standalone probes and first five interruptions cannot be attributed to an exact source snapshot.",
+    "reviewed_patch_sha256": {
+      "cpu": "78a701d1ddeff5bdde6123fbbce0e89d03c27b4637d54b219d5212743f9723d5",
+      "zone": "2502ab2f3e166d96b825c653086b36ac3b4b22d247d67f2fe0e1f1d1d82211b6"
+    }
+  },
+  "reviewed_trials": {
+    "quota_steps": {
+      "source_id": "cpu_only",
+      "alt_overlay_sha256": "ebe89e60cf96d4ca6bdf23233e5cfa91138226d9b5880aa767fea08ffd419c5a",
+      "columns": ["runtime", "milli", "cpu_max", "cpu_quota", "nano_cpus"],
+      "results": [
+        ["2026.r4-lts.5", 1000, "100000 100000", 100000, 0],
+        ["2026.r4-lts.5", 500, "50000 100000", 50000, 0],
+        ["2026.r4-lts.5", 1000, "100000 100000", 100000, 0],
+        ["2026.r4-lts.5", 0, "max 100000", -1, 0],
+        ["2026.r5.2", 1000, "100000 100000", 100000, 0],
+        ["2026.r5.2", 500, "50000 100000", 50000, 0],
+        ["2026.r5.2", 1000, "100000 100000", 100000, 0],
+        ["2026.r5.2", 0, "max 100000", -1, 0],
+        ["2026.r6.3", 1000, "100000 100000", 100000, 0],
+        ["2026.r6.3", 500, "50000 100000", 50000, 0],
+        ["2026.r6.3", 1000, "100000 100000", 100000, 0],
+        ["2026.r6.3", 0, "max 100000", -1, 0],
+        ["2026.r6.3", 500, "50000 100000", 0, 500000000],
+        ["2026.r6.3", 1000, "100000 100000", 0, 1000000000],
+        ["2026.r6.3", 1000, "25000 25000", 25000, 0],
+        ["2026.r6.3", 500, "12500 25000", 12500, 0],
+        ["2026.r6.3", 1000, "25000 25000", 25000, 0],
+        ["2026.r6.3", 0, "max 25000", -1, 0]
+      ]
+    },
+    "standalone_join": {
+      "source_id": "zone_only",
+      "alt_overlay_sha256": "e728729a547b4d80604b57b1b5d6331d0aeed2924a0a15b91fbad63536ae8995",
+      "root_memory_mib": 2304,
+      "peer_memory_mib": 1792,
+      "launch_milli": null,
+      "completed": [
+        "2026.r5.2",
+        "2026.r6.3"
+      ],
+      "canceled_peer_removed": [
+        "2026.r6.3"
+      ],
+      "incomplete": [
+        {
+          "runtime": "2026.r4-lts.5",
+          "phase": "deployment create",
+          "deadline_s": 300,
+          "failure": "Docker ExecInspect deadline exceeded"
+        }
+      ]
+    },
+    "paired_join": {
+      "source_id": "reviewed",
+      "memory_mib": [
+        2750,
+        1536
+      ],
+      "launch_nano_cpus": 3250000000,
+      "columns": [
+        "runtime",
+        "root_and_data_s",
+        "join_s"
+      ],
+      "results": [
+        [
+          "2026.r4-lts.5",
+          77.078,
+          16.086
+        ],
+        [
+          "2026.r5.2",
+          71.595,
+          7.836
+        ],
+        [
+          "2026.r6.3",
+          25.524,
+          6.303
+        ]
+      ],
+      "overlay_sha256": "6530de4199a92de2a73a43d54ad49b0b8bb6764e47db437313af1d075a94ba22",
+      "readback_after_borrowed_close_milli": [
+        1000,
+        500
+      ],
+      "peer_read": "before",
+      "root_and_peer_readback": [
+        "after",
+        "after"
+      ],
+      "same_root": true,
+      "no_restarts": true,
+      "limits_rejected_after_close": 2,
+      "cleanup_checked": true
+    },
+    "combined_overlay_sha256": "a40eb0ee33056cec7bcd9ccacdab705865f5b948c9c1f2a34942e4688a7d2d2b",
+    "combined": [
+      {
+        "source_id": "reviewed",
+        "runtime": "2026.r6.3",
+        "image_id": "sha256:18672908b28dda72e3361e69d66df5fbbd98e556713993a81cddf879818b19f1",
+        "observations": 26,
+        "profiles_sha256": "23c9c4923cb45505d1392521ca755fbfea38002b5df6f875701c395fcf538948",
+        "observed_platform_manifests": {
+          "peer": [
+            "linux/arm64",
+            "sha256:a6eaaac5f64e46a23ed1bf4c00b6e2ce7c17a994900a68e319b31b60edd66d2f"
+          ],
+          "root": [
+            "linux/arm64",
+            "sha256:a6eaaac5f64e46a23ed1bf4c00b6e2ce7c17a994900a68e319b31b60edd66d2f"
+          ]
+        },
+        "cleanup_checked": true,
+        "root_restarted": false,
+        "split_deadline_s": 180
+      },
+      {
+        "source_id": "reviewed",
+        "runtime": "2026.r4-lts.5",
+        "image_id": "sha256:50cb4ab55dccfb4e01e910284af321cf7f385c99b3dd14e7d705deac46d216d0",
+        "observations": 26,
+        "profiles_sha256": "23c9c4923cb45505d1392521ca755fbfea38002b5df6f875701c395fcf538948",
+        "observed_platform_manifests": {
+          "peer": [
+            "linux/arm64",
+            "sha256:d5a7e4b14ca8b64a3aaa3e9196e3b045a16d75c9364d426ce17be3b83e6300ab"
+          ],
+          "root": [
+            "linux/arm64",
+            "sha256:d5a7e4b14ca8b64a3aaa3e9196e3b045a16d75c9364d426ce17be3b83e6300ab"
+          ]
+        },
+        "cleanup_checked": true,
+        "root_restarted": false,
+        "split_deadline_s": 180
+      },
+      {
+        "source_id": "reviewed",
+        "runtime": "2026.r5.2",
+        "image_id": "sha256:09fbca681b5185bb223cae2b0d87276b47b7541f2a4901c4f28522f7ff27ce05",
+        "observations": 26,
+        "profiles_sha256": "23c9c4923cb45505d1392521ca755fbfea38002b5df6f875701c395fcf538948",
+        "observed_platform_manifests": {
+          "peer": [
+            "linux/arm64",
+            "sha256:7b8bcc80c16693536016fb75ea5d9a344119f3709364e06161ecbdd6f255bf21"
+          ],
+          "root": [
+            "linux/arm64",
+            "sha256:7b8bcc80c16693536016fb75ea5d9a344119f3709364e06161ecbdd6f255bf21"
+          ]
+        },
+        "cleanup_checked": true,
+        "root_restarted": false,
+        "split_deadline_s": 180
+      }
+    ],
+    "incomplete": []
+  }
+}

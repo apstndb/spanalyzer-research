@@ -97,6 +97,8 @@ For a reported `remote_server_calls=A/B`, try this rule on a captured plan.
 
 **Hypothesis.** These are counts of reported calls and target executions. The rule reconciles the [audited counts](omni-node-clocks-20261217.md#field-audit). It cannot show when an execution was cancelled, which machines participated or whether a network hop occurred. Single-server runs still produce positive counts. The 1,120 recorded values of `local_parallel_execs` were all zero. See [Q4](optimizer-open-questions.md#q4).
 
+**Control.** A [split aggregate](omni-cpu-zone-20261224.md#single-zone-controls) reported `8/8` through both endpoints and through the root alone. The network-interface deltas for a separate full payload read varied substantially by endpoint. Record the SQL, membership, queried endpoint and traffic window separately.
+
 ### Scan accounting
 
 - **Observed.** The [correlated lookups](omni-predicate-options-20261219.md#correlated-lookups) show three states on the inner Scan. Computing the digest reported three seeks. Using the stored digest omitted the counter despite three executions. Disabling the lookup omitted Scan execution statistics entirely, while the query reported zero reads.

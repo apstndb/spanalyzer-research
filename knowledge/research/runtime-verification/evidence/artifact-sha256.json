@@ -1,5 +1,5 @@
 {
-  "recorded_on": "2026-12-24",
+  "recorded_on": "2026-12-25",
   "scope": "All regular retained evidence files below this directory, excluding this manifest; hashes are integrity checks, not execution attestations.",
   "files": {
     "auto-parameter-types-20261207/array-before-after.sql": "afb7e0ff623507daff61cc4463846a992db0695053e0a5f7193ef213f200c440",
@@ -1918,6 +1918,10 @@
     "ndv-index-choice-20261212/fixture.json": "c11c49c3dc93f0b71212593f7168fe2f4fb7bd3e2ee1fd3190b46bf12eed4f60",
     "ndv-index-choice-20261212/matrix.csv": "93e326ebf06259efb98f859b38efae6bc306ae2a8dd5a5de8862063eb75623fc",
     "ndv-index-choice-20261212/receipt.json": "c57b4f10dd08cf62e72ec807236db8b4ff5a6b362564e856d63473fc88d13583",
+    "omni-cpu-zone-20261224/batches.json.gz": "bb11f9ba5dc19786b2d30cb4cb75c1210e9ea732ab7b47b4a8a8e69fc0adcc81",
+    "omni-cpu-zone-20261224/inputs.json": "5bb8493410f52ee578bacee96ca8ec2dab31bad68011dda0dedd9988957c1b64",
+    "omni-cpu-zone-20261224/lifecycle.json": "82ede3ebac7fe5a9c877bef7b6b58cafb6b2feebc1469d882dbcc8465cfde59a",
+    "omni-cpu-zone-20261224/verify.py": "7485f7555dcdf9aeb5f686b05979ce9078bcc4abd1c4879f5fda5c548a91de8e",
     "omni-deleted-rows-20261220/bands.csv": "6ca85ad1e856f7d1aa60df8af23b41b22f4b91fbf62423cf816aa674ac71b8ff",
     "omni-deleted-rows-20261220/deletes.csv": "199d224a0920d7f230ab1b166a2217669df9916125e740e96e06fad9b40fd4c6",
     "omni-deleted-rows-20261220/fixed-time.csv": "7812c0e350038b261b5a8a83e22695acb14dd10b52cd95f61e335b61ee28ecca",
