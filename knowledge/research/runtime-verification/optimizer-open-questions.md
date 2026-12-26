@@ -5,6 +5,9 @@ description: What the current evidence leaves unresolved about Spanner optimizer
 tags: [spanner-omni, managed-spanner, query-plan, profile, optimizer, research-questions]
 status: draft
 sources:
+  - id: managed-signed-right
+    resource: managed-signed-right-20261226.md
+    title: Signed zero in right-side join predicates on managed Spanner and Spanner Omni
   - id: managed-signed-join
     resource: managed-signed-join-20261225.md
     title: Signed zero in join predicates and anti-join deletes on managed Spanner and Spanner Omni
@@ -109,7 +112,8 @@ Each question appears in one row. Follow its link for the supporting results and
 | Status | What to do | Questions |
 | --- | --- | --- |
 | Open | Run a comparison that can distinguish two explanations. | [Q6 local sorts](#q6), [Q13 index advice](#q13) |
-| Partially explained | Find the limits of a model that fits the measurements so far. | [Q5 union rows](#q5), [Q7 batching](#q7), [Q8 effective version](#q8), [Q9 timestamps](#q9), [Q12 automatic parameters](#q12), [Q14 mutations](#q14), [Q16 engine comparisons](#q16), [Q17 histogram samples](#q17), [Q18 child end times](#q18), [Q20 foreign key enforcement](#q20), [Q21 signed zero](#q21) |
+| Partially explained | Find the limits of a model that fits the measurements so far. | [Q5 union rows](#q5), [Q7 batching](#q7), [Q8 effective version](#q8), [Q9 timestamps](#q9), [Q12 automatic parameters](#q12), [Q14 mutations](#q14), [Q16 engine comparisons](#q16), [Q17 histogram samples](#q17), [Q18 child end times](#q18), [Q20 foreign key enforcement](#q20) |
+| Parked | Wait for material impact or new evidence. | [Q21 signed zero](#q21) |
 | Operationally resolved | Use the scoped rule. Reopen on a counterexample or a change of scope. | [Q1 missing keys](#q1), [Q2 hint limits](#q2), [Q3 clipping](#q3), [Q11 bindings](#q11), [Q15 foreign key indexes](#q15) |
 | Requires upstream evidence | Obtain placement data, traces or an implementation contract. | [Q10 hash join memory](#q10), [Q19 cumulative latency](#q19) |
 | Regression watch | Recheck the accounting on a new build or plan shape. | [Q4 dispatch](#q4) |
@@ -464,4 +468,10 @@ The [managed projection controls](managed-first-use-20261224.md#q21) reproduced 
 
 In 16 of 30 `PROFILE` deletes, the sign test on the right column removed the positive-zero match before the anti-join. ID 2 was then deleted along with ID 4, leaving `1, 3, 5` instead of `1, 2, 3, 5`. Managed Spanner and both Omni builds agreed. This fits substitution across equal join columns but does not explain the post-update differences above.
 
-**Next test** — Repeat at one read timestamp with typed `FLOAT32` parameters, comparisons wrapped in casts, and a `UNIQUE` index where the signs collide on the entire key. Check both the raw cells and their reciprocals. Compare DML and Mutation API updates separately. For joins, repeat the sign test on each side with larger tables, a secondary index on the join column and composite join keys.
+[The right-side replay](managed-signed-right-20261226.md) matched on managed Spanner and both Omni builds across 2,896 `SELECT` cases. In the original equality join, 52 of 108 cases without negative zero in `R` appeared correct even though the plans tested both columns. With both zero signs in `R`, all 108 differed from the expected pairs. A seek on `R` can use `L.F` through a batch variable.
+
+Adding `+ 0.0` to either join operand while testing the original column, using paired inequalities or filtering `R` before a `LIMIT` returned the expected pairs whenever accepted. The `IF` guard still failed in 112 of 216 right-side main cases. The [earlier `DELETE` findings](managed-signed-join-20261225.md) remain separate.
+
+**Parked (low priority)** — The difference depends on distinguishing `-0.0` from `0.0`. Resume if a workload is affected or new evidence appears. The observations do not establish an internal optimizer rule or a general workaround.
+
+**Next test when resumed** — Repeat at one read timestamp with typed `FLOAT32` parameters, comparisons wrapped in casts, and a `UNIQUE` index where the signs collide on the entire key. Check both the raw cells and their reciprocals. Compare DML and Mutation API updates separately. For joins, repeat the sign test on each side with larger tables, a secondary index on the join column and composite join keys.

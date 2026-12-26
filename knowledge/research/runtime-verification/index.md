@@ -30,6 +30,7 @@ preserve the baseline.
 
 ## Selected investigations
 
+- [Signed zero in right-side join predicates on managed Spanner and Spanner Omni](managed-signed-right-20261226.md) finds which rewrites keep a sign test on the named column, and where a `LIMIT` must sit.
 - [Signed zero in join predicates and anti-join deletes on managed Spanner and Spanner Omni](managed-signed-join-20261225.md) shows equal pairs lost or added when a sign test moves across a floating-point join, and a `DELETE` that removes a matched row.
 - [Writes and join counts after adding a composite foreign key on managed Spanner](managed-fk-writes-20261225.md) replays the Omni write sequence on managed Spanner, with the RPC that returned each error and join counts over identical rows before `ADD`, after it and after `DROP`.
 - [Split boundaries inside key ranges, timestamp accounting, version fallback and writes after a composite foreign key on Spanner Omni](omni-boundary-controls-20261225.md) separates explanations for extra seeks, clipped scans, deleted counts, v5 requests that run as v4 and `INTERNAL` errors on five open questions.

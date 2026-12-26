@@ -137,7 +137,6 @@ Track version-history rows separately. Rerun unisolated costs only with an obser
 - [Grouped access paths after UNNEST and distinct active keys on managed Spanner and Spanner Omni](../research/runtime-verification/group-access-20261224.md). Retest with varied payload widths, fresh statistics packages across split layouts, and independent variation of inactive distinct-key counts.
 - [Split boundaries inside key ranges, timestamp accounting, version fallback and writes after a composite foreign key on Spanner Omni](../research/runtime-verification/omni-boundary-controls-20261225.md). For the foreign key writes, continue from the managed replay below. Test a split between seed compaction and the first update. Recheck the seek and clipping rules when split placement or `SEEKABLE_KEY_SIZE` behavior changes.
 - [Writes and join counts after adding a composite foreign key on managed Spanner](../research/runtime-verification/managed-fk-writes-20261225.md). On new builds, delete the stored unmatched child and an absent child on separate fresh tables, through DML and mutations. Check a matching and an unmatched insert after `ADD`.
-- [Signed zero in join predicates and anti-join deletes on managed Spanner and Spanner Omni](../research/runtime-verification/managed-signed-join-20261225.md). On new builds and optimizer versions, run the sign test on each side of the join and the anti-join `DELETE`. Check which side evaluates the sign in the plan.
 - [Join predicates and statistics before and after deleting active rows](../research/runtime-verification/load-state-20261224.md). Hold the row population fixed and reverse the order of named and default package requests.
 - [Single-row updates, index maintenance and commit waits on managed Spanner and Spanner Omni](../research/runtime-verification/update-costs-20261224.md). Reverse the DML and Mutation API order for fixed keys. Measure multiple participant counts on a dedicated managed deployment.
 - [Managed replay of foreign key validation, signed-zero projections and statistics first use](../research/runtime-verification/managed-first-use-20261224.md). On new builds, test fresh and existing rows independently. Check zero signs in raw projections and conjunctions before attributing differences to an index update. Alternate sessions at a common timestamp with explicit packages and distinguish access choice from scan work.
@@ -279,6 +278,13 @@ Retain dated controls. Recheck the affected SQL, GQL, PostgreSQL, JSON or DDL ca
 - [Managed Spanner revalidation and Omni differences review, November 3](../research/runtime-verification/managed-revalidation-and-omni-differences-20261103.md)
 - [Managed Spanner trial revalidation, 2026-10-23](../research/runtime-verification/managed-trial-revalidation-20261023.md)
 - [Managed vector index rebuild verification, 2026-09-19](../research/runtime-verification/managed-vector-rebuild-20260919.md)
+
+## P3 · Signed zero in joins
+
+**Trigger** — Reopen [Q21](../research/runtime-verification/optimizer-open-questions.md#q21) if an actual workload depends on the sign of zero or new evidence changes the explanation. Skip routine reruns on version changes.
+
+- [Signed zero in right-side join predicates on managed Spanner and Spanner Omni](../research/runtime-verification/managed-signed-right-20261226.md). Compare the baseline and the `IF` guard with both zero signs in `R`. Trace the sign test to the original column.
+- [Signed zero in join predicates and anti-join deletes on managed Spanner and Spanner Omni](../research/runtime-verification/managed-signed-join-20261225.md). Check matched pairs and surviving rows independently before drawing conclusions about an anti-join `DELETE`.
 
 ## P3 · PLAN vocabulary and historical candidates
 

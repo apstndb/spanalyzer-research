@@ -109,7 +109,7 @@ With the predicate on `L`, the following changes each preserved the expected row
 
 Keeping the original equality and adding `ABS(l.F) = ABS(r.F)` still lost `(2, 1)` in 14 of 16 cases. Computing the sign in a subquery column also lost it in 14 of 16 cases.
 
-The `IF` guard failed when moved to the right column at v9. `IF(r.Id > 0, IEEE_DIVIDE(1.0, r.F) < 0, FALSE)` returned no rows by default yet still returned the extra `(2, 1)` under a forced apply join, where the plan placed `IF((R.Id > 0), (IEEE_DIVIDE(1, L.F) < 0), false)` on `R`. The other rewrites were not tested with a right-column predicate.
+The `IF` guard failed when moved to the right column at v9. `IF(r.Id > 0, IEEE_DIVIDE(1.0, r.F) < 0, FALSE)` returned no rows by default yet still returned the extra `(2, 1)` under a forced apply join, where the plan placed `IF((R.Id > 0), (IEEE_DIVIDE(1, L.F) < 0), false)` on `R`. The other rewrites were not tested with a right-column predicate in this run. [A later replay](managed-signed-right-20261226.md) covers them.
 
 ## Deletes
 
@@ -139,7 +139,7 @@ Six `NORMAL` replays at v8 and v9 confirmed the same survivors for the unhinted 
 
 Check for an equality on `FLOAT32` or `FLOAT64` combined with a test that distinguishes the signs of zero. If you want only numbers strictly below zero, `F < 0` excluded both zeros here.
 
-If the sign matters, read the base rows without the suspect predicate. Check the signs and the set of matching keys independently before deleting. The unhinted v4 inner join and some forced apply joins returned the expected rows for the left predicate and extra rows for the right predicate. At v9 the `IF` guard also failed on the right under forced apply. We tested `+ 0.0`, the two inequalities and the `LIMIT` subquery only with the left predicate.
+If the sign matters, read the base rows without the suspect predicate. Check the signs and the set of matching keys independently before deleting. The unhinted v4 inner join and some forced apply joins returned the expected rows for the left predicate and extra rows for the right predicate. At v9 the `IF` guard also failed on the right under forced apply. This run tested `+ 0.0`, the two inequalities and the `LIMIT` subquery only with the left predicate. In [a later replay](managed-signed-right-20261226.md), these rewrites returned the expected pairs with the right predicate whenever the query was accepted.
 
 ## Relation to Q21
 
