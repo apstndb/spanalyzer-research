@@ -30,6 +30,8 @@ preserve the baseline.
 
 ## Selected investigations
 
+- [GoogleSQL reference examples and query limits checked against managed Spanner and Spanner Omni](sql-docs-controls-20261226.md) lists documented results, types and limits that differ from the runtime, and a literal `NaN` upper bound where Omni and managed Spanner disagree.
+- [Predictions from the 2017 Spanner SQL paper tested on Spanner Omni](sql-paper-controls-20261226.md) checks seek counts for adjacent keys, row counts for composite-key disjunctions and 650 generated queries against a model.
 - [Signed zero in right-side join predicates on managed Spanner and Spanner Omni](managed-signed-right-20261226.md) finds which rewrites keep a sign test on the named column, and where a `LIMIT` must sit.
 - [Signed zero in join predicates and anti-join deletes on managed Spanner and Spanner Omni](managed-signed-join-20261225.md) shows equal pairs lost or added when a sign test moves across a floating-point join, and a `DELETE` that removes a matched row.
 - [Writes and join counts after adding a composite foreign key on managed Spanner](managed-fk-writes-20261225.md) replays the Omni write sequence on managed Spanner, with the RPC that returned each error and join counts over identical rows before `ADD`, after it and after `DROP`.

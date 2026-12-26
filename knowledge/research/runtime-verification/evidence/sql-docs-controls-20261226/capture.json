@@ -1,0 +1,48 @@
+{
+ "targets": {
+  "2026.r6.3": {
+   "runtime": {
+    "image": "us-docker.pkg.dev/spanner-omni/images/spanner-omni:2026.r6.3",
+    "image_id": "sha256:18672908b28dda72e3361e69d66df5fbbd98e556713993a81cddf879818b19f1",
+    "repo_digests": [
+     "us-docker.pkg.dev/spanner-omni/images/spanner-omni@sha256:18672908b28dda72e3361e69d66df5fbbd98e556713993a81cddf879818b19f1"
+    ],
+    "platform": "linux/arm64"
+   },
+   "finished": "2026-12-26T03:13:14.139+00:00",
+   "observations": 2213
+  },
+  "2026.r5.2": {
+   "runtime": {
+    "image": "us-docker.pkg.dev/spanner-omni/images/spanner-omni:2026.r5.2",
+    "image_id": "sha256:09fbca681b5185bb223cae2b0d87276b47b7541f2a4901c4f28522f7ff27ce05",
+    "repo_digests": [
+     "us-docker.pkg.dev/spanner-omni/images/spanner-omni@sha256:09fbca681b5185bb223cae2b0d87276b47b7541f2a4901c4f28522f7ff27ce05"
+    ],
+    "platform": "linux/arm64"
+   },
+   "finished": "2026-12-26T03:12:39.176+00:00",
+   "observations": 2213
+  },
+  "managed": {
+   "finished": "2026-12-25T19:44:37.942+00:00",
+   "observations": 397
+  }
+ },
+ "variants": {
+  "examples": 982,
+  "changed": 7
+ },
+ "sources": {
+  "examples.py": "d65c88b2e61008579bbee70a1c1d71b4b2f619ac0c9127f44ed8232ded609986",
+  "fixtures.py": "0f79b02af4ca9074803cd62addb9a5a5842fbcbbf8656550b3a884679e032188",
+  "follow_up.py": "1db824ffa7e39a3b6d3ce4335003ef0480000c58cd2da2541aff168fe23c42c4",
+  "limits.py": "4c8ea84b0c3406f9abc430ec674ec7b35492b7925525de078513febd5a802643",
+  "tables.py": "ab308e634d8117b9c41f59c13ac1627370d6a1d5e84cfd1b261530d7719ddd7d",
+  "variants.py": "48628c4f5af8ee48e2f39ddf61eb818922c472b67da04805aa5e5ed9ae9a6602"
+ },
+ "files": {
+  "results.jsonl": "fa5d74dc5f05d33ba266566aed87a67c83e72358281b59d11e10b02bd3c790b7",
+  "differences.jsonl": "3e9b325a73436c33c3878cddf9dfe0717a1fb27fb7a62c5351ded8b05264a646"
+ }
+}

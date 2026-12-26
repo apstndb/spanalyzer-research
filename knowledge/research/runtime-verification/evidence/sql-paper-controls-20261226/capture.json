@@ -1,0 +1,38 @@
+{
+ "targets": {
+  "2026.r6.3": {
+   "runtime": {
+    "image": "us-docker.pkg.dev/spanner-omni/images/spanner-omni:2026.r6.3",
+    "image_id": "sha256:18672908b28dda72e3361e69d66df5fbbd98e556713993a81cddf879818b19f1",
+    "repo_digests": [
+     "us-docker.pkg.dev/spanner-omni/images/spanner-omni@sha256:18672908b28dda72e3361e69d66df5fbbd98e556713993a81cddf879818b19f1"
+    ],
+    "platform": "linux/arm64"
+   },
+   "sources": [
+    "bb7a914caa416d63bb7a76e5e1551fdf91abb3f3246d2558ca37d7fec16fc423",
+    "e4136617ac657fd4755e8798d4c60ab8d348b64796dc4e2db4f71ca6652d0378"
+   ],
+   "observations": 1894
+  },
+  "2026.r5.2": {
+   "runtime": {
+    "image": "us-docker.pkg.dev/spanner-omni/images/spanner-omni:2026.r5.2",
+    "image_id": "sha256:09fbca681b5185bb223cae2b0d87276b47b7541f2a4901c4f28522f7ff27ce05",
+    "repo_digests": [
+     "us-docker.pkg.dev/spanner-omni/images/spanner-omni@sha256:09fbca681b5185bb223cae2b0d87276b47b7541f2a4901c4f28522f7ff27ce05"
+    ],
+    "platform": "linux/arm64"
+   },
+   "sources": [
+    "bb7a914caa416d63bb7a76e5e1551fdf91abb3f3246d2558ca37d7fec16fc423",
+    "e4136617ac657fd4755e8798d4c60ab8d348b64796dc4e2db4f71ca6652d0378"
+   ],
+   "observations": 1894
+  }
+ },
+ "files": {
+  "results.jsonl": "f76e97eafca48b14b7df35803770644a38d3f83a6d178fa90b9972b6fdbb9aba",
+  "differences.jsonl": "dc7a826bf7d77365e6a75e1dc804af505c3efd2728db4d610b07e2d59a84bf0e"
+ }
+}

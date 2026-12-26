@@ -866,6 +866,18 @@
       "document_kind": "concept"
     },
     {
+      "entry_id": "research/runtime-verification/sql-docs-controls-20261226",
+      "path": "knowledge/research/runtime-verification/sql-docs-controls-20261226.md",
+      "parent_entry_id": "research/runtime-verification/index",
+      "document_kind": "concept"
+    },
+    {
+      "entry_id": "research/runtime-verification/sql-paper-controls-20261226",
+      "path": "knowledge/research/runtime-verification/sql-paper-controls-20261226.md",
+      "parent_entry_id": "research/runtime-verification/index",
+      "document_kind": "concept"
+    },
+    {
       "entry_id": "research/runtime-verification/storage-probes-20261222",
       "path": "knowledge/research/runtime-verification/storage-probes-20261222.md",
       "parent_entry_id": "research/runtime-verification/index",
