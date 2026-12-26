@@ -1,0 +1,1036 @@
+{
+ "targets": {
+  "managed": {
+   "main": {
+    "plus_zero": {
+     "F": [
+      [
+       0.0,
+       "Infinity"
+      ]
+     ],
+     "G": [
+      [
+       0.0,
+       "Infinity"
+      ]
+     ]
+    },
+    "runtime": "managed",
+    "started": "2026-12-26T03:40:48.097+00:00",
+    "finished": "2026-12-26T03:46:08.735+00:00",
+    "stored": [
+     [
+      "positive before",
+      "L",
+      [
+       [
+        "Infinity",
+        "Infinity"
+       ],
+       [
+        "-Infinity",
+        "-Infinity"
+       ],
+       [
+        0.5,
+        0.5
+       ],
+       [
+        -0.5,
+        -0.5
+       ],
+       [
+        null,
+        null
+       ]
+      ]
+     ],
+     [
+      "positive before",
+      "R",
+      [
+       [
+        "Infinity",
+        "Infinity"
+       ],
+       [
+        0.5,
+        0.5
+       ]
+      ]
+     ],
+     [
+      "positive after",
+      "L",
+      [
+       [
+        "Infinity",
+        "Infinity"
+       ],
+       [
+        "-Infinity",
+        "-Infinity"
+       ],
+       [
+        0.5,
+        0.5
+       ],
+       [
+        -0.5,
+        -0.5
+       ],
+       [
+        null,
+        null
+       ]
+      ]
+     ],
+     [
+      "positive after",
+      "R",
+      [
+       [
+        "Infinity",
+        "Infinity"
+       ],
+       [
+        0.5,
+        0.5
+       ]
+      ]
+     ],
+     [
+      "both before",
+      "L",
+      [
+       [
+        "Infinity",
+        "Infinity"
+       ],
+       [
+        "-Infinity",
+        "-Infinity"
+       ],
+       [
+        0.5,
+        0.5
+       ],
+       [
+        -0.5,
+        -0.5
+       ],
+       [
+        null,
+        null
+       ]
+      ]
+     ],
+     [
+      "both before",
+      "R",
+      [
+       [
+        "Infinity",
+        "Infinity"
+       ],
+       [
+        "-Infinity",
+        "-Infinity"
+       ],
+       [
+        0.5,
+        0.5
+       ]
+      ]
+     ],
+     [
+      "both after",
+      "L",
+      [
+       [
+        "Infinity",
+        "Infinity"
+       ],
+       [
+        "-Infinity",
+        "-Infinity"
+       ],
+       [
+        0.5,
+        0.5
+       ],
+       [
+        -0.5,
+        -0.5
+       ],
+       [
+        null,
+        null
+       ]
+      ]
+     ],
+     [
+      "both after",
+      "R",
+      [
+       [
+        "Infinity",
+        "Infinity"
+       ],
+       [
+        "-Infinity",
+        "-Infinity"
+       ],
+       [
+        0.5,
+        0.5
+       ]
+      ]
+     ]
+    ],
+    "types": {
+     "F": [
+      "FLOAT64",
+      "FLOAT64"
+     ],
+     "G": [
+      "FLOAT64",
+      "FLOAT64"
+     ]
+    },
+    "sources": {
+     "managed.py": "c10f79035595d9ff8f7be19dc7eb2cf23b99a9c01f647d0606172e4282fc1036",
+     "run.py": "54376c3027cbd9bb3757b81fa3bf652c0cd7fe41faec4cd3a889513335b3aa5e",
+     "extra.py": "b97fe29a9ef96eb402c5ca38459716eabff13adef0d4055616569d5b27a5fce8",
+     "signed.py": "660ee705b68eab2d883cb26d1cae3cb3cb9f37109ac7b3d7bd9633b8da200d06",
+     "probe.py": "2881885a40dbff9987c48190b5fc8ccab0dc9b5793a390aa3ea275a410ceab19"
+    }
+   },
+   "extra": {
+    "plus_zero": {},
+    "runtime": "managed",
+    "started": "2026-12-26T03:40:48.097+00:00",
+    "finished": "2026-12-26T03:46:08.735+00:00",
+    "stored": [
+     [
+      "positive before",
+      "L",
+      [
+       [
+        "Infinity",
+        "Infinity"
+       ],
+       [
+        "-Infinity",
+        "-Infinity"
+       ],
+       [
+        0.5,
+        0.5
+       ],
+       [
+        -0.5,
+        -0.5
+       ],
+       [
+        null,
+        null
+       ]
+      ]
+     ],
+     [
+      "positive before",
+      "R",
+      [
+       [
+        "Infinity",
+        "Infinity"
+       ],
+       [
+        0.5,
+        0.5
+       ]
+      ]
+     ],
+     [
+      "positive after",
+      "L",
+      [
+       [
+        "Infinity",
+        "Infinity"
+       ],
+       [
+        "-Infinity",
+        "-Infinity"
+       ],
+       [
+        0.5,
+        0.5
+       ],
+       [
+        -0.5,
+        -0.5
+       ],
+       [
+        null,
+        null
+       ]
+      ]
+     ],
+     [
+      "positive after",
+      "R",
+      [
+       [
+        "Infinity",
+        "Infinity"
+       ],
+       [
+        0.5,
+        0.5
+       ]
+      ]
+     ],
+     [
+      "both before",
+      "L",
+      [
+       [
+        "Infinity",
+        "Infinity"
+       ],
+       [
+        "-Infinity",
+        "-Infinity"
+       ],
+       [
+        0.5,
+        0.5
+       ],
+       [
+        -0.5,
+        -0.5
+       ],
+       [
+        null,
+        null
+       ]
+      ]
+     ],
+     [
+      "both before",
+      "R",
+      [
+       [
+        "Infinity",
+        "Infinity"
+       ],
+       [
+        "-Infinity",
+        "-Infinity"
+       ],
+       [
+        0.5,
+        0.5
+       ]
+      ]
+     ],
+     [
+      "both after",
+      "L",
+      [
+       [
+        "Infinity",
+        "Infinity"
+       ],
+       [
+        "-Infinity",
+        "-Infinity"
+       ],
+       [
+        0.5,
+        0.5
+       ],
+       [
+        -0.5,
+        -0.5
+       ],
+       [
+        null,
+        null
+       ]
+      ]
+     ],
+     [
+      "both after",
+      "R",
+      [
+       [
+        "Infinity",
+        "Infinity"
+       ],
+       [
+        "-Infinity",
+        "-Infinity"
+       ],
+       [
+        0.5,
+        0.5
+       ]
+      ]
+     ]
+    ],
+    "types": {},
+    "sources": {
+     "managed.py": "c10f79035595d9ff8f7be19dc7eb2cf23b99a9c01f647d0606172e4282fc1036",
+     "run.py": "54376c3027cbd9bb3757b81fa3bf652c0cd7fe41faec4cd3a889513335b3aa5e",
+     "extra.py": "b97fe29a9ef96eb402c5ca38459716eabff13adef0d4055616569d5b27a5fce8",
+     "signed.py": "660ee705b68eab2d883cb26d1cae3cb3cb9f37109ac7b3d7bd9633b8da200d06",
+     "probe.py": "2881885a40dbff9987c48190b5fc8ccab0dc9b5793a390aa3ea275a410ceab19"
+    }
+   }
+  },
+  "2026.r6.3": {
+   "main": {
+    "plus_zero": {
+     "F": [
+      [
+       0.0,
+       "Infinity"
+      ]
+     ],
+     "G": [
+      [
+       0.0,
+       "Infinity"
+      ]
+     ]
+    },
+    "runtime": {
+     "image": "us-docker.pkg.dev/spanner-omni/images/spanner-omni:2026.r6.3",
+     "image_id": "sha256:18672908b28dda72e3361e69d66df5fbbd98e556713993a81cddf879818b19f1",
+     "repo_digests": [
+      "us-docker.pkg.dev/spanner-omni/images/spanner-omni@sha256:18672908b28dda72e3361e69d66df5fbbd98e556713993a81cddf879818b19f1"
+     ],
+     "platform": "linux/arm64"
+    },
+    "started": "2026-12-26T02:40:01.781+00:00",
+    "finished": "2026-12-26T02:41:49.316+00:00",
+    "stored": [
+     [
+      "positive before",
+      "L",
+      [
+       [
+        "Infinity",
+        "Infinity"
+       ],
+       [
+        "-Infinity",
+        "-Infinity"
+       ],
+       [
+        0.5,
+        0.5
+       ],
+       [
+        -0.5,
+        -0.5
+       ],
+       [
+        null,
+        null
+       ]
+      ]
+     ],
+     [
+      "positive before",
+      "R",
+      [
+       [
+        "Infinity",
+        "Infinity"
+       ],
+       [
+        0.5,
+        0.5
+       ]
+      ]
+     ],
+     [
+      "positive after",
+      "L",
+      [
+       [
+        "Infinity",
+        "Infinity"
+       ],
+       [
+        "-Infinity",
+        "-Infinity"
+       ],
+       [
+        0.5,
+        0.5
+       ],
+       [
+        -0.5,
+        -0.5
+       ],
+       [
+        null,
+        null
+       ]
+      ]
+     ],
+     [
+      "positive after",
+      "R",
+      [
+       [
+        "Infinity",
+        "Infinity"
+       ],
+       [
+        0.5,
+        0.5
+       ]
+      ]
+     ],
+     [
+      "both before",
+      "L",
+      [
+       [
+        "Infinity",
+        "Infinity"
+       ],
+       [
+        "-Infinity",
+        "-Infinity"
+       ],
+       [
+        0.5,
+        0.5
+       ],
+       [
+        -0.5,
+        -0.5
+       ],
+       [
+        null,
+        null
+       ]
+      ]
+     ],
+     [
+      "both before",
+      "R",
+      [
+       [
+        "Infinity",
+        "Infinity"
+       ],
+       [
+        "-Infinity",
+        "-Infinity"
+       ],
+       [
+        0.5,
+        0.5
+       ]
+      ]
+     ],
+     [
+      "both after",
+      "L",
+      [
+       [
+        "Infinity",
+        "Infinity"
+       ],
+       [
+        "-Infinity",
+        "-Infinity"
+       ],
+       [
+        0.5,
+        0.5
+       ],
+       [
+        -0.5,
+        -0.5
+       ],
+       [
+        null,
+        null
+       ]
+      ]
+     ],
+     [
+      "both after",
+      "R",
+      [
+       [
+        "Infinity",
+        "Infinity"
+       ],
+       [
+        "-Infinity",
+        "-Infinity"
+       ],
+       [
+        0.5,
+        0.5
+       ]
+      ]
+     ]
+    ],
+    "types": {
+     "F": [
+      "FLOAT64",
+      "FLOAT64"
+     ],
+     "G": [
+      "FLOAT64",
+      "FLOAT64"
+     ]
+    },
+    "sources": {
+     "run.py": "54376c3027cbd9bb3757b81fa3bf652c0cd7fe41faec4cd3a889513335b3aa5e",
+     "signed.py": "660ee705b68eab2d883cb26d1cae3cb3cb9f37109ac7b3d7bd9633b8da200d06",
+     "probe.py": "2881885a40dbff9987c48190b5fc8ccab0dc9b5793a390aa3ea275a410ceab19"
+    }
+   },
+   "extra": {
+    "plus_zero": {},
+    "runtime": {
+     "image": "us-docker.pkg.dev/spanner-omni/images/spanner-omni:2026.r6.3",
+     "image_id": "sha256:18672908b28dda72e3361e69d66df5fbbd98e556713993a81cddf879818b19f1",
+     "repo_digests": [
+      "us-docker.pkg.dev/spanner-omni/images/spanner-omni@sha256:18672908b28dda72e3361e69d66df5fbbd98e556713993a81cddf879818b19f1"
+     ],
+     "platform": "linux/arm64"
+    },
+    "started": "2026-12-26T02:46:10.645+00:00",
+    "finished": "2026-12-26T02:46:43.836+00:00",
+    "stored": [
+     [
+      "positive",
+      "L",
+      [
+       [
+        "Infinity",
+        "Infinity"
+       ],
+       [
+        "-Infinity",
+        "-Infinity"
+       ],
+       [
+        0.5,
+        0.5
+       ],
+       [
+        -0.5,
+        -0.5
+       ],
+       [
+        null,
+        null
+       ]
+      ]
+     ],
+     [
+      "positive",
+      "R",
+      [
+       [
+        "Infinity",
+        "Infinity"
+       ],
+       [
+        0.5,
+        0.5
+       ]
+      ]
+     ],
+     [
+      "both",
+      "L",
+      [
+       [
+        "Infinity",
+        "Infinity"
+       ],
+       [
+        "-Infinity",
+        "-Infinity"
+       ],
+       [
+        0.5,
+        0.5
+       ],
+       [
+        -0.5,
+        -0.5
+       ],
+       [
+        null,
+        null
+       ]
+      ]
+     ],
+     [
+      "both",
+      "R",
+      [
+       [
+        "Infinity",
+        "Infinity"
+       ],
+       [
+        "-Infinity",
+        "-Infinity"
+       ],
+       [
+        0.5,
+        0.5
+       ]
+      ]
+     ]
+    ],
+    "types": {},
+    "sources": {
+     "extra.py": "b97fe29a9ef96eb402c5ca38459716eabff13adef0d4055616569d5b27a5fce8",
+     "run.py": "54376c3027cbd9bb3757b81fa3bf652c0cd7fe41faec4cd3a889513335b3aa5e",
+     "signed.py": "660ee705b68eab2d883cb26d1cae3cb3cb9f37109ac7b3d7bd9633b8da200d06"
+    }
+   }
+  },
+  "2026.r5.2": {
+   "main": {
+    "plus_zero": {
+     "F": [
+      [
+       0.0,
+       "Infinity"
+      ]
+     ],
+     "G": [
+      [
+       0.0,
+       "Infinity"
+      ]
+     ]
+    },
+    "runtime": {
+     "image": "us-docker.pkg.dev/spanner-omni/images/spanner-omni:2026.r5.2",
+     "image_id": "sha256:09fbca681b5185bb223cae2b0d87276b47b7541f2a4901c4f28522f7ff27ce05",
+     "repo_digests": [
+      "us-docker.pkg.dev/spanner-omni/images/spanner-omni@sha256:09fbca681b5185bb223cae2b0d87276b47b7541f2a4901c4f28522f7ff27ce05"
+     ],
+     "platform": "linux/arm64"
+    },
+    "started": "2026-12-26T02:42:09.936+00:00",
+    "finished": "2026-12-26T02:44:16.756+00:00",
+    "stored": [
+     [
+      "positive before",
+      "L",
+      [
+       [
+        "Infinity",
+        "Infinity"
+       ],
+       [
+        "-Infinity",
+        "-Infinity"
+       ],
+       [
+        0.5,
+        0.5
+       ],
+       [
+        -0.5,
+        -0.5
+       ],
+       [
+        null,
+        null
+       ]
+      ]
+     ],
+     [
+      "positive before",
+      "R",
+      [
+       [
+        "Infinity",
+        "Infinity"
+       ],
+       [
+        0.5,
+        0.5
+       ]
+      ]
+     ],
+     [
+      "positive after",
+      "L",
+      [
+       [
+        "Infinity",
+        "Infinity"
+       ],
+       [
+        "-Infinity",
+        "-Infinity"
+       ],
+       [
+        0.5,
+        0.5
+       ],
+       [
+        -0.5,
+        -0.5
+       ],
+       [
+        null,
+        null
+       ]
+      ]
+     ],
+     [
+      "positive after",
+      "R",
+      [
+       [
+        "Infinity",
+        "Infinity"
+       ],
+       [
+        0.5,
+        0.5
+       ]
+      ]
+     ],
+     [
+      "both before",
+      "L",
+      [
+       [
+        "Infinity",
+        "Infinity"
+       ],
+       [
+        "-Infinity",
+        "-Infinity"
+       ],
+       [
+        0.5,
+        0.5
+       ],
+       [
+        -0.5,
+        -0.5
+       ],
+       [
+        null,
+        null
+       ]
+      ]
+     ],
+     [
+      "both before",
+      "R",
+      [
+       [
+        "Infinity",
+        "Infinity"
+       ],
+       [
+        "-Infinity",
+        "-Infinity"
+       ],
+       [
+        0.5,
+        0.5
+       ]
+      ]
+     ],
+     [
+      "both after",
+      "L",
+      [
+       [
+        "Infinity",
+        "Infinity"
+       ],
+       [
+        "-Infinity",
+        "-Infinity"
+       ],
+       [
+        0.5,
+        0.5
+       ],
+       [
+        -0.5,
+        -0.5
+       ],
+       [
+        null,
+        null
+       ]
+      ]
+     ],
+     [
+      "both after",
+      "R",
+      [
+       [
+        "Infinity",
+        "Infinity"
+       ],
+       [
+        "-Infinity",
+        "-Infinity"
+       ],
+       [
+        0.5,
+        0.5
+       ]
+      ]
+     ]
+    ],
+    "types": {
+     "F": [
+      "FLOAT64",
+      "FLOAT64"
+     ],
+     "G": [
+      "FLOAT64",
+      "FLOAT64"
+     ]
+    },
+    "sources": {
+     "run.py": "54376c3027cbd9bb3757b81fa3bf652c0cd7fe41faec4cd3a889513335b3aa5e",
+     "signed.py": "660ee705b68eab2d883cb26d1cae3cb3cb9f37109ac7b3d7bd9633b8da200d06",
+     "probe.py": "2881885a40dbff9987c48190b5fc8ccab0dc9b5793a390aa3ea275a410ceab19"
+    }
+   },
+   "extra": {
+    "plus_zero": {},
+    "runtime": {
+     "image": "us-docker.pkg.dev/spanner-omni/images/spanner-omni:2026.r5.2",
+     "image_id": "sha256:09fbca681b5185bb223cae2b0d87276b47b7541f2a4901c4f28522f7ff27ce05",
+     "repo_digests": [
+      "us-docker.pkg.dev/spanner-omni/images/spanner-omni@sha256:09fbca681b5185bb223cae2b0d87276b47b7541f2a4901c4f28522f7ff27ce05"
+     ],
+     "platform": "linux/arm64"
+    },
+    "started": "2026-12-26T02:49:03.113+00:00",
+    "finished": "2026-12-26T02:49:33.765+00:00",
+    "stored": [
+     [
+      "positive",
+      "L",
+      [
+       [
+        "Infinity",
+        "Infinity"
+       ],
+       [
+        "-Infinity",
+        "-Infinity"
+       ],
+       [
+        0.5,
+        0.5
+       ],
+       [
+        -0.5,
+        -0.5
+       ],
+       [
+        null,
+        null
+       ]
+      ]
+     ],
+     [
+      "positive",
+      "R",
+      [
+       [
+        "Infinity",
+        "Infinity"
+       ],
+       [
+        0.5,
+        0.5
+       ]
+      ]
+     ],
+     [
+      "both",
+      "L",
+      [
+       [
+        "Infinity",
+        "Infinity"
+       ],
+       [
+        "-Infinity",
+        "-Infinity"
+       ],
+       [
+        0.5,
+        0.5
+       ],
+       [
+        -0.5,
+        -0.5
+       ],
+       [
+        null,
+        null
+       ]
+      ]
+     ],
+     [
+      "both",
+      "R",
+      [
+       [
+        "Infinity",
+        "Infinity"
+       ],
+       [
+        "-Infinity",
+        "-Infinity"
+       ],
+       [
+        0.5,
+        0.5
+       ]
+      ]
+     ]
+    ],
+    "types": {},
+    "sources": {
+     "extra.py": "b97fe29a9ef96eb402c5ca38459716eabff13adef0d4055616569d5b27a5fce8",
+     "run.py": "54376c3027cbd9bb3757b81fa3bf652c0cd7fe41faec4cd3a889513335b3aa5e",
+     "signed.py": "660ee705b68eab2d883cb26d1cae3cb3cb9f37109ac7b3d7bd9633b8da200d06"
+    }
+   }
+  }
+ },
+ "files": {
+  "results.jsonl": "9cbaf14776373032a8468f2fbd46bff0e357001c9027af558c8fba9ea1b3ebda",
+  "plans.json": "2a771c7d6e4cea31ae144b59f0c9624bd5f7919e16a4ccc1154b4b9a8cb06a4e"
+ }
+}

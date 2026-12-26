@@ -476,6 +476,12 @@
       "document_kind": "concept"
     },
     {
+      "entry_id": "research/runtime-verification/managed-signed-right-20261226",
+      "path": "knowledge/research/runtime-verification/managed-signed-right-20261226.md",
+      "parent_entry_id": "research/runtime-verification/index",
+      "document_kind": "concept"
+    },
+    {
       "entry_id": "research/runtime-verification/managed-spanner-queues-20260918",
       "path": "knowledge/research/runtime-verification/managed-spanner-queues-20260918.md",
       "parent_entry_id": "research/runtime-verification/index",
