@@ -69,6 +69,8 @@ LOCAL = [
     "queues-20260918/verify.py",
     "release-notes-20260922/verify.py",
     "seek-expression-controls-20261215/verify.py",
+    "sql-docs-controls-20261226/verify.py",
+    "sql-paper-controls-20261226/verify.py",
     "storage-probes-20261222/verify.py",
     "timestamp-columns-20261222/verify.py",
     "update-index-mutation-counts-20261220/verify.py",

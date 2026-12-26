@@ -5,6 +5,12 @@ description: What the current evidence leaves unresolved about Spanner optimizer
 tags: [spanner-omni, managed-spanner, query-plan, profile, optimizer, research-questions]
 status: draft
 sources:
+  - id: sql-docs-controls
+    resource: sql-docs-controls-20261226.md
+    title: GoogleSQL reference examples and query limits checked against managed Spanner and Spanner Omni
+  - id: sql-paper-controls
+    resource: sql-paper-controls-20261226.md
+    title: Predictions from the 2017 Spanner SQL paper tested on Spanner Omni
   - id: managed-signed-right
     resource: managed-signed-right-20261226.md
     title: Signed zero in right-side join predicates on managed Spanner and Spanner Omni
@@ -467,6 +473,8 @@ The [managed projection controls](managed-first-use-20261224.md#q21) reproduced 
 [Joins on a floating-point column](managed-signed-join-20261225.md) exposed a separate problem on freshly inserted rows without secondary indexes. On each target, 33 pairs of queries tested opposite sides of an equality. Both queries in each pair had identical plan nodes apart from execution statistics and returned the same rows, although the expected ID pairs differed. At v4 the unhinted inner join tested only the left sign. At v5 it tested both. A forced apply join still changed at this boundary. Trace the sign expression to the input variable, even when it appears in a seek on the other table.
 
 In 16 of 30 `PROFILE` deletes, the sign test on the right column removed the positive-zero match before the anti-join. ID 2 was then deleted along with ID 4, leaving `1, 3, 5` instead of `1, 2, 3, 5`. Managed Spanner and both Omni builds agreed. This fits substitution across equal join columns but does not explain the post-update differences above.
+
+An outer sign filter also changes [set operations](sql-paper-controls-20261226.md#set-operations-over-signed-zeros) on managed Spanner and Omni. `{-0.0} EXCEPT DISTINCT {0.0}` is empty, but the same query under `WHERE IEEE_DIVIDE(1.0, F) < 0` returned `-0`. This fits a filter that runs on the input before equal zeros are matched. The plans were not compared.
 
 [The right-side replay](managed-signed-right-20261226.md) matched on managed Spanner and both Omni builds across 2,896 `SELECT` cases. In the original equality join, 52 of 108 cases without negative zero in `R` appeared correct even though the plans tested both columns. With both zero signs in `R`, all 108 differed from the expected pairs. A seek on `R` can use `L.F` through a batch variable.
 

@@ -1,0 +1,172 @@
+{"series":"whole","case":"W8 omit none top 3","unions":[[" Distributed Union",1,5],["Local Distributed Union",5,0]],"scan":[[5,15]],"server_calls":"5/5"}
+{"series":"whole","case":"W8 omit true top 2","unions":[[" Distributed Union",1,5],["Local Distributed Union",1,0]],"scan":[[1,3]],"server_calls":"1/5"}
+{"series":"whole","case":"W8 omit true top 3","unions":[[" Distributed Union",1,5],["Local Distributed Union",3,0]],"scan":[[3,9]],"server_calls":"3/5"}
+{"series":"whole","case":"W8 omit exact top 3","unions":[[" Distributed Union",1,5],["Local Distributed Union",4,0]],"scan":[[4,12]],"server_calls":"4/5"}
+{"series":"whole","case":"W8 omit drop_first top 1","unions":[[" Distributed Union",1,5],["Local Distributed Union",1,0]],"scan":[[1,3]],"server_calls":"1/5"}
+{"series":"whole","case":"W8 omit drop_first top 3","unions":[[" Distributed Union",1,5],["Local Distributed Union",4,0]],"scan":[[4,12]],"server_calls":"4/5"}
+{"series":"whole","case":"W8 omit drop_last top 1","unions":[[" Distributed Union",1,5],["Local Distributed Union",2,0]],"scan":[[2,6]],"server_calls":"2/5"}
+{"series":"whole","case":"W8 omit drop_last top 2","unions":[[" Distributed Union",1,5],["Local Distributed Union",1,0]],"scan":[[1,3]],"server_calls":"1/5"}
+{"series":"whole","case":"W8 omit drop_last top 3","unions":[[" Distributed Union",1,5],["Local Distributed Union",2,0]],"scan":[[2,6]],"server_calls":"2/5"}
+{"series":"whole","case":"W8 omit drop_mid top 1","unions":[[" Distributed Union",1,5],["Local Distributed Union",4,0]],"scan":[[4,12]],"server_calls":"4/5"}
+{"series":"whole","case":"W8 omit drop_mid top 3","unions":[[" Distributed Union",1,5],["Local Distributed Union",1,0]],"scan":[[1,3]],"server_calls":"1/5"}
+{"series":"whole","case":"W8 omit drop_range top 1","unions":[[" Distributed Union",1,5],["Local Distributed Union",5,0]],"scan":[[5,15]],"server_calls":"5/5"}
+{"series":"whole","case":"W8 omit drop_range top 2","unions":[[" Distributed Union",1,5],["Local Distributed Union",3,0]],"scan":[[3,9]],"server_calls":"3/5"}
+{"series":"whole","case":"W8 omit drop_range top 3","unions":[[" Distributed Union",1,5],["Local Distributed Union",4,0]],"scan":[[4,12]],"server_calls":"4/5"}
+{"series":"whole","case":"W8 omit residual top 1","unions":[[" Distributed Union",1,5],["Local Distributed Union",5,0]],"scan":[[5,15]],"server_calls":"5/5"}
+{"series":"whole","case":"W8 omit residual top 2","unions":[[" Distributed Union",1,5],["Local Distributed Union",2,0]],"scan":[[2,6]],"server_calls":"2/5"}
+{"series":"whole","case":"W8 omit residual top 3","unions":[[" Distributed Union",1,5],["Local Distributed Union",4,0]],"scan":[[4,12]],"server_calls":"4/5"}
+{"series":"whole","case":"W8 TRUE none top 1","unions":[[" Distributed Union",1,8],["Local Distributed Union",6,0]],"scan":[[6,18]],"server_calls":"6/8"}
+{"series":"whole","case":"W8 TRUE none top 2","unions":[[" Distributed Union",1,8],["Local Distributed Union",5,0]],"scan":[[5,15]],"server_calls":"5/8"}
+{"series":"whole","case":"W8 TRUE none top 3","unions":[[" Distributed Union",1,8],["Local Distributed Union",5,0]],"scan":[[5,15]],"server_calls":"5/8"}
+{"series":"whole","case":"W8 TRUE true top 1","unions":[[" Distributed Union",1,8],["Local Distributed Union",8,0]],"scan":[[8,24]],"server_calls":"8/8"}
+{"series":"whole","case":"W8 TRUE true top 2","unions":[[" Distributed Union",1,8],["Local Distributed Union",6,0]],"scan":[[6,18]],"server_calls":"6/8"}
+{"series":"whole","case":"W8 TRUE true top 3","unions":[[" Distributed Union",1,8],["Local Distributed Union",4,0]],"scan":[[4,12]],"server_calls":"4/8"}
+{"series":"whole","case":"W8 TRUE exact top 1","unions":[[" Distributed Union",1,8],["Local Distributed Union",2,0]],"scan":[[2,6]],"server_calls":"2/8"}
+{"series":"whole","case":"W8 TRUE exact top 2","unions":[[" Distributed Union",1,8],["Local Distributed Union",6,0]],"scan":[[6,18]],"server_calls":"6/8"}
+{"series":"whole","case":"W8 TRUE exact top 3","unions":[[" Distributed Union",1,8],["Local Distributed Union",1,0]],"scan":[[1,3]],"server_calls":"1/8"}
+{"series":"whole","case":"W8 TRUE drop_first top 1","unions":[[" Distributed Union",1,8],["Local Distributed Union",8,0]],"scan":[[8,24]],"server_calls":"8/8"}
+{"series":"whole","case":"W8 TRUE drop_first top 3","unions":[[" Distributed Union",1,8],["Local Distributed Union",6,0]],"scan":[[6,18]],"server_calls":"6/8"}
+{"series":"whole","case":"W8 TRUE drop_last top 1","unions":[[" Distributed Union",1,8],["Local Distributed Union",7,0]],"scan":[[7,21]],"server_calls":"7/8"}
+{"series":"whole","case":"W8 TRUE drop_last top 2","unions":[[" Distributed Union",1,8],["Local Distributed Union",7,0]],"scan":[[7,21]],"server_calls":"7/8"}
+{"series":"whole","case":"W8 TRUE drop_last top 3","unions":[[" Distributed Union",1,8],["Local Distributed Union",5,0]],"scan":[[5,15]],"server_calls":"5/8"}
+{"series":"whole","case":"W8 TRUE drop_mid top 1","unions":[[" Distributed Union",1,8],["Local Distributed Union",8,0]],"scan":[[8,24]],"server_calls":"8/8"}
+{"series":"whole","case":"W8 TRUE drop_mid top 2","unions":[[" Distributed Union",1,8],["Local Distributed Union",8,0]],"scan":[[8,24]],"server_calls":"8/8"}
+{"series":"whole","case":"W8 TRUE drop_mid top 3","unions":[[" Distributed Union",1,8],["Local Distributed Union",8,0]],"scan":[[8,24]],"server_calls":"8/8"}
+{"series":"whole","case":"W8 TRUE drop_range top 1","unions":[[" Distributed Union",1,8],["Local Distributed Union",7,0]],"scan":[[7,21]],"server_calls":"7/8"}
+{"series":"whole","case":"W8 TRUE drop_range top 2","unions":[[" Distributed Union",1,8],["Local Distributed Union",7,0]],"scan":[[7,21]],"server_calls":"7/8"}
+{"series":"whole","case":"W8 TRUE drop_range top 3","unions":[[" Distributed Union",1,8],["Local Distributed Union",2,0]],"scan":[[2,6]],"server_calls":"2/8"}
+{"series":"whole","case":"W8 TRUE residual top 2","unions":[[" Distributed Union",1,8],["Local Distributed Union",7,0]],"scan":[[7,21]],"server_calls":"7/8"}
+{"series":"whole","case":"W8 TRUE residual top 3","unions":[[" Distributed Union",1,8],["Local Distributed Union",8,0]],"scan":[[8,24]],"server_calls":"8/8"}
+{"series":"whole","case":"W8 FALSE none top 1","unions":[[" Distributed Union",1,8],["Local Distributed Union",1,0]],"scan":[[1,3]],"server_calls":"1/8"}
+{"series":"whole","case":"W8 FALSE none top 3","unions":[[" Distributed Union",1,8],["Local Distributed Union",3,0]],"scan":[[3,9]],"server_calls":"3/8"}
+{"series":"whole","case":"W8 FALSE true top 1","unions":[[" Distributed Union",1,8],["Local Distributed Union",8,0]],"scan":[[8,24]],"server_calls":"8/8"}
+{"series":"whole","case":"W8 FALSE true top 3","unions":[[" Distributed Union",1,8],["Local Distributed Union",5,0]],"scan":[[5,15]],"server_calls":"5/8"}
+{"series":"whole","case":"W8 FALSE exact top 1","unions":[[" Distributed Union",1,8],["Local Distributed Union",6,0]],"scan":[[6,18]],"server_calls":"6/8"}
+{"series":"whole","case":"W8 FALSE exact top 3","unions":[[" Distributed Union",1,8],["Local Distributed Union",2,0]],"scan":[[2,6]],"server_calls":"2/8"}
+{"series":"whole","case":"W8 FALSE drop_first top 1","unions":[[" Distributed Union",1,8],["Local Distributed Union",7,0]],"scan":[[7,21]],"server_calls":"7/8"}
+{"series":"whole","case":"W8 FALSE drop_first top 2","unions":[[" Distributed Union",1,8],["Local Distributed Union",8,0]],"scan":[[8,24]],"server_calls":"8/8"}
+{"series":"whole","case":"W8 FALSE drop_last top 1","unions":[[" Distributed Union",1,8],["Local Distributed Union",4,0]],"scan":[[4,12]],"server_calls":"4/8"}
+{"series":"whole","case":"W8 FALSE drop_last top 2","unions":[[" Distributed Union",1,8],["Local Distributed Union",5,0]],"scan":[[5,15]],"server_calls":"5/8"}
+{"series":"whole","case":"W8 FALSE drop_last top 3","unions":[[" Distributed Union",1,8],["Local Distributed Union",2,0]],"scan":[[2,6]],"server_calls":"2/8"}
+{"series":"whole","case":"W8 FALSE drop_mid top 1","unions":[[" Distributed Union",1,8],["Local Distributed Union",6,0]],"scan":[[6,18]],"server_calls":"6/8"}
+{"series":"whole","case":"W8 FALSE drop_mid top 2","unions":[[" Distributed Union",1,8],["Local Distributed Union",3,0]],"scan":[[3,9]],"server_calls":"3/8"}
+{"series":"whole","case":"W8 FALSE drop_range top 1","unions":[[" Distributed Union",1,8],["Local Distributed Union",1,0]],"scan":[[1,3]],"server_calls":"1/8"}
+{"series":"whole","case":"W8 FALSE drop_range top 2","unions":[[" Distributed Union",1,8],["Local Distributed Union",7,0]],"scan":[[7,21]],"server_calls":"7/8"}
+{"series":"whole","case":"W8 FALSE drop_range top 3","unions":[[" Distributed Union",1,8],["Local Distributed Union",2,0]],"scan":[[2,6]],"server_calls":"2/8"}
+{"series":"whole","case":"W8 FALSE residual top 2","unions":[[" Distributed Union",1,8],["Local Distributed Union",7,0]],"scan":[[7,21]],"server_calls":"7/8"}
+{"series":"whole","case":"W8 FALSE residual top 3","unions":[[" Distributed Union",1,8],["Local Distributed Union",7,0]],"scan":[[7,21]],"server_calls":"7/8"}
+{"series":"whole","case":"W32 omit none top 1","unions":[[" Distributed Union",1,5],["Local Distributed Union",4,0]],"scan":[[4,12]],"server_calls":"4/5"}
+{"series":"whole","case":"W32 omit none top 2","unions":[[" Distributed Union",1,5],["Local Distributed Union",2,0]],"scan":[[2,6]],"server_calls":"2/5"}
+{"series":"whole","case":"W32 omit none top 3","unions":[[" Distributed Union",1,5],["Local Distributed Union",4,0]],"scan":[[4,12]],"server_calls":"4/5"}
+{"series":"whole","case":"W32 omit true top 1","unions":[[" Distributed Union",1,5],["Local Distributed Union",4,0]],"scan":[[4,12]],"server_calls":"4/5"}
+{"series":"whole","case":"W32 omit true top 2","unions":[[" Distributed Union",1,5],["Local Distributed Union",3,0]],"scan":[[3,9]],"server_calls":"3/5"}
+{"series":"whole","case":"W32 omit true top 3","unions":[[" Distributed Union",1,5],["Local Distributed Union",1,0]],"scan":[[1,3]],"server_calls":"1/5"}
+{"series":"whole","case":"W32 omit exact top 1","unions":[[" Distributed Union",1,5],["Local Distributed Union",3,0]],"scan":[[3,9]],"server_calls":"3/5"}
+{"series":"whole","case":"W32 omit exact top 2","unions":[[" Distributed Union",1,5],["Local Distributed Union",5,0]],"scan":[[5,15]],"server_calls":"5/5"}
+{"series":"whole","case":"W32 omit exact top 3","unions":[[" Distributed Union",1,5],["Local Distributed Union",4,0]],"scan":[[4,12]],"server_calls":"4/5"}
+{"series":"whole","case":"W32 omit drop_first top 1","unions":[[" Distributed Union",1,5],["Local Distributed Union",3,0]],"scan":[[3,9]],"server_calls":"3/5"}
+{"series":"whole","case":"W32 omit drop_first top 2","unions":[[" Distributed Union",1,5],["Local Distributed Union",3,0]],"scan":[[3,9]],"server_calls":"3/5"}
+{"series":"whole","case":"W32 omit drop_first top 3","unions":[[" Distributed Union",1,5],["Local Distributed Union",1,0]],"scan":[[1,3]],"server_calls":"1/5"}
+{"series":"whole","case":"W32 omit drop_last top 2","unions":[[" Distributed Union",1,5],["Local Distributed Union",2,0]],"scan":[[2,6]],"server_calls":"2/5"}
+{"series":"whole","case":"W32 omit drop_last top 3","unions":[[" Distributed Union",1,5],["Local Distributed Union",3,0]],"scan":[[3,9]],"server_calls":"3/5"}
+{"series":"whole","case":"W32 omit drop_mid top 1","unions":[[" Distributed Union",1,5],["Local Distributed Union",4,0]],"scan":[[4,12]],"server_calls":"4/5"}
+{"series":"whole","case":"W32 omit drop_mid top 2","unions":[[" Distributed Union",1,5],["Local Distributed Union",2,0]],"scan":[[2,6]],"server_calls":"2/5"}
+{"series":"whole","case":"W32 omit drop_range top 3","unions":[[" Distributed Union",1,5],["Local Distributed Union",2,0]],"scan":[[2,6]],"server_calls":"2/5"}
+{"series":"whole","case":"W32 omit residual top 1","unions":[[" Distributed Union",1,5],["Local Distributed Union",4,0]],"scan":[[4,12]],"server_calls":"4/5"}
+{"series":"whole","case":"W32 omit residual top 2","unions":[[" Distributed Union",1,5],["Local Distributed Union",5,0]],"scan":[[5,15]],"server_calls":"5/5"}
+{"series":"whole","case":"W32 omit residual top 3","unions":[[" Distributed Union",1,5],["Local Distributed Union",1,0]],"scan":[[1,3]],"server_calls":"1/5"}
+{"series":"whole","case":"W32 TRUE none top 1","unions":[[" Distributed Union",1,32],["Local Distributed Union",11,0]],"scan":[[11,33]],"server_calls":"11/32"}
+{"series":"whole","case":"W32 TRUE none top 2","unions":[[" Distributed Union",1,32],["Local Distributed Union",31,0]],"scan":[[31,93]],"server_calls":"31/32"}
+{"series":"whole","case":"W32 TRUE none top 3","unions":[[" Distributed Union",1,32],["Local Distributed Union",23,0]],"scan":[[23,69]],"server_calls":"23/32"}
+{"series":"whole","case":"W32 TRUE true top 1","unions":[[" Distributed Union",1,32],["Local Distributed Union",32,0]],"scan":[[32,96]],"server_calls":"32/32"}
+{"series":"whole","case":"W32 TRUE true top 2","unions":[[" Distributed Union",1,32],["Local Distributed Union",9,0]],"scan":[[9,27]],"server_calls":"9/32"}
+{"series":"whole","case":"W32 TRUE true top 3","unions":[[" Distributed Union",1,32],["Local Distributed Union",31,0]],"scan":[[31,93]],"server_calls":"31/32"}
+{"series":"whole","case":"W32 TRUE exact top 1","unions":[[" Distributed Union",1,32],["Local Distributed Union",32,0]],"scan":[[32,96]],"server_calls":"32/32"}
+{"series":"whole","case":"W32 TRUE exact top 2","unions":[[" Distributed Union",1,32],["Local Distributed Union",6,0]],"scan":[[6,18]],"server_calls":"6/32"}
+{"series":"whole","case":"W32 TRUE exact top 3","unions":[[" Distributed Union",1,32],["Local Distributed Union",1,0]],"scan":[[1,3]],"server_calls":"1/32"}
+{"series":"whole","case":"W32 TRUE drop_first top 1","unions":[[" Distributed Union",1,32],["Local Distributed Union",19,0]],"scan":[[19,57]],"server_calls":"19/32"}
+{"series":"whole","case":"W32 TRUE drop_first top 2","unions":[[" Distributed Union",1,32],["Local Distributed Union",2,0]],"scan":[[2,6]],"server_calls":"2/32"}
+{"series":"whole","case":"W32 TRUE drop_first top 3","unions":[[" Distributed Union",1,32],["Local Distributed Union",32,0]],"scan":[[32,96]],"server_calls":"32/32"}
+{"series":"whole","case":"W32 TRUE drop_last top 1","unions":[[" Distributed Union",1,32],["Local Distributed Union",2,0]],"scan":[[2,6]],"server_calls":"2/32"}
+{"series":"whole","case":"W32 TRUE drop_last top 2","unions":[[" Distributed Union",1,32],["Local Distributed Union",11,0]],"scan":[[11,33]],"server_calls":"11/32"}
+{"series":"whole","case":"W32 TRUE drop_last top 3","unions":[[" Distributed Union",1,32],["Local Distributed Union",8,0]],"scan":[[8,24]],"server_calls":"8/32"}
+{"series":"whole","case":"W32 TRUE drop_mid top 1","unions":[[" Distributed Union",1,32],["Local Distributed Union",8,0]],"scan":[[8,24]],"server_calls":"8/32"}
+{"series":"whole","case":"W32 TRUE drop_mid top 2","unions":[[" Distributed Union",1,32],["Local Distributed Union",13,0]],"scan":[[13,39]],"server_calls":"13/32"}
+{"series":"whole","case":"W32 TRUE drop_mid top 3","unions":[[" Distributed Union",1,32],["Local Distributed Union",12,0]],"scan":[[12,36]],"server_calls":"12/32"}
+{"series":"whole","case":"W32 TRUE drop_range top 1","unions":[[" Distributed Union",1,31],["Local Distributed Union",31,0]],"scan":[[31,93]],"server_calls":"31/31"}
+{"series":"whole","case":"W32 TRUE drop_range top 2","unions":[[" Distributed Union",1,31],["Local Distributed Union",9,0]],"scan":[[9,27]],"server_calls":"9/31"}
+{"series":"whole","case":"W32 TRUE drop_range top 3","unions":[[" Distributed Union",1,31],["Local Distributed Union",29,0]],"scan":[[29,87]],"server_calls":"29/31"}
+{"series":"whole","case":"W32 TRUE residual top 1","unions":[[" Distributed Union",1,32],["Local Distributed Union",12,0]],"scan":[[12,36]],"server_calls":"12/32"}
+{"series":"whole","case":"W32 TRUE residual top 2","unions":[[" Distributed Union",1,32],["Local Distributed Union",13,0]],"scan":[[13,39]],"server_calls":"13/32"}
+{"series":"whole","case":"W32 TRUE residual top 3","unions":[[" Distributed Union",1,32],["Local Distributed Union",7,0]],"scan":[[7,21]],"server_calls":"7/32"}
+{"series":"whole","case":"W32 FALSE none top 1","unions":[[" Distributed Union",1,32],["Local Distributed Union",17,0]],"scan":[[17,51]],"server_calls":"17/32"}
+{"series":"whole","case":"W32 FALSE none top 2","unions":[[" Distributed Union",1,32],["Local Distributed Union",21,0]],"scan":[[21,63]],"server_calls":"21/32"}
+{"series":"whole","case":"W32 FALSE none top 3","unions":[[" Distributed Union",1,32],["Local Distributed Union",18,0]],"scan":[[18,54]],"server_calls":"18/32"}
+{"series":"whole","case":"W32 FALSE true top 1","unions":[[" Distributed Union",1,32],["Local Distributed Union",9,0]],"scan":[[9,27]],"server_calls":"9/32"}
+{"series":"whole","case":"W32 FALSE true top 2","unions":[[" Distributed Union",1,32],["Local Distributed Union",24,0]],"scan":[[24,72]],"server_calls":"24/32"}
+{"series":"whole","case":"W32 FALSE true top 3","unions":[[" Distributed Union",1,32],["Local Distributed Union",11,0]],"scan":[[11,33]],"server_calls":"11/32"}
+{"series":"whole","case":"W32 FALSE exact top 1","unions":[[" Distributed Union",1,32],["Local Distributed Union",22,0]],"scan":[[22,66]],"server_calls":"22/32"}
+{"series":"whole","case":"W32 FALSE exact top 2","unions":[[" Distributed Union",1,32],["Local Distributed Union",28,0]],"scan":[[28,84]],"server_calls":"28/32"}
+{"series":"whole","case":"W32 FALSE exact top 3","unions":[[" Distributed Union",1,32],["Local Distributed Union",6,0]],"scan":[[6,18]],"server_calls":"6/32"}
+{"series":"whole","case":"W32 FALSE drop_first top 2","unions":[[" Distributed Union",1,32],["Local Distributed Union",32,0]],"scan":[[32,96]],"server_calls":"32/32"}
+{"series":"whole","case":"W32 FALSE drop_first top 3","unions":[[" Distributed Union",1,32],["Local Distributed Union",18,0]],"scan":[[18,54]],"server_calls":"18/32"}
+{"series":"whole","case":"W32 FALSE drop_last top 1","unions":[[" Distributed Union",1,32],["Local Distributed Union",20,0]],"scan":[[20,60]],"server_calls":"20/32"}
+{"series":"whole","case":"W32 FALSE drop_last top 2","unions":[[" Distributed Union",1,32],["Local Distributed Union",4,0]],"scan":[[4,12]],"server_calls":"4/32"}
+{"series":"whole","case":"W32 FALSE drop_last top 3","unions":[[" Distributed Union",1,32],["Local Distributed Union",29,0]],"scan":[[29,87]],"server_calls":"29/32"}
+{"series":"whole","case":"W32 FALSE drop_mid top 1","unions":[[" Distributed Union",1,32],["Local Distributed Union",24,0]],"scan":[[24,72]],"server_calls":"24/32"}
+{"series":"whole","case":"W32 FALSE drop_mid top 2","unions":[[" Distributed Union",1,32],["Local Distributed Union",32,0]],"scan":[[32,96]],"server_calls":"32/32"}
+{"series":"whole","case":"W32 FALSE drop_mid top 3","unions":[[" Distributed Union",1,32],["Local Distributed Union",27,0]],"scan":[[27,81]],"server_calls":"27/32"}
+{"series":"whole","case":"W32 FALSE drop_range top 1","unions":[[" Distributed Union",1,31],["Local Distributed Union",1,0]],"scan":[[1,3]],"server_calls":"1/31"}
+{"series":"whole","case":"W32 FALSE drop_range top 2","unions":[[" Distributed Union",1,31],["Local Distributed Union",3,0]],"scan":[[3,9]],"server_calls":"3/31"}
+{"series":"whole","case":"W32 FALSE drop_range top 3","unions":[[" Distributed Union",1,31],["Local Distributed Union",2,0]],"scan":[[2,6]],"server_calls":"2/31"}
+{"series":"whole","case":"W32 FALSE residual top 1","unions":[[" Distributed Union",1,32],["Local Distributed Union",27,0]],"scan":[[27,81]],"server_calls":"27/32"}
+{"series":"whole","case":"W32 FALSE residual top 2","unions":[[" Distributed Union",1,32],["Local Distributed Union",12,0]],"scan":[[12,36]],"server_calls":"12/32"}
+{"series":"whole","case":"W32 FALSE residual top 3","unions":[[" Distributed Union",1,32],["Local Distributed Union",6,0]],"scan":[[6,18]],"server_calls":"6/32"}
+{"series":"bytes","case":"loaded 8192 64 SUM(V) 2.1","executions":4,"scanned":8192}
+{"series":"bytes","case":"loaded 8192 64 SUM(V) 2.2","executions":4,"scanned":8192}
+{"series":"bytes","case":"loaded 8192 64 SUM(LENGTH(P)) 2.1","executions":4,"scanned":8192}
+{"series":"bytes","case":"loaded 8192 64 SUM(LENGTH(P)) 2.2","executions":4,"scanned":8192}
+{"series":"bytes","case":"loaded 65536 64 SUM(V) 2.1","executions":1,"scanned":1024}
+{"series":"bytes","case":"loaded 65536 64 SUM(V) 2.2","executions":1,"scanned":1024}
+{"series":"bytes","case":"loaded 65536 64 SUM(LENGTH(P)) 2.1","executions":1,"scanned":1024}
+{"series":"bytes","case":"loaded 65536 64 SUM(LENGTH(P)) 2.2","executions":1,"scanned":1024}
+{"series":"bytes","case":"compacted 1024 16 SUM(V) 1.1","executions":2,"scanned":16384}
+{"series":"bytes","case":"compacted 1024 16 SUM(V) 1.2","executions":2,"scanned":16384}
+{"series":"bytes","case":"compacted 1024 16 SUM(LENGTH(P)) 1.1","executions":2,"scanned":16384}
+{"series":"bytes","case":"compacted 1024 16 SUM(LENGTH(P)) 1.2","executions":2,"scanned":16384}
+{"series":"bytes","case":"compacted 1024 16 SUM(V) 2.1","executions":1,"scanned":16384}
+{"series":"bytes","case":"compacted 1024 16 SUM(V) 2.2","executions":1,"scanned":16384}
+{"series":"bytes","case":"compacted 1024 16 SUM(LENGTH(P)) 2.1","executions":1,"scanned":16384}
+{"series":"bytes","case":"compacted 1024 16 SUM(LENGTH(P)) 2.2","executions":1,"scanned":16384}
+{"series":"bytes","case":"compacted 1024 64 SUM(V) 1.1","executions":3,"scanned":65536}
+{"series":"bytes","case":"compacted 1024 64 SUM(V) 1.2","executions":3,"scanned":65536}
+{"series":"bytes","case":"compacted 1024 64 SUM(LENGTH(P)) 1.1","executions":3,"scanned":65536}
+{"series":"bytes","case":"compacted 1024 64 SUM(LENGTH(P)) 1.2","executions":3,"scanned":65536}
+{"series":"bytes","case":"compacted 1024 64 SUM(V) 2.1","executions":1,"scanned":65536}
+{"series":"bytes","case":"compacted 1024 64 SUM(V) 2.2","executions":1,"scanned":65536}
+{"series":"bytes","case":"compacted 1024 64 SUM(LENGTH(P)) 2.1","executions":1,"scanned":65536}
+{"series":"bytes","case":"compacted 1024 64 SUM(LENGTH(P)) 2.2","executions":1,"scanned":65536}
+{"series":"bytes","case":"compacted 8192 16 SUM(V) 1.1","executions":1,"scanned":2048}
+{"series":"bytes","case":"compacted 8192 16 SUM(V) 1.2","executions":1,"scanned":2048}
+{"series":"bytes","case":"compacted 8192 16 SUM(LENGTH(P)) 1.1","executions":1,"scanned":2048}
+{"series":"bytes","case":"compacted 8192 16 SUM(LENGTH(P)) 1.2","executions":1,"scanned":2048}
+{"series":"bytes","case":"compacted 8192 16 SUM(V) 2.1","executions":1,"scanned":2048}
+{"series":"bytes","case":"compacted 8192 16 SUM(V) 2.2","executions":1,"scanned":2048}
+{"series":"bytes","case":"compacted 8192 16 SUM(LENGTH(P)) 2.1","executions":1,"scanned":2048}
+{"series":"bytes","case":"compacted 8192 16 SUM(LENGTH(P)) 2.2","executions":1,"scanned":2048}
+{"series":"bytes","case":"compacted 8192 64 SUM(V) 2.1","executions":1,"scanned":8192}
+{"series":"bytes","case":"compacted 8192 64 SUM(V) 2.2","executions":1,"scanned":8192}
+{"series":"bytes","case":"compacted 8192 64 SUM(LENGTH(P)) 2.1","executions":1,"scanned":8192}
+{"series":"bytes","case":"compacted 8192 64 SUM(LENGTH(P)) 2.2","executions":1,"scanned":8192}
+{"series":"bytes","case":"compacted 65536 16 SUM(V) 2.1","executions":2,"scanned":256}
+{"series":"bytes","case":"compacted 65536 16 SUM(V) 2.2","executions":2,"scanned":256}
+{"series":"bytes","case":"compacted 65536 16 SUM(LENGTH(P)) 2.1","executions":2,"scanned":256}
+{"series":"bytes","case":"compacted 65536 16 SUM(LENGTH(P)) 2.2","executions":2,"scanned":256}
+{"series":"bytes","case":"compacted 65536 64 SUM(V) 1.1","executions":4,"scanned":1024}
+{"series":"bytes","case":"compacted 65536 64 SUM(V) 1.2","executions":4,"scanned":1024}
+{"series":"bytes","case":"compacted 65536 64 SUM(LENGTH(P)) 1.1","executions":4,"scanned":1024}
+{"series":"bytes","case":"compacted 65536 64 SUM(LENGTH(P)) 1.2","executions":4,"scanned":1024}
+{"series":"bytes","case":"compacted 65536 64 SUM(V) 2.1","executions":3,"scanned":1024}
+{"series":"bytes","case":"compacted 65536 64 SUM(V) 2.2","executions":3,"scanned":1024}
+{"series":"bytes","case":"compacted 65536 64 SUM(LENGTH(P)) 2.1","executions":3,"scanned":1024}
+{"series":"bytes","case":"compacted 65536 64 SUM(LENGTH(P)) 2.2","executions":3,"scanned":1024}
