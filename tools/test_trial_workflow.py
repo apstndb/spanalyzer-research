@@ -361,6 +361,25 @@ class Measurement(unittest.TestCase):
         self.assertEqual(result["totals"]["raw_cents"], 0.25)
         self.assertTrue(result["includes_coordinator"])
 
+    def test_measure_distinguishes_missing_duration_from_reported_zero(self):
+        # The SDK reports zero in both cases. Only the worker needs a raw read.
+        worker = self.source.run("worker", "run-1")
+        coordinator = self.source.run("lead", "turn")
+        del worker["durationMs"]
+        for raw, reported, total in (({}, 1, None), ({"durationMs": 0}, 2, 1400)):
+            with self.subTest(raw=raw):
+                live = trials.Live("fake", None, None)
+                live.project = self.source.project
+                live.usage = self.source.usage
+                live.run = Mock(side_effect=[dict(worker, durationMs=0), coordinator])
+                live.reference.run = Mock(return_value={**worker, **raw})
+
+                report = batch.summarize(live, self.manifest, self.assessment)
+                self.assertEqual(report["runs"][0]["duration_ms"], raw.get("durationMs"))
+                self.assertEqual(report["totals"]["duration_ms_reported"], reported)
+                self.assertEqual(report["totals"]["duration_ms"], total)
+                live.reference.run.assert_called_once_with("worker", "run-1")
+
     def test_disjoint_checks_preserve_each_acceptance_time(self):
         pin = dict(self.manifest["jobs"][0], run="run-2", artifact="later.json")
         self.manifest["jobs"].append(pin)
