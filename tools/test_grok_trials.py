@@ -182,14 +182,20 @@ class LiveTests(unittest.TestCase):
         self.job = dict(agent="bc-worker", run="earlier", artifact="trial.json")
         self.pin = dict(self.job, sha256=sha256(self.blob).hexdigest())
         self.row = dict(id="bc-worker", status="IDLE", latestRunId="later")
+        self.info = encoded(dict(id="project", status="ACTIVE", coordinatorAgentId="lead"))
+        self.worker = SimpleNamespace(agent_id="bc-worker", status=None,
+                                      lifecycle_status="IDLE", latest_run_id="later")
         self.detail = SimpleNamespace(id="earlier", agent_id="bc-worker", status="finished",
-                                      result=self.pin["sha256"] + "  trial.json")
+                                      result=self.pin["sha256"] + "  trial.json",
+                                      created_at="2026-12-19T00:00:00Z",
+                                      updated_at="2026-12-19T00:00:01Z", duration_ms=980)
         self.projects = Mock(spec=["get", "list_agents"])
         self.projects.get.return_value = SimpleNamespace(
             id="project", status="ACTIVE", coordinator_agent_id="lead")
         self.projects.list_agents.return_value = SimpleNamespace(
-            items=[SimpleNamespace(agent_id="bc-worker")], next_cursor=None)
-        self.agents = Mock(spec=["get_run", "resume"])
+            items=[self.worker], next_cursor=None)
+        self.agents = Mock(spec=["get", "get_run", "resume"])
+        self.agents.get.return_value = self.worker
         self.agents.get_run.return_value = self.detail
         self.handle = Mock(spec=["list_artifacts"])
         self.handle.list_artifacts.return_value = [SimpleNamespace(path="results/x&y/trial.json")]
@@ -198,51 +204,147 @@ class LiveTests(unittest.TestCase):
         self.fetch = Mock(side_effect=AssertionError("unexpected HTTP request"))
         self.source = trials.Live("fake", self.client, self.projects, self.fetch)
         self.headers = {"Authorization": "Bearer fake"}
-        self.project = trials.inventory(self.source, "project", lifecycle=False)
+        self.project = trials.inventory(self.source, "project")
 
-    def test_inventory_reads_lifecycle_and_latest_run_from_rest(self):
-        self.fetch.side_effect = [encoded(dict(items=[], nextCursor="p/2")),
-                                  encoded(dict(items=[self.row]))]
-        project = trials.inventory(self.source, "project")
-        self.assertEqual(project["workers"], {"bc-worker": {"status": "IDLE", "latest": "later"}})
-        self.assertEqual(self.fetch.call_args_list, [
-            call("api.cursor.com", "/v1/projects/project/agents", self.headers),
-            call("api.cursor.com", "/v1/projects/project/agents?cursor=p%2F2", self.headers)])
+    def test_inventory_reads_cloud_lifecycle_and_latest_run_from_sdk(self):
+        for state in ("IDLE", "ACTIVE", "ARCHIVED", None):
+            self.worker.lifecycle_status = state
+            self.worker.status = "finished"
+            project = trials.inventory(self.source, "project")
+            self.assertEqual(project["workers"], {"bc-worker": {"status": state, "latest": "later"}})
         self.projects.get.assert_called_with("project", api_key="fake", client=self.client)
         self.projects.get.return_value.id = "different"
         with self.assertRaises(trials.TrialError):
             trials.inventory(self.source, "project")
+        self.fetch.assert_not_called()
 
-    def test_membership_uses_paged_sdk_ids_only(self):
+    def test_old_sdk_reports_upgrade_instead_of_using_rest(self):
+        del self.worker.lifecycle_status
+        with self.assertRaisesRegex(trials.TrialError, "cursor-sdk==1[.]7[.]0"):
+            trials.inventory(self.source, "project")
+        for name in ("created_at", "updated_at", "duration_ms"):
+            fields = vars(self.detail).copy()
+            del fields[name]
+            self.agents.get_run.return_value = SimpleNamespace(**fields)
+            with self.subTest(missing=name), self.assertRaisesRegex(trials.TrialError, "cursor-sdk==1[.]7[.]0"):
+                trials.status(self.source, self.project, [self.job])
+        self.fetch.assert_not_called()
+
+    def test_idle_rechecks_worker_and_pinned_run_without_rest(self):
+        self.detail.id = "later"
+        self.assertEqual(trials.idle_run(self.source, self.project, "bc-worker")["updatedAt"],
+                         self.detail.updated_at)
+        self.agents.get.assert_called_once_with("bc-worker", api_key="fake")
+        self.agents.get_run.assert_called_once_with("later", {
+            "runtime": "cloud", "agentId": "bc-worker", "apiKey": "fake"})
+        for change in (dict(lifecycle_status="ACTIVE"), dict(lifecycle_status=None),
+                       dict(latest_run_id="new"), dict(agent_id="bc-other")):
+            self.agents.get.return_value = SimpleNamespace(**{**vars(self.worker), **change})
+            self.assertIsNone(trials.idle_run(self.source, self.project, "bc-worker"))
+        self.assertEqual(self.agents.get_run.call_count, 1)
+        self.agents.get.return_value = self.worker
+        for change in (dict(status="running"), dict(updated_at=None)):
+            self.agents.get_run.return_value = SimpleNamespace(**{**vars(self.detail), **change})
+            self.assertIsNone(trials.idle_run(self.source, self.project, "bc-worker"))
+        self.fetch.assert_not_called()
+
+    def test_idle_worker_with_failed_latest_run_is_unavailable(self):
+        # The SDK returns an empty result where REST can omit the field.
+        self.detail.id, self.detail.status, self.detail.result = "later", "error", ""
+        self.assertIsNone(trials.idle_run(self.source, self.project, "bc-worker"))
+        self.fetch.assert_not_called()
+        self.fetch.side_effect = [encoded(dict(agentId="bc-worker", id="later", status="ERROR",
+                                               createdAt=self.detail.created_at, updatedAt=self.detail.updated_at))]
+        row, = trials.status(self.source, self.project, [dict(self.job, run="later")])["runs"]
+        self.assertEqual(row["status"], "ERROR")
+        self.assertFalse(row["has_result"])
+
+    def test_reference_inventory_is_independent_and_paged(self):
+        self.fetch.side_effect = [self.info, encoded(dict(items=[], nextCursor="p/2")),
+                                  encoded(dict(items=[self.row]))]
+        self.assertEqual(trials.inventory(self.source.reference, "project"), self.project)
+        self.assertEqual(self.fetch.call_args_list, [
+            call("api.cursor.com", "/v1/projects/project", self.headers),
+            call("api.cursor.com", "/v1/projects/project/agents", self.headers),
+            call("api.cursor.com", "/v1/projects/project/agents?cursor=p%2F2", self.headers)])
+        self.assertEqual(self.projects.list_agents.call_count, 1)  # setUp only
+
+    def test_membership_uses_paged_sdk(self):
         page = self.projects.list_agents.return_value
         empty = SimpleNamespace(items=[], next_cursor="p/2")
         self.projects.list_agents.side_effect = [empty, page]
-        self.assertIn("bc-worker", trials.inventory(self.source, "project", lifecycle=False)["workers"])
+        self.assertIn("bc-worker", trials.inventory(self.source, "project")["workers"])
         self.projects.list_agents.assert_called_with("project", cursor="p/2", api_key="fake",
                                                      client=self.client)
         for pages in ([empty, empty], [SimpleNamespace(items=page.items, next_cursor="next"), page]):
             self.projects.list_agents.side_effect = pages
             with self.assertRaises(trials.TrialError):
-                trials.inventory(self.source, "project", lifecycle=False)
+                trials.inventory(self.source, "project")
         self.fetch.assert_not_called()
 
-    def test_one_snapshot_preserves_exact_state_and_times(self):
-        for state in ("CREATING", "RUNNING", "WAITING_FOR_BACKGROUND_WORK", "FINISHED",
-                      "ERROR", "CANCELLED", "EXPIRED", "FUTURE_STATE"):
-            self.fetch.side_effect = [encoded(dict(
-                agentId="bc-worker", id="earlier", status=state, createdAt="a", updatedAt="b"))]
+    def test_unambiguous_status_and_positive_duration_use_only_sdk(self):
+        for state in ("finished", "cancelled", "expired"):
+            self.detail.status = state
             row, = trials.status(self.source, self.project, [self.job])["runs"]
-            self.assertEqual(row, dict(self.job, status=state, has_result=False, created="a", updated="b"))
-            self.fetch.assert_called_once_with("api.cursor.com", "/v1/agents/bc-worker/runs/earlier",
-                                               self.headers)
-            self.fetch.reset_mock()
-        self.agents.get_run.assert_not_called()
+            self.assertEqual(row, dict(self.job, status=state.upper(), has_result=True,
+                                       created=self.detail.created_at, updated=self.detail.updated_at))
+        self.detail.status = "finished"
+        measured = trials.run_detail(self.source, self.job, exact_duration=True)
+        self.assertEqual(measured["durationMs"], 980)
+        self.assertEqual(measured["updatedAt"], self.detail.updated_at)
+        self.fetch.assert_not_called()
+
+    def test_ambiguous_status_replaces_the_entire_snapshot(self):
+        for projected, states in (("running", ("CREATING", "RUNNING", "WAITING_FOR_BACKGROUND_WORK",
+                                              "FINISHED")),
+                                  ("error", ("ERROR", "FUTURE_STATE"))):
+            self.detail.status = projected
+            for state in states:
+                self.fetch.side_effect = [encoded(dict(
+                    agentId="bc-worker", id="earlier", status=state, createdAt="a", updatedAt="b"))]
+                row, = trials.status(self.source, self.project, [self.job])["runs"]
+                self.assertEqual(row, dict(self.job, status=state, has_result=False, created="a", updated="b"))
+                self.fetch.assert_called_once_with("api.cursor.com", "/v1/agents/bc-worker/runs/earlier",
+                                                   self.headers)
+                self.fetch.reset_mock()
+
+    def test_invalid_duration_does_not_trigger_a_raw_read(self):
+        self.detail.duration_ms = False
+        detail = trials.run_detail(self.source, self.job, exact_duration=True)
+        self.assertIs(detail["durationMs"], False)  # The caller must see the invalid value.
+        self.fetch.assert_not_called()
+
+    def test_run_detail_distinguishes_unreported_duration_from_zero(self):
+        self.detail.duration_ms = 0
+        trials.status(self.source, self.project, [self.job])
+        self.assertEqual(trials.receipt(self.source, self.job), self.pin["sha256"])
+        self.fetch.assert_not_called()
+        for fields in ({}, {"durationMs": 0}, {"durationMs": 42}):
+            record = dict(id="earlier", agentId="bc-worker", status="FINISHED",
+                          updatedAt="later", **fields)
+            self.fetch.side_effect = [encoded(record)]
+            self.assertEqual(trials.run_detail(self.source, self.job, exact_duration=True), record)
+
+    def test_no_rest_on_failed_or_mismatched_sdk_read(self):
+        self.detail.status, self.detail.id = "running", "another"
+        with self.assertRaisesRegex(trials.TrialError, "wrong worker or run"):
+            trials.status(self.source, self.project, [self.job])
+        self.agents.get_run.side_effect = TimeoutError
+        with self.assertRaises(TimeoutError):
+            trials.status(self.source, self.project, [self.job])
+        self.fetch.assert_not_called()
+        self.agents.get_run.side_effect = None
+        self.detail.id = "earlier"
+        self.fetch.side_effect = [encoded(dict(id="other", agentId="bc-worker"))]
+        with self.assertRaisesRegex(trials.TrialError, "wrong worker or run"):
+            trials.status(self.source, self.project, [self.job])
 
     def test_check_sdk_reports_gaps_without_exposing_inputs(self):
+        self.worker.lifecycle_status = self.worker.latest_run_id = self.detail.updated_at = None
         inventory = encoded(dict(items=[self.row]))
         record = encoded(dict(agentId="bc-worker", id="earlier", status="FINISHED",
                               updatedAt="2026-12-19T00:00:00Z", result="private"))
-        self.fetch.side_effect = [inventory, inventory, record, record]
+        self.fetch.side_effect = [self.info, inventory, self.info, inventory, record, record]
         report = trials.check_sdk(self.source, dict(project="project", jobs=[self.job]))
         self.assertEqual(report, [{"job": 1, "agent_status": "sdk_missing",
                                    "latest_run_id": "sdk_missing", "run_status": "match",
@@ -252,8 +354,6 @@ class LiveTests(unittest.TestCase):
         self.agents.resume.assert_not_called()
 
     def test_check_sdk_separates_stable_differences_and_changes(self):
-        sdk_worker, = self.projects.list_agents.return_value.items
-        sdk_worker.status, sdk_worker.latest_run_id = "IDLE", "later"
         self.detail.updated_at = "t1"
         listing = dict(items=[self.row])
         record = dict(agentId="bc-worker", id="earlier", status="EXPIRED", updatedAt="t1")
@@ -264,7 +364,8 @@ class LiveTests(unittest.TestCase):
              ("changed", "changed", "changed", "changed")),
             (listing, dict(record, status="FINISHED"), ("match", "match", "changed", "changed")),
         ):
-            self.fetch.side_effect = list(map(encoded, [listing, other_list, record, other_run]))
+            self.fetch.side_effect = [self.info, encoded(listing), self.info, encoded(other_list),
+                                      encoded(record), encoded(other_run)]
             row, = trials.check_sdk(self.source, dict(project="project", jobs=[self.job]))
             self.assertEqual(tuple(row[k] for k in
                                    ("agent_status", "latest_run_id", "run_status", "updated_at")), expect)
@@ -273,7 +374,7 @@ class LiveTests(unittest.TestCase):
     def test_check_sdk_missing_run_status_is_not_a_finished_run(self):
         listing = encoded(dict(items=[self.row]))
         record = encoded(dict(agentId="bc-worker", id="earlier", status="FINISHED"))
-        self.fetch.side_effect = [listing, listing, record, record]
+        self.fetch.side_effect = [self.info, listing, self.info, listing, record, record]
         self.detail.status = None
         row, = trials.check_sdk(self.source, dict(project="project", jobs=[self.job]))
         self.assertEqual(row["run_status"], "sdk_missing")
@@ -293,11 +394,12 @@ class LiveTests(unittest.TestCase):
 
     def test_check_sdk_rejects_unknown_workers_and_mismatched_runs(self):
         listing = encoded(dict(items=[self.row]))
-        self.fetch.side_effect = [listing]
+        self.fetch.side_effect = [self.info, listing]
         bad = dict(self.job, agent="other")
         with self.assertRaisesRegex(trials.TrialError, "unknown worker"):
             trials.check_sdk(self.source, dict(project="project", jobs=[bad]))
-        self.fetch.side_effect = [listing, listing, encoded(dict(id="later", agentId="bc-worker"))]
+        self.fetch.side_effect = [self.info, listing, self.info, listing,
+                                  encoded(dict(id="later", agentId="bc-worker"))]
         with self.assertRaisesRegex(trials.TrialError, "wrong worker or run"):
             trials.check_sdk(self.source, dict(project="project", jobs=[self.job]))
         self.agents.get_run.assert_not_called()
@@ -327,6 +429,12 @@ class LiveTests(unittest.TestCase):
             self.agents.get_run.return_value = SimpleNamespace(**{**vars(self.detail), **change})
             with self.assertRaises(trials.TrialError):
                 trials.resolve(self.source, self.project, [self.job])
+        self.fetch.assert_not_called()
+
+    def test_reject_local_id_before_worker_lookup(self):
+        with self.assertRaisesRegex(trials.TrialError, "expected cloud agent"):
+            self.source.agent("local")
+        self.agents.get.assert_not_called()
         self.fetch.assert_not_called()
 
     def test_reject_local_agent_ambiguous_listing_and_invalid_origin(self):

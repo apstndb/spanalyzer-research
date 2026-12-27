@@ -38,25 +38,31 @@ A request file names `project`, `request_id`, `common` instructions, and a `jobs
 
 Use `--captured DIR` to replay exported responses offline (Python 3.10 or later, standard library only). The directory contains `project.json` (including `id`, `coordinator`, `status`, `children`, and `truncated`), `times-AGENT-RUN.json` (with `detail`), `result-AGENT-RUN.json` (with `result`), and `measurement-NAME.json` for each downloaded artifact. Neither `--captured` nor `verify` requires the SDK or an API key.
 
-For authorized live reads, install the unmodified [official Python SDK](https://docs.grok.com/build/agents-window/sdk/python) in an isolated environment with `python -m pip install cursor-sdk==1.6.1`. Replace `--captured DIR` with `--live` and supply `CURSOR_API_KEY` only to that process. The local SDK Bridge starts once per command. The SDK supplies project details, membership checks, pinned run results for `resolve` and `collect`, artifact lists, and per-run usage.
+For authorized live reads, install the unmodified [official Python SDK](https://docs.grok.com/build/agents-window/sdk/python) in an isolated environment with `python -m pip install cursor-sdk==1.7.0`. Replace `--captured DIR` with `--live` and pass `CURSOR_API_KEY` only to that process. One local SDK Bridge starts per invocation.
 
-These commands also use the [cloud REST API](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints).
+[Python SDK 1.7.0](https://forum.cursor.com/t/181080/14) exposes cloud agent lifecycle, latest run IDs and run update times.
 
-- `inventory`, `reserve`, and `prepare` read worker lifecycle states (`IDLE` or `ACTIVE`) and the latest run IDs (`latestRunId`).
-- `status` reads the exact run state, `updatedAt`, and result availability in one snapshot per run.
-- `collect` requests a signed URL so it can check the download origin before connecting and enforce an 8,000,000-byte limit while reading.
+- Project details, membership checks, artifact lists, and per-run usage come from the SDK.
+- `Project.list_agents` and `agents.get` supply `lifecycle_status` and `latest_run_id`. Cloud `agent.status` can be empty. Both `reserve` and `prepare` for a reserved wave recheck the individual worker. An `IDLE` worker whose latest run ended in `ERROR` stays ineligible.
+- `get_run` supplies `status`, `created_at`, `updated_at`, `duration_ms` and `result` together. `status` reports `has_result: false` for both a missing result and an empty string.
 
-The [Python SDK report](https://forum.cursor.com/t/181080) covers live checks with `cursor-sdk` 1.6.1. It lacked the worker's lifecycle state and latest run ID, and the pinned run lacked `updatedAt`. The [TypeScript SDK report](https://forum.cursor.com/t/181081) used synthetic fixtures with `@cursor/sdk` 1.6.1. A simulated `EXPIRED` snapshot mapped to `error` and the stream omitted a simulated `WAITING_FOR_BACKGROUND_WORK` status. These fixtures establish neither what the service streams nor how Python handles those states. The [Python response](https://forum.cursor.com/t/181080/7) confirms the missing cloud fields. The [TypeScript response](https://forum.cursor.com/t/181081/5) confirms both mappings and the stream omission with the supplied fixtures. Keep the raw status and update time together in one REST read.
+Outside `check-sdk`, only three operations use the [cloud REST API](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints) directly. When a run needs a second read, the entire REST snapshot replaces the SDK snapshot so a status and its result stay together.
 
-When upgrading the SDK, optionally run `python3 -B tools/grok_trials.py --live check-sdk "$work/runs.json"` on a small authorized manifest. The check reads the REST list before and after `Project.list_agents` and repeats this comparison for each pinned run. It prints only the SDK version, 1-based job numbers, and outcomes for `agent_status`, `latest_run_id`, `run_status` and `updated_at`.
+- `status` requests the exact state when the SDK reports `running` or `error`. The SDK maps `CREATING`, `RUNNING` and `WAITING_FOR_BACKGROUND_WORK` to `running` and maps unrecognized states to `error`.
+- `measure` checks a finished run with `duration_ms` equal to zero because the SDK also uses zero for an absent duration.
+- `collect` requests a signed URL so it can verify the download origin before connecting and enforce an 8,000,000-byte read limit.
 
-- `changed` skips both fields of a pair if either REST value changed between reads.
-- `no_reference` means REST supplied no usable value. `sdk_missing` means only the SDK lacked the value.
-- `match` and `different` describe this sample. Repeat on idle and active workers and relevant run states before retiring a workaround.
+When upgrading the SDK, optionally run `python3 -B tools/grok_trials.py --live check-sdk "$work/runs.json"` on a small authorized manifest. The command reads the REST worker list before and after `Project.list_agents`. It also reads each pinned run over REST before and after `get_run`. It compares the SDK values before any correction. It prints only the SDK version, 1-based job numbers, and outcomes for `agent_status`, `latest_run_id`, `run_status`, and `updated_at`.
 
-The check leaves ordinary routing unchanged and skips artifact downloads. Check download origin and size limits separately.
+- `changed` skips both fields of a pair if either REST value moved between the two reads.
+- `no_reference` marks a field where REST supplied no usable value. `sdk_missing` marks a field where only the SDK lacked the value.
+- `match` and `different` apply to the tested sample. Include idle and active workers and relevant run states when available.
 
-No command submits work or retries failed SDK requests via REST. Errors stop collection. Missing usage leaves the affected totals unknown. Keep keys, signed URLs, project IDs, and raw reports out of the repository.
+The check leaves ordinary routing unchanged and skips artifact downloads. Verify download origin and size limits separately.
+
+Live verification with SDK 1.7.0 covered `IDLE` workers and `FINISHED` or `ERROR` runs. Tests using the official SDK with a mock transport covered additional run states, an unrecognized state, and missing durations.
+
+No command submits work or retries a failed SDK request via REST. Errors stop collection. Missing usage leaves affected totals unknown. Keep keys, signed URLs, project IDs, and raw reports out of the repository.
 
 An example `request.json` with placeholder identifiers follows. Set `work` and `captures` to separate private directories and `project` to the Project ID. The captures must come from an authorized client. For `runs.json`, keep `project` and the job's `agent` and `artifact`, and supply `run` in place of `task`.
 

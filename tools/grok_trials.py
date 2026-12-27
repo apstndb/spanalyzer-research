@@ -18,6 +18,7 @@ import tempfile
 from urllib.parse import urlencode, urlsplit
 
 MAX_BYTES = 8_000_000
+SDK_REQUIRED = "--live requires the official cursor-sdk with cloud metadata (install cursor-sdk==1.7.0)"
 FILE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,118}\.json")
 SHA = re.compile(r"[0-9a-f]{64}")
 
@@ -103,7 +104,7 @@ def live_source():
     try:
         import cursor_sdk
     except ImportError:
-        raise TrialError("--live requires the official cursor-sdk (tested with 1.6.1)") from None
+        raise TrialError(SDK_REQUIRED) from None
 
     try:
         with tempfile.TemporaryDirectory() as workspace:
@@ -119,6 +120,29 @@ def live_source():
         raise TrialError(f"Live read failed ({type(exc).__name__})") from None
 
 
+class RestReference:
+    """Read raw cloud snapshots independently of the SDK projection."""
+    def __init__(self, api):
+        self.api = api
+
+    def project(self, project_id):
+        # Only check-sdk needs a second, independent view of the worker list.
+        path = f"projects/{identifier(project_id)}"
+        info = self.api(path)
+        require(info["id"] == project_id, "unexpected project")
+
+        def fetch_page(cursor):
+            query = "?" + urlencode({"cursor": cursor}) if cursor else ""
+            page = self.api(path + "/agents" + query)
+            return page["items"], page.get("nextCursor")
+
+        return {"id": info["id"], "coordinator": info["coordinatorAgentId"],
+                "status": info["status"], "children": list(pages(fetch_page))}
+
+    def run(self, agent, run):
+        return self.api(f"agents/{identifier(agent)}/runs/{identifier(run)}")
+
+
 class Live:
     """Read existing Project data. Never retry an SDK failure through REST."""
     def __init__(self, key, client, projects, fetch=get):
@@ -126,55 +150,49 @@ class Live:
         self.client = client
         self.projects = projects
         self.fetch = fetch
+        self.reference = RestReference(self.api)
 
     def api(self, path):
         return read_object(self.fetch("api.cursor.com", "/v1/" + path,
                                       {"Authorization": "Bearer " + self.key}))
 
-    def project(self, project_id, *, lifecycle=True):
+    @staticmethod
+    def worker(info):
+        # Cloud lifecycle and the generic agent status are distinct (DESIGN.md).
+        require(hasattr(info, "lifecycle_status") and hasattr(info, "latest_run_id"), SDK_REQUIRED)
+        return {"id": info.agent_id, "status": info.lifecycle_status,
+                "latestRunId": info.latest_run_id}
+
+    def project(self, project_id):
         identifier(project_id)
         info = self.projects.get(project_id, api_key=self.key, client=self.client)
         require(info.id == project_id, "unexpected project")
 
         def fetch_page(cursor):
-            if lifecycle:
-                # Always ask REST for lifecycle fields. SDKAgentInfo 1.6.1
-                # drops IDLE/ACTIVE and latestRunId (DESIGN.md, forum 181080).
-                query = "?" + urlencode({"cursor": cursor}) if cursor else ""
-                page = self.api(f"projects/{project_id}/agents" + query)
-                return page["items"], page.get("nextCursor")
             page = self.projects.list_agents(project_id, api_key=self.key,
                                              client=self.client, cursor=cursor)
-            # Only IDs are authoritative on this path. The extra fields are
-            # for check-sdk only, including on a future SDK with richer data.
-            return [{"id": a.agent_id, "status": getattr(a, "status", None),
-                     "latestRunId": getattr(a, "latest_run_id", None)}
-                    for a in page.items], page.next_cursor
+            return [self.worker(a) for a in page.items], page.next_cursor
 
         return {"id": info.id, "coordinator": info.coordinator_agent_id,
                 "status": info.status, "children": list(pages(fetch_page))}
 
     def agent(self, agent):
-        return self.api(f"agents/{identifier(agent)}")
+        require(identifier(agent).startswith("bc-"), "expected cloud agent")
+        return self.worker(self.client.agents.get(agent, api_key=self.key))
 
-    def run(self, agent, run, *, snapshot=False):
+    def run(self, agent, run):
         identifier(agent)
         identifier(run)
-        if snapshot:
-            # Keep updatedAt and the raw state together (DESIGN.md, forum
-            # 181080 and 181081). No status inference from agent idle time.
-            # Combining two reads can pair a final status with an earlier result.
-            return self.api(f"agents/{agent}/runs/{run}")
         detail = self.client.agents.get_run(run, {
             "runtime": "cloud", "agentId": agent, "apiKey": self.key,
         })
-        state = getattr(detail, "status", None)
-        record = {"agentId": detail.agent_id, "id": detail.id,
-                  "status": state.upper() if isinstance(state, str) else None,
-                  "result": detail.result}
-        if getattr(detail, "updated_at", None) is not None:
-            record["updatedAt"] = detail.updated_at
-        return record
+        require(all(hasattr(detail, name) for name in ("created_at", "updated_at", "duration_ms")),
+                SDK_REQUIRED)
+        state = detail.status
+        return {"agentId": detail.agent_id, "id": detail.id,
+                "status": state.upper() if isinstance(state, str) else None,
+                "createdAt": detail.created_at, "updatedAt": detail.updated_at,
+                "durationMs": detail.duration_ms, "result": detail.result}
 
     def usage(self, agent, run):
         require(identifier(agent).startswith("bc-"), "expected cloud agent")
@@ -212,7 +230,7 @@ class Captured:
     def __init__(self, folder):
         self.folder = folder
 
-    def project(self, project_id, *, lifecycle=True):
+    def project(self, project_id):
         return read_object(read_file(self.folder / "project.json"))
 
     def agent(self, agent):
@@ -229,7 +247,7 @@ class Captured:
         key = f"usage-{identifier(agent)}-{identifier(run)}.json"
         return read_object(read_file(self.folder / key))
 
-    def run(self, agent, run, *, snapshot=False):
+    def run(self, agent, run):
         key = f"{identifier(agent)}-{identifier(run)}.json"
         details = read_object(read_file(self.folder / ("times-" + key)))["detail"]
         report = self.folder / ("result-" + key)
@@ -241,8 +259,8 @@ class Captured:
         return read_file(self.folder / ("measurement-" + name))
 
 
-def inventory(source, project_id, *, lifecycle=True):
-    project = source.project(identifier(project_id), lifecycle=lifecycle)
+def inventory(source, project_id):
+    project = source.project(identifier(project_id))
     require(project["id"] == project_id and not project.get("truncated"), "wrong or truncated project")
     coordinator = identifier(project["coordinator"])
     workers = {}
@@ -283,16 +301,18 @@ def instant(value):
 
 
 def idle_run(source, project, worker):
-    """Check the listing, current lifecycle and one raw run snapshot together."""
+    """Check the listing, current lifecycle and latest run together."""
     listed = project["workers"][worker]
     if listed["status"] != "IDLE" or not listed["latest"]:
         return None
     agent = source.agent(worker)
     run = identifier(listed["latest"])
+    # Only captured records can supply activeRunIds. Live reads recheck the
+    # lifecycle and latest run ID, then require that run to have finished.
     if (agent.get("id") != worker or agent.get("status") != "IDLE"
             or agent.get("latestRunId") != run or agent.get("activeRunIds", []) != []):
         return None
-    detail = run_detail(source, {"agent": worker, "run": run}, snapshot=True)
+    detail = run_detail(source, {"agent": worker, "run": run})
     if detail.get("status") != "FINISHED" or not detail.get("updatedAt"):
         return None
     instant(detail["updatedAt"])
@@ -332,18 +352,35 @@ def prepare(project, manifest, *, source=None):
     return "\n\n".join(lines) + "\n"
 
 
-def run_detail(source, job, *, snapshot=False):
+def run_detail(source, job, *, exact_status=False, exact_duration=False):
     agent, run = job["agent"], identifier(job["run"])
-    detail = source.run(agent, run, snapshot=snapshot)
-    require(detail["agentId"] == agent and detail["id"] == run, "wrong worker or run")
+
+    def read(provider):
+        detail = provider.run(agent, run)
+        require(detail["agentId"] == agent and detail["id"] == run, "wrong worker or run")
+        return detail
+
+    detail = read(source)
+    if isinstance(source, Live):
+        # Python 1.7.0 folds CREATING and WAITING_FOR_BACKGROUND_WORK into
+        # running, unknown states into error, and missing durations into zero.
+        # Replace the entire snapshot. A result may arrive between reads.
+        state = detail["status"]
+        if exact_status and state in ("RUNNING", "ERROR"):
+            return read(source.reference)
+        if exact_duration and state == "FINISHED":
+            duration = detail["durationMs"]
+            # Leave malformed values such as False for the caller to reject.
+            if type(duration) is int and duration == 0:
+                return read(source.reference)
     return detail
 
 
 def status(source, project, jobs):
-    """One read per pinned run. Completion can precede delivery of the result."""
+    """Report one coherent snapshot. Completion can precede delivery of the result."""
     rows = []
     for job in assignments(project, jobs):
-        detail = run_detail(source, job, snapshot=True)
+        detail = run_detail(source, job, exact_status=True)
         result = detail.get("result")
         rows.append({"agent": job["agent"], "run": job["run"], "artifact": job["artifact"],
                      "status": detail["status"], "has_result": isinstance(result, str) and bool(result.strip()),
@@ -372,12 +409,12 @@ def compare_fields(before, projected, after, keys):
 def check_sdk(source, manifest):
     """Read both interfaces on demand. Never change routing based on sampled data."""
     project = manifest["project"]
-    before = inventory(source, project)
+    before = inventory(source.reference, project)
     jobs = list(assignments(before, manifest["jobs"]))
     for job in jobs:
         identifier(job["run"])
-    sdk = inventory(source, project, lifecycle=False)
-    after = inventory(source, project)
+    sdk = inventory(source, project)
+    after = inventory(source.reference, project)
     require(before["coordinator"] == sdk["coordinator"] == after["coordinator"],
             "project coordinator changed")
     require(all(j["agent"] in sdk["workers"] and j["agent"] in after["workers"] for j in jobs),
@@ -390,9 +427,9 @@ def check_sdk(source, manifest):
         agent = job["agent"]
         state, latest = compare_fields(before["workers"][agent], sdk["workers"][agent],
                                        after["workers"][agent], ("status", "latest"))
-        first = run_detail(source, job, snapshot=True)
+        first = run_detail(source.reference, job)
         item = run_detail(source, job)
-        last = run_detail(source, job, snapshot=True)
+        last = run_detail(source.reference, job)
         status, updated = compare_fields(first, item, last, ("status", "updatedAt"))
         rows.append({"job": position, "agent_status": state, "latest_run_id": latest,
                      "run_status": status, "updated_at": updated})
@@ -509,7 +546,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sources = parser.add_mutually_exclusive_group()
     sources.add_argument("--captured", type=Path, help="offline directory of recorded responses")
-    sources.add_argument("--live", action="store_true", help="read via cursor-sdk and REST with process-scoped CURSOR_API_KEY")
+    sources.add_argument("--live", action="store_true", help="read via cursor-sdk 1.7.0 with process-scoped CURSOR_API_KEY")
     actions = parser.add_subparsers(dest="action", required=True)
     actions.add_parser("inventory").add_argument("project")
     for name, help_text in (
@@ -567,7 +604,7 @@ def main():
                       "checks": check_sdk(source, read_object(read_file(args.manifest)))}
         else:
             manifest = read_object(read_file(args.manifest))
-            project = inventory(source, manifest["project"], lifecycle=args.action == "prepare")
+            project = inventory(source, manifest["project"])
             if args.action == "prepare":
                 print(prepare(project, manifest, source=source), end="")
                 return

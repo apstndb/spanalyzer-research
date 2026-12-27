@@ -173,7 +173,7 @@ def checked_decisions(manifest, jobs, reports):
 
 def summarize(source, manifest, assessment, *others):
     """Attribute each worker and coordinator once, including rejected trials."""
-    project = trials.inventory(source, manifest["project"], lifecycle=False)
+    project = trials.inventory(source, manifest["project"])
     jobs = list(trials.assignments(project, manifest["jobs"]))
     decisions = checked_decisions(manifest, jobs, (assessment, *others))
     accepted = sum(row["accepted"] for row, _ in decisions.values())
@@ -196,7 +196,7 @@ def summarize(source, manifest, assessment, *others):
         else:
             require(agent == project["coordinator"], "unexpected coordinator")
             row["role"] = "coordinator"
-        detail = trials.run_detail(source, job, snapshot=True)
+        detail = trials.run_detail(source, job, exact_duration=True)
         require(detail["status"] == "FINISHED", "incomplete run")
         created, updated = instant(detail["createdAt"]), instant(detail["updatedAt"])
         row.update(created=detail["createdAt"], updated=detail["updatedAt"],
