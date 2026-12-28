@@ -1,7 +1,7 @@
 ---
 type: Research Note
 title: Self-join access paths across indexes, predicates, and optimizer versions
-description: Managed Spanner and Spanner Omni 2026.r5.2 comparison of 216 GoogleSQL self-join conditions across indexed and unindexed phases, predicate forms, join methods, and optimizer versions 3 through 9.
+description: Managed Spanner and Omni 2026.r5.2 self-join comparisons across optimizer versions 3 through 9, with 216 initial conditions and a 420-position replay of SQL variants before and after adding an index.
 status: draft
 tags: [spanner, googlesql, optimizer, plan, profile, apply-join, indexes]
 sources:
@@ -26,6 +26,21 @@ sources:
   - id: self-join-verify
     resource: evidence/self-join-access-20261228/verify.py
     title: Offline matrix and sample verification
+  - id: self-join-axes-inputs
+    resource: evidence/self-join-access-20261228/axes.py
+    title: Byte-reproducible seed, pair definitions and additive DDL
+  - id: self-join-axes-run
+    resource: evidence/self-join-access-20261228/axes-run.json
+    title: Statistics packages, read snapshots and cleanup for both engines
+  - id: self-join-axes-rows
+    resource: evidence/self-join-access-20261228/axes.csv
+    title: 420 positions on each engine and the earlier Omni CLI observations
+  - id: self-join-axes-nodes
+    resource: evidence/self-join-access-20261228/axes-nodes.jsonl
+    title: Ordered plan nodes without execution statistics and their fingerprints
+  - id: self-join-axes-verify
+    resource: evidence/self-join-access-20261228/verify_axes.py
+    title: Offline checks against the seed, earlier coverage and an optional CLI report
 ---
 
 # Self-join access paths across indexes, predicates, and optimizer versions
@@ -74,3 +89,67 @@ The boundary in these inputs was v4 to v5. The unindexed inner residual already 
 ## Evidence and reproduction
 
 Artifacts live under `evidence/self-join-access-20261228` in [cases.py](evidence/self-join-access-20261228/cases.py), [run.json](evidence/self-join-access-20261228/run.json), [matrix.csv](evidence/self-join-access-20261228/matrix.csv), [plans.json](evidence/self-join-access-20261228/plans.json), [project.py](evidence/self-join-access-20261228/project.py), [samples.jsonl](evidence/self-join-access-20261228/samples.jsonl) (16 excerpts, eight conditions per engine, full plan nodes and selected `queryStats`), and [verify.py](evidence/self-join-access-20261228/verify.py). From that directory, run `python3 -B verify.py`, and use `seed()`, `statement(kind, start, size, method)`, and `matrix(phase)` in `cases.py` to reproduce batches and SQL.
+
+## Replaying 420 observations across SQL, schema and optimizer versions
+
+On 2026-12-28 UTC, we replayed 15 query pairs × two SQL variants × seven optimizer versions (`v3` through `v9`) × two schema phases on each engine. All 420 comparisons matched between managed Spanner and Omni `2026.r5.2` on effective versions, ordered plan nodes, total rows scanned, rows and executions per physical scan, and the `Pairs`, `Lhs` and `Rhs` values. All 840 aggregate rows matched the independent calculation in [cases.py](evidence/self-join-access-20261228/cases.py). These checks establish neither latency parity nor equality of individual joined pairs.
+
+Only the step from `v4` to `v5` changed the plan nodes and rows scanned. It affected eight of the 30 SQL positions before the index and four of 30 after it. With `ByTenantTick`, the automatic `LEFT JOIN` switched from `Hash Join` to `Distributed Outer Apply`. For 104 outer rows this increased work on the hot key and reduced it on the cold keys. Forcing `HASH_JOIN` scanned 8,296 rows in both cases across all seven versions.
+
+| Pair | Version | Before, baseline | Before, candidate | After, baseline | After, candidate |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `left-104` | v4 | 8,296 | 8,296 | 8,296 | 8,296 |
+| `left-104` | v5 | 8,296 | 8,296 | 213,096 | 8,296 |
+| `left-cold` | v4 | 8,296 | 8,296 | 8,296 | 8,296 |
+| `left-cold` | v5 | 8,296 | 8,296 | 520 | 8,296 |
+| `residual-188` | v4 | 1,540,284 | 8,380 | 385,212 | 8,380 |
+| `residual-188` | v5 | 8,380 | 8,380 | 385,212 | 8,380 |
+| `bounded` | v5 | 8,296 | 8,296 | 213,096 | 520 |
+
+All four numeric columns count rows scanned. The first three pairs compare automatic selection with `HASH_JOIN`. The `bounded` pair compares the delta predicate with explicit bounds under automatic selection. The index and statistics change together between phases. Compare SQL variants within a phase to hold both fixed.
+
+The physical scan branches explain the reversal for the two indexed `LEFT JOIN` cases. Node numbers refer to the plans on each side of the version change. Intermediate operators and the in-memory batch scan are omitted. The physical index scan averaged 2,048 rows per execution for the hot key and four for the cold keys.
+
+```text
+v4  #2 Hash Join (BUILD_OUTER)
+    |-- #7  Visit                 104 rows,   1 execution
+    `-- #30 Visit               8,192 rows,   1 execution
+            both cases          104 + 8,192 = 8,296 rows scanned
+
+v5  #4 Distributed Outer Apply
+    |-- #9  Visit                 104 rows,   1 execution
+    `-- #35 ByTenantTick          104 executions
+            hot                 104 + 212,992 = 213,096 rows scanned
+            cold                104 +     416 =     520 rows scanned
+```
+
+The 420 positions cover 392 distinct combinations of schema, SQL and requested version. The 216 earlier conditions matched on the shared metrics. The additional 176 cover 112 `HASH_JOIN` cases varying the driving range or key frequency and 64 cases extending the 104-row hot join hints to `v3`, `v5`, `v7` and `v8`. The latter split evenly between `HASH_JOIN` and `APPLY_JOIN`. The remaining 28 positions repeat the hash variants of `hot` and `left-104` as baselines for `residual-join` and `left-join`. Each repeat matched its counterpart within the same phase and version.
+
+### Capture and replay
+
+The [earlier image ID](evidence/self-join-access-20261228/run.json) `09fbca681b51…` identifies the multi-platform OCI index for Omni `2026.r5.2`. Both 420-position Omni runs used its `linux/arm64` manifest `7b8bcc80c166…`, recorded as `omni.image_digest` in [axes-run.json](evidence/self-join-access-20261228/axes-run.json).
+
+Both engines used the same 8,192 `Visit` rows in eight 1,024-row `INSERT` commits. We used the Go client on one dedicated managed GoogleSQL database and one disposable `linux/arm64` Omni container. Each phase ran `ANALYZE`, selected the newly appearing `analyze_*` name from `INFORMATION_SCHEMA.SPANNER_STATISTICS`, set `allow_gc=false` and waited at least 180 seconds from the freeze. We checked the seed and package before and after each phase. The managed database returned `NOT_FOUND` after deletion, the database inventory matched the original list, and the Omni container was removed.
+
+For each phase, use one strong read-only transaction. Issue the 210 `PROFILE` requests in [cells()](evidence/self-join-access-20261228/axes.py) order, then 210 separate `PLAN` requests in the same order. Set both `optimizer_version` and `optimizer_statistics_package` in the request options on every call. Each `PROFILE` reported the requested version and its own phase's package (60 requests per version per engine). The `PLAN` responses omitted `queryStats`, so only `PROFILE` confirmed effective settings. [Run metadata](evidence/self-join-access-20261228/axes-run.json) records the package names, timestamps, seed checks, client versions and cleanup.
+
+Every `PLAN` matched the nodes in its corresponding `PROFILE`. The [33 ordered node lists](evidence/self-join-access-20261228/axes-nodes.jsonl) include scalar expressions and metadata. The [Go fingerprint](https://github.com/apstndb/spanalyzer/blob/b0368e0f71f674ddc0b835ee50d73c3296e93064/profile/measurement.go) excludes execution statistics and query-level advice. The lists reduce to the same eight [relational projections](evidence/self-join-access-20261228/plans.json) as the earlier matrix. In [axes.csv](evidence/self-join-access-20261228/axes.csv), `plan` and `profile` identify JSONL records numbered from zero. Each position has three records. The archived `omni_cli` record agreed with both fresh runs on version, node fingerprint and physical scan counters. Its separate `plan` and aggregate fields are blank because the CLI matrix omitted them.
+
+Run the [offline verifier](evidence/self-join-access-20261228/verify_axes.py) from `evidence/self-join-access-20261228` with Python 3.10 or newer. The four counts per pair and version follow the table column order above.
+
+```sh
+python3 -B verify_axes.py --table
+```
+
+The following optional replay uses Docker and [spanalyzer](https://github.com/apstndb/spanalyzer/blob/b0368e0f71f674ddc0b835ee50d73c3296e93064/cmd/spanalyzer/README.md) on Omni. Capture the report with the recorded `linux/arm64` image. The offline `--report` check compares both the platform and the manifest digest. Choose a new directory under the checkout's scratch area for the generated files. The managed comparison used the same generated SQL and DDL with the explicit Go client options above.
+
+```sh
+set -eu
+out="$(git rev-parse --show-toplevel)/.tmp/self-join-420"
+mkdir -p "$(dirname "$out")"
+python3 -B axes.py "$out"
+spanalyzer profile compare --fixture "$out/fixture.json" --capture "$out/pairs.json" \
+  --phase-ddl "$out/add.sql" --compare-axes --optimizer-versions 3,4,5,6,7,8,9 \
+  --omni-tag 2026.r5.2 --phase-wait 3m --fixture-timeout 35m --output json > "$out/report.json"
+python3 -B verify_axes.py --report "$out/report.json"
+```

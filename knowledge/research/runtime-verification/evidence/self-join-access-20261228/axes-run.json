@@ -1,0 +1,200 @@
+{
+  "cleanup": {
+    "managed": {
+      "database_absent": true,
+      "drop_checked_at": "2026-12-28T11:42:32Z",
+      "inventory_matches": true,
+      "verify_checked_at": "2026-12-28T11:42:33Z"
+    },
+    "omni": {
+      "containers_removed": true
+    }
+  },
+  "cli_source_commit": "8f1d25248f37300d027aaa09bfc3fff475aec2ea",
+  "collector": {
+    "cloud.google.com/go/spanner": "v1.96.2",
+    "github.com/apstndb/spanalyzer": "v0.2.2-0.20261228055911-4b830190cf45",
+    "github.com/apstndb/spanemuboost": "v0.5.1",
+    "go": "1.27.5"
+  },
+  "date_utc": "2026-12-28",
+  "dialect": "GoogleSQL",
+  "fields": [
+    {
+      "name": "Pairs",
+      "type": {
+        "code": "INT64"
+      }
+    },
+    {
+      "name": "Lhs",
+      "type": {
+        "code": "INT64"
+      }
+    },
+    {
+      "name": "Rhs",
+      "type": {
+        "code": "INT64"
+      }
+    }
+  ],
+  "inputs": {
+    "add.sql": "eca25da77b0880515d987405d19d203a30b8ab9f727dbf41237925846a062b2d",
+    "fixture.json": "b842d07f595a1122843ca8e27afa83bfee384c48bf4b87963e40495ea717e170",
+    "pairs.json": "239f0662455202db035f13585ea57a3883a50c816da84fd9ba257a57f7c0da13"
+  },
+  "omni": {
+    "image_digest": "sha256:7b8bcc80c16693536016fb75ea5d9a344119f3709364e06161ecbdd6f255bf21",
+    "kind": "omni",
+    "source": "runtime_targets",
+    "version": "2026.r5.2"
+  },
+  "ordered_pairs": 15,
+  "original_cli_report_sha256": "ec627ec55067ec5510ad2e3980e670b5b02f97c758c8b802797d42cbca8e61b5",
+  "phases": {
+    "managed": [
+      {
+        "allow_gc": false,
+        "capture_start": "2026-12-28T11:36:00.182585Z",
+        "checked_after": "2026-12-28T11:37:07.548588Z",
+        "ddl_done": "2026-12-28T11:32:52.734078Z",
+        "frozen_at": "2026-12-28T11:32:59.973687Z",
+        "package": "analyze_20261228_11_32_13UTC",
+        "phase": 0,
+        "requested": "2026-12-28T11:32:08.606934Z",
+        "seed_hash": "0bac45c2a6f0c7b3c41b7a4e3d5288a238e2eac2806c9a72bcf6aa0803c17f1a",
+        "verified": "2026-12-28T11:33:00.027738Z",
+        "visible": "2026-12-28T11:32:52.799178Z",
+        "workload": {
+          "PLAN": {
+            "calls": 210,
+            "first_request": "2026-12-28T11:36:57.216870Z",
+            "last_complete": "2026-12-28T11:37:07.299845Z"
+          },
+          "PROFILE": {
+            "calls": 210,
+            "first_request": "2026-12-28T11:36:00.182592Z",
+            "last_complete": "2026-12-28T11:36:57.216869Z"
+          },
+          "read_timestamp": "2026-12-28T11:36:00.219541Z"
+        }
+      },
+      {
+        "allow_gc": false,
+        "capture_start": "2026-12-28T11:40:55.189583Z",
+        "checked_after": "2026-12-28T11:41:59.294363Z",
+        "ddl_done": "2026-12-28T11:37:49.857069Z",
+        "frozen_at": "2026-12-28T11:37:55.009211Z",
+        "package": "analyze_20261228_11_37_33UTC",
+        "phase": 1,
+        "requested": "2026-12-28T11:37:32.393386Z",
+        "seed_hash": "0bac45c2a6f0c7b3c41b7a4e3d5288a238e2eac2806c9a72bcf6aa0803c17f1a",
+        "verified": "2026-12-28T11:37:55.061823Z",
+        "visible": "2026-12-28T11:37:49.900208Z",
+        "workload": {
+          "PLAN": {
+            "calls": 210,
+            "first_request": "2026-12-28T11:41:49.663618Z",
+            "last_complete": "2026-12-28T11:41:59.038332Z"
+          },
+          "PROFILE": {
+            "calls": 210,
+            "first_request": "2026-12-28T11:40:55.189585Z",
+            "last_complete": "2026-12-28T11:41:49.663616Z"
+          },
+          "read_timestamp": "2026-12-28T11:40:55.219645Z"
+        }
+      }
+    ],
+    "omni": [
+      {
+        "allow_gc": false,
+        "capture_start": "2026-12-28T11:34:47.913667Z",
+        "checked_after": "2026-12-28T11:35:15.442018Z",
+        "ddl_done": "2026-12-28T11:31:42.737364Z",
+        "frozen_at": "2026-12-28T11:31:47.860856Z",
+        "package": "analyze_20261228_11_29_05UTC",
+        "phase": 0,
+        "requested": "2026-12-28T11:29:04.328129Z",
+        "seed_hash": "0bac45c2a6f0c7b3c41b7a4e3d5288a238e2eac2806c9a72bcf6aa0803c17f1a",
+        "verified": "2026-12-28T11:31:47.887822Z",
+        "visible": "2026-12-28T11:31:42.770481Z",
+        "workload": {
+          "PLAN": {
+            "calls": 210,
+            "first_request": "2026-12-28T11:35:11.490634Z",
+            "last_complete": "2026-12-28T11:35:15.410721Z"
+          },
+          "PROFILE": {
+            "calls": 210,
+            "first_request": "2026-12-28T11:34:47.913670Z",
+            "last_complete": "2026-12-28T11:35:11.490633Z"
+          },
+          "read_timestamp": "2026-12-28T11:34:47.915982Z"
+        }
+      },
+      {
+        "allow_gc": false,
+        "capture_start": "2026-12-28T11:38:45.510665Z",
+        "checked_after": "2026-12-28T11:39:12.734769Z",
+        "ddl_done": "2026-12-28T11:35:42.007642Z",
+        "frozen_at": "2026-12-28T11:35:45.467729Z",
+        "package": "analyze_20261228_11_35_36UTC",
+        "phase": 1,
+        "requested": "2026-12-28T11:35:36.284190Z",
+        "seed_hash": "0bac45c2a6f0c7b3c41b7a4e3d5288a238e2eac2806c9a72bcf6aa0803c17f1a",
+        "verified": "2026-12-28T11:35:45.484722Z",
+        "visible": "2026-12-28T11:35:42.035612Z",
+        "workload": {
+          "PLAN": {
+            "calls": 210,
+            "first_request": "2026-12-28T11:39:08.294206Z",
+            "last_complete": "2026-12-28T11:39:12.689580Z"
+          },
+          "PROFILE": {
+            "calls": 210,
+            "first_request": "2026-12-28T11:38:45.510668Z",
+            "last_complete": "2026-12-28T11:39:08.294205Z"
+          },
+          "read_timestamp": "2026-12-28T11:38:45.511697Z"
+        }
+      }
+    ],
+    "omni_cli": [
+      {
+        "capture_after_freeze_us": 180589616,
+        "frozen_at": "2026-12-28T10:25:15.282781Z",
+        "number": 0,
+        "read_timestamp": "2026-12-28T10:28:16.056512Z",
+        "statistics_package": "analyze_20261228_10_22_21UTC"
+      },
+      {
+        "capture_after_freeze_us": 180139687,
+        "frozen_at": "2026-12-28T10:29:19.755359Z",
+        "number": 1,
+        "read_timestamp": "2026-12-28T10:32:19.932770Z",
+        "statistics_package": "analyze_20261228_10_29_10UTC"
+      }
+    ]
+  },
+  "plan_query_stats_present": false,
+  "platform": "linux/arm64",
+  "seed_check": {
+    "rows": 8192,
+    "rows_sha256": "0bac45c2a6f0c7b3c41b7a4e3d5288a238e2eac2806c9a72bcf6aa0803c17f1a",
+    "sql_sha256": "7d715b2ad2e5384707a034c9da98aa03a09a722e4af4e600c15bc27a2262ed8a",
+    "unchanged_after_workload": true
+  },
+  "seed_json_sha256": "9d2dadb978c873ebb7da0172a5621a8085121d44334a37862a79bcac491c7ffb",
+  "versions": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "wait_after_freeze_seconds": 180
+}
