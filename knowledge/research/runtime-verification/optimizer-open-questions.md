@@ -5,6 +5,12 @@ description: What the current evidence leaves unresolved about Spanner optimizer
 tags: [spanner-omni, managed-spanner, query-plan, profile, optimizer, research-questions]
 status: draft
 sources:
+  - id: managed-nan-bounds
+    resource: managed-nan-bounds-20261227.md
+    title: NaN range bounds and stored NULLs on managed Spanner and Spanner Omni
+  - id: omni-sort-advice-nan
+    resource: omni-counterprobes-20261226.md
+    title: Local sort output, index advice and NaN bounds on Spanner Omni
   - id: sql-docs-controls
     resource: sql-docs-controls-20261226.md
     title: GoogleSQL reference examples and query limits checked against managed Spanner and Spanner Omni
@@ -110,6 +116,7 @@ Keep question IDs and links stable. When evidence changes, link the dated run, r
 - [Plans and runtime state](#plans-and-runtime-state) — [Q7 batching](#q7), [Q8 effective version](#q8), [Q11 bindings](#q11), [Q12 automatic parameters](#q12), [Q16 managed comparisons](#q16)
 - [Seek and scan boundaries](#seek-and-scan-boundaries) — [Q1 missing keys](#q1), [Q2 hint limits](#q2), [Q3 clipping](#q3), [Q9 timestamps](#q9), [Q10 hash joins](#q10)
 - [Indexes and write costs](#indexes-and-write-costs) — [Q13 advice](#q13), [Q14 mutation counts](#q14), [Q15 foreign keys](#q15), [Q20 paired reordering](#q20), [Q21 signed zero](#q21)
+- [Predicate results](#predicate-results) — [Q22 NaN bounds and NULL](#q22)
 
 ## Current status
 
@@ -118,13 +125,13 @@ Each question appears in one row. Follow its link for the supporting results and
 | Status | What to do | Questions |
 | --- | --- | --- |
 | Open | Run a comparison that can distinguish two explanations. | [Q6 local sorts](#q6), [Q13 index advice](#q13) |
-| Partially explained | Find the limits of a model that fits the measurements so far. | [Q5 union rows](#q5), [Q7 batching](#q7), [Q8 effective version](#q8), [Q9 timestamps](#q9), [Q12 automatic parameters](#q12), [Q14 mutations](#q14), [Q16 engine comparisons](#q16), [Q17 histogram samples](#q17), [Q18 child end times](#q18), [Q20 foreign key enforcement](#q20) |
+| Partially explained | Find the limits of a model that fits the measurements so far. | [Q5 union rows](#q5), [Q7 batching](#q7), [Q8 effective version](#q8), [Q9 timestamps](#q9), [Q12 automatic parameters](#q12), [Q14 mutations](#q14), [Q16 engine comparisons](#q16), [Q17 histogram samples](#q17), [Q18 child end times](#q18), [Q20 foreign key enforcement](#q20), [Q22 NaN bounds and NULL](#q22) |
 | Parked | Wait for material impact or new evidence. | [Q21 signed zero](#q21) |
 | Operationally resolved | Use the scoped rule. Reopen on a counterexample or a change of scope. | [Q1 missing keys](#q1), [Q2 hint limits](#q2), [Q3 clipping](#q3), [Q11 bindings](#q11), [Q15 foreign key indexes](#q15) |
 | Requires upstream evidence | Obtain placement data, traces or an implementation contract. | [Q10 hash join memory](#q10), [Q19 cumulative latency](#q19) |
 | Regression watch | Recheck the accounting on a new build or plan shape. | [Q4 dispatch](#q4) |
 
-Read the [current controls](managed-first-use-20261224.md) before designing a follow-up. [Q20](#q20) and [Q21](#q21) affect result sets on both engines. Check stored keys and sign-sensitive expressions independently of the plan under test. [Q7](#q7) instead changes the work needed for identical rows. The first-use distinction transferred to the audit access path, but a fixed time cutoff did not predict the managed join scan.
+For [Q22](#q22), check the projected Boolean and IDs kept by `NOT` even when scan counts agree. The [earlier managed controls](managed-first-use-20261224.md) cover Q7, Q20 and Q21. [Q20](#q20) and [Q21](#q21) affect result sets on both engines. Check stored keys and sign-sensitive expressions independently of the plan under test. [Q7](#q7) instead changes the work needed for identical rows. The first-use distinction transferred to the audit access path, but a fixed time cutoff did not predict the managed join scan.
 
 ## Work across splits
 
@@ -166,7 +173,9 @@ Across 96 matched `LIMIT 1` ordered-read pairs per build (v4 through v9) on `Asc
 
 With [nine scan executions](omni-operator-controls-20261221.md#q6) and the same single client frame, a wider projected value reduced local output from 145 to 96–104 candidates. Dropping that value from the projection or disabling distributed merge restored 145. Final result size in rows and client frame count alone cannot explain the difference.
 
-**Next test** — Hold split points and receiver demand fixed. Vary payload length and compressibility independently around the first change in local output. Compare range totals before varying server placement.
+In the [width sweep](omni-counterprobes-20261226.md#q6), the `Sort Limit` node executing nine times emitted fewer than 145 candidates in 23/99 profiles with distributed merge unspecified and 0/99 with it disabled. With merge unspecified, local totals differed in 7/18 pairs of expressions producing identical bytes and in 16/36 comparisons of repeated identical SQL. These comparisons reuse observations. The same ID and client frame count do not imply the same local work.
+
+**Next test** — Interleave randomized expression pairs and repeated identical statements on independently seeded instances. Match width, split calibration and output bytes. Compare per-range demand and early stops if exposed before inferring a merge location.
 
 ### Q17
 
@@ -398,7 +407,9 @@ On r6.1 we forced the same index before and after adding a stored column. A 12-r
 
 In [five write mixes](omni-open-review-20261222.md#q13), the suggestion to add V appeared only with the original index. Replacing the index saved 0 to 192 mutations over coexistence depending on the mix. The advice did not reveal which write costs entered the decision.
 
-**Next test** — Compare independently seeded workloads with the same final data and schema but different sustained write histories. Track when advice changes and measure backfill separately.
+In the [three-database comparison](omni-counterprobes-20261226.md#q13), the two active databases recorded 512 committed updates in total. Both matched the original seed at each checkpoint. The 24 unforced reads and 24 rolled-back updates all suggested storing V. The 24 forced reads gave no advice. Each improvement factor stayed constant within a database and probe type. The K database differed before the first history write. The checkpoints spanned about 29 seconds.
+
+**Next test** — Choose a selectivity near the recommendation threshold. Rotate idle, K and V histories across independent databases over longer intervals. Compare each with its own baseline, check the raw advice subtree and measure backfill separately.
 
 ### Q14
 
@@ -483,3 +494,19 @@ Adding `+ 0.0` to either join operand while testing the original column, using p
 **Parked (low priority)** — The difference depends on distinguishing `-0.0` from `0.0`. Resume if a workload is affected or new evidence appears. The observations do not establish an internal optimizer rule or a general workaround.
 
 **Next test when resumed** — Repeat at one read timestamp with typed `FLOAT32` parameters, comparisons wrapped in casts, and a `UNIQUE` index where the signs collide on the entire key. Check both the raw cells and their reciprocals. Compare DML and Mutation API updates separately. For joins, repeat the sign test on each side with larger tables, a secondary index on the join column and composite join keys.
+
+## Predicate results
+
+### Q22
+
+**When can a NaN bound change which rows survive a negated range test?**
+
+[Managed Spanner](managed-nan-bounds-20261227.md) preserved `NULL` for ID 1 and returned only IDs 2 and 3 under `NOT` across 144 PROFILE and 32 NORMAL pairs. Both [GoogleSQL reference builds](omni-counterprobes-20261226.md#local-reference-control) agreed on all 12 unhinted forms. On [Omni 2026.r6.3](omni-counterprobes-20261226.md#q22), ID 1 projected `FALSE` and survived `NOT` in 16 PROFILE pairs and 8 NORMAL pairs.
+
+The difference required `BETWEEN` with a literal NaN at either end and `AUTO_PARAMETER` omitted or OFF in this grid. All four tested versions (v1, v5, v8, v9) showed it. With ON, a typed or computed NaN, or two comparisons, the engines agreed. NORMAL repeated the unhinted literal and parameter cases only. All PROFILE statements scanned three rows. [Both scalar lists](managed-nan-bounds-20261227.md#why-scan-totals-miss-the-difference) lost `$F` on Omni precisely in the 16 differing pairs. Managed retained it throughout.
+
+**Hypothesis** — A simplification on Omni can discard the nullability of `F`. The [generated parameter maps](managed-nan-bounds-20261227.md#automatic-parameterization) matched across engines with ON. They do not identify which optimization produced the constant `false`.
+
+The [earlier `NORMAL` control](sql-docs-controls-20261226.md#literal-nan-bounds-on-managed-spanner) shows that one literal NaN upper bound sufficed with a column on the other side. `F BETWEEN H AND CAST('nan' AS FLOAT64)` projected `FALSE` and kept ID 1 on arm64 Omni with the hint omitted at requested v1, v5, v8 and v9. Managed Spanner kept only IDs 2 and 3. That fixture seeded ID 1 with both `F` and `H` set to `NULL` and recorded no `PROFILE` plans.
+
+**Next test** — Run `PROFILE` on the original `linux/amd64` Omni image with `AUTO_PARAMETER='OFF'` and a literal `NaN` bound. Bind just zero (`@zero = 0.0` as `FLOAT64`), then use a non-`NULL` column `H` beside a `NULL` input. Test NaN at both ends separately. Compare the projected values, IDs under `NOT` and scalar references with binding NaN alone and with two literals. Keep [signed zero](#q21) separate.

@@ -1,0 +1,38 @@
+{
+  "target": "Managed Spanner",
+  "dialect": "GoogleSQL",
+  "start_utc": "2026-12-27T20:09:02.993Z",
+  "end_utc": "2026-12-27T20:09:40.167Z",
+  "client": {
+    "google-cloud-spanner": "3.72.3",
+    "python": "3.13.7",
+    "protobuf": "7.37.1"
+  },
+  "ddl": [
+    "CREATE TABLE A (Id INT64 NOT NULL, F FLOAT64) PRIMARY KEY (Id)"
+  ],
+  "seed": [
+    [
+      1,
+      null
+    ],
+    [
+      2,
+      1.5
+    ],
+    [
+      3,
+      -2.5
+    ]
+  ],
+  "package": "analyze_20261227_20_07_50UTC",
+  "allow_gc": false,
+  "inputs_sha256": "4275f86e643395577b8ffdd5ee176977941104e028c60ece154c869b52031611",
+  "managed_capture_sha256": "0d98b84e98a839a6c9e2513c4f756664dc89597908a7cf4077a51359959539fe",
+  "omni_source_sha256": "6b31b88f612400cb5dbfdbc9f03888b5e3aaf4bf9d54ee744d48f57d52305ad0",
+  "reference_replay_sha256": "c7618e793596221b70f10fc2e314369ca9cf8756b0a741dbbdef898d8ebb2ab5",
+  "cleanup": {
+    "get_database": "NOT_FOUND",
+    "inventory_equal": true
+  }
+}

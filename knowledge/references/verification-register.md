@@ -30,6 +30,10 @@ The [matched physical replay](../research/runtime-verification/managed-generated
 - [Optional Query Parameters: Design Notes](../../research/spanner-query-gen/OPTIONAL_PARAMS_DESIGN.md)
 - [Optional Query Parameters: Prior Art Survey](../../research/spanner-query-gen/OPTIONAL_PARAMS_PRIOR_ART.md)
 
+## P1 · Nullable predicates and NaN bounds
+
+**Trigger** — A new Omni image, optimizer change, or the remaining `PROFILE` tests of the other bound. In the [matched Q22 replay](../research/runtime-verification/managed-nan-bounds-20261227.md), managed Spanner kept only IDs 2 and 3. [Omni 2026.r6.3](../research/runtime-verification/omni-counterprobes-20261226.md#q22) kept ID 1 as well in 16/144 PROFILE and 8/32 NORMAL pairs, and the [earlier unhinted `NORMAL` control](../research/runtime-verification/sql-docs-controls-20261226.md#literal-nan-bounds-on-managed-spanner) already showed the same result with column `H` (`NULL` on ID 1) and upper-bound literal `NaN`. Next run [`PROFILE` under `OFF`](../research/runtime-verification/optimizer-open-questions.md#q22) on the original amd64 image with zero supplied by a parameter or a non-`NULL` column. Test each position of the literal NaN and compare nullable results, IDs under `NOT`, scalar descriptions, and generated parameter values. The three-row PROFILE scan totals missed every difference.
+
 ## P1 · Emulator integrity and catalog parity
 
 **Trigger** — Emulator image change, FK or metadata change.
@@ -150,6 +154,7 @@ Track version-history rows separately. Rerun unisolated costs only with an obser
 - [Saved Omni comparisons](../research/runtime-verification/omni-open-review-20261222.md). Change the bound on a trailing key, rows per sort group and placement of late writes. Compare the recorded SQL with the reads and the advisor's DDL with committed mutations.
 - [PROFILE fields](../research/runtime-verification/profile-statistics.md) and [node timing controls](../research/runtime-verification/omni-node-clocks-20261217.md). Recheck the child end gap when a consumer stops early. Vary concurrency at fixed execution count to test which intervals contribute to latency.
 - [Omni tests of Q7, Q9, Q16 and Q17](../research/runtime-verification/omni-optimizer-counterprobes-20261217.md). When the plan stays fixed, compare first use of the statistics package, columns touched and projected, distinct obsolete index entries and exact snapshots across compactions.
+- [Q6 width and repeated-expression controls](../research/runtime-verification/omni-counterprobes-20261226.md#q6). Randomize order and compare identical statements before attributing a change in local output to an expression or split placement.
 - [Q6, Q7, Q8 and Q14 on Omni](../research/runtime-verification/omni-operator-controls-20261221.md). Repeat the width, package and reference controls on new builds. Check the [effect on row selection](../research/runtime-verification/omni-plan-questions-20261222.md#q21) separately from write counts.
 - [Q8, Q9, Q11 and Q17](../research/runtime-verification/omni-open-controls-20261220.md). Keep the fifth arm, gap placement, sibling subquery and edit distribution as controls when testing new variants.
 - [What does a public Spanner plan leave open?](../research/runtime-verification/optimizer-open-questions-20261215.md)
@@ -182,6 +187,7 @@ Track version-history rows separately. Rerun unisolated costs only with an obser
 
 Keep direct CommitStats, modeled intervals, byte samples and lifecycle costs apart. Prioritize a new transaction class, filtered membership or a same-key interaction over repeating fixed seeds.
 
+- [Q13 short write histories](../research/runtime-verification/omni-counterprobes-20261226.md#q13). Recheck near an advice threshold over longer intervals. Compare changes from each database’s own baseline and verify the raw advice before accepting a summary.
 - [When an index saves work on Spanner Omni](../research/runtime-verification/storage-probes-20261222.md). The [managed replay](../research/runtime-verification/managed-observe-20261222.md#replaying-the-storage-suite) covered the ordered disjunction, generated columns, descending foreign keys, nullable keys, interleaving and logical deletes. For new key layouts, fix statistics and compare both scan counters and CommitStats.
 - [Composite foreign key order](../research/runtime-verification/fk-key-permutations-20261221.md). Compare the forward primary key prefix and inverse index key in all 216 paired cases. Use the [managed replay](../research/runtime-verification/managed-integrity-20261222.md#q20) to distinguish new writes from validation of existing rows.
 - [When an UPDATE rewrites a stored index entry](../research/runtime-verification/update-index-mutation-counts-20261220.md). Recheck key and stored-column changes across DML and buffered updates when the estimator changes. Replay the 1,024 cases with old images. Keep the separate Omni controls distinct from managed observations.

@@ -30,6 +30,8 @@ preserve the baseline.
 
 ## Selected investigations
 
+- [NaN range bounds and stored NULLs on managed Spanner and Spanner Omni](managed-nan-bounds-20261227.md) compares the projected Boolean with IDs returned by `NOT`. Only Omni retained the NULL row in 16 PROFILE and 8 NORMAL pairs.
+- [Local sort output, index advice and NaN bounds on Spanner Omni](omni-counterprobes-20261226.md) separates changes in returned IDs from variation in local work and a short test of write history.
 - [GoogleSQL reference examples and query limits checked against managed Spanner and Spanner Omni](sql-docs-controls-20261226.md) lists documented results, types and limits that differ from the runtime, and a literal `NaN` upper bound where Omni and managed Spanner disagree.
 - [Predictions from the 2017 Spanner SQL paper tested on Spanner Omni](sql-paper-controls-20261226.md) checks seek counts for adjacent keys, row counts for composite-key disjunctions and 650 generated queries against a model.
 - [Signed zero in right-side join predicates on managed Spanner and Spanner Omni](managed-signed-right-20261226.md) finds which rewrites keep a sign test on the named column, and where a `LIMIT` must sit.
