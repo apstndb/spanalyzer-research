@@ -30,6 +30,7 @@ preserve the baseline.
 
 ## Selected investigations
 
+- [Offline operator fixtures for Spanner PLAN and PROFILE](operator-corpus-20261228.md) packages 10 GoogleSQL `PLAN` and `PROFILE` fixtures (397 nodes) with offline hash verification, archive extraction, and `spanalyzer` inspection steps.
 - [Self-join access paths across indexes, predicates, and optimizer versions](self-join-access-20261228.md) — 216 initial conditions and a [420-position replay](self-join-access-20261228.md#replaying-420-observations-across-sql-schema-and-optimizer-versions) on managed Spanner and Omni `2026.r5.2`. Compare self-join plans and rows scanned under different predicates, join hints and optimizer versions `v3` through `v9`.
 - [NaN range bounds and stored NULLs on managed Spanner and Spanner Omni](managed-nan-bounds-20261227.md) compares the projected Boolean with IDs returned by `NOT`. Only Omni retained the NULL row in 16 PROFILE and 8 NORMAL pairs.
 - [Local sort output, index advice and NaN bounds on Spanner Omni](omni-counterprobes-20261226.md) separates changes in returned IDs from variation in local work and a short test of write history.
