@@ -1,0 +1,549 @@
+{
+  "archive_revision": "81ec7843f8612cd00711a542d1e1956cd8fcd868",
+  "dialect": "GoogleSQL",
+  "source_positions": "1-based lines and captures, 0-based nodes",
+  "sources": {
+    "join-matrix-20260916/managed.jsonl": "1007dbc3fbe161c9a0a94dbb142951595afdbd4738fb1a59977f07868b21c020",
+    "remote-fts-20261210/managed-googlesql.jsonl": "6d11c7edde548b4f0bf4c4d8292b4500f036994bae87ea908ff7434908f6027b",
+    "remote-fts-20261210/receipt.json": "8d51b4473d0c6b668806996740d90fb8f569bc35ee3487bf0404388a6e6f30f7",
+    "optimizer-version-history-20261213/trees/v6.json": "4b0edd57b7a0cfc063689ababd9db10379140d27ca18d5444ef3648b22a978b8",
+    "managed-optimizer-replay-20261213/receipt.json": "9158836e00f2fb0dc5c38dd50bcc5005f369f22ae81bd4289857373ed5714e09",
+    "optimizer-version-history-20261213/trees/replay.py": "83ca33014128504f52ce836a170517c0e23906f7f7ff42cf69571b8e39756564"
+  },
+  "cases": [
+    {
+      "file": "merge.json",
+      "mode": "PLAN",
+      "runtime": "Managed Spanner",
+      "observed_at": "2026-09-15T17:33:51Z",
+      "source": {
+        "path": "join-matrix-20260916/managed.jsonl",
+        "line": 46,
+        "label": "v9/inner/merge",
+        "execution_line": 47
+      },
+      "sql": "@{OPTIMIZER_VERSION=9} SELECT l.Id, r.Id FROM JoinProbe1789493373L l INNER JOIN@{JOIN_METHOD=MERGE_JOIN} JoinProbe1789493373R r ON l.K=r.K",
+      "optimizer_request": 9,
+      "result_rows": 5,
+      "operators": [
+        {
+          "index": 1,
+          "name": "Merge Join",
+          "family": "merge_join",
+          "metadata": {
+            "join_type": "INNER",
+            "join_configuration": "MANY_TO_MANY"
+          }
+        },
+        {
+          "index": 2,
+          "name": "Distributed Union",
+          "family": "distributed_union",
+          "parent": 1,
+          "edge": "Left"
+        },
+        {
+          "index": 8,
+          "name": "Distributed Union",
+          "family": "distributed_union",
+          "parent": 1,
+          "edge": "Right"
+        }
+      ],
+      "absent": [
+        "Push Broadcast Hash Join",
+        "Hash Join"
+      ],
+      "sha256": "63a3ea1144089ba9a3cacce9aa36899088db4083d1dd75b1c95e8c148063011a"
+    },
+    {
+      "file": "push-broadcast.json",
+      "mode": "PLAN",
+      "runtime": "Managed Spanner",
+      "observed_at": "2026-09-15T17:33:51Z",
+      "source": {
+        "path": "join-matrix-20260916/managed.jsonl",
+        "line": 48,
+        "label": "v9/inner/push",
+        "execution_line": 49
+      },
+      "sql": "@{OPTIMIZER_VERSION=9} SELECT l.Id, r.Id FROM JoinProbe1789493373L l INNER JOIN@{JOIN_METHOD=PUSH_BROADCAST_HASH_JOIN} JoinProbe1789493373R r ON l.K=r.K",
+      "optimizer_request": 9,
+      "result_rows": 5,
+      "operators": [
+        {
+          "index": 2,
+          "name": "Push Broadcast Hash Join",
+          "family": "push_broadcast_hash_join"
+        },
+        {
+          "index": 12,
+          "name": "Hash Join",
+          "family": "push_broadcast_hash_join_internal_hash_join",
+          "parent": 2,
+          "edge": "Map",
+          "metadata": {
+            "join_type": "INNER"
+          }
+        }
+      ],
+      "absent": [
+        "Merge Join"
+      ],
+      "sha256": "0ab271d6a4214232c4171d8413f72d7e501b6ebc4d94e1f3f94fa4553fb2fd05"
+    },
+    {
+      "file": "distributed-semi.json",
+      "mode": "PLAN",
+      "runtime": "Managed Spanner",
+      "observed_at": "2026-09-15T17:33:59Z",
+      "source": {
+        "path": "join-matrix-20260916/managed.jsonl",
+        "line": 94,
+        "label": "v9/exists/distributed_apply",
+        "execution_line": 95
+      },
+      "sql": "@{OPTIMIZER_VERSION=9, JOIN_METHOD=APPLY_JOIN, BATCH_MODE=TRUE} SELECT l.Id FROM JoinProbe1789493373L l WHERE EXISTS (SELECT 1 FROM JoinProbe1789493373R r WHERE l.K=r.K)",
+      "optimizer_request": 9,
+      "result_rows": 3,
+      "operators": [
+        {
+          "index": 2,
+          "name": "Distributed Semi Apply",
+          "family": "distributed_semi_apply"
+        },
+        {
+          "index": 13,
+          "name": "Semi Apply",
+          "family": "distributed_semi_apply_internal_apply",
+          "parent": 2,
+          "edge": "Map"
+        },
+        {
+          "index": 21,
+          "name": "Scan",
+          "family": "scan",
+          "metadata": {
+            "scan_type": "IndexScan",
+            "scan_target": "JoinProbe1789493373RByK"
+          }
+        },
+        {
+          "index": 15,
+          "name": "Scan",
+          "family": "scan",
+          "metadata": {
+            "scan_type": "BatchScan"
+          }
+        }
+      ],
+      "absent": [
+        "Distributed Anti Semi Apply"
+      ],
+      "sha256": "9bf6d7c5f18e002739948af124f951047aeae1668ebd58e61ad18235fb4c153d"
+    },
+    {
+      "file": "distributed-anti-semi.json",
+      "mode": "PLAN",
+      "runtime": "Managed Spanner",
+      "observed_at": "2026-09-15T17:34:02Z",
+      "source": {
+        "path": "join-matrix-20260916/managed.jsonl",
+        "line": 114,
+        "label": "v9/not_exists/distributed_apply",
+        "execution_line": 115
+      },
+      "sql": "@{OPTIMIZER_VERSION=9, JOIN_METHOD=APPLY_JOIN, BATCH_MODE=TRUE} SELECT l.Id FROM JoinProbe1789493373L l WHERE NOT EXISTS (SELECT 1 FROM JoinProbe1789493373R r WHERE l.K=r.K)",
+      "optimizer_request": 9,
+      "result_rows": 2,
+      "operators": [
+        {
+          "index": 2,
+          "name": "Distributed Anti Semi Apply",
+          "family": "distributed_anti_semi_apply"
+        },
+        {
+          "index": 13,
+          "name": "Semi Apply",
+          "family": "distributed_anti_semi_apply_internal_apply",
+          "parent": 2,
+          "edge": "Map"
+        },
+        {
+          "index": 21,
+          "name": "Scan",
+          "family": "scan",
+          "metadata": {
+            "scan_type": "IndexScan",
+            "scan_target": "JoinProbe1789493373RByK"
+          }
+        },
+        {
+          "index": 15,
+          "name": "Scan",
+          "family": "scan",
+          "metadata": {
+            "scan_type": "BatchScan"
+          }
+        }
+      ],
+      "absent": [
+        "Distributed Semi Apply"
+      ],
+      "sha256": "e03d3804e5b315bba242ece5e3068e3091460a453965be86866c809fe96b0890"
+    },
+    {
+      "file": "remote-tvf.json",
+      "mode": "PLAN",
+      "runtime": "Managed Spanner",
+      "observed_at": "2026-12-10 04:27\u201304:32 JST",
+      "source": {
+        "path": "remote-fts-20261210/managed-googlesql.jsonl",
+        "line": 6,
+        "label": "remote.scalar.scalar.plan",
+        "receipt": "remote-fts-20261210/receipt.json"
+      },
+      "sql": "SELECT rf_probe.scalar(1,2) AS total",
+      "optimizer_request": "default",
+      "operators": [
+        {
+          "index": 1,
+          "name": "TVF",
+          "family": "tvf",
+          "metadata": {
+            "Name": "rf_probe.scalar"
+          }
+        }
+      ],
+      "absent": [
+        "Search Predicate",
+        "Scan"
+      ],
+      "sha256": "aab7a49b9f7a0f037b3a30fa3095994eb8851ab3a3acafb969d6d9a61c53d2e3"
+    },
+    {
+      "file": "full-text.json",
+      "mode": "PLAN",
+      "runtime": "Managed Spanner",
+      "observed_at": "2026-12-10 04:27\u201304:32 JST",
+      "source": {
+        "path": "remote-fts-20261210/managed-googlesql.jsonl",
+        "line": 22,
+        "label": "fts.separate.title.plan",
+        "receipt": "remote-fts-20261210/receipt.json",
+        "execution_line": 23
+      },
+      "sql": "SELECT id FROM rf_albums WHERE SEARCH(title_tokens, 'alpha') ORDER BY id",
+      "optimizer_request": "default",
+      "result_rows": 2,
+      "operators": [
+        {
+          "index": 2,
+          "name": "TVF",
+          "family": "search_query_conversion_tvf",
+          "metadata": {
+            "Name": "Search Query Conversion"
+          }
+        },
+        {
+          "index": 7,
+          "name": "Distributed Union",
+          "family": "distributed_merge_union",
+          "metadata": {
+            "preserve_subquery_order": "true"
+          }
+        },
+        {
+          "index": 10,
+          "name": "Distributed Union",
+          "family": "distributed_union",
+          "metadata": {
+            "call_type": "Local"
+          }
+        },
+        {
+          "index": 11,
+          "name": "Scan",
+          "family": "scan",
+          "metadata": {
+            "scan_target": "rf_title_idx",
+            "scan_type": "SearchIndexScan"
+          }
+        },
+        {
+          "index": 12,
+          "name": "Search Predicate",
+          "family": "search_predicate",
+          "kind": "SCALAR",
+          "parent": 11,
+          "edge": "Search Predicate"
+        }
+      ],
+      "absent": [
+        "Union All",
+        "Distributed Merge Union"
+      ],
+      "sha256": "5e61f6b182474c5d0c3bf007c6dc2a606e69f1ab15138679ec08778b4628b08c"
+    },
+    {
+      "file": "update.json",
+      "mode": "PROFILE",
+      "runtime": "Spanner Omni 2026.r6.1 linux/arm64 sha256:74127626211574f815c09b5cda709ad20edbf9806925ece768e3b7148e821f2c",
+      "observed_at": "2026-12-13T03:50:37.828+00:00",
+      "source": {
+        "path": "optimizer-version-history-20261213/trees/v6.json",
+        "capture": 2,
+        "label": "replay 20",
+        "receipt": "managed-optimizer-replay-20261213/receipt.json"
+      },
+      "sql": "UPDATE BigT SET V=V+1 WHERE K=1 THEN RETURN Id",
+      "optimizer_request": 6,
+      "optimizer_version": 6,
+      "rows_scanned": 24,
+      "result_rows": 12,
+      "operators": [
+        {
+          "index": 0,
+          "name": "Apply Mutations",
+          "family": "apply_mutations",
+          "metadata": {
+            "operation_type": "UPDATE",
+            "table": "BigT"
+          },
+          "executions": 1
+        },
+        {
+          "index": 3,
+          "name": "Distributed Cross Apply",
+          "family": "distributed_cross_apply",
+          "executions": 1
+        },
+        {
+          "index": 8,
+          "name": "Scan",
+          "family": "scan",
+          "metadata": {
+            "scan_target": "BigByK",
+            "scan_type": "IndexScan"
+          },
+          "executions": 1
+        },
+        {
+          "index": 24,
+          "name": "Scan",
+          "family": "scan",
+          "metadata": {
+            "scan_target": "BigT",
+            "scan_type": "TableScan"
+          },
+          "executions": 12
+        }
+      ],
+      "absent": [
+        "Hash Join"
+      ],
+      "sha256": "700eb8146db2c28297a9037a0a7001d73bd7cdca14ea9d8251617867f5ab993f",
+      "statistics_package": "analyze_20261213_03_49_19UTC"
+    },
+    {
+      "file": "vector.json",
+      "sha256": "d36f07297c5349907a49291855c9ba2a1951367654dac810ed1a33a0ca197da8",
+      "mode": "PROFILE",
+      "runtime": "Spanner Omni 2026.r6.3 linux/arm64 sha256:18672908b28dda72e3361e69d66df5fbbd98e556713993a81cddf879818b19f1",
+      "observed_at": "2026-12-28T00:45:14.240510+00:00 to 2026-12-28T00:48:19.251952+00:00",
+      "optimizer_request": 9,
+      "optimizer_version": "9",
+      "statistics_package": "analyze_20261228_00_47_01UTC",
+      "rows_scanned": 12321,
+      "result_rows": 20,
+      "setup": {
+        "ddl": "CREATE TABLE Vecs (Id INT64 NOT NULL, Emb ARRAY<FLOAT32>(vector_length=>8), Grp INT64 NOT NULL) PRIMARY KEY(Id)",
+        "seed_template": "INSERT INTO Vecs (Id,Emb,Grp) SELECT x,ARRAY<FLOAT32>[CAST(MOD(x*13+DIV(x,7),1009)/1009.0 AS FLOAT32),CAST(MOD(x*29+DIV(x,19),1009)/1009.0 AS FLOAT32),CAST(MOD(x*31+DIV(x,37),1009)/1009.0 AS FLOAT32),CAST(MOD(x*73+DIV(x,59),1009)/1009.0 AS FLOAT32),CAST(MOD(x*111+DIV(x,71),1009)/1009.0 AS FLOAT32),CAST(MOD(x*257+DIV(x,113),1009)/1009.0 AS FLOAT32),CAST(MOD(x*877+DIV(x,131),1009)/1009.0 AS FLOAT32),CAST(MOD(x*947+DIV(x,193),1009)/1009.0 AS FLOAT32)], MOD(x,4) FROM UNNEST(GENERATE_ARRAY({lo},{hi})) AS x",
+        "first": 0,
+        "last": 12287,
+        "batch_size": 900,
+        "after_seed": "CREATE VECTOR INDEX VecIx ON Vecs(Emb) STORING(Grp) WHERE Emb IS NOT NULL OPTIONS(distance_type='EUCLIDEAN',tree_depth=2,num_leaves=32)",
+        "analyze": true
+      },
+      "sql": "SELECT Id FROM Vecs@{FORCE_INDEX=VecIx} WHERE Emb IS NOT NULL ORDER BY APPROX_EUCLIDEAN_DISTANCE(ARRAY<FLOAT32>[0.21,0.8,0.38,0.72,0.47,0.94,0.58,0.26],Emb,options=>JSON '{\"pct_leaves_to_search\": 100.0}') LIMIT 20",
+      "operators": [
+        {
+          "index": 14,
+          "name": "Scan",
+          "family": "scan",
+          "metadata": {
+            "scan_type": "VectorIndexRootScan"
+          }
+        },
+        {
+          "index": 49,
+          "name": "Scan",
+          "family": "scan",
+          "metadata": {
+            "scan_type": "BatchScan"
+          }
+        },
+        {
+          "index": 56,
+          "name": "Scan",
+          "family": "scan",
+          "metadata": {
+            "scan_type": "VectorIndexLeafScan"
+          }
+        }
+      ]
+    },
+    {
+      "file": "minor-sort.json",
+      "sha256": "8c5e62d1cc405b44f4689ad7e7226b91cc7aeae543145ede6200df12666f93d2",
+      "mode": "PROFILE",
+      "runtime": "Spanner Omni 2026.r6.3 linux/arm64 sha256:18672908b28dda72e3361e69d66df5fbbd98e556713993a81cddf879818b19f1",
+      "observed_at": "2026-12-28T13:15:49.785993+00:00",
+      "optimizer_request": 9,
+      "optimizer_version": "9",
+      "statistics_package": "analyze_20261228_13_13_31UTC",
+      "rows_scanned": 21,
+      "result_rows": 10,
+      "setup": {
+        "ddl": "CREATE TABLE Ranked (K INT64 NOT NULL, Id INT64 NOT NULL, V INT64 NOT NULL) PRIMARY KEY (K,Id)",
+        "seed": "INSERT INTO Ranked (K,Id,V) SELECT MOD(i,1000),i,MOD(7*i,10000) FROM UNNEST(GENERATE_ARRAY(0,9999)) i",
+        "analyze": true
+      },
+      "sql": "@{USE_ADDITIONAL_PARALLELISM=TRUE} SELECT Id FROM Ranked ORDER BY K,V,Id LIMIT 10 OFFSET 5",
+      "operators": [
+        {
+          "index": 1,
+          "name": "Minor Sort Limit",
+          "family": "minor_sort",
+          "metadata": {
+            "call_type": "Global"
+          }
+        },
+        {
+          "index": 3,
+          "name": "Minor Sort Limit",
+          "family": "minor_sort",
+          "metadata": {
+            "call_type": "Local"
+          }
+        }
+      ]
+    },
+    {
+      "file": "recursive.json",
+      "sha256": "b7f4e613f85bad1e91cb0eaf41c9c5c9bbda1d1916b84acfb4acf3c4f4e6201d",
+      "mode": "PROFILE",
+      "runtime": "Spanner Omni 2026.r6.3 linux/arm64 sha256:18672908b28dda72e3361e69d66df5fbbd98e556713993a81cddf879818b19f1",
+      "observed_at": "2026-12-28T13:18:14.897134+00:00",
+      "optimizer_request": 9,
+      "optimizer_version": "9",
+      "statistics_package": "",
+      "rows_scanned": 7,
+      "result_rows": 3,
+      "setup": {
+        "ddl": [
+          "CREATE TABLE People (Id INT64 NOT NULL) PRIMARY KEY (Id)",
+          "CREATE TABLE Arcs (Src INT64 NOT NULL,Dst INT64 NOT NULL) PRIMARY KEY(Src,Dst)",
+          "CREATE PROPERTY GRAPH Roads NODE TABLES (People) EDGE TABLES (Arcs SOURCE KEY (Src) REFERENCES People (Id) DESTINATION KEY (Dst) REFERENCES People (Id))"
+        ],
+        "seed": [
+          "INSERT INTO People (Id) SELECT i FROM UNNEST(GENERATE_ARRAY(0,16)) i",
+          "INSERT INTO Arcs (Src,Dst) SELECT i,i+1 FROM UNNEST(GENERATE_ARRAY(0,15)) i"
+        ],
+        "analyze": false
+      },
+      "sql": "GRAPH Roads MATCH (a:People)-[e:Arcs]->{1,3}(b:People) WHERE a.Id=0 RETURN b.Id AS Id ORDER BY Id",
+      "operators": [
+        {
+          "index": 4,
+          "name": "Recursive Union",
+          "family": "recursive_union"
+        },
+        {
+          "index": 21,
+          "name": "Recursive Spool Scan",
+          "family": "recursive_spool_scan"
+        }
+      ]
+    }
+  ],
+  "recursion_controls": {
+    "graph": "recursive.json",
+    "cte_sql": "WITH RECURSIVE R AS (SELECT 1 AS n UNION ALL SELECT n+1 FROM R WHERE n<4) SELECT n FROM R ORDER BY n",
+    "optimizer_request": 9,
+    "runtimes": [
+      {
+        "runtime": "Spanner Omni 2026.r4-lts.5 linux/arm64 sha256:50cb4ab55dccfb4e01e910284af321cf7f385c99b3dd14e7d705deac46d216d0",
+        "observations": [
+          {
+            "mode": "PLAN",
+            "cte_at": "2026-12-28T13:19:07.255451+00:00",
+            "cte_code": "INVALID_ARGUMENT",
+            "cte_error": "RECURSIVE is not supported in the WITH clause [at 1:1]",
+            "graph_at": "2026-12-28T13:19:07.490207+00:00",
+            "graph_nodes": 72,
+            "recursive_nodes": [
+              4,
+              21
+            ]
+          },
+          {
+            "mode": "PROFILE",
+            "cte_at": "2026-12-28T13:19:07.269762+00:00",
+            "cte_code": "INVALID_ARGUMENT",
+            "cte_error": "RECURSIVE is not supported in the WITH clause [at 1:1]",
+            "graph_at": "2026-12-28T13:19:07.627525+00:00",
+            "graph_nodes": 72,
+            "recursive_nodes": [
+              4,
+              21
+            ],
+            "result_ids": [
+              1,
+              2,
+              3
+            ],
+            "rows_scanned": 7,
+            "optimizer_version": "9"
+          }
+        ]
+      },
+      {
+        "runtime": "Spanner Omni 2026.r6.3 linux/arm64 sha256:18672908b28dda72e3361e69d66df5fbbd98e556713993a81cddf879818b19f1",
+        "observations": [
+          {
+            "mode": "PLAN",
+            "cte_at": "2026-12-28T13:18:14.715440+00:00",
+            "cte_code": "INVALID_ARGUMENT",
+            "cte_error": "RECURSIVE is not supported in the WITH clause [at 1:1]",
+            "graph_at": "2026-12-28T13:18:14.809988+00:00",
+            "graph_nodes": 72,
+            "recursive_nodes": [
+              4,
+              21
+            ]
+          },
+          {
+            "mode": "PROFILE",
+            "cte_at": "2026-12-28T13:18:14.726598+00:00",
+            "cte_code": "INVALID_ARGUMENT",
+            "cte_error": "RECURSIVE is not supported in the WITH clause [at 1:1]",
+            "graph_at": "2026-12-28T13:18:14.897134+00:00",
+            "graph_nodes": 72,
+            "recursive_nodes": [
+              4,
+              21
+            ],
+            "result_ids": [
+              1,
+              2,
+              3
+            ],
+            "rows_scanned": 7,
+            "optimizer_version": "9"
+          }
+        ]
+      }
+    ]
+  }
+}

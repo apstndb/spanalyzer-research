@@ -1,0 +1,23 @@
+{"planNodes":[
+{"kind":"RELATIONAL","displayName":"Serialize Result","childLinks":[{"childIndex":1},{"childIndex":19},{"childIndex":20}],"metadata":{"execution_method":"Row"}},
+{"index":1,"kind":"RELATIONAL","displayName":"Merge Join","childLinks":[{"childIndex":2,"type":"Left"},{"childIndex":8,"type":"Right"},{"childIndex":14,"type":"Condition"},{"childIndex":17,"type":"Left","variable":"Id'"},{"childIndex":18,"type":"Right","variable":"Id_1'"}],"metadata":{"execution_method":"Row","join_configuration":"MANY_TO_MANY","join_type":"INNER"}},
+{"index":2,"kind":"RELATIONAL","displayName":"Distributed Union","childLinks":[{"childIndex":3},{"childIndex":7,"type":"Split Range"}],"metadata":{"distribution_table":"JoinProbe1789493373LByK","execution_method":"Row","split_ranges_aligned":"false","subquery_cluster_node":"3"}},
+{"index":3,"kind":"RELATIONAL","displayName":"Distributed Union","childLinks":[{"childIndex":4}],"metadata":{"call_type":"Local","execution_method":"Row","subquery_cluster_node":"4"}},
+{"index":4,"kind":"RELATIONAL","displayName":"Scan","childLinks":[{"childIndex":5,"variable":"Id"},{"childIndex":6,"variable":"K"}],"metadata":{"Full scan":"true","execution_method":"Row","scan_method":"Automatic","scan_target":"JoinProbe1789493373LByK","scan_type":"IndexScan"}},
+{"index":5,"kind":"SCALAR","displayName":"Reference","shortRepresentation":{"description":"Id"}},
+{"index":6,"kind":"SCALAR","displayName":"Reference","shortRepresentation":{"description":"K"}},
+{"index":7,"kind":"SCALAR","displayName":"Constant","shortRepresentation":{"description":"true"}},
+{"index":8,"kind":"RELATIONAL","displayName":"Distributed Union","childLinks":[{"childIndex":9},{"childIndex":13,"type":"Split Range"}],"metadata":{"distribution_table":"JoinProbe1789493373RByK","execution_method":"Row","split_ranges_aligned":"false","subquery_cluster_node":"9"}},
+{"index":9,"kind":"RELATIONAL","displayName":"Distributed Union","childLinks":[{"childIndex":10}],"metadata":{"call_type":"Local","execution_method":"Row","subquery_cluster_node":"10"}},
+{"index":10,"kind":"RELATIONAL","displayName":"Scan","childLinks":[{"childIndex":11,"variable":"Id_1"},{"childIndex":12,"variable":"K_1"}],"metadata":{"Full scan":"true","execution_method":"Row","scan_method":"Automatic","scan_target":"JoinProbe1789493373RByK","scan_type":"IndexScan"}},
+{"index":11,"kind":"SCALAR","displayName":"Reference","shortRepresentation":{"description":"Id"}},
+{"index":12,"kind":"SCALAR","displayName":"Reference","shortRepresentation":{"description":"K"}},
+{"index":13,"kind":"SCALAR","displayName":"Constant","shortRepresentation":{"description":"true"}},
+{"index":14,"kind":"SCALAR","displayName":"Function","childLinks":[{"childIndex":15},{"childIndex":16}],"shortRepresentation":{"description":"($K = $K_1)"}},
+{"index":15,"kind":"SCALAR","displayName":"Reference","shortRepresentation":{"description":"$K"}},
+{"index":16,"kind":"SCALAR","displayName":"Reference","shortRepresentation":{"description":"$K_1"}},
+{"index":17,"kind":"SCALAR","displayName":"Reference","shortRepresentation":{"description":"$Id"}},
+{"index":18,"kind":"SCALAR","displayName":"Reference","shortRepresentation":{"description":"$Id_1"}},
+{"index":19,"kind":"SCALAR","displayName":"Reference","shortRepresentation":{"description":"$Id'"}},
+{"index":20,"kind":"SCALAR","displayName":"Reference","shortRepresentation":{"description":"$Id_1'"}}
+]}

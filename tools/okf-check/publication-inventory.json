@@ -710,6 +710,12 @@
       "document_kind": "navigation"
     },
     {
+      "entry_id": "research/runtime-verification/operator-corpus-20261228",
+      "path": "knowledge/research/runtime-verification/operator-corpus-20261228.md",
+      "parent_entry_id": "research/runtime-verification/index",
+      "document_kind": "concept"
+    },
+    {
       "entry_id": "research/runtime-verification/optimizer-hints-20261214",
       "path": "knowledge/research/runtime-verification/optimizer-hints-20261214.md",
       "parent_entry_id": "research/runtime-verification/index",

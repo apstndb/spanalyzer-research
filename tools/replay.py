@@ -63,6 +63,7 @@ LOCAL = [
     "omni-r4-20261004/verify.py",
     "omni-scan-rechecks-20261222/verify.py",
     "omni-split-compaction-20261216/verify.py",
+    "operator-corpus-20261228/verify.py",
     "optimizer-open-questions-20261215/verify.py",
     "optimizer-paths-20261224/verify.py",
     "optimizer-paths-20261224/cli_matrix.py",
