@@ -836,6 +836,12 @@
       "document_kind": "concept"
     },
     {
+      "entry_id": "research/runtime-verification/self-join-access-20261228",
+      "path": "knowledge/research/runtime-verification/self-join-access-20261228.md",
+      "parent_entry_id": "research/runtime-verification/index",
+      "document_kind": "concept"
+    },
+    {
       "entry_id": "research/runtime-verification/singers-mutation-count-managed-20261204",
       "path": "knowledge/research/runtime-verification/singers-mutation-count-managed-20261204.md",
       "parent_entry_id": "research/runtime-verification/index",

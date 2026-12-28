@@ -30,6 +30,7 @@ preserve the baseline.
 
 ## Selected investigations
 
+- [Self-join access paths across indexes, predicates, and optimizer versions](self-join-access-20261228.md) — 216-condition synthetic GoogleSQL parity matrix on Managed Spanner and Omni `2026.r5.2` comparing secondary indexes, predicate forms, join hints, and optimizer versions `v3` through `v9`.
 - [NaN range bounds and stored NULLs on managed Spanner and Spanner Omni](managed-nan-bounds-20261227.md) compares the projected Boolean with IDs returned by `NOT`. Only Omni retained the NULL row in 16 PROFILE and 8 NORMAL pairs.
 - [Local sort output, index advice and NaN bounds on Spanner Omni](omni-counterprobes-20261226.md) separates changes in returned IDs from variation in local work and a short test of write history.
 - [GoogleSQL reference examples and query limits checked against managed Spanner and Spanner Omni](sql-docs-controls-20261226.md) lists documented results, types and limits that differ from the runtime, and a literal `NaN` upper bound where Omni and managed Spanner disagree.

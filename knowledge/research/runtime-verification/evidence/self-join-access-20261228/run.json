@@ -1,0 +1,65 @@
+{
+  "date_utc": "2026-12-28",
+  "dialect": "GoogleSQL",
+  "seed_rows": 8192,
+  "seed_sha256": "9d2dadb978c873ebb7da0172a5621a8085121d44334a37862a79bcac491c7ffb",
+  "insert_batch_size": 1024,
+  "ordered_seed_verified": true,
+  "google_cloud_spanner": "3.72.3",
+  "versions": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "conditions_per_phase": 108,
+  "statistics": {
+    "allow_gc": false,
+    "refresh_per_phase": true,
+    "minimum_wait_seconds": 185,
+    "explicit_query_options": true
+  },
+  "managed": {
+    "created_utc": "2026-12-28T05:50:12.996629Z",
+    "packages": [
+      {
+        "package": "analyze_20261228_05_51_12UTC",
+        "requested": "2026-12-28T05:51:09.875282+00:00",
+        "visible": "2026-12-28T05:52:24.498019+00:00",
+        "pinned": "2026-12-28T05:52:32.893352+00:00",
+        "verified": "2026-12-28T05:52:32.956098+00:00",
+        "first_pair_complete": "2026-12-28T05:55:29.925943+00:00"
+      },
+      {
+        "package": "analyze_20261228_05_56_34UTC",
+        "requested": "2026-12-28T05:56:33.562780+00:00",
+        "visible": "2026-12-28T05:56:41.796951+00:00",
+        "pinned": "2026-12-28T05:56:51.014973+00:00",
+        "verified": "2026-12-28T05:56:51.091556+00:00",
+        "first_pair_complete": "2026-12-28T05:59:47.174685+00:00"
+      }
+    ],
+    "cleanup_utc": "2026-12-28T06:01:16Z",
+    "rechecked_utc": "2026-12-28T06:01:26Z",
+    "database_absent": true,
+    "inventory_matches": true
+  },
+  "omni": {
+    "image": "us-docker.pkg.dev/spanner-omni/images/spanner-omni:2026.r5.2",
+    "image_id": "sha256:09fbca681b5185bb223cae2b0d87276b47b7541f2a4901c4f28522f7ff27ce05",
+    "platform": "linux/arm64",
+    "repo_digests": [
+      "us-docker.pkg.dev/spanner-omni/images/spanner-omni@sha256:09fbca681b5185bb223cae2b0d87276b47b7541f2a4901c4f28522f7ff27ce05"
+    ],
+    "packages": [
+      "analyze_20261228_05_48_42UTC",
+      "analyze_20261228_05_54_34UTC"
+    ],
+    "start": "start-single-server",
+    "memory_gib": 3,
+    "removed": true
+  }
+}
