@@ -131,6 +131,7 @@ observation date.
 | 2026-12-26 UTC, GoogleSQL | Follow-up | With the sign test on the right, all accepted `+ 0.0`, paired inequality and filter-before-`LIMIT` cases returned the expected pairs. The original equality and `IF` guard sometimes returned different pairs. Rows and rejections in all 2,896 cases matched Omni `2026.r6.3` and `2026.r5.2`. | [Right-column rewrites](../managed-signed-right-20261226.md), [verifier](../evidence/managed-signed-right-20261226/verify.py) |
 | 2026-12-27 20:09 UTC, GoogleSQL | Recheck | The unhinted literal NaN upper-bound projection again preserved `NULL` at v1, v5, v8 and v9. | [Earlier control](../sql-docs-controls-20261226.md#literal-nan-bounds-on-managed-spanner), [matched replay](../managed-nan-bounds-20261227.md#minimal-example) |
 | 2026-12-27 20:09 UTC, GoogleSQL | First coverage | Both bound positions, three NaN sources and three automatic parameter settings kept only IDs 2 and 3 under `NOT` across 144 PROFILE pairs. The 32 unhinted NORMAL controls agreed. | [Q22](../managed-nan-bounds-20261227.md), [observations](../evidence/managed-nan-bounds-20261227/pairs.csv) |
+| 2026-12-28 UTC, GoogleSQL | First coverage | 216-condition synthetic self-join matrix across `v3` through `v9`, secondary index addition, predicate rewrites, and join hints (`216/216` parity with Omni `2026.r5.2`) | [Self-join access matrix](../self-join-access-20261228.md) |
 
 ## Publication and source context
 

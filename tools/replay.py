@@ -71,6 +71,7 @@ LOCAL = [
     "queues-20260918/verify.py",
     "release-notes-20260922/verify.py",
     "seek-expression-controls-20261215/verify.py",
+    "self-join-access-20261228/verify.py",
     "sql-docs-controls-20261226/verify.py",
     "sql-paper-controls-20261226/verify.py",
     "storage-probes-20261222/verify.py",

@@ -1,0 +1,1693 @@
+[
+  [
+    [
+      0,
+      "Serialize Result",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          1
+        ]
+      ]
+    ],
+    [
+      1,
+      "Aggregate",
+      {
+        "call_type": "Global",
+        "execution_method": "Row",
+        "iterator_type": "Stream"
+      },
+      [
+        [
+          "",
+          2
+        ]
+      ]
+    ],
+    [
+      2,
+      "Distributed Union",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          3
+        ]
+      ]
+    ],
+    [
+      3,
+      "Aggregate",
+      {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "iterator_type": "Stream"
+      },
+      [
+        [
+          "",
+          4
+        ]
+      ]
+    ],
+    [
+      4,
+      "Distributed Cross Apply",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          5
+        ],
+        [
+          "Map",
+          24
+        ]
+      ]
+    ],
+    [
+      5,
+      "Create Batch",
+      {
+        "execution_method": "Batch"
+      },
+      [
+        [
+          "",
+          6
+        ]
+      ]
+    ],
+    [
+      6,
+      "RowToDataBlock",
+      {},
+      [
+        [
+          "",
+          7
+        ]
+      ]
+    ],
+    [
+      7,
+      "Distributed Union",
+      {
+        "call_type": "Local",
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          8
+        ]
+      ]
+    ],
+    [
+      8,
+      "Filter Scan",
+      {
+        "execution_method": "Row",
+        "seekable_key_size": "1"
+      },
+      [
+        [
+          "",
+          9
+        ]
+      ]
+    ],
+    [
+      9,
+      "Scan",
+      {
+        "execution_method": "Row",
+        "scan_method": "Row",
+        "scan_target": "Visit",
+        "scan_type": "TableScan"
+      },
+      []
+    ],
+    [
+      24,
+      "Aggregate",
+      {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "iterator_type": "Stream"
+      },
+      [
+        [
+          "",
+          25
+        ]
+      ]
+    ],
+    [
+      25,
+      "Cross Apply",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          26
+        ],
+        [
+          "Map",
+          34
+        ]
+      ]
+    ],
+    [
+      26,
+      "DataBlockToRow",
+      {},
+      [
+        [
+          "",
+          27
+        ]
+      ]
+    ],
+    [
+      27,
+      "Scan",
+      {
+        "execution_method": "Batch",
+        "scan_method": "Batch",
+        "scan_target": "$v8",
+        "scan_type": "BatchScan"
+      },
+      []
+    ],
+    [
+      34,
+      "Distributed Union",
+      {
+        "call_type": "Local",
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          35
+        ]
+      ]
+    ],
+    [
+      35,
+      "Filter Scan",
+      {
+        "execution_method": "Row",
+        "seekable_key_size": "0"
+      },
+      [
+        [
+          "",
+          36
+        ]
+      ]
+    ],
+    [
+      36,
+      "Scan",
+      {
+        "Full scan": "true",
+        "execution_method": "Row",
+        "scan_method": "Row",
+        "scan_target": "Visit",
+        "scan_type": "TableScan"
+      },
+      []
+    ]
+  ],
+  [
+    [
+      0,
+      "Serialize Result",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          1
+        ]
+      ]
+    ],
+    [
+      1,
+      "Aggregate",
+      {
+        "execution_method": "Row",
+        "iterator_type": "Stream"
+      },
+      [
+        [
+          "",
+          2
+        ]
+      ]
+    ],
+    [
+      2,
+      "Hash Join",
+      {
+        "execution_method": "Row",
+        "join_type": "BUILD_OUTER"
+      },
+      [
+        [
+          "Build",
+          3
+        ],
+        [
+          "Probe",
+          27
+        ]
+      ]
+    ],
+    [
+      3,
+      "BloomFilterBuild",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          4
+        ]
+      ]
+    ],
+    [
+      4,
+      "Distributed Union",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          5
+        ]
+      ]
+    ],
+    [
+      5,
+      "Distributed Union",
+      {
+        "call_type": "Local",
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          6
+        ]
+      ]
+    ],
+    [
+      6,
+      "Filter Scan",
+      {
+        "execution_method": "Row",
+        "seekable_key_size": "1"
+      },
+      [
+        [
+          "",
+          7
+        ]
+      ]
+    ],
+    [
+      7,
+      "Scan",
+      {
+        "execution_method": "Row",
+        "scan_method": "Row",
+        "scan_target": "Visit",
+        "scan_type": "TableScan"
+      },
+      []
+    ],
+    [
+      27,
+      "Distributed Union",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          28
+        ]
+      ]
+    ],
+    [
+      28,
+      "Distributed Union",
+      {
+        "call_type": "Local",
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          29
+        ]
+      ]
+    ],
+    [
+      29,
+      "Filter Scan",
+      {
+        "execution_method": "Row",
+        "seekable_key_size": "0"
+      },
+      [
+        [
+          "",
+          30
+        ]
+      ]
+    ],
+    [
+      30,
+      "Scan",
+      {
+        "Full scan": "true",
+        "execution_method": "Row",
+        "scan_method": "Automatic",
+        "scan_target": "Visit",
+        "scan_type": "TableScan"
+      },
+      []
+    ]
+  ],
+  [
+    [
+      0,
+      "Serialize Result",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          1
+        ]
+      ]
+    ],
+    [
+      1,
+      "Aggregate",
+      {
+        "execution_method": "Row",
+        "iterator_type": "Stream"
+      },
+      [
+        [
+          "",
+          2
+        ]
+      ]
+    ],
+    [
+      2,
+      "Hash Join",
+      {
+        "execution_method": "Row",
+        "join_type": "INNER"
+      },
+      [
+        [
+          "Build",
+          3
+        ],
+        [
+          "Probe",
+          27
+        ]
+      ]
+    ],
+    [
+      3,
+      "BloomFilterBuild",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          4
+        ]
+      ]
+    ],
+    [
+      4,
+      "Distributed Union",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          5
+        ]
+      ]
+    ],
+    [
+      5,
+      "Distributed Union",
+      {
+        "call_type": "Local",
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          6
+        ]
+      ]
+    ],
+    [
+      6,
+      "Filter Scan",
+      {
+        "execution_method": "Row",
+        "seekable_key_size": "1"
+      },
+      [
+        [
+          "",
+          7
+        ]
+      ]
+    ],
+    [
+      7,
+      "Scan",
+      {
+        "execution_method": "Row",
+        "scan_method": "Row",
+        "scan_target": "Visit",
+        "scan_type": "TableScan"
+      },
+      []
+    ],
+    [
+      27,
+      "Distributed Union",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          28
+        ]
+      ]
+    ],
+    [
+      28,
+      "Distributed Union",
+      {
+        "call_type": "Local",
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          29
+        ]
+      ]
+    ],
+    [
+      29,
+      "Filter Scan",
+      {
+        "execution_method": "Row",
+        "seekable_key_size": "0"
+      },
+      [
+        [
+          "",
+          30
+        ]
+      ]
+    ],
+    [
+      30,
+      "Scan",
+      {
+        "Full scan": "true",
+        "execution_method": "Row",
+        "scan_method": "Automatic",
+        "scan_target": "Visit",
+        "scan_type": "TableScan"
+      },
+      []
+    ]
+  ],
+  [
+    [
+      0,
+      "Serialize Result",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          1
+        ]
+      ]
+    ],
+    [
+      1,
+      "Aggregate",
+      {
+        "call_type": "Global",
+        "execution_method": "Row",
+        "iterator_type": "Stream"
+      },
+      [
+        [
+          "",
+          2
+        ]
+      ]
+    ],
+    [
+      2,
+      "Distributed Union",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          3
+        ]
+      ]
+    ],
+    [
+      3,
+      "Aggregate",
+      {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "iterator_type": "Stream"
+      },
+      [
+        [
+          "",
+          4
+        ]
+      ]
+    ],
+    [
+      4,
+      "Distributed Outer Apply",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          5
+        ],
+        [
+          "Map",
+          26
+        ]
+      ]
+    ],
+    [
+      5,
+      "Create Batch",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          6
+        ]
+      ]
+    ],
+    [
+      6,
+      "Distributed Union",
+      {
+        "call_type": "Local",
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          7
+        ]
+      ]
+    ],
+    [
+      7,
+      "Compute Struct",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          8
+        ]
+      ]
+    ],
+    [
+      8,
+      "Filter Scan",
+      {
+        "execution_method": "Row",
+        "seekable_key_size": "1"
+      },
+      [
+        [
+          "",
+          9
+        ]
+      ]
+    ],
+    [
+      9,
+      "Scan",
+      {
+        "execution_method": "Row",
+        "scan_method": "Row",
+        "scan_target": "Visit",
+        "scan_type": "TableScan"
+      },
+      []
+    ],
+    [
+      26,
+      "Cross Apply",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          27
+        ],
+        [
+          "Map",
+          32
+        ]
+      ]
+    ],
+    [
+      27,
+      "Scan",
+      {
+        "execution_method": "Row",
+        "scan_method": "Row",
+        "scan_target": "$v5",
+        "scan_type": "BatchScan"
+      },
+      []
+    ],
+    [
+      32,
+      "Distributed Union",
+      {
+        "call_type": "Local",
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          33
+        ]
+      ]
+    ],
+    [
+      33,
+      "Filter Scan",
+      {
+        "execution_method": "Row",
+        "seekable_key_size": "0"
+      },
+      [
+        [
+          "",
+          34
+        ]
+      ]
+    ],
+    [
+      34,
+      "Scan",
+      {
+        "Full scan": "true",
+        "execution_method": "Row",
+        "scan_method": "Row",
+        "scan_target": "Visit",
+        "scan_type": "TableScan"
+      },
+      []
+    ]
+  ],
+  [
+    [
+      0,
+      "Serialize Result",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          1
+        ]
+      ]
+    ],
+    [
+      1,
+      "Aggregate",
+      {
+        "call_type": "Global",
+        "execution_method": "Row",
+        "iterator_type": "Stream"
+      },
+      [
+        [
+          "",
+          2
+        ]
+      ]
+    ],
+    [
+      2,
+      "Distributed Union",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          3
+        ]
+      ]
+    ],
+    [
+      3,
+      "Aggregate",
+      {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "iterator_type": "Stream"
+      },
+      [
+        [
+          "",
+          4
+        ]
+      ]
+    ],
+    [
+      4,
+      "Distributed Cross Apply",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          5
+        ],
+        [
+          "Map",
+          24
+        ]
+      ]
+    ],
+    [
+      5,
+      "Create Batch",
+      {
+        "execution_method": "Batch"
+      },
+      [
+        [
+          "",
+          6
+        ]
+      ]
+    ],
+    [
+      6,
+      "RowToDataBlock",
+      {},
+      [
+        [
+          "",
+          7
+        ]
+      ]
+    ],
+    [
+      7,
+      "Distributed Union",
+      {
+        "call_type": "Local",
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          8
+        ]
+      ]
+    ],
+    [
+      8,
+      "Filter Scan",
+      {
+        "execution_method": "Row",
+        "seekable_key_size": "1"
+      },
+      [
+        [
+          "",
+          9
+        ]
+      ]
+    ],
+    [
+      9,
+      "Scan",
+      {
+        "execution_method": "Row",
+        "scan_method": "Row",
+        "scan_target": "Visit",
+        "scan_type": "TableScan"
+      },
+      []
+    ],
+    [
+      24,
+      "Aggregate",
+      {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "iterator_type": "Stream"
+      },
+      [
+        [
+          "",
+          25
+        ]
+      ]
+    ],
+    [
+      25,
+      "Cross Apply",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          26
+        ],
+        [
+          "Map",
+          35
+        ]
+      ]
+    ],
+    [
+      26,
+      "KeyRangeAccumulator",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          27
+        ]
+      ]
+    ],
+    [
+      27,
+      "DataBlockToRow",
+      {},
+      [
+        [
+          "",
+          28
+        ]
+      ]
+    ],
+    [
+      28,
+      "Scan",
+      {
+        "execution_method": "Batch",
+        "scan_method": "Batch",
+        "scan_target": "$v8",
+        "scan_type": "BatchScan"
+      },
+      []
+    ],
+    [
+      35,
+      "Distributed Union",
+      {
+        "call_type": "Local",
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          36
+        ]
+      ]
+    ],
+    [
+      36,
+      "Filter Scan",
+      {
+        "execution_method": "Row",
+        "seekable_key_size": "0"
+      },
+      [
+        [
+          "",
+          37
+        ]
+      ]
+    ],
+    [
+      37,
+      "Scan",
+      {
+        "execution_method": "Row",
+        "scan_method": "Row",
+        "scan_target": "ByTenantTick",
+        "scan_type": "IndexScan"
+      },
+      []
+    ]
+  ],
+  [
+    [
+      0,
+      "Serialize Result",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          1
+        ]
+      ]
+    ],
+    [
+      1,
+      "Aggregate",
+      {
+        "call_type": "Global",
+        "execution_method": "Row",
+        "iterator_type": "Stream"
+      },
+      [
+        [
+          "",
+          2
+        ]
+      ]
+    ],
+    [
+      2,
+      "Distributed Union",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          3
+        ]
+      ]
+    ],
+    [
+      3,
+      "Aggregate",
+      {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "iterator_type": "Stream"
+      },
+      [
+        [
+          "",
+          4
+        ]
+      ]
+    ],
+    [
+      4,
+      "Distributed Cross Apply",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          5
+        ],
+        [
+          "Map",
+          25
+        ]
+      ]
+    ],
+    [
+      5,
+      "Create Batch",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          6
+        ]
+      ]
+    ],
+    [
+      6,
+      "Distributed Union",
+      {
+        "call_type": "Local",
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          7
+        ]
+      ]
+    ],
+    [
+      7,
+      "Compute Struct",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          8
+        ]
+      ]
+    ],
+    [
+      8,
+      "Filter Scan",
+      {
+        "execution_method": "Row",
+        "seekable_key_size": "1"
+      },
+      [
+        [
+          "",
+          9
+        ]
+      ]
+    ],
+    [
+      9,
+      "Scan",
+      {
+        "execution_method": "Row",
+        "scan_method": "Row",
+        "scan_target": "Visit",
+        "scan_type": "TableScan"
+      },
+      []
+    ],
+    [
+      25,
+      "Aggregate",
+      {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "iterator_type": "Stream"
+      },
+      [
+        [
+          "",
+          26
+        ]
+      ]
+    ],
+    [
+      26,
+      "Cross Apply",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          27
+        ],
+        [
+          "Map",
+          31
+        ]
+      ]
+    ],
+    [
+      27,
+      "Scan",
+      {
+        "execution_method": "Row",
+        "scan_method": "Row",
+        "scan_target": "$v8",
+        "scan_type": "BatchScan"
+      },
+      []
+    ],
+    [
+      31,
+      "Distributed Union",
+      {
+        "call_type": "Local",
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          32
+        ]
+      ]
+    ],
+    [
+      32,
+      "Filter Scan",
+      {
+        "execution_method": "Row",
+        "seekable_key_size": "2"
+      },
+      [
+        [
+          "",
+          33
+        ]
+      ]
+    ],
+    [
+      33,
+      "Scan",
+      {
+        "execution_method": "Row",
+        "scan_method": "Row",
+        "scan_target": "ByTenantTick",
+        "scan_type": "IndexScan"
+      },
+      []
+    ]
+  ],
+  [
+    [
+      0,
+      "Serialize Result",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          1
+        ]
+      ]
+    ],
+    [
+      1,
+      "Aggregate",
+      {
+        "call_type": "Global",
+        "execution_method": "Row",
+        "iterator_type": "Stream"
+      },
+      [
+        [
+          "",
+          2
+        ]
+      ]
+    ],
+    [
+      2,
+      "Distributed Union",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          3
+        ]
+      ]
+    ],
+    [
+      3,
+      "Aggregate",
+      {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "iterator_type": "Stream"
+      },
+      [
+        [
+          "",
+          4
+        ]
+      ]
+    ],
+    [
+      4,
+      "Distributed Cross Apply",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          5
+        ],
+        [
+          "Map",
+          25
+        ]
+      ]
+    ],
+    [
+      5,
+      "Create Batch",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          6
+        ]
+      ]
+    ],
+    [
+      6,
+      "Distributed Union",
+      {
+        "call_type": "Local",
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          7
+        ]
+      ]
+    ],
+    [
+      7,
+      "Compute Struct",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          8
+        ]
+      ]
+    ],
+    [
+      8,
+      "Filter Scan",
+      {
+        "execution_method": "Row",
+        "seekable_key_size": "1"
+      },
+      [
+        [
+          "",
+          9
+        ]
+      ]
+    ],
+    [
+      9,
+      "Scan",
+      {
+        "execution_method": "Row",
+        "scan_method": "Row",
+        "scan_target": "Visit",
+        "scan_type": "TableScan"
+      },
+      []
+    ],
+    [
+      25,
+      "Aggregate",
+      {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "iterator_type": "Stream"
+      },
+      [
+        [
+          "",
+          26
+        ]
+      ]
+    ],
+    [
+      26,
+      "Cross Apply",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          27
+        ],
+        [
+          "Map",
+          32
+        ]
+      ]
+    ],
+    [
+      27,
+      "KeyRangeAccumulator",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          28
+        ]
+      ]
+    ],
+    [
+      28,
+      "Scan",
+      {
+        "execution_method": "Row",
+        "scan_method": "Row",
+        "scan_target": "$v8",
+        "scan_type": "BatchScan"
+      },
+      []
+    ],
+    [
+      32,
+      "Distributed Union",
+      {
+        "call_type": "Local",
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          33
+        ]
+      ]
+    ],
+    [
+      33,
+      "Filter Scan",
+      {
+        "execution_method": "Row",
+        "seekable_key_size": "0"
+      },
+      [
+        [
+          "",
+          34
+        ]
+      ]
+    ],
+    [
+      34,
+      "Scan",
+      {
+        "execution_method": "Row",
+        "scan_method": "Row",
+        "scan_target": "ByTenantTick",
+        "scan_type": "IndexScan"
+      },
+      []
+    ]
+  ],
+  [
+    [
+      0,
+      "Serialize Result",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          1
+        ]
+      ]
+    ],
+    [
+      1,
+      "Aggregate",
+      {
+        "call_type": "Global",
+        "execution_method": "Row",
+        "iterator_type": "Stream"
+      },
+      [
+        [
+          "",
+          2
+        ]
+      ]
+    ],
+    [
+      2,
+      "Distributed Union",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          3
+        ]
+      ]
+    ],
+    [
+      3,
+      "Aggregate",
+      {
+        "call_type": "Local",
+        "execution_method": "Row",
+        "iterator_type": "Stream"
+      },
+      [
+        [
+          "",
+          4
+        ]
+      ]
+    ],
+    [
+      4,
+      "Distributed Outer Apply",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          5
+        ],
+        [
+          "Map",
+          26
+        ]
+      ]
+    ],
+    [
+      5,
+      "Create Batch",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          6
+        ]
+      ]
+    ],
+    [
+      6,
+      "Distributed Union",
+      {
+        "call_type": "Local",
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          7
+        ]
+      ]
+    ],
+    [
+      7,
+      "Compute Struct",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          8
+        ]
+      ]
+    ],
+    [
+      8,
+      "Filter Scan",
+      {
+        "execution_method": "Row",
+        "seekable_key_size": "1"
+      },
+      [
+        [
+          "",
+          9
+        ]
+      ]
+    ],
+    [
+      9,
+      "Scan",
+      {
+        "execution_method": "Row",
+        "scan_method": "Row",
+        "scan_target": "Visit",
+        "scan_type": "TableScan"
+      },
+      []
+    ],
+    [
+      26,
+      "Cross Apply",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          27
+        ],
+        [
+          "Map",
+          33
+        ]
+      ]
+    ],
+    [
+      27,
+      "KeyRangeAccumulator",
+      {
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          28
+        ]
+      ]
+    ],
+    [
+      28,
+      "Scan",
+      {
+        "execution_method": "Row",
+        "scan_method": "Row",
+        "scan_target": "$v5",
+        "scan_type": "BatchScan"
+      },
+      []
+    ],
+    [
+      33,
+      "Distributed Union",
+      {
+        "call_type": "Local",
+        "execution_method": "Row"
+      },
+      [
+        [
+          "",
+          34
+        ]
+      ]
+    ],
+    [
+      34,
+      "Filter Scan",
+      {
+        "execution_method": "Row",
+        "seekable_key_size": "0"
+      },
+      [
+        [
+          "",
+          35
+        ]
+      ]
+    ],
+    [
+      35,
+      "Scan",
+      {
+        "execution_method": "Row",
+        "scan_method": "Row",
+        "scan_target": "ByTenantTick",
+        "scan_type": "IndexScan"
+      },
+      []
+    ]
+  ]
+]

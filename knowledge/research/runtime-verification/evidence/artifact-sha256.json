@@ -1,5 +1,5 @@
 {
-  "recorded_on": "2026-12-27",
+  "recorded_on": "2026-12-28",
   "scope": "All regular retained evidence files below this directory, excluding this manifest; hashes are integrity checks, not execution attestations.",
   "files": {
     "auto-parameter-types-20261207/array-before-after.sql": "afb7e0ff623507daff61cc4463846a992db0695053e0a5f7193ef213f200c440",
@@ -2609,6 +2609,13 @@
     "seek-type-function-atlas-20261202/fixtures.json": "bae171c5c3185f204fad7f3347ac505e36e56ccf617b8654b89b608b10e33b31",
     "seek-type-function-atlas-20261202/functions.tsv": "2838ca59c99bb80a290aa433274b0393d3d0b74f596c90e5617bf3d3b6986a3f",
     "seek-type-function-atlas-20261202/plans.tsv": "87339a38f98dc562c91392f5562cf5be1b62a2c07e06ca470b6756d1ae3d1f5e",
+    "self-join-access-20261228/cases.py": "1bf59d44795912d95d799d8b8f81da140e75c278d5c6d2438b32a0dc5acabf03",
+    "self-join-access-20261228/matrix.csv": "dd49aeaf61e07b0c8df7a5cd2168e39d5c0656ead632d0843e0424363a6b4f53",
+    "self-join-access-20261228/plans.json": "5b247a5191f3520c47ab727c7f2b57819b8045e60c4c5a30a41c4b039c80bc96",
+    "self-join-access-20261228/project.py": "dded3a372caa487b143cce96348c5d9d5eabba20deb718288c54ca9ce8eb66a7",
+    "self-join-access-20261228/run.json": "b2fc571fc6c4ace5152ee21d3e55d4d607458bbdab818f8a6f8a6c60649a4ff7",
+    "self-join-access-20261228/samples.jsonl": "75f1030d4098e8bfadd16537ed4415855fad07ea76681aaff295f000ed9a32e2",
+    "self-join-access-20261228/verify.py": "0596b0b318755f060f9678052fe1dd7a484751f9482f2920d7c1cd0cb577f557",
     "singers-mutation-count-managed-20261204/observations.json": "79944cc84fe551ce909d8a8a8c725a77b49f908fc537a6f28b75ada1cc452e7b",
     "spanbolt-queue-lifecycle-20261211/feature-comparison.json": "3f412d5a618dc44e63775faeffdd91f0c2fc3b231b44b3ea3e83f7352e7234ed",
     "spanbolt-queue-lifecycle-20261211/feature-probe.go.txt": "862afca041566b2f9f27be4e33a4544a10a36797a63d5d6a2f46011631deefb1",
