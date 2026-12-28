@@ -1,0 +1,295 @@
+{
+  "revision": "b9b25bdc6d6891c217c02e03328dd10720e11317",
+  "platform": "linux/amd64",
+  "google-cloud-spanner": "3.72.3",
+  "images": {
+    "2026.r4-lts.3": "sha256:d067a88c1ffa8dc5271d02fcf8e2ef7e2508804f32be6c0db8c0027d3401beab",
+    "2026.r6.3": "sha256:75acd371baf9cafb324978de3f6189ead76def5ed8da6270f9958b64dc660541"
+  },
+  "source_sha256": {
+    "q6r": "3e67ff6500f8b9d32e9131fa84f54d81a5cdf7796d14a4680f9fdc12cd80c273",
+    "q13r": "dd55216c7d6bab7a99cb7a907ff267b11a5fb08b53f2204ba46fe53ca37d4da3",
+    "nan": "6b31b88f612400cb5dbfdbc9f03888b5e3aaf4bf9d54ee744d48f57d52305ad0",
+    "q6": "b9d50a652ec2afc8f7195b51ad86798137df4aeb0ee2d71d14a1e2d491183abe",
+    "q13": "43fc903b8a9d57b9d9843f1cd83e7848eeeea3022ed8cbb4ba751cfded5ba7c6"
+  },
+  "q6": {
+    "ddl": "CREATE TABLE Ranked (K INT64 NOT NULL, Id INT64 NOT NULL, V INT64 NOT NULL) PRIMARY KEY (K, Id)",
+    "seed": "INSERT INTO Ranked (K, Id, V) SELECT MOD(i, 1000), i, MOD(7 * i, 10000) FROM UNNEST(GENERATE_ARRAY(0, 9999)) AS i",
+    "split_cuts": [
+      {
+        "K": 0,
+        "Id": 1000
+      },
+      {
+        "K": 0,
+        "Id": 2000
+      },
+      {
+        "K": 0,
+        "Id": 3000
+      },
+      {
+        "K": 0,
+        "Id": 4000
+      },
+      {
+        "K": 0,
+        "Id": 5000
+      },
+      {
+        "K": 0,
+        "Id": 6000
+      },
+      {
+        "K": 0,
+        "Id": 7000
+      },
+      {
+        "K": 500,
+        "Id": 500
+      }
+    ],
+    "pad_random_sha256": "9483057ca83cb3d50851f4cf409951c9084aada9c2ae9aa607ea85a4fea02675",
+    "pad_repeat_sha256": "427965f49a857174e308658227325dbd23ff4eccbe399d5ad4817dda3ec79f87",
+    "sql": {
+      "digit": "SELECT Id,REPEAT(CAST(MOD(Id,10) AS STRING), @size) AS Payload FROM Ranked ORDER BY V,Id LIMIT 1 OFFSET 68",
+      "repeat": "SELECT Id,CONCAT(CAST(MOD(Id,10) AS STRING),SUBSTR(@pad,1,@size-1)) AS Payload FROM Ranked ORDER BY V,Id LIMIT 1 OFFSET 68",
+      "random": "SELECT Id,CONCAT(CAST(MOD(Id,10) AS STRING),SUBSTR(@pad,1,@size-1)) AS Payload FROM Ranked ORDER BY V,Id LIMIT 1 OFFSET 68",
+      "split_check": "SELECT COUNT(*) FROM Ranked",
+      "hints": {
+        "more": "@{USE_ADDITIONAL_PARALLELISM=TRUE}",
+        "offMore": "@{USE_ADDITIONAL_PARALLELISM=TRUE,ALLOW_DISTRIBUTED_MERGE=FALSE}"
+      },
+      "digitConcat": "SELECT Id,CONCAT(CAST(MOD(Id,10) AS STRING), REPEAT(CAST(MOD(Id,10) AS STRING), @size-1)) AS Payload FROM Ranked ORDER BY V,Id LIMIT 1 OFFSET 68",
+      "repeatConcat": "SELECT Id,CONCAT(CAST(MOD(Id,10) AS STRING), REPEAT('x', @size-1)) AS Payload FROM Ranked ORDER BY V,Id LIMIT 1 OFFSET 68"
+    },
+    "packages": {
+      "original": "analyze_20261226_19_54_35UTC",
+      "matched": "analyze_20261226_20_02_17UTC"
+    },
+    "widths": [
+      1,
+      256,
+      512,
+      1024,
+      2048,
+      4096,
+      8192,
+      12288,
+      16384,
+      24576,
+      32768
+    ],
+    "calibration": {
+      "original": {
+        "before": [
+          {
+            "scan_exec": 9,
+            "scanned": 10000,
+            "version": "9",
+            "package": "analyze_20261226_19_54_35UTC",
+            "rows": [
+              [
+                "10000"
+              ]
+            ]
+          },
+          {
+            "scan_exec": 9,
+            "scanned": 10000,
+            "version": "9",
+            "package": "analyze_20261226_19_54_35UTC",
+            "rows": [
+              [
+                "10000"
+              ]
+            ]
+          }
+        ],
+        "after": [
+          {
+            "scan_exec": 9,
+            "scanned": 10000,
+            "version": "9",
+            "package": "analyze_20261226_19_54_35UTC",
+            "rows": [
+              [
+                "10000"
+              ]
+            ]
+          },
+          {
+            "scan_exec": 9,
+            "scanned": 10000,
+            "version": "9",
+            "package": "analyze_20261226_19_54_35UTC",
+            "rows": [
+              [
+                "10000"
+              ]
+            ]
+          }
+        ]
+      },
+      "matched": {
+        "before": [
+          {
+            "scan_exec": 9,
+            "scanned": 10000,
+            "version": "9",
+            "package": "analyze_20261226_20_02_17UTC",
+            "rows": [
+              [
+                "10000"
+              ]
+            ]
+          },
+          {
+            "scan_exec": 9,
+            "scanned": 10000,
+            "version": "9",
+            "package": "analyze_20261226_20_02_17UTC",
+            "rows": [
+              [
+                "10000"
+              ]
+            ]
+          }
+        ],
+        "after": [
+          {
+            "scan_exec": 9,
+            "scanned": 10000,
+            "version": "9",
+            "package": "analyze_20261226_20_02_17UTC",
+            "rows": [
+              [
+                "10000"
+              ]
+            ]
+          },
+          {
+            "scan_exec": 9,
+            "scanned": 10000,
+            "version": "9",
+            "package": "analyze_20261226_20_02_17UTC",
+            "rows": [
+              [
+                "10000"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "first_nodes": {
+      "more": [
+        "Limit",
+        "Distributed Union",
+        "Serialize Result",
+        "Sort Limit",
+        "Distributed Union",
+        "Scan",
+        "Reference",
+        "Reference"
+      ],
+      "offMore": [
+        "Serialize Result",
+        "Sort Limit",
+        "Distributed Union",
+        "Sort Limit",
+        "Distributed Union",
+        "Scan",
+        "Reference",
+        "Reference"
+      ]
+    }
+  },
+  "q13": {
+    "ddl": [
+      "CREATE TABLE BigT (Id INT64 NOT NULL, K INT64 NOT NULL, V INT64 NOT NULL) PRIMARY KEY (Id)",
+      "CREATE INDEX BigByK ON BigT(K)"
+    ],
+    "layout": "CREATE INDEX BigByKV ON BigT(K) STORING (V)",
+    "probes": {
+      "read_sql": "SELECT Id,V FROM BigT WHERE K=1 ORDER BY Id",
+      "forced_sql": "SELECT Id,V FROM BigT@{FORCE_INDEX=BigByK} WHERE K=1 ORDER BY Id",
+      "advice_sql": "@{OPTIMIZER_VERSION=5} UPDATE BigT SET V=V+1 WHERE K=1 THEN RETURN Id"
+    },
+    "history": {
+      "V": [
+        "UPDATE BigT SET V=1 WHERE Id IN (1,1001,2001,3001,4001,5001,6001,7001,8001,9001,10001,11001)",
+        "UPDATE BigT SET V=0 WHERE Id IN (1,1001,2001,3001,4001,5001,6001,7001,8001,9001,10001,11001)"
+      ],
+      "K": [
+        "UPDATE BigT SET K=2001 WHERE Id IN (1,1001,2001,3001,4001,5001,6001,7001,8001,9001,10001,11001)",
+        "UPDATE BigT SET K=1 WHERE Id IN (1,1001,2001,3001,4001,5001,6001,7001,8001,9001,10001,11001)"
+      ]
+    },
+    "seed_sha256": "a9e5aa0babde79ec4d0574de7c89aa7784387cf0178d97e4bb7b064b220bccff",
+    "packages": {
+      "idle": "analyze_20261226_20_01_31UTC",
+      "V": "analyze_20261226_20_04_05UTC",
+      "K": "analyze_20261226_20_06_39UTC",
+      "layout": "analyze_20261226_20_10_23UTC"
+    },
+    "checkpoints": [
+      {
+        "checkpoint": 0,
+        "at": "2026-12-26T20:09:29.371778+00:00"
+      },
+      {
+        "checkpoint": 4,
+        "at": "2026-12-26T20:09:33.647221+00:00"
+      },
+      {
+        "checkpoint": 32,
+        "at": "2026-12-26T20:09:40.351622+00:00"
+      },
+      {
+        "checkpoint": 128,
+        "at": "2026-12-26T20:09:58.254865+00:00"
+      }
+    ],
+    "layout_start": "2026-12-26T20:10:01.337472+00:00",
+    "rejected_summaries": {
+      "idle-0-auto-1": null,
+      "K-128-dml-2": null,
+      "V-128-auto-1": null
+    }
+  },
+  "nan": {
+    "ddl": [
+      "CREATE TABLE A (Id INT64 NOT NULL, F FLOAT64) PRIMARY KEY (Id)"
+    ],
+    "seed": [
+      [
+        1,
+        null
+      ],
+      [
+        2,
+        1.5
+      ],
+      [
+        3,
+        -2.5
+      ]
+    ],
+    "sql": {
+      "project": "SELECT Id,(expr) AS b FROM A ORDER BY Id",
+      "not": "SELECT Id FROM A WHERE NOT (expr) ORDER BY Id",
+      "between_upper": "F BETWEEN 0.0 AND X",
+      "between_lower": "F BETWEEN X AND 0.0",
+      "and_upper": "F >= 0.0 AND F <= X",
+      "and_lower": "F >= X AND F <= 0.0",
+      "lit": "CAST('nan' AS FLOAT64)",
+      "bind": "@n",
+      "div": "IEEE_DIVIDE(0.0,0.0)",
+      "hint_on": "@{AUTO_PARAMETER='ON'}",
+      "hint_off": "@{AUTO_PARAMETER='OFF'}"
+    },
+    "package": "analyze_20261226_19_47_59UTC"
+  }
+}

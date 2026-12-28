@@ -1,0 +1,53 @@
+{
+  "date_utc": "2026-12-27",
+  "platform": "darwin/arm64",
+  "tool": "execute_query",
+  "sha256": {
+    "2026.12.1": "8128b3a1c346c6acbf7fe7e3bd8b6d14c4cc62f966f7340b4138dbba26dc40a8",
+    "2026.12.3": "34557ee604b7d4c776f07c907406c2796aeacc531d804673ddf4da28fa2bd46b"
+  },
+  "args": [
+    "--product_mode=external",
+    "--mode=execute",
+    "--output_mode=box",
+    "--sql_mode=query"
+  ],
+  "seed": "CREATE TEMP TABLE A AS SELECT 1 AS Id, CAST(NULL AS FLOAT64) AS F UNION ALL SELECT 2, 1.5 UNION ALL SELECT 3, -2.5;",
+  "bind": "--parameters=n=CAST('nan' AS FLOAT64)",
+  "project": [
+    [
+      "1",
+      "NULL"
+    ],
+    [
+      "2",
+      "false"
+    ],
+    [
+      "3",
+      "false"
+    ]
+  ],
+  "kept": [
+    [
+      "2"
+    ],
+    [
+      "3"
+    ]
+  ],
+  "cases": [
+    "default-upper-lit-between",
+    "default-upper-lit-and",
+    "default-upper-bind-between",
+    "default-upper-bind-and",
+    "default-upper-div-between",
+    "default-upper-div-and",
+    "default-lower-lit-between",
+    "default-lower-lit-and",
+    "default-lower-bind-between",
+    "default-lower-bind-and",
+    "default-lower-div-between",
+    "default-lower-div-and"
+  ]
+}
