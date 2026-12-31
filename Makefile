@@ -14,6 +14,7 @@ check:
 	$(PYTHON) -B tools/test_grok_trials.py
 	$(PYTHON) -B tools/test_trial_workflow.py
 	$(PYTHON) -B tools/test_result_oracle.py
+	$(PYTHON) -B tools/test_reference_replay.py
 	$(PYTHON) -B tools/check_reverification.py
 	$(PYTHON) -B tools/replay.py
 
