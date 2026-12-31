@@ -112,6 +112,21 @@ class ReferenceTests(unittest.TestCase):
             with self.assertRaises(ext.ProbeError):
                 self.ref.parse(b"sql")
 
+    def test_drop_object_kind_in_root_header(self):
+        tree = b"QueryStatement [0-8]\n  Query [0-8]\n"
+        for kind in (b"TABLE", b"SEQUENCE", b"MODEL", b"PROPERTY GRAPH",
+                     b"VIEW(is_if_exists)", b"SCHEMA(drop_mode=CASCADE)"):
+            with self.subTest(kind=kind):
+                self.response(tree + b"DropStatement " + kind + b" [10-40]\n")
+                result = self.ref.parse(b"sql")
+                self.assertTrue(result["ok"])
+                self.assertEqual(result["roots"], ["QueryStatement", "DropStatement"])
+        for invalid in (b"QueryStatement TABLE [0-8]", b"DropStatement secret [0-9]",
+                        b"DropStatement TABLE [0-9] unexpected"):
+            self.response(invalid)
+            with self.assertRaises(ext.ProbeError):
+                self.ref.parse(b"sql")
+
     def test_multiline_images_are_inconclusive(self):
         quote = b"'" * 3
         for embedded in (b"Confidential [6-9]", b"ERROR: INVALID_ARGUMENT: private",

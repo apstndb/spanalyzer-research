@@ -136,13 +136,19 @@ class Reference:
         if error and not output.startswith(b"ERROR: INVALID_ARGUMENT:", error.start()):
             raise ProbeError("Unexpected parser diagnostic")
         body = output[:error.start()] if error else output
-        roots = re.findall(rb"^([A-Z][A-Za-z]+)(?:\([^\n]*\))? \[\d+-\d+\]", body, re.M)
+        # The generic DROP node also prints its object kind (e.g. TABLE
+        # or PROPERTY GRAPH) before any modifiers. Keep only the node name.
+        headers = re.finditer(
+            rb"^(?:(DropStatement)(?: [A-Z][A-Z0-9_]*)+|([A-Z][A-Za-z]+))"
+            rb"(?:\([^\n]*\))? \[\d+-\d+\]$", body, re.M,
+        )
+        roots = [match[1] or match[2] for match in headers]
         if not roots and not error:
             raise ProbeError("Missing parser result")
         # DEFINE MACRO prints a registration message after its tree.
         extra = sum(line.startswith(b"Macro registered: ") for line in body.splitlines())
-        headers = sum(bool(line) and not line.startswith(b" ") for line in body.splitlines())
-        if extra > roots.count(b"DefineMacroStatement") or len(roots) + extra != headers:
+        header_count = sum(bool(line) and not line.startswith(b" ") for line in body.splitlines())
+        if extra > roots.count(b"DefineMacroStatement") or len(roots) + extra != header_count:
             raise ProbeError("Unrecognized parser output")
         return {
             "ok": not error,
