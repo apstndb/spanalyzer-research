@@ -30,6 +30,25 @@ Follow the individual note for any older producer revision or patch. The recover
 
 The [JSON comparison](knowledge/research/runtime-verification/evidence/json-cross-engine-20261010/verify.py) follows the recorded pre-publication and retained digests for the two path-redacted files. The [FK name controls](knowledge/research/runtime-verification/evidence/fk-name-analysis-20261113/verify.py) use the lowercase function name exported by the pinned Python package. These are replay repairs. The original measurements stand.
 
+## Offline reference checks
+
+Use Python 3.10 or newer and the extracted [execute_query_ext 0.20261203.0-rc.2 package](https://github.com/apstndb/execute-query-ext/releases/tag/v0.20261203.0-rc.2). Keep the companion inspector beside the binary. The adapter verifies the version and both upstream revision files and records binary digests. Pass SQL over stdin and keep raw output private. For a single input, a completed negative result is valid evidence. Always check the returned status, because a missing stage or unexpected process failure invalidates the probe. The hint replay checks syntax and three context-shift controls. The Q22 replay checks the reference rows and reports differences from the saved v9 results. Neither the packaged tool nor a database is required for `make check`.
+
+The text tree can echo input on a new line. For multiline SQL, `parse` checks raw token spans and stops without a verdict for tokens spanning lines (except comments) or a macro body. Use `lex` to inspect those inputs. A failed probe says nothing about SQL validity.
+
+Use the lexer for byte ranges, the parser for feature-sensitive syntax, and the Emulator helper to separate DDL tokenization, parsing, and proto conversion. `Q22` exercises the local reference evaluator against archived inputs. Offline replays cannot establish target-service behavior, replace catalog resolution, or determine whether the service truncated a valid token. Retain the original controls for historical comparisons, alternative keyword policies, and exhaustive prefix sweeps.
+
+```sh
+tool=/absolute/path/to/execute_query_ext
+python3 -B tools/reference_replay.py --binary "$tool" hints
+python3 -B tools/reference_replay.py --binary "$tool" q22
+printf '%s' "SELECT 'unfinished" | python3 -B tools/reference_replay.py --binary "$tool" lex
+printf '%s' 'FROM T |> SELECT *' | python3 -B tools/reference_replay.py --binary "$tool" parse --features NONE,+PIPES
+printf '%s' 'CREATE TABLE T (Id INT64) PRIMARY KEY (Id)' | python3 -B tools/reference_replay.py --binary "$tool" ddl
+```
+
+Use `lex --features default --stages attached --script` for the script parser token stream. The default five-stage lexer comparison uses `NONE`. The CLI still reserves all reservable keywords. Lexer reports retain byte ranges, kinds and status, including tokens emitted before an error. Input hashes and ranges can still be sensitive. Keep them local unless reviewed for publication.
+
 ## Prepare and verify external research trials
 
 Use `tools/grok_trials.py` to render prompt text for synthetic Omni requests in an existing Grok Build Project and to verify individual JSON artifacts. Keep all inputs and outputs in a private work directory. No routine check contacts the service. The tool never creates Projects, submits prompts or retries submissions. Review the prompt, send it with the existing authenticated client and record the run ID of each worker. The coordinator has its own run ID.
